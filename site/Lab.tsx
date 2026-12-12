@@ -51,7 +51,7 @@ export function Lab({ run, dark }: { run: boolean; dark: boolean }) {
         />
         <div>
           <Switch label="反向" checked={flipped} onChange={() => reverse(!flipped)} />
-          <a href={'#gallery/lab/' + id}>
+          <a href={'#components/' + id}>
             查看代码和参数 <ArrowUpRight size={16} />
           </a>
         </div>

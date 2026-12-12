@@ -9,6 +9,7 @@ import {
   type TransitionEffect,
 } from '@foldlight/ui/live'
 import { toStudio } from './studio/transfer'
+import { CopyButton } from './DetailCode'
 import './live.css'
 
 const names = [
@@ -192,6 +193,7 @@ export function LiveLab({ id = 'sphere', dark = false }: { id?: string; dark?: b
     '切换页面，旧页先退出，新页再进入。连续切换会以最后一次选择为准。',
     '点击请求数据，观察实体逐条汇入关系球。紫色向右发送，青色向左接收，红色表示中断。字节数累计。',
   ]
+  const code = snippets[tab].replace('"particles"', JSON.stringify(effect))
   const send = () =>
     tab === 2
       ? toStudio({ action: 'transition', effect })
@@ -289,7 +291,8 @@ export function LiveLab({ id = 'sphere', dark = false }: { id?: string; dark?: b
         </button>
         <details key={tab}>
           <summary>查看接入代码</summary>
-          <pre>{snippets[tab].replace('"particles"', JSON.stringify(effect))}</pre>
+          <pre tabIndex={0}>{code}</pre>
+          <CopyButton text={code} label="复制接入代码" />
         </details>
       </div>
     </Theme>

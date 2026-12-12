@@ -1,5 +1,7 @@
 import { AgentStart } from './AgentStart'
-import { toStudio, templateRoute } from './studio/transfer'
+import { entryHref, withContext } from './detailLinks'
+import { CopyButton } from './DetailCode'
+import { toStudio } from './studio/transfer'
 import { PageBuilder } from '@foldlight/ui/react'
 import { starterPage, type PageSpec } from '@foldlight/ui/studio'
 import { LiveLab } from './LiveLab'
@@ -29,7 +31,6 @@ import {
   ChevronRight,
   ArrowLeft,
   RotateCcw,
-  Copy,
   Monitor,
   Smartphone,
   X,
@@ -93,7 +94,7 @@ function control(label: string, Icon: LucideIcon, action: () => void, active?: b
     </button>
   )
 }
-function useVisible() {
+export function useVisible() {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, set] = useState(false)
   useEffect(() => {
@@ -124,7 +125,7 @@ export function Movie({
     />
   )
 }
-function Thumbnail({ item, run, dark }: { item: Entry; run: boolean; dark: boolean }) {
+export function Thumbnail({ item, run, dark }: { item: Entry; run: boolean; dark: boolean }) {
   const { ref, visible } = useVisible()
   const Demo = item.Demo
   const big =
@@ -219,16 +220,7 @@ function Tiles({
     </div>
   )
 }
-function Detail({
-  item,
-  others,
-  run,
-  setRun,
-  section,
-  star,
-  dark,
-  all,
-}: {
+type DetailProps = {
   item: Entry
   others: Entry[]
   run: boolean
@@ -237,7 +229,88 @@ function Detail({
   star: ReactNode
   dark: boolean
   all: Entry[]
+}
+
+function DetailNav({ item, others, all, section, star }: DetailProps) {
+  const legacy = location.hash.startsWith('#gallery/')
+  const template = item.kind === 'templates'
+  const label = legacy ? sections[section] : template ? '页面模板' : '组件'
+  const back = legacy ? link(section) : withContext(template ? '#studio' : '#components')
+  const filtered = others.includes(item)
+  const list = filtered
+    ? others
+    : all.filter((e) => e.section === item.section && (legacy || e.note !== '组合用法'))
+  const index = list.indexOf(item)
+  const sibling = (offset: number) => {
+    const next = list[(index + offset + list.length) % list.length] ?? item
+    if (legacy) return link(section, next.id)
+    return filtered ? withContext(entryHref(next)) : entryHref(next)
+  }
+  const prev = sibling(-1)
+  const next = sibling(1)
+  useEffect(() => {
+    function move(e: KeyboardEvent) {
+      if (
+        e.defaultPrevented ||
+        e.isComposing ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.shiftKey ||
+        !['ArrowLeft', 'ArrowRight'].includes(e.key) ||
+        !(e.target instanceof HTMLElement) ||
+        !e.target.matches('body, #display, .gl-intro h1, .detail-nav *')
+      )
+        return
+      e.preventDefault()
+      location.hash = e.key === 'ArrowLeft' ? prev : next
+    }
+    if (list.length < 2) return
+    window.addEventListener('keydown', move)
+    return () => window.removeEventListener('keydown', move)
+  }, [prev, next, list.length])
+  return (
+    <div className="gl-line gl-intro">
+      <h1>{item.title}</h1>
+      <div className="gl-row detail-nav">
+        <a className="gl-back" href={back} aria-label={'返回' + label} title={'返回' + label}>
+          <ArrowLeft size={16} />
+          <span>返回{label}</span>
+        </a>
+        {star}
+        <small>
+          {index + 1} / {list.length}
+        </small>
+        {list.length > 1 && (
+          <>
+            <a className="gl-icon" aria-label="上一个示例" href={prev}>
+              <ChevronLeft />
+            </a>
+            <a className="gl-icon" aria-label="下一个示例" href={next}>
+              <ChevronRight />
+            </a>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function Detail(props: DetailProps) {
+  return <ExamplePanel key={props.item.id} item={props.item} dark={props.dark} navigation={props} />
+}
+
+// Scenes embed the same interactive tools and source without a second page heading or pager.
+export function ExamplePanel({
+  item,
+  dark,
+  navigation,
+}: {
+  item: Entry
+  dark: boolean
+  navigation?: DetailProps
 }) {
+  const { run = false, setRun = () => {}, all = [] } = navigation ?? {}
   const live = liveExamples.includes(item.id)
   const [compact, dense] = useState(false),
     [mobile, narrow] = useState(false),
@@ -246,8 +319,7 @@ function Detail({
     [low, thin] = useState(false),
     [before, compare] = useState(false),
     [reset, bump] = useState(0)
-  const [progress, seek] = useState<number>(),
-    [notice, tell] = useState('')
+  const [progress, seek] = useState<number>()
   const { id, Demo } = item
   const board = useRef<PageSpec | undefined>(undefined)
   const tune = usePlayground(id)
@@ -258,29 +330,6 @@ function Detail({
         ? new RegExp('<' + id + '[ />\\n]').test(e.source)
         : e.kind === item.kind && e.group === item.group),
   )
-  const list = others.includes(item) ? others : all.filter((e) => e.section === item.section)
-  const i = list.indexOf(item)
-  useEffect(() => {
-    function move(e: KeyboardEvent) {
-      if (
-        e.ctrlKey ||
-        e.metaKey ||
-        e.altKey ||
-        e.shiftKey ||
-        !['ArrowLeft', 'ArrowRight'].includes(e.key)
-      )
-        return
-      if (e.target !== document.body && !(e.target as HTMLElement).closest('.gl-back,.gl-row'))
-        return
-      e.preventDefault()
-      location.hash = link(
-        section,
-        list[(i + (e.key === 'ArrowLeft' ? -1 : 1) + list.length) % list.length].id,
-      )
-    }
-    window.addEventListener('keydown', move)
-    return () => window.removeEventListener('keydown', move)
-  }, [list, i, section])
   const motion = motions.get(id)
   const [direction, reverse] = useState<'normal' | 'reverse'>('normal')
   const [color, tint] = useState('')
@@ -304,11 +353,13 @@ function Detail({
       : undefined
   const tabs: Record<string, string> = {
     预览: '',
-    动效应用: '/live',
-    代码: '/code',
-    '属性 API': '/api',
+    动效应用: 'live',
+    代码: 'code',
+    '属性 API': 'api',
   }
-  const sub = location.hash.split('/')[3]
+  const [path, query] = location.hash.split('?')
+  const legacy = path.startsWith('#gallery/')
+  const sub = legacy ? path.split('/')[3] : new URLSearchParams(query).get('view')
   const mode =
     sub === 'code'
       ? '代码'
@@ -328,84 +379,53 @@ function Detail({
           ? { running: false, progress: Number((progress ?? 0).toFixed(3)) }
           : {}),
       })
-  async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text)
-      tell('已复制')
-    } catch {
-      tell('请选中代码手动复制')
-    }
-  }
   const look = {
     theme: themes[theme].slug,
     mode: dark ? 'dark' : 'light',
     density: compact ? 'compact' : 'regular',
   } as const
   const kind = motion ? 'fx:' + id : item.note === '组合用法' ? 'recipe:' + id : id
-  const studio =
-    item.kind === 'templates'
-      ? templateRoute(id)
-      : item.kind === 'components' && Object.hasOwn(api, id)
-        ? '#controls/' + id
-        : ''
+  const command =
+    'npx @foldlight/cli create my-app --template ' +
+    id +
+    ' --theme ' +
+    look.theme +
+    (dark ? ' --dark' : '') +
+    (compact ? ' --compact' : '')
+  const importCode = 'import { ' + id + " } from '@foldlight/ui/react'"
   return (
-    <div className="gl-detail">
-      <div className="gl-line gl-intro">
-        <h1>{item.title}</h1>
-        <div className="gl-row detail-nav">
-          <a
-            className="gl-back"
-            href={link(section)}
-            aria-label={'返回' + sections[section]}
-            title={'返回' + sections[section]}
-          >
-            <ArrowLeft size={16} />
-            <span>返回{sections[section]}</span>
-          </a>
-          {star}
-          <small>
-            {i + 1} / {list.length}
-          </small>
-          {[-1, 1].map((n) => (
-            <a
-              key={n}
-              className="gl-icon"
-              aria-label={n === 1 ? '下一个示例' : '上一个示例'}
-              href={link(section, list[(i + n + list.length) % list.length].id)}
-            >
-              {n === 1 ? <ChevronRight /> : <ChevronLeft />}
-            </a>
-          ))}
-        </div>
-      </div>
+    <div className="gl-detail" data-entry={id}>
+      {navigation ? <DetailNav {...navigation} /> : <h2>{item.title}</h2>}
       <p>
         {motion ? motion.name + ' · ' + id : item.subtitle}　·　{item.note}
+        {item.kind === 'templates' &&
+          (id === 'html'
+            ? ' · 可复制静态 HTML，在画布中以整页组合展示。'
+            : id === 'builder'
+              ? ' · 在预览中编辑区块后可带入画布。'
+              : ' · 可复制 React 源码，在画布中以整页组合展示。')}
       </p>
-      <div className="gl-tabs">
+      <div className="gl-tabs" role="group" aria-label={item.title + '示例面板'}>
         {['预览', ...(live ? ['动效应用'] : []), '代码', ...(props ? ['属性 API'] : [])].map(
           (x) => (
             <button
               key={x}
               aria-pressed={x === mode}
               onClick={() => {
-                location.hash = link(section, id) + tabs[x]
-                tell('')
+                location.hash =
+                  legacy && navigation
+                    ? link(navigation.section, id) + (tabs[x] ? '/' + tabs[x] : '')
+                    : withContext(path, tabs[x])
               }}
             >
-              {x}
+              {!navigation && x === '代码' ? '查看组合代码' : x}
             </button>
           ),
         )}
-        {studio && (
-          <a className="gl-external" href={studio}>
-            更多示例 <ExternalLink size={14} />
-          </a>
-        )}
       </div>
-      {mode === '动效应用' ? (
-        <LiveLab id={id} dark={dark} />
-      ) : mode === '预览' ? (
-        <>
+      {mode === '动效应用' ? <LiveLab id={id} dark={dark} /> : null}
+      {(mode === '预览' || id === 'builder' || !navigation) && (
+        <div hidden={mode !== '预览'}>
           <div className="gl-send-row">
             <button
               className="gl-send"
@@ -560,6 +580,7 @@ function Detail({
                 theme={theme}
                 mode={dark ? 'dark' : 'light'}
                 density={compact ? 'compact' : 'regular'}
+                data-preview-route={item.kind === 'templates' ? id : 'controls'}
                 className={'starter ' + (item.kind === 'templates' ? '' : 'gl-sample')}
               >
                 {id === 'builder' ? (
@@ -592,28 +613,24 @@ function Detail({
               {id.startsWith('C') ? '交互研究来自 Continuity Craft · MIT。' : ''}
             </small>
           )}
-        </>
-      ) : mode === '代码' ? (
+        </div>
+      )}
+      {mode === '代码' ? (
         <>
           <div className="gl-line gl-copy">
             <span>
               <Code2 size={16} /> {id === 'html' ? 'HTML' : 'React · TSX'}
             </span>
-            <span role="status">{notice}</span>
-            <button className="gl-small" onClick={() => copy(code)}>
-              <Copy size={15} />
-              复制代码
-            </button>
+            <CopyButton text={code} label="复制代码" />
           </div>
           <pre tabIndex={0}>
             <code>{code}</code>
           </pre>
           {item.kind === 'templates' ? (
-            <pre>
-              npx @foldlight/cli create my-app --template {id} --theme {themes[theme].slug}
-              {dark ? ' --dark' : ''}
-              {compact ? ' --compact' : ''}
-            </pre>
+            <div className="gl-install">
+              <code>{command}</code>
+              <CopyButton text={command} label="复制命令" />
+            </div>
           ) : (
             Demo && (
               <p>
@@ -627,13 +644,11 @@ function Detail({
               <a className="gl-back" href={uiPackage}>
                 下载 @foldlight/ui v{meta.version} <ExternalLink size={14} />
               </a>
-              <button className="gl-small" onClick={() => copy('npm install ' + uiPackage)}>
-                <Copy size={15} /> 复制安装命令
-              </button>
+              <CopyButton text={'npm install ' + uiPackage} label="复制安装命令" />
             </div>
           )}
         </>
-      ) : (
+      ) : mode === '属性 API' ? (
         <table>
           <caption>常用属性 · {id}</caption>
           <thead>
@@ -655,6 +670,12 @@ function Detail({
             ))}
           </tbody>
         </table>
+      ) : null}
+      {item.kind === 'components' && props && (
+        <div className="gl-install">
+          <code>{importCode}</code>
+          <CopyButton text={importCode} label="复制导入" />
+        </div>
       )}
       {related.length > 0 && (
         <>
@@ -663,8 +684,9 @@ function Detail({
           </h2>
           <div className="gl-related">
             {related.map((r) => (
-              <a key={r.id} href={link(r.section, r.id)}>
+              <a key={r.id} href={entryHref(r)}>
                 {r.title}
+                {r.note === '组合用法' ? ' · 场景' : r.kind === 'templates' ? ' · 页面模板' : ''}
               </a>
             ))}
           </div>

@@ -1,48 +1,23 @@
 import { useState } from 'react'
 import {
-  Activity,
+  ArrowLeft,
   ArrowRight,
-  BookOpen,
-  BriefcaseBusiness,
   CheckCheck,
   ChevronDown,
   CircleHelp,
-  Code2,
-  FileCheck2,
-  GraduationCap,
-  Handshake,
-  Image,
-  LayoutList,
-  Megaphone,
-  MessageCircle,
   RotateCcw,
   Search,
-  ShoppingBag,
-  Smartphone,
   Target,
-  X,
 } from 'lucide-react'
 import { catalog, getBrief, searchVisuals } from '../dist/catalog.js'
-import { Input, Select, Theme } from '../dist/react.js'
-import { Movie } from './gallery'
-import { LicenseFooter } from './LicenseFooter'
+import { Button, Dialog, Input, Row, Theme } from '../dist/react.js'
+import { ExamplePanel, Movie, useVisible } from './gallery'
+import { LiveLab } from './LiveLab'
+import { motions } from './motions'
+import { liveExamples } from './routes'
+import { withContext } from './detailLinks'
+import type { Entry } from './entries'
 
-const cases = Object.keys(catalog.cases)
-const groups = [...new Set(Object.values(catalog.cases).map((c) => c.project))]
-const icons = [
-  BookOpen,
-  Activity,
-  BriefcaseBusiness,
-  ShoppingBag,
-  Handshake,
-  Image,
-  Code2,
-  Smartphone,
-  GraduationCap,
-  MessageCircle,
-  Megaphone,
-  FileCheck2,
-]
 const types = {
   S: '风格',
   F: '字体',
@@ -60,93 +35,117 @@ const tones = new Map(
 )
 const kind = (id: string) => types[id[0] as keyof typeof types]
 
-type Selection = { name: string; choose: (name: string) => void; dark: boolean }
+type Selection = { name: string; choose?: (name: string) => void; dark: boolean }
 
-export function SceneRail({ name, choose, dark }: Selection) {
-  const [query, search] = useState('')
-  const project = catalog.cases[name].project
-  const q = query.trim().toLowerCase()
+// Retain the previous entry point while the site shell takes over scene navigation.
+export function SceneRail(_props: Selection) {
+  return null
+}
+
+function Approval({ dark }: { dark: boolean }) {
+  const [step, move] = useState<'waiting' | 'review' | 'approved' | 'returned'>('waiting')
+  const status = {
+    waiting: '等待复核',
+    review: '请核对采购金额',
+    approved: '已通过，采购单已更新',
+    returned: '已退回，等待补充附件',
+  }
+  const done = step === 'approved' || step === 'returned'
   return (
-    <>
-      <Theme className="gl-search" theme="11" mode={dark ? 'dark' : 'light'}>
-        <Search size={17} />
-        <Input
-          label={null}
-          aria-label="搜索场景"
-          placeholder="搜索业务场景"
-          value={query}
-          onChange={(e) => search(e.target.value)}
-        />
-        {query && (
-          <button className="gl-icon" aria-label="清空场景搜索" onClick={() => search('')}>
-            <X size={15} />
-          </button>
-        )}
-      </Theme>
-      <div className="gl-group scene-groups">
-        <h2>业务场景 · {cases.length}</h2>
-        {groups.map((group, i) => {
-          const names = cases.filter(
-            (n) => catalog.cases[n].project === group && (group + n).toLowerCase().includes(q),
-          )
-          const Icon = icons[i] ?? LayoutList
-          if (!names.length) return null
-          return (
-            <div key={group}>
-              <button
-                className="scene-family"
-                aria-pressed={project === group}
-                onClick={() => choose(names[0])}
-              >
-                <Icon size={18} />
-                {group}
-                <small>{names.length}</small>
-              </button>
-              {(group === project || q) && (
-                <div className="scene-cases">
-                  {names.map((n) => (
-                    <button
-                      key={n}
-                      aria-current={name === n ? 'page' : undefined}
-                      onClick={() => choose(n)}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )
-        })}
-        {!cases.some((n) => (catalog.cases[n].project + n).toLowerCase().includes(q)) && (
-          <button className="gl-back" onClick={() => search('')}>
-            没有匹配 · 清空搜索
-          </button>
-        )}
-      </div>
-      <LicenseFooter />
-    </>
+    <Theme theme="11" mode={dark ? 'dark' : 'light'} className="case-approval">
+      <Row>
+        <div className="case-request">
+          <small>模拟审批　/　采购申请 0024</small>
+          <h3>设计团队设备采购 · ¥ 6,280</h3>
+          <p role="status">{status[step]}</p>
+        </div>
+        <Button onClick={() => move(done ? 'waiting' : 'review')}>
+          {done ? '重新演示' : '复核申请'}
+        </Button>
+      </Row>
+      <Dialog
+        open={step === 'review'}
+        title="确认采购申请"
+        onClose={() => move('waiting')}
+        transition="particles"
+      >
+        <p>模拟审批通过后将进入采购流程。</p>
+        <Row>
+          <Button variant="quiet" onClick={() => move('returned')}>
+            退回补充
+          </Button>
+          <Button onClick={() => move('approved')}>确认通过</Button>
+        </Row>
+      </Dialog>
+    </Theme>
   )
 }
 
-function Reference({ v, dark }: { v: (typeof library)[number]; dark: boolean }) {
-  const motion = 'ACP'.includes(v.id[0])
+type CaseProps = { id: string; title: string; recipe?: Entry; live?: string; dark: boolean }
+
+export function CasePage({ id, title, recipe, live, dark }: CaseProps) {
+  const demo =
+    id === 'approval' ? (
+      <Approval dark={dark} />
+    ) : live && liveExamples.includes(live) ? (
+      <LiveLab id={live} dark={dark} />
+    ) : null
+  const hasExample = !!(demo || recipe?.Demo)
+  return (
+    <div key={id} className="case-page">
+      <div className="gl-line gl-intro">
+        <h1>{title}</h1>
+        <a className="gl-back" href={withContext('#scenes')}>
+          <ArrowLeft size={16} /> 返回场景
+        </a>
+      </div>
+      <p>
+        {catalog.cases[title].project}　·　{hasExample ? '局部交互 · 模拟数据' : '指南'}
+      </p>
+      {hasExample && (
+        <section aria-label="交互演示">
+          <h2>交互演示</h2>
+          {demo}
+          {recipe?.Demo && <ExamplePanel item={recipe} dark={dark} />}
+        </section>
+      )}
+      <Scenes name={title} dark={dark} />
+    </div>
+  )
+}
+
+type ReferenceProps = { v: (typeof library)[number]; dark: boolean }
+
+function MotionReference({ v, dark }: ReferenceProps) {
+  const { ref, visible } = useVisible()
   const [hover, play] = useState(false)
+  const start = () => play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  return (
+    <div ref={ref} className="gl-thumb" data-id={v.id}>
+      {visible && (
+        <div className="ref-motion" aria-hidden="true" inert>
+          <Movie id={v.id} run={hover} dark={dark} thumb />
+        </div>
+      )}
+      <a
+        className="ref-open"
+        href={'#components/' + v.id}
+        aria-label={'打开' + v.name}
+        onFocus={start}
+        onBlur={() => play(false)}
+        onPointerEnter={start}
+        onPointerLeave={() => play(false)}
+      />
+    </div>
+  )
+}
+
+function Reference({ v, dark }: ReferenceProps) {
+  const motion = motions.has(v.id)
   const colors = tones.get(v.id) ?? tones.get(v.details.join(' ').match(/\bT\d{2}\b/)?.[0] ?? '')
   return (
     <article className="ref-card">
-      {motion && (
-        <a
-          className="gl-thumb"
-          data-id={v.id}
-          href={'#gallery/all/' + v.id}
-          aria-label={'打开' + v.name}
-          onPointerEnter={() => play(!matchMedia('(prefers-reduced-motion: reduce)').matches)}
-          onPointerLeave={() => play(false)}
-        >
-          <Movie id={v.id} run={hover} dark={dark} thumb />
-        </a>
-      )}
+      {motion && <MotionReference v={v} dark={dark} />}
       {colors && (
         <div className="ref-colors">
           {colors.map((c, i) => (
@@ -167,19 +166,19 @@ function Reference({ v, dark }: { v: (typeof library)[number]; dark: boolean }) 
         </summary>
         <p>{v.details.filter(Boolean).join(' · ')}</p>
         {motion && (
-          <a className="gl-back" href={'#gallery/all/' + v.id}>
+          <a className="gl-back" href={'#components/' + v.id}>
             打开交互示例 <ArrowRight size={14} />
           </a>
         )}
       </details>
       <small>
-        {kind(v.id)} · {v.group}
+        {kind(v.id)} · {v.group} · {motion ? '可交互动效' : '设计参考'}
       </small>
     </article>
   )
 }
 
-export function Scenes({ name, choose, dark }: Selection) {
+export function Scenes({ name, dark }: Selection) {
   const brief = getBrief(name)
   const [term, search] = useState('')
   const [type, filter] = useState('')
@@ -204,26 +203,8 @@ export function Scenes({ name, choose, dark }: Selection) {
   if (!term && !type) matches.sort((a, b) => rank(a.id) - rank(b.id))
   return (
     <>
-      <div className="gl-line gl-intro scene-title">
-        <h1>场景与视觉</h1>
-        <Theme className="scene-select" theme="11" mode={dark ? 'dark' : 'light'}>
-          <Select
-            label={null}
-            aria-label="业务场景"
-            value={name}
-            onChange={(e) => choose(e.target.value)}
-          >
-            {cases.map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </Select>
-        </Theme>
-      </div>
-      <p>
-        {brief.project} · {name}
-      </p>
-      <a className="gl-back" href="#scenes">← 全部示例项目</a>
       <section className="case-brief">
+        <h2>任务指南</h2>
         <ol className="case-steps">
           {brief.steps.map((step, i) => (
             <li key={step}>
