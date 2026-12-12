@@ -11,8 +11,10 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'display')
   await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
   const failures = []
-  for (const key of ['dashboard', 'builder', 'workspace']) {
-    await page.locator('.layouts button[title="' + key + '"]').click()
+  for (const key of ['dashboard', 'builder', 'workspace', 'controls', 'opened']) {
+    if (key === 'controls') await page.getByRole('button', { name: '组件', exact: true }).click()
+    else if (key === 'opened') await page.getByRole('combobox', { name: '项目类型' }).click()
+    else await page.locator('.layouts button[title="' + key + '"]').click()
     assert.equal(
       await page
         .locator('.starter button')

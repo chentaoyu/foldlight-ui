@@ -1,3 +1,4 @@
+import { choose } from './choose.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -44,7 +45,7 @@ try {
           assert.equal(await scope.locator('.fl-tile').count(), 5)
         }
         if (key === 'tenant') {
-          await scope.getByLabel('订阅方案').selectOption('企业')
+          await choose(scope.getByLabel('订阅方案'), '企业')
           await scope.getByLabel('企业抬头').waitFor()
         }
         assert.deepEqual(errors, [])

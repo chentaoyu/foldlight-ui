@@ -1,4 +1,5 @@
-import { useId, useRef, useState, useEffect } from 'react'
+import { usePopup, useLayout } from './popup.js'
+import { useId, useRef, useState, useCallback } from 'react'
 import type { ComponentPropsWithoutRef as Props, ReactNode } from 'react'
 import { Button, Dialog, Row, Stack, Input } from './core.js'
 
@@ -223,22 +224,37 @@ export function Popover({
     set(false)
     trigger.current?.focus()
   }
-  useEffect(() => {
-    if (!open) return
-    const click = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) set(false)
-    }
-    document.addEventListener('pointerdown', click)
-    return () => document.removeEventListener('pointerdown', click)
+  const panel = useRef<HTMLDivElement>(null)
+  const dismiss = useCallback(() => set(false), [])
+  usePopup(open, trigger, panel, dismiss, 210)
+  useLayout(() => {
+    if (open)
+      panel.current
+        ?.querySelector<HTMLButtonElement>('.fl-menu button:enabled')
+        ?.focus({ preventScroll: true })
   }, [open])
   return (
     <div
       ref={root}
       className="fl-pop"
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) set(false)
-      }}
+
       onKeyDown={(e) => {
+        if (open && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+          const choices = Array.from(
+            panel.current?.querySelectorAll<HTMLButtonElement>('.fl-menu button:enabled') ?? [],
+          )
+          if (choices.length) {
+            e.preventDefault()
+            const index = choices.indexOf(document.activeElement as HTMLButtonElement)
+            const i =
+              e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? choices.length - 1
+                  : (index + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length
+            choices[i].focus()
+          }
+        }
         if (open && e.key === 'Escape') {
           e.stopPropagation()
           e.preventDefault()
@@ -254,19 +270,18 @@ export function Popover({
         onClick={() => set(!open)}
       >
         {label}
-        <span aria-hidden="true">⌄</span>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="m4 6 4 4 4-4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+          />
+        </svg>
       </Button>
       {open && (
-        <div
-          className="fl-pop-panel"
-          id={id}
-          ref={(panel) => {
-            if (!panel) return
-            panel.style.left = '0px'
-            const rect = panel.getBoundingClientRect()
-            panel.style.left = Math.max(8 - rect.left, Math.min(0, innerWidth - rect.right - 8)) + 'px'
-          }}
-        >
+        <div className="fl-layer fl-pop-panel" id={id} ref={panel}>
           {typeof children === 'function' ? children(close) : children}
         </div>
       )}

@@ -1,3 +1,4 @@
+import { Picker } from './pickers.js'
 import { forwardRef, useEffect, useId, useRef } from 'react'
 import type { ComponentPropsWithoutRef, CSSProperties, Key, ReactNode } from 'react'
 import { themeId } from './index.js'
@@ -126,9 +127,21 @@ export const Input = forwardRef<HTMLInputElement, ComponentPropsWithoutRef<'inpu
   function Input({ label, error, id, className, 'aria-describedby': description, ...props }, ref) {
     const generated = useId()
     const inputId = id ?? generated
+    if (['color', 'time', 'date', 'file'].includes(props.type ?? ''))
+      return (
+        <Picker
+          {...props}
+          className={className}
+          ref={ref}
+          id={inputId}
+          error={error}
+          aria-describedby={description}
+          label={label}
+        />
+      )
     return (
       <div className="fl-field">
-        <label htmlFor={inputId}>{label}</label>
+        {label != null && <label htmlFor={inputId}>{label}</label>}
         <input
           {...props}
           id={inputId}
@@ -147,18 +160,7 @@ export const Input = forwardRef<HTMLInputElement, ComponentPropsWithoutRef<'inpu
   },
 )
 
-export const Select = forwardRef<
-  HTMLSelectElement,
-  ComponentPropsWithoutRef<'select'> & { label: ReactNode }
->(function Select({ label, id, className, ...props }, ref) {
-  const generated = useId()
-  return (
-    <div className="fl-field">
-      <label htmlFor={id ?? generated}>{label}</label>
-      <select {...props} id={id ?? generated} ref={ref} className={cx('fl-control', className)} />
-    </div>
-  )
-})
+export { Select } from './select.js'
 
 export function Switch({
   label,

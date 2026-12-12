@@ -1,3 +1,4 @@
+import { Checkbox } from './controls.js'
 import { useState, useRef } from 'react'
 import type { CSSProperties, ReactNode, DragEvent } from 'react'
 import { Button, Card, DataTable, Input, Row, Select, Stack, Stat, Theme, Trend } from './core.js'
@@ -525,24 +526,16 @@ export function PageBuilder({
                       ))}
                     </Select>
                     <Row>
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={page.mode === 'dark'}
-                          onChange={(e) => change({ mode: e.target.checked ? 'dark' : 'light' })}
-                        />
-                        深色画布
-                      </label>
-                      <label>
-                        <input
-                          type="checkbox"
-                          checked={page.density === 'compact'}
-                          onChange={(e) =>
-                            change({ density: e.target.checked ? 'compact' : 'regular' })
-                          }
-                        />
-                        紧凑间距
-                      </label>
+                      <Checkbox
+                        label="深色画布"
+                        checked={page.mode === 'dark'}
+                        onChange={(e) => change({ mode: e.target.checked ? 'dark' : 'light' })}
+                      />
+                      <Checkbox
+                        label="紧凑间距"
+                        checked={page.density === 'compact'}
+                        onChange={(e) => change({ density: e.target.checked ? 'compact' : 'regular' })}
+                      />
                     </Row>
                     <Input
                       label="品牌色"

@@ -12,6 +12,7 @@ test('coverage index, local docs links and importable page match the package', (
   for (const path of [
     'README.md',
     'docs/coverage.md',
+    'docs/controls.md',
     'docs/workspace.md',
     'docs/studio.md',
     'docs/upgrade.md',

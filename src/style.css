@@ -334,19 +334,6 @@
   position: relative;
   width: fit-content;
 }
-.fl .fl-pop-panel {
-  position: absolute;
-  top: calc(100% + 5px);
-  z-index: 5;
-  min-width: min(180px, 88vw);
-  width: max-content;
-  max-width: min(320px, 90vw);
-  padding: 12px;
-  border: var(--fl-border);
-  background: var(--vc-surface);
-  border-radius: var(--vc-radius);
-  box-shadow: 0 8px 32px #05142526;
-}
 .fl .fl-menu {
   display: grid;
 }
@@ -1321,4 +1308,503 @@
 .fl .fl-rich code {
   background: var(--fl-soft);
   padding: 2px 4px;
+}
+
+/* Form controls use theme tokens in both the studio and independent projects. */
+.fl .fl-field {
+  position: relative;
+}
+.fl .fl-proxy {
+  position: absolute;
+  inset: auto auto 0 0;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.fl .fl-control:not(:disabled):hover {
+  border-color: var(--vc-accent);
+}
+.fl .fl-control:disabled,
+.fl input:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.fl .fl-control:focus-visible,
+.fl .fl-select-trigger[aria-expanded='true'] {
+  outline: 2px solid var(--vc-focus);
+  outline-offset: 2px;
+}
+.fl .fl-control[aria-invalid='true'] {
+  border-color: var(--vc-danger);
+}
+.fl .fl-select-trigger,
+.fl .fl-pick-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  appearance: none;
+  text-align: left;
+  color: var(--vc-ink);
+  font: inherit;
+  font-weight: 450;
+  width: 100%;
+  min-width: 0;
+}
+.fl .fl-select-trigger > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fl .fl-select-trigger svg,
+.fl .fl-pick-trigger svg {
+  color: var(--vc-muted);
+  flex: none;
+  transition: transform var(--vc-motion) var(--vc-ease);
+}
+.fl .fl-select-trigger[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+  color: var(--vc-accent);
+}
+.fl .fl-layer {
+  position: fixed;
+  inset: auto;
+  z-index: 10000;
+  margin: 0;
+  padding: 5px;
+  box-sizing: border-box;
+  background: var(--vc-surface);
+  color: var(--vc-ink);
+  font: 14px/1.45 var(--vc-font);
+  font-weight: 450;
+  border: var(--fl-border);
+  border-radius: clamp(6px, var(--vc-control-radius), 15px);
+  box-shadow:
+    0 12px 35px #06192526,
+    0 2px 6px #06192512;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.fl .fl-option-group {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 10px 4px;
+  color: var(--vc-muted);
+}
+.fl .fl-options [role='option'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: var(--vc-control);
+  padding: 7px 10px;
+  border-radius: clamp(4px, var(--vc-control-radius), 10px);
+  cursor: pointer;
+  scroll-margin: 5px;
+}
+.fl .fl-options [role='option'] svg {
+  flex: none;
+}
+.fl .fl-options [aria-selected='true'] {
+  background: var(--fl-soft);
+  font-weight: 650;
+  color: var(--vc-ink);
+}
+.fl .fl-options [data-current='true'] {
+  box-shadow: inset 0 0 0 1.5px var(--vc-accent);
+  background: var(--fl-soft);
+}
+.fl .fl-options [aria-disabled='true'] {
+  cursor: not-allowed;
+  color: var(--vc-muted);
+  opacity: 0.68;
+}
+.fl input:is([type='checkbox']:not([role='switch']), [type='radio']) {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+  cursor: pointer;
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  border: 1.5px solid var(--vc-muted);
+  border-radius: 5px;
+  background: var(--vc-surface);
+  transition: background-color var(--vc-motion);
+}
+.fl .fl-check input[type='radio'] {
+  border-radius: 50%;
+}
+.fl input:is([type='checkbox']:not([role='switch']), [type='radio']):is(:checked, :indeterminate) {
+  background: var(--vc-accent);
+  border-color: var(--vc-accent);
+}
+.fl input[type='checkbox']:not([role='switch']):checked:before {
+  content: '';
+  width: 5px;
+  height: 10px;
+  border: solid var(--vc-on-accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.fl input[type='checkbox']:not([role='switch']):indeterminate:before {
+  content: '';
+  width: 10px;
+  height: 2px;
+  background: var(--vc-on-accent);
+  border: 0;
+  transform: none;
+}
+.fl input[type='radio']:checked:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vc-on-accent);
+}
+.fl input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  min-height: 28px;
+  display: block;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.fl input[type='range']::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--vc-accent) 32%, var(--vc-surface));
+}
+.fl input[type='range']::-moz-range-track {
+  height: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--vc-accent) 32%, var(--vc-surface));
+}
+.fl input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--vc-surface);
+  border: 5px solid var(--vc-accent);
+  border-radius: 50%;
+  margin-top: -6.5px;
+  box-shadow: 0 1px 4px #0002;
+}
+.fl input[type='range']::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  background: var(--vc-surface);
+  border: 5px solid var(--vc-accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0002;
+}
+.fl input[type='number'] {
+  appearance: textfield;
+}
+.fl input::-webkit-inner-spin-button,
+.fl input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.fl input[type='search'] {
+  appearance: none;
+}
+.fl input[type='search']::-webkit-search-cancel-button {
+  appearance: none;
+  background: var(--vc-muted);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  clip-path: polygon(
+    10% 0,
+    50% 40%,
+    90% 0,
+    100% 10%,
+    60% 50%,
+    100% 90%,
+    90% 100%,
+    50% 60%,
+    10% 100%,
+    0 90%,
+    40% 50%,
+    0 10%
+  );
+}
+.fl summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  min-height: 32px;
+  font-weight: 560;
+}
+.fl summary::-webkit-details-marker {
+  display: none;
+}
+.fl summary:before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.7px 1.7px 0;
+  transform: rotate(-45deg);
+  transition: transform var(--vc-motion);
+  margin: 0 4px 0 2px;
+}
+.fl details[open] > summary:before {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.fl a {
+  color: inherit;
+  text-decoration-color: var(--vc-accent);
+  text-underline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .fl .fl-options [role='option'] {
+    min-height: 42px;
+  }
+}
+@media (forced-colors: active) {
+  .fl input:is([type='checkbox'], [type='radio'], [type='range']) {
+    appearance: auto;
+  }
+  .fl .fl-options [data-current='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+.fl .fl-input-wrap {
+  position: relative;
+  min-width: 0;
+}
+.fl .fl-input-wrap input.fl-control {
+  padding-inline-end: 43px;
+}
+.fl .fl-input-wrap .fl-pick-trigger {
+  position: absolute;
+  inset: 4px 4px 4px auto;
+  width: 35px;
+  justify-content: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.fl .fl-pick-trigger:hover,
+.fl .fl-pick-trigger[aria-expanded='true'] {
+  background: var(--fl-soft);
+}
+.fl .fl-swatch {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--vc-rule);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px var(--vc-surface),
+    0 0 0 3px var(--vc-rule);
+}
+.fl .fl-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+  color: var(--vc-ink);
+  padding: 8px 10px;
+  text-align: left;
+}
+.fl .fl-file strong,
+.fl .fl-file svg {
+  flex: none;
+}
+.fl .fl-file span {
+  margin-inline-start: auto;
+  color: var(--vc-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fl .fl-picker {
+  padding: 10px;
+}
+.fl .fl-picker button {
+  appearance: none;
+  cursor: pointer;
+  color: var(--vc-ink);
+  background: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px;
+  min-width: 30px;
+  min-height: 34px;
+  font: inherit;
+}
+.fl .fl-picker button:hover:enabled,
+.fl .fl-picker [aria-current='date'] {
+  background: var(--fl-soft);
+}
+.fl .fl-picker button[aria-pressed='true']:enabled {
+  background: var(--vc-accent);
+  color: var(--vc-on-accent);
+}
+.fl .fl-picker button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.fl .fl-picker button:focus-visible {
+  outline-offset: -2px;
+}
+.fl .fl-month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fl .fl-month button {
+  font-size: 20px;
+}
+.fl .fl-days,
+.fl .fl-colors {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 5px 0;
+}
+.fl .fl-days span,
+.fl .fl-clock strong {
+  text-align: center;
+  color: var(--vc-muted);
+  font-size: 12px;
+  padding: 5px;
+}
+.fl .fl-colors {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.fl .fl-colors button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 0 1px #89909b55;
+}
+.fl .fl-colors button:is(:hover, [aria-pressed='true']) {
+  box-shadow:
+    0 0 0 2px var(--vc-surface),
+    0 0 0 3px var(--vc-ink);
+}
+.fl .fl-clock {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+.fl .fl-clock > div {
+  flex: 1;
+  text-align: center;
+}
+.fl .fl-clock > div > div {
+  position: relative;
+  overflow: auto;
+  scrollbar-width: thin;
+  height: 150px;
+  overscroll-behavior: contain;
+}
+.fl .fl-clock button {
+  width: 100%;
+  display: block;
+}
+.fl .fl-picker > button {
+  font-weight: 600;
+  background: var(--fl-soft);
+  padding: 6px 14px;
+  margin-inline-end: 6px;
+}
+.fl .fl-pop-panel.fl-layer {
+  padding: 12px;
+}
+.fl .fl-pop-panel:has(.fl-menu) {
+  padding: 5px;
+}
+.fl .fl-menu button:focus-visible {
+  outline-offset: -2px;
+  background: var(--fl-soft);
+}
+.fl .fl-pop [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.fl .fl-pop [aria-expanded='true'] {
+  border-color: var(--vc-accent);
+}
+.fl .fl-pick-trigger[aria-expanded='true'] {
+  color: var(--vc-accent);
+}
+.fl .fl-select {
+  max-width: 100%;
+}
+.fl .fl-check:has(:disabled) {
+  cursor: not-allowed;
+  color: var(--vc-muted);
+}
+.fl .fl-control::placeholder {
+  color: var(--vc-muted);
+  opacity: 0.9;
+}
+.fl .fl-field:has(.fl-proxy:user-invalid) .fl-control {
+  border-color: var(--vc-danger);
+}
+.fl .fl-input-wrap input[type='text']:invalid {
+  border-color: var(--vc-danger);
+}
+
+.fl
+  :where(
+    button,
+    input[type='text'],
+    input[type='password'],
+    input[type='email'],
+    input[type='tel'],
+    input[type='url'],
+    textarea
+  ) {
+  appearance: none;
+}
+.fl .fl-field input[type='text']:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: var(--vc-danger);
+}
+.fl .fl-picker button,
+.fl .fl-options [role='option'] {
+  touch-action: manipulation;
+}
+@media (forced-colors: active) {
+  .fl input:is([type='checkbox']:not([role='switch']), [type='radio']) {
+    appearance: auto;
+  }
+  .fl input:is([type='checkbox'], [type='radio'])::before {
+    display: none;
+  }
+}
+
+.fl input:not([type]) {
+  appearance: none;
 }

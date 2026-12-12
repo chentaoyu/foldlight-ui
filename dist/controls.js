@@ -1,5 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useId, useRef, useState, useEffect } from 'react';
+import { usePopup, useLayout } from './popup.js';
+import { useId, useRef, useState, useCallback } from 'react';
 import { Button, Dialog, Row, Stack, Input } from './core.js';
 export function Checkbox({ label, ...props }) {
     return (_jsxs("label", { className: "fl-check", children: [_jsx("input", { ...props, type: "checkbox" }), label] }));
@@ -50,32 +51,35 @@ export function Popover({ label, children, }) {
         set(false);
         trigger.current?.focus();
     }
-    useEffect(() => {
-        if (!open)
-            return;
-        const click = (e) => {
-            if (!root.current?.contains(e.target))
-                set(false);
-        };
-        document.addEventListener('pointerdown', click);
-        return () => document.removeEventListener('pointerdown', click);
+    const panel = useRef(null);
+    const dismiss = useCallback(() => set(false), []);
+    usePopup(open, trigger, panel, dismiss, 210);
+    useLayout(() => {
+        if (open)
+            panel.current
+                ?.querySelector('.fl-menu button:enabled')
+                ?.focus({ preventScroll: true });
     }, [open]);
-    return (_jsxs("div", { ref: root, className: "fl-pop", onBlur: (e) => {
-            if (!e.currentTarget.contains(e.relatedTarget))
-                set(false);
-        }, onKeyDown: (e) => {
+    return (_jsxs("div", { ref: root, className: "fl-pop", onKeyDown: (e) => {
+            if (open && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+                const choices = Array.from(panel.current?.querySelectorAll('.fl-menu button:enabled') ?? []);
+                if (choices.length) {
+                    e.preventDefault();
+                    const index = choices.indexOf(document.activeElement);
+                    const i = e.key === 'Home'
+                        ? 0
+                        : e.key === 'End'
+                            ? choices.length - 1
+                            : (index + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length;
+                    choices[i].focus();
+                }
+            }
             if (open && e.key === 'Escape') {
                 e.stopPropagation();
                 e.preventDefault();
                 close();
             }
-        }, children: [_jsxs(Button, { ref: trigger, variant: "outline", "aria-controls": open ? id : undefined, "aria-expanded": open, onClick: () => set(!open), children: [label, _jsx("span", { "aria-hidden": "true", children: "\u2304" })] }), open && (_jsx("div", { className: "fl-pop-panel", id: id, ref: (panel) => {
-                    if (!panel)
-                        return;
-                    panel.style.left = '0px';
-                    const rect = panel.getBoundingClientRect();
-                    panel.style.left = Math.max(8 - rect.left, Math.min(0, innerWidth - rect.right - 8)) + 'px';
-                }, children: typeof children === 'function' ? children(close) : children }))] }));
+        }, children: [_jsxs(Button, { ref: trigger, variant: "outline", "aria-controls": open ? id : undefined, "aria-expanded": open, onClick: () => set(!open), children: [label, _jsx("svg", { width: "15", height: "15", viewBox: "0 0 16 16", "aria-hidden": "true", children: _jsx("path", { d: "m4 6 4 4 4-4", fill: "none", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" }) })] }), open && (_jsx("div", { className: "fl-layer fl-pop-panel", id: id, ref: panel, children: typeof children === 'function' ? children(close) : children }))] }));
 }
 export function ActionMenu({ label, items, }) {
     return (_jsx(Popover, { label: label, children: (close) => (_jsx("div", { className: "fl-menu", role: "group", "aria-label": label, children: items.map((i) => (_jsx(Button, { variant: "quiet", disabled: i.disabled, onClick: () => {

@@ -1,3 +1,4 @@
+import { choose } from './choose.mjs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { resolve } from 'node:path'
@@ -74,7 +75,7 @@ try {
     await page.getByText('请缩短至 12 个字以内').waitFor()
     await fits()
     await click('场景与视觉')
-    await page.getByLabel('业务场景').selectOption({ label: '市场日报' })
+    await choose(page.getByLabel('业务场景'), { label: '市场日报' })
     await page.getByLabel('查找视觉参考').fill('V09')
     await page.getByText('1 条匹配', { exact: true }).waitFor()
     await fits()

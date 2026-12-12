@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Card,
+  Checkbox,
   DataTable,
   Dialog,
   Input,
@@ -80,20 +81,15 @@ export default function Customers() {
                   id: 'name',
                   header: '客户名称',
                   cell: (r) => (
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={selection.includes(r.id)}
-                        onChange={(e) =>
-                          setSelection(
-                            e.target.checked
-                              ? [...selection, r.id]
-                              : selection.filter((i) => i !== r.id),
-                          )
-                        }
-                      />{' '}
-                      {r.name}
-                    </label>
+                    <Checkbox
+                      label={r.name}
+                      checked={selection.includes(r.id)}
+                      onChange={(e) =>
+                        setSelection(
+                          e.target.checked ? [...selection, r.id] : selection.filter((i) => i !== r.id),
+                        )
+                      }
+                    />
                   ),
                 },
                 { id: 'owner', header: '负责人', align: 'right', cell: (r) => r.owner },

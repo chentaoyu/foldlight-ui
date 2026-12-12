@@ -20,7 +20,7 @@
 .display-head,
 .command,
 .view,
-.tools button,
+.tools button:where(:not(.fl-select-trigger)),
 .toggles label {
   display: flex;
   align-items: center;
@@ -44,7 +44,7 @@
   font-weight: 600;
 }
 .top button,
-.tools button,
+.tools button:where(:not(.fl-select-trigger)),
 .command button,
 .view button,
 .code button {
@@ -57,7 +57,7 @@
 }
 .top button[aria-pressed='true'],
 .top button:hover,
-.tools button:hover,
+.tools button:where(:not(.fl-select-trigger)):hover,
 .view button[aria-pressed='true'],
 .command button:hover {
   background: var(--soft);
@@ -83,13 +83,13 @@
 .tools section:first-child {
   padding-top: 9px;
 }
-.tools button {
+.tools button:where(:not(.fl-select-trigger)) {
   width: 100%;
   padding: 10px 12px;
   text-align: left;
   font-size: 14px;
 }
-.tools button[aria-pressed='true'] {
+.tools button:where(:not(.fl-select-trigger))[aria-pressed='true'] {
   background: #e6f2ee;
   color: #07594d;
 }
@@ -164,12 +164,6 @@
   display: grid;
   gap: 16px;
   font-size: 14px;
-}
-.toggles input {
-  accent-color: #08675e;
-  width: 17px;
-  height: 17px;
-  margin: 0;
 }
 .display {
   min-width: 0;
@@ -278,7 +272,7 @@
     gap: 6px;
     scrollbar-width: thin;
   }
-  .tools button {
+  .tools button:where(:not(.fl-select-trigger)) {
     padding: 8px 10px;
     width: auto;
     white-space: nowrap;
@@ -313,9 +307,11 @@
   flex-wrap: wrap;
   margin: 0 0 9px;
 }
-.catalog-filter input,
-.catalog-filter select,
-.part-picker {
+.catalog-filter .fl-field:not(.fl-select) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.catalog-filter input {
   min-width: 0;
   width: 100%;
   font: inherit;
@@ -366,7 +362,7 @@
   .catalog-filter {
     flex-wrap: nowrap;
   }
-  .catalog-filter select {
+  .catalog-filter .fl-select {
     flex: 0 0 104px;
   }
   .layouts small {
@@ -426,7 +422,78 @@
   outline-offset: 1px;
 }
 
-.planner{margin-bottom:12px;font-size:14px;overflow-wrap:anywhere}
-.planner summary{cursor:pointer;padding:6px 0;font-weight:600}
-.planner form{display:grid;gap:8px;padding:6px 0;line-height:1.65}
-.planner textarea{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;resize:vertical;width:100%;box-sizing:border-box;padding:8px;min-height:68px}
+.planner {
+  margin-bottom: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.planner summary {
+  cursor: pointer;
+  padding: 6px 0;
+  font-weight: 600;
+}
+.planner form {
+  display: grid;
+  gap: 8px;
+  padding: 6px 0;
+  line-height: 1.65;
+}
+.planner textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  min-height: 68px;
+}
+.tools.fl {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  --vc-control-radius: 8px;
+  --vc-control: 40px;
+  --vc-rule: #d1dfe1;
+}
+.tools .catalog-filter .fl-select {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+.tools .fl-select .fl-select-trigger {
+  border: 1px solid #afc2c6;
+  padding: 8px 10px;
+}
+.tools .fl-switch {
+  min-height: 28px;
+  justify-content: space-between;
+}
+.tools .fl-switch input {
+  order: 1;
+}
+.tools .planner form button {
+  justify-content: center;
+  background: #08675e;
+  color: white;
+}
+.tools .planner form button:hover {
+  background: #09544f;
+  color: white;
+}
+@media (max-width: 850px) {
+  .tools .catalog-filter .fl-select {
+    flex: 0 0 106px;
+  }
+  .tools .fl-select .fl-select-trigger {
+    font-size: 14px;
+  }
+  .tools .fl-switch input {
+    order: 0;
+  }
+}
+
+.studio :where(.tools, .top, .view, .command, .code, .examples) :where(button, input, textarea) {
+  appearance: none;
+}

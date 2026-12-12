@@ -1,3 +1,4 @@
+import { choose } from './choose.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
@@ -17,7 +18,7 @@ try {
     await p.getByRole('button', { name: '组件', exact: true }).click()
     const scope = p.locator('.starter')
     const go = async (name) => {
-      await p.getByLabel('查看组件用法').selectOption(name)
+      await choose(p.getByLabel('查看组件用法'), name)
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name)
     }
     const click = (name) => scope.getByRole('button', { name, exact: true }).first().click()
@@ -32,9 +33,9 @@ try {
     await go('ConditionalForm')
     await click('提交')
     assert.equal(await scope.getByRole('alert').count(), 2)
-    await field('账户类型').selectOption('企业')
+    await choose(field('账户类型'), '企业')
     await field('企业名称').fill('示例公司')
-    await field('账户类型').selectOption('个人')
+    await choose(field('账户类型'), '个人')
     await field('邮箱').fill('demo@example.com')
     await click('提交')
     assert.deepEqual(JSON.parse(await scope.locator('output').innerText()), {

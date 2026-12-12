@@ -1,4 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { Picker } from './pickers.js';
 import { forwardRef, useEffect, useId, useRef } from 'react';
 import { themeId } from './index.js';
 const cx = (...names) => names.filter(Boolean).join(' ');
@@ -35,12 +36,11 @@ export function Stat({ label, value, note }) {
 export const Input = forwardRef(function Input({ label, error, id, className, 'aria-describedby': description, ...props }, ref) {
     const generated = useId();
     const inputId = id ?? generated;
-    return (_jsxs("div", { className: "fl-field", children: [_jsx("label", { htmlFor: inputId, children: label }), _jsx("input", { ...props, id: inputId, ref: ref, className: cx('fl-control', className), "aria-invalid": error ? true : props['aria-invalid'], "aria-describedby": cx(description, error ? inputId + '-error' : undefined) || undefined }), error && (_jsx("span", { role: "alert", id: inputId + '-error', children: error }))] }));
+    if (['color', 'time', 'date', 'file'].includes(props.type ?? ''))
+        return (_jsx(Picker, { ...props, className: className, ref: ref, id: inputId, error: error, "aria-describedby": description, label: label }));
+    return (_jsxs("div", { className: "fl-field", children: [label != null && _jsx("label", { htmlFor: inputId, children: label }), _jsx("input", { ...props, id: inputId, ref: ref, className: cx('fl-control', className), "aria-invalid": error ? true : props['aria-invalid'], "aria-describedby": cx(description, error ? inputId + '-error' : undefined) || undefined }), error && (_jsx("span", { role: "alert", id: inputId + '-error', children: error }))] }));
 });
-export const Select = forwardRef(function Select({ label, id, className, ...props }, ref) {
-    const generated = useId();
-    return (_jsxs("div", { className: "fl-field", children: [_jsx("label", { htmlFor: id ?? generated, children: label }), _jsx("select", { ...props, id: id ?? generated, ref: ref, className: cx('fl-control', className) })] }));
-});
+export { Select } from './select.js';
 export function Switch({ label, ...props }) {
     return (_jsxs("label", { className: "fl-switch", children: [_jsx("input", { ...props, type: "checkbox", role: "switch" }), label] }));
 }

@@ -138,10 +138,12 @@ function Components() {
   const [open, setOpen] = useState(false)
   const [range, setRange] = useState('1')
   const [name, setName] = useState('')
+  const [freq, update] = useState('week')
+  const [limit, adjust] = useState(40)
   return (
     <Stack>
       <PageHeader
-        title="组件示例"
+        title="基础控件"
         actions={<Button onClick={() => setOpen(true)}>打开对话框</Button>}
       />
       <Grid>
@@ -172,9 +174,34 @@ function Components() {
             <Select label="项目类型">
               <option>工作台</option>
               <option>品牌首页</option>
+              <option>数据中台</option>
+              <option>知识库</option>
+              <option disabled>移动应用 · 暂未开放</option>
             </Select>
           </Grid>
-          <Switch label="开启提醒" checked={on} onChange={() => setOn(!on)} />
+          <Row>
+            <Switch label="开启提醒" checked={on} onChange={() => setOn(!on)} />
+            <parts.Checkbox label="发送副本" defaultChecked />
+            <parts.Checkbox label="仅管理员" disabled />
+          </Row>
+          <parts.RadioGroup
+            label="推送频率"
+            value={freq}
+            onChange={update}
+            options={[
+              { value: 'week', label: '每周' },
+              { value: 'month', label: '每月' },
+            ]}
+          />
+          <Grid minWidth={175}>
+            <Input label="生效日期" type="date" />
+            <Input label="发送时间" type="time" defaultValue="09:00" />
+            <Input label="标记颜色" type="color" defaultValue="#08675e" />
+          </Grid>
+          <Grid>
+            <Input type="file" label="本地附件" />
+            <parts.RangeField label="提醒阈值" value={limit} onChange={adjust} unit="%" />
+          </Grid>
           <Alert tone={on ? 'positive' : 'neutral'}>{on ? '提醒已启用' : '提醒已暂停'}</Alert>
         </Stack>
       </Card>
@@ -220,6 +247,12 @@ function Studio() {
   const [index, setIndex] = useState(hashIndex)
   useEffect(() => {
     function navigate() {
+      if (location.hash === '#controls') {
+        selectPart('')
+        setCode(false)
+        setTab('components')
+        return
+      }
       if (!location.hash || pages.some((p) => '#' + p.key === location.hash)) {
         setSeed(undefined)
         setIndex(hashIndex())
@@ -257,7 +290,7 @@ function Studio() {
   const Demo = demos[demoPath]
   const snippet = 'import { ' + part + " } from '@chentaoyu/foldlight-ui/react'"
 
-  const [tab, setTab] = useState('templates')
+  const [tab, setTab] = useState(location.hash === '#controls' ? 'components' : 'templates')
   const [theme, setTheme] = useState('11')
   const [dark, setDark] = useState(true)
   const [compact, setCompact] = useState(false)
@@ -310,6 +343,10 @@ function Studio() {
               aria-pressed={tab === id}
               key={id}
               onClick={() => {
+                if (id === 'components' && location.hash !== '#controls')
+                  history.pushState(null, '', '#controls')
+                else if (id !== 'components' && location.hash === '#controls')
+                  history.pushState(null, '', '#' + key)
                 setTab(id)
                 setCode(false)
               }}
@@ -331,7 +368,7 @@ function Studio() {
         <a href="https://github.com/chentaoyu/foldlight-ui">GitHub ↗</a>
       </header>
       <div className="shell" data-builder={key === 'builder' && tab === 'templates'}>
-        <aside className="tools">
+        <aside className="tools fl" data-theme="11">
           {tab === 'templates' && (
             <section>
               <h2>
@@ -364,30 +401,37 @@ function Studio() {
                   }}
                 >
                   <small>本地关键词匹配 · 新方案会替换当前预览，请先导出编辑内容。</small>
-                  <textarea
-                    aria-label="页面需求"
+                  <parts.Textarea
+                    label="页面需求"
+                    rows={2}
                     name="intent"
                     maxLength={1000}
                     placeholder="深色数据中台，或带趋势和排名的看板"
                   />
-                  <button>生成预览</button>
+                  <Button type="submit">生成预览</Button>
                   <small role="status">{feedback}</small>
                 </form>
               </details>
               <div className="catalog-filter">
-                <input
+                <Input
+                  label={null}
                   aria-label="搜索模板"
                   type="search"
                   placeholder="搜索模板或英文名"
                   value={query}
                   onChange={(e) => search(e.target.value)}
                 />
-                <select aria-label="模板类别" value={group} onChange={(e) => filter(e.target.value)}>
+                <Select
+                  label={null}
+                  aria-label="模板类别"
+                  value={group}
+                  onChange={(e) => filter(e.target.value)}
+                >
                   <option value="">全部分类</option>
                   {Array.from(new Set(pages.map((p) => p.group))).map((g) => (
                     <option key={g}>{g}</option>
                   ))}
-                </select>
+                </Select>
               </div>
               {!matches.length && (
                 <button
@@ -428,7 +472,8 @@ function Studio() {
           {tab === 'components' && (
             <section>
               <h2>可导入组件 · {names.length}</h2>
-              <select
+              <Select
+                label={null}
                 className="part-picker"
                 aria-label="查看组件用法"
                 value={part}
@@ -441,7 +486,7 @@ function Studio() {
                 {names.map((n) => (
                   <option key={n}>{n}</option>
                 ))}
-              </select>
+              </Select>
             </section>
           )}
           <section>
@@ -465,14 +510,8 @@ function Studio() {
             </div>
           </section>
           <section className="toggles">
-            <label>
-              <input type="checkbox" checked={dark} onChange={() => setDark(!dark)} />
-              深色模式
-            </label>
-            <label>
-              <input type="checkbox" checked={compact} onChange={() => setCompact(!compact)} />
-              紧凑布局
-            </label>
+            <Switch label="深色模式" checked={dark} onChange={() => setDark(!dark)} />
+            <Switch label="紧凑布局" checked={compact} onChange={() => setCompact(!compact)} />
           </section>
         </aside>
         <div className="display" id="display" tabIndex={-1}>

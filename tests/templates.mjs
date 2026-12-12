@@ -1,3 +1,4 @@
+import { choose } from './choose.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -39,6 +40,25 @@ try {
         await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         key + ' overflow ' + width,
       )
+    async function auditFields(name) {
+      const raw = await p.evaluate(() =>
+        [...document.querySelectorAll('input,select,textarea,button,summary,progress')]
+          .filter((el) => {
+            const css = getComputedStyle(el)
+            if (!el.getClientRects().length || css.visibility === 'hidden' || css.opacity === '0')
+              return false
+            if (el.matches('select,input:is([type=file],[type=date],[type=time],[type=color])'))
+              return true
+            if (el.matches('summary')) return css.listStyleType !== 'none'
+            if (el.matches('button')) return css.appearance !== 'none' && css.borderStyle === 'outset'
+            if (el.matches('textarea'))
+              return !el.closest('.fl-field,.planner') && !el.classList.contains('fl-control')
+            return !['none', 'textfield'].includes(css.appearance)
+          })
+          .map((el) => el.outerHTML.slice(0, 90)),
+      )
+      assert.deepEqual(raw, [], name + ' exposes native controls ' + raw.join(', '))
+    }
     const go = async (key) => p.locator('.layouts button[title="' + key + '"]').click()
     if (width === 390) {
       await p.getByLabel('深色模式').uncheck()
@@ -47,6 +67,7 @@ try {
     for (const key of Object.keys(registry)) {
       if (selected && !selected.includes(key)) continue
       await go(key)
+      await auditFields(key)
       await fits(key)
       assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
       assert.equal(new URL(p.url()).hash, '#' + key)
@@ -58,9 +79,9 @@ try {
           assert(await scope.getByRole('button', { name: '下载 TSX' }).isDisabled())
           await field('区块内容').fill('64')
           await field('区块标题').fill('业务完成率')
-          await field('占用列数').selectOption('3')
+          await choose(field('占用列数'), '3')
           await click('前移')
-          assert.equal(await field('选中区块').inputValue(), '4')
+          assert.equal(await field('选中区块').locator('..').locator('select').inputValue(), '4')
           await click('复制')
           await click('删除')
           await click('撤销编辑')
@@ -70,14 +91,14 @@ try {
             await scope
               .getByRole('button', { name: '添加文字' })
               .dragTo(zone.locator('.fl-tile').first())
-            assert.equal(await field('选中区块').inputValue(), '0')
+            assert.equal(await field('选中区块').locator('..').locator('select').inputValue(), '0')
             assert.equal(await field('区块标题').inputValue(), '工作摘要')
             await zone.locator('.fl-tile').first().dragTo(zone.locator('.fl-tile').nth(2))
-            assert.equal(await field('选中区块').inputValue(), '2')
+            assert.equal(await field('选中区块').locator('..').locator('select').inputValue(), '2')
           }
           await click('页面主题')
           await field('页面标题').fill('月度看板')
-          await field('基础主题').selectOption('graphite')
+          await choose(field('基础主题'), 'graphite')
           await field('品牌色').fill('#8545a1')
           await field('深色画布').check()
           await click('预览成品')
@@ -137,7 +158,7 @@ try {
           await see('20.46 个百分点')
           await see('-3.17%')
           await click('3 个月')
-          await field('自选标的').selectOption('FL-04')
+          await choose(field('自选标的'), 'FL-04')
           await see('基础材料 vs. 模拟基准')
           await see('4.17%')
           const range = field('累计涨跌幅时间点')
@@ -168,7 +189,7 @@ try {
               .locator('iframe')
               .screenshot({ path: process.env.FOLDLIGHT_EXPORT + '/second.png' })
           }
-          await field('原文定位').selectOption('1')
+          await choose(field('原文定位'), '1')
           assert.equal(await field('核对值 · 营业收入').inputValue(), '4200')
           await click('撤回确认')
           await see('已确认 1 / 4')
@@ -235,7 +256,7 @@ try {
         }
         case 'tenant': {
           await field('空间名称').fill('示例')
-          await field('订阅方案').selectOption('企业')
+          await choose(field('订阅方案'), '企业')
           await field('企业抬头').fill('示例公司')
           await field('席位数量').fill('101')
           await click('设置角色')
@@ -262,7 +283,7 @@ try {
           await click('数据可视化')
           assert(!(await scope.innerText()).includes('林间书房'))
           await click('项目咨询')
-          await field('服务类型').selectOption('产品设计')
+          await choose(field('服务类型'), '产品设计')
           await field('项目描述').fill('规划')
           await click('生成咨询草稿')
           await see('本地咨询草稿')
@@ -325,10 +346,10 @@ try {
           await field('条件值 1').fill('采购')
           await see('匹配 2 项')
           await click('添加条件')
-          await field('字段 2').selectOption('amount')
+          await choose(field('字段 2'), 'amount')
           await field('条件值 2').fill('5000')
           await see('匹配 1 项')
-          await field('匹配方式').selectOption('any')
+          await choose(field('匹配方式'), 'any')
           await see('匹配 2 项')
           await field('开始日期').fill('2026-06-01')
           await see('匹配 1 项')
@@ -500,7 +521,7 @@ try {
           assert.equal(await scope.locator('tbody tr').first().locator('td').nth(2).innerText(), 'v2')
           break
         case 'mail':
-          await field('邮件批次').selectOption('会员周刊')
+          await choose(field('邮件批次'), '会员周刊')
           await see('25.8%')
           break
         case 'campaigns':
@@ -518,7 +539,7 @@ try {
           await see('1 个运行中')
           break
         case 'pipeline':
-          await field('工作流').selectOption('新闻归档')
+          await choose(field('工作流'), '新闻归档')
           await see('来源不明')
           await scope.getByRole('tab').first().focus()
           await p.keyboard.press('ArrowRight')
@@ -533,7 +554,7 @@ try {
           await see('46,500')
           break
         case 'spending':
-          await field('账期').selectOption('10 月')
+          await choose(field('账期'), '10 月')
           await see('37.5%')
           break
         case 'team-spend':
@@ -559,7 +580,7 @@ try {
           assert(await scope.getByRole('button', { name: '确认检查' }).isDisabled())
           break
         case 'evaluation':
-          await field('被测对象').selectOption('摘要助手')
+          await choose(field('被测对象'), '摘要助手')
           await see('全部达标')
           break
         case 'auth':
@@ -675,7 +696,7 @@ try {
           assert.equal(await scope.locator('a').getAttribute('download'), '季报.csv')
           break
         case 'board':
-          await field('移至').selectOption('2')
+          await choose(field('移至'), '2')
           await see('50%')
           break
         default:
@@ -696,14 +717,15 @@ try {
       const names = await p.locator('.part-picker option').allTextContents()
       assert.equal(names.length, JSON.parse(readFileSync('dist/components.json', 'utf8')).length + 1)
       for (const name of names.slice(1)) {
-        await p.getByLabel('查看组件用法').selectOption(name)
+        await choose(p.getByLabel('查看组件用法'), name)
         await scope.locator('h2').first().waitFor()
         assert.equal(await scope.locator('h2').first().innerText(), name)
+        await auditFields(name)
         await p.getByRole('button', { name: '源码', exact: true }).click()
         assert((await p.locator('.code pre').innerText()).includes('<' + name))
       }
     }
-    await p.getByLabel('查看组件用法').selectOption('Heatmap')
+    await choose(p.getByLabel('查看组件用法'), 'Heatmap')
     await p.locator('.examples').getByRole('button', { name: '电商分析' }).click()
     await see('留存率')
     assert.deepEqual(issues, [])

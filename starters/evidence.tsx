@@ -142,8 +142,8 @@ export default function Evidence() {
               仅在本机处理。先导出当前进度，再替换两份文件。字段格式参照导出的 JSON，页码从 1
               开始。请自行核对页码和文件是否匹配。
             </p>
-            <input aria-label="原始 PDF" type="file" accept=".pdf" ref={pdf} />
-            <input aria-label="字段 JSON" type="file" accept=".json" ref={json} />
+            <Input label="原始 PDF" type="file" accept=".pdf" ref={pdf} />
+            <Input label="字段 JSON" type="file" accept=".json" ref={json} />
             <Button busy={busy} onClick={load}>
               载入文档与字段
             </Button>

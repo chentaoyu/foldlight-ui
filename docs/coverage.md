@@ -1,4 +1,6 @@
-# Foldlight UI v1.0.1 · 对照与使用索引
+# Foldlight UI v1.0.2 · 对照与使用索引
+
+[基础控件与下拉菜单](controls.md)
 
 对照日期为 2026-12-12。参考 [Ingot UI 组件与页面分类](https://ingotui.com/categories/page-templates)、[公开模板](https://ingotui.com/templates)及[官网](https://ingotui.com/)。这里只比较可见的任务类型，折光独立编写代码、交互、示例数据和图形。
 

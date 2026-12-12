@@ -34,9 +34,7 @@ type FieldProps = {
     error?: string;
 };
 export declare const Input: import("react").ForwardRefExoticComponent<Omit<import("react").DetailedHTMLProps<import("react").InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, "ref"> & FieldProps & import("react").RefAttributes<HTMLInputElement>>;
-export declare const Select: import("react").ForwardRefExoticComponent<Omit<import("react").DetailedHTMLProps<import("react").SelectHTMLAttributes<HTMLSelectElement>, HTMLSelectElement>, "ref"> & {
-    label: ReactNode;
-} & import("react").RefAttributes<HTMLSelectElement>>;
+export { Select } from './select.js';
 export declare function Switch({ label, ...props }: Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'role'> & {
     label: ReactNode;
 }): import("react").JSX.Element;
@@ -78,4 +76,3 @@ export declare function Trend({ values, label }: {
     values: readonly number[];
     label: string;
 }): import("react").JSX.Element;
-export {};
