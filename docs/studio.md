@@ -1,6 +1,6 @@
 # PageBuilder · 嵌入式看板组件
 
-[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.0.1#studio) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.0.2#studio) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
 
 新项目请使用 [Studio 工作台](agent-studio.md)。以下说明适用于嵌入到其他应用中的 [PageBuilder 示例](https://chentaoyu.github.io/foldlight-ui/#preview/builder)。原有 page.json 可直接导入 Studio，作为新页保存。
 

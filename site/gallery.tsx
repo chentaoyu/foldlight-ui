@@ -1,3 +1,4 @@
+import { AgentStart } from './AgentStart'
 import { toStudio, templateRoute } from './studio/transfer'
 import { PageBuilder } from '@foldlight/ui/react'
 import { starterPage, type PageSpec } from '@foldlight/ui/studio'
@@ -845,29 +846,32 @@ export function Gallery({
       </aside>
       <main className="gl-main" id="display" tabIndex={-1} inert={drawer || undefined}>
         {home && !q ? (
-          <section className="fl-welcome">
-            <div>
-              <small>FOLDLIGHT UI　 /　 3.0</small>
-              <h2>
-                从一个组件，
-                <br />
-                到一整套应用。
-              </h2>
-              <p>挑选示例，带进 Studio。和你的 Agent 在同一张画布上编辑，导出 React 工程。</p>
+          <>
+            <section className="fl-welcome">
               <div>
-                <a href="#studio">打开 Studio　↗</a>
-                <a href="#scenes">体验项目 →</a>
+                <small>FOLDLIGHT UI　 /　 3.0</small>
+                <h2>
+                  从一个组件，
+                  <br />
+                  到一整套应用。
+                </h2>
+                <p>挑选示例，带进 Studio。和你的 Agent 在同一张画布上编辑，导出 React 工程。</p>
+                <div>
+                  <a href="#studio">打开 Studio　↗</a>
+                  <a href="#scenes">体验项目 →</a>
+                </div>
               </div>
-            </div>
-            <a
-              className="fl-feature"
-              href="#gallery/particles/sphere/live"
-              aria-label="体验可交互的实体关系球"
-            >
-              <Movie id="sphere" run={run} dark={true} />
-              <span>点云球体　/　查看数据应用 ↗</span>
-            </a>
-          </section>
+              <a
+                className="fl-feature"
+                href="#gallery/particles/sphere/live"
+                aria-label="体验可交互的实体关系球"
+              >
+                <Movie id="sphere" run={run} dark={true} />
+                <span>点云球体　/　查看数据应用 ↗</span>
+              </a>
+            </section>
+            <AgentStart />
+          </>
         ) : (
           <Trail steps={steps} />
         )}
