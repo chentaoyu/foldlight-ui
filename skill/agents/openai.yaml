@@ -1,4 +1,4 @@
 interface:
-  display_name: "先选视觉 · Web 与 App"
-  short_description: "Web 与 App 两轮视觉选型，支持业务流程试用、组件验收与主题变量导出"
-  default_prompt: "用 $visual-choice 为本次产品做两轮交互预览。默认先给 6 个可截图评审的方向，等我选定或混搭后沿该方向细化 5～6 版，定稿后再实现。轮次和数量按我本次要求调整。"
+  display_name: "视觉选型 · Foldlight"
+  short_description: "按任务比较界面方案、细化交互并验证，可选用 Foldlight MCP 共用画布"
+  default_prompt: "用 $visual-choice 评估当前界面，结合已有组件、用户路径和验收标准设计或实施。"

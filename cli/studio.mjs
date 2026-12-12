@@ -184,7 +184,8 @@ export async function serve(html, mcp = false) {
 
 export async function studio(mcp, unified = false) {
   const library = unified ? await import('../bin/library.mjs') : null
-  const available = [...tools, ...(library?.tools || [])]
+  const design = unified ? await import('./design.mjs') : null
+  const available = [...tools, ...(library?.tools || []), ...(design?.designTools || [])]
   const html = readFileSync(new URL('../preview/foldlight-ui.html', import.meta.url))
   const server = await serve(html, mcp)
   if (!mcp) {
@@ -218,7 +219,8 @@ export async function studio(mcp, unified = false) {
           )
             ? params.protocolVersion
             : '2025-11-25',
-          capabilities: { tools: {} },
+          capabilities: unified ? { tools: {}, resources: {}, prompts: {} } : { tools: {} },
+          instructions: design?.instructions,
           serverInfo: {
             name: unified ? 'foldlight' : 'foldlight-studio',
             version: JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version,
@@ -226,12 +228,24 @@ export async function studio(mcp, unified = false) {
         },
       })
     else if (method === 'ping') send({ result: {} })
-    else if (method === 'tools/list') send({ result: { tools: available } })
+    else if (
+      design &&
+      ['resources/list', 'resources/read', 'prompts/list', 'prompts/get'].includes(method)
+    ) {
+      try {
+        send({ result: design.resources(method, params) })
+      } catch (e) {
+        error(-32602, e.message)
+      }
+    } else if (method === 'tools/list') send({ result: { tools: available } })
     else if (method === 'tools/call' && available.some((t) => t.name === params?.name)) {
       try {
-        const value = library?.tools.some((t) => t.name === params.name)
-          ? library.lookup(params.name, params.arguments)
-          : await server.call(params.name, params.arguments ?? {})
+        const value =
+          design && params.name === 'design_brief'
+            ? design.brief(params.arguments ?? {})
+            : library?.tools.some((t) => t.name === params.name)
+              ? library.lookup(params.name, params.arguments)
+              : await server.call(params.name, params.arguments ?? {})
         send({ result: { content: [{ type: 'text', text: JSON.stringify(value) }] } })
       } catch (e) {
         send({ result: { isError: true, content: [{ type: 'text', text: e.message }] } })

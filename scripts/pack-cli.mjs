@@ -25,6 +25,13 @@ try {
   for (const file of [
     'cli/foldlight.mjs',
     'cli/studio.mjs',
+    'cli/design.mjs',
+    'skill/SKILL.md',
+    'skill/references/playbook.md',
+    'skill/references/interaction.md',
+    'skill/references/review.md',
+    'docs/live-motion.md',
+    'docs/agent-studio.md',
     'bin/library.mjs',
     'site/examples',
     'preview/foldlight-ui.html',
