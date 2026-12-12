@@ -1,0 +1,668 @@
+[
+  {
+    "id": "A01",
+    "title": "下划线划入",
+    "name": "UnderlineIn",
+    "pkg": "animation"
+  },
+  {
+    "id": "A02",
+    "title": "柔光聚焦",
+    "name": "FocusGlow",
+    "pkg": "animation"
+  },
+  {
+    "id": "A03",
+    "title": "轻压回弹",
+    "name": "PressBounce",
+    "pkg": "animation"
+  },
+  {
+    "id": "A04",
+    "title": "水波扩散",
+    "name": "WaterRipple",
+    "pkg": "animation"
+  },
+  {
+    "id": "A05",
+    "title": "焦点光环",
+    "name": "FocusRing",
+    "pkg": "animation"
+  },
+  {
+    "id": "A06",
+    "title": "浮动标签",
+    "name": "FloatingLabel",
+    "pkg": "animation"
+  },
+  {
+    "id": "A07",
+    "title": "勾选描线",
+    "name": "CheckStroke",
+    "pkg": "animation"
+  },
+  {
+    "id": "A08",
+    "title": "单选圆点",
+    "name": "RadioDot",
+    "pkg": "animation"
+  },
+  {
+    "id": "A09",
+    "title": "锚点展开",
+    "name": "AnchorExpand",
+    "pkg": "animation"
+  },
+  {
+    "id": "A10",
+    "title": "子菜单推入",
+    "name": "SubmenuSlide",
+    "pkg": "animation"
+  },
+  {
+    "id": "A11",
+    "title": "浮起对话框",
+    "name": "DialogLift",
+    "pkg": "animation"
+  },
+  {
+    "id": "A12",
+    "title": "底部抽屉",
+    "name": "BottomSheet",
+    "pkg": "animation"
+  },
+  {
+    "id": "A13",
+    "title": "交叉淡化",
+    "name": "Crossfade",
+    "pkg": "animation"
+  },
+  {
+    "id": "A14",
+    "title": "横向推进",
+    "name": "SlideForward",
+    "pkg": "animation"
+  },
+  {
+    "id": "A16",
+    "title": "手风琴展开",
+    "name": "AccordionExpand",
+    "pkg": "animation"
+  },
+  {
+    "id": "A17",
+    "title": "阅读进度",
+    "name": "ReadProgress",
+    "pkg": "animation"
+  },
+  {
+    "id": "A18",
+    "title": "吸顶收拢",
+    "name": "StickyCollapse",
+    "pkg": "animation"
+  },
+  {
+    "id": "A20",
+    "title": "入屏揭示",
+    "name": "ScrollReveal",
+    "pkg": "animation"
+  },
+  {
+    "id": "A21",
+    "title": "骨架过渡",
+    "name": "SkeletonFade",
+    "pkg": "animation"
+  },
+  {
+    "id": "A22",
+    "title": "列表错峰",
+    "name": "StaggerList",
+    "pkg": "animation"
+  },
+  {
+    "id": "A23",
+    "title": "图表绘线",
+    "name": "DrawChart",
+    "pkg": "animation"
+  },
+  {
+    "id": "A25",
+    "title": "首屏轻入",
+    "name": "FadeIn",
+    "pkg": "animation"
+  },
+  {
+    "id": "A26",
+    "title": "跳转等待条",
+    "name": "RouteLoading",
+    "pkg": "animation"
+  },
+  {
+    "id": "A27",
+    "title": "行内旋转环",
+    "name": "InlineSpinner",
+    "pkg": "animation"
+  },
+  {
+    "id": "A28",
+    "title": "三点等待",
+    "name": "WaitingDots",
+    "pkg": "animation"
+  },
+  {
+    "id": "A29",
+    "title": "骨架微动",
+    "name": "SkeletonPulse",
+    "pkg": "animation"
+  },
+  {
+    "id": "A30",
+    "title": "任务进度条",
+    "name": "TaskProgress",
+    "pkg": "animation"
+  },
+  {
+    "id": "A33",
+    "title": "弧幕开场",
+    "name": "ArcIntro",
+    "pkg": "animation"
+  },
+  {
+    "id": "A34",
+    "title": "分块扫光",
+    "name": "BlockSweep",
+    "pkg": "animation"
+  },
+  {
+    "id": "A35",
+    "title": "整区共同扫光",
+    "name": "SweepLight",
+    "pkg": "animation"
+  },
+  {
+    "id": "A36",
+    "title": "骨架分区过渡",
+    "name": "SkeletonSections",
+    "pkg": "animation"
+  },
+  {
+    "id": "A37",
+    "title": "导航栈推拉",
+    "name": "NavStack",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.1",
+    "title": "共享元素转场",
+    "name": "SharedElement",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.2",
+    "title": "卡片展开与下拉关闭",
+    "name": "ExpandCard",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.3",
+    "title": "迷你栏纵深展开",
+    "name": "MiniPlayer",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.4",
+    "title": "搜索框停靠",
+    "name": "DockSearch",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.5",
+    "title": "图表连续放大",
+    "name": "ChartZoom",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.6",
+    "title": "菜单逐项展开",
+    "name": "MenuCascade",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.7",
+    "title": "弹性标签滑块",
+    "name": "ElasticTabs",
+    "pkg": "animation"
+  },
+  {
+    "id": "C1.8",
+    "title": "列表重排 FLIP",
+    "name": "FlipList",
+    "pkg": "animation"
+  },
+  {
+    "id": "C2.1",
+    "title": "状态胶囊变高",
+    "name": "StatusPill",
+    "pkg": "animation"
+  },
+  {
+    "id": "C2.2",
+    "title": "按钮变形",
+    "name": "MorphButton",
+    "pkg": "animation"
+  },
+  {
+    "id": "C2.3",
+    "title": "通知堆叠",
+    "name": "ToastStack",
+    "pkg": "animation"
+  },
+  {
+    "id": "C2.4",
+    "title": "数字滚轮",
+    "name": "CountUp",
+    "pkg": "animation"
+  },
+  {
+    "id": "C2.5",
+    "title": "流式文本",
+    "name": "Typewriter",
+    "pkg": "animation"
+  },
+  {
+    "id": "C2.6",
+    "title": "分步面板",
+    "name": "StepPanel",
+    "pkg": "animation"
+  },
+  {
+    "id": "C7.1",
+    "title": "命令面板下钻",
+    "name": "CommandDrill",
+    "pkg": "animation"
+  },
+  {
+    "id": "C7.2",
+    "title": "子菜单指针容错",
+    "name": "MenuAim",
+    "pkg": "animation"
+  },
+  {
+    "id": "C7.3",
+    "title": "网格对齐",
+    "name": "SnapGrid",
+    "pkg": "animation"
+  },
+  {
+    "id": "C7.4",
+    "title": "弹性下拉刷新",
+    "name": "PullRefresh",
+    "pkg": "animation"
+  },
+  {
+    "id": "C7.5",
+    "title": "框选与套索",
+    "name": "LassoSelect",
+    "pkg": "animation"
+  },
+  {
+    "id": "C7.6",
+    "title": "分栏拖拽",
+    "name": "SplitDrag",
+    "pkg": "animation"
+  },
+  {
+    "id": "silk",
+    "title": "流光波纹",
+    "name": "SilkWaves",
+    "pkg": "effects"
+  },
+  {
+    "id": "aurora",
+    "title": "极光帷幕",
+    "name": "Aurora",
+    "pkg": "effects"
+  },
+  {
+    "id": "A15",
+    "title": "圆形揭幕",
+    "name": "CircleReveal",
+    "pkg": "effects"
+  },
+  {
+    "id": "A19",
+    "title": "分层视差",
+    "name": "ParallaxLayers",
+    "pkg": "effects"
+  },
+  {
+    "id": "A24",
+    "title": "像素分格切换",
+    "name": "PixelTransition",
+    "pkg": "effects"
+  },
+  {
+    "id": "A31",
+    "title": "逐字预载",
+    "name": "TextPreload",
+    "pkg": "effects"
+  },
+  {
+    "id": "A32",
+    "title": "影像叠切",
+    "name": "ImageDissolve",
+    "pkg": "effects"
+  },
+  {
+    "id": "A38",
+    "title": "波浪遮罩",
+    "name": "WaveMask",
+    "pkg": "effects"
+  },
+  {
+    "id": "A39",
+    "title": "触点涟漪",
+    "name": "TouchRipple",
+    "pkg": "effects"
+  },
+  {
+    "id": "C3.1",
+    "title": "黏性分裂",
+    "name": "StickySplit",
+    "pkg": "effects"
+  },
+  {
+    "id": "C3.2",
+    "title": "弹性滑杆",
+    "name": "ElasticSlider",
+    "pkg": "effects"
+  },
+  {
+    "id": "C3.3",
+    "title": "磁吸按钮",
+    "name": "MagneticButton",
+    "pkg": "effects"
+  },
+  {
+    "id": "C3.4",
+    "title": "工具栏联动放大",
+    "name": "DockZoom",
+    "pkg": "effects"
+  },
+  {
+    "id": "C3.5",
+    "title": "侧滑吸附",
+    "name": "SwipeSnap",
+    "pkg": "effects"
+  },
+  {
+    "id": "C3.6",
+    "title": "金属倾斜反光",
+    "name": "Shimmer",
+    "pkg": "effects"
+  },
+  {
+    "id": "C4.1",
+    "title": "游标刻度",
+    "name": "CursorScale",
+    "pkg": "effects"
+  },
+  {
+    "id": "C4.2",
+    "title": "机械翻牌",
+    "name": "FlipClock",
+    "pkg": "effects"
+  },
+  {
+    "id": "C4.3",
+    "title": "卡牌洗叠",
+    "name": "CardShuffle",
+    "pkg": "effects"
+  },
+  {
+    "id": "C4.4",
+    "title": "选区浮栏",
+    "name": "SelectionBar",
+    "pkg": "effects"
+  },
+  {
+    "id": "C4.5",
+    "title": "旋转拨盘",
+    "name": "RotaryDial",
+    "pkg": "effects"
+  },
+  {
+    "id": "C4.6",
+    "title": "字重波浪",
+    "name": "WeightWave",
+    "pkg": "effects"
+  },
+  {
+    "id": "C5.1",
+    "title": "液态玻璃透镜",
+    "name": "LiquidLens",
+    "pkg": "effects"
+  },
+  {
+    "id": "C5.2",
+    "title": "长虹玻璃帘幕",
+    "name": "FlutedGlass",
+    "pkg": "effects"
+  },
+  {
+    "id": "C5.3",
+    "title": "弹性连线",
+    "name": "ElasticLink",
+    "pkg": "effects"
+  },
+  {
+    "id": "C5.4",
+    "title": "像素放大镜",
+    "name": "PixelLens",
+    "pkg": "effects"
+  },
+  {
+    "id": "C5.5",
+    "title": "三层景深",
+    "name": "DepthLayers",
+    "pkg": "effects"
+  },
+  {
+    "id": "C5.6",
+    "title": "磁性点阵",
+    "name": "MagneticDots",
+    "pkg": "effects"
+  },
+  {
+    "id": "C6.1",
+    "title": "语音波形",
+    "name": "VoiceWave",
+    "pkg": "effects"
+  },
+  {
+    "id": "C6.2",
+    "title": "十字线读数",
+    "name": "Crosshair",
+    "pkg": "effects"
+  },
+  {
+    "id": "C6.3",
+    "title": "字符解码",
+    "name": "DecodeText",
+    "pkg": "effects"
+  },
+  {
+    "id": "C6.4",
+    "title": "同心进度环",
+    "name": "ProgressRings",
+    "pkg": "effects"
+  },
+  {
+    "id": "C6.5",
+    "title": "弹性笔触",
+    "name": "ElasticStroke",
+    "pkg": "effects"
+  },
+  {
+    "id": "C6.6",
+    "title": "音频波形定位",
+    "name": "AudioScrub",
+    "pkg": "effects"
+  },
+  {
+    "id": "C8.1",
+    "title": "实体拨动开关",
+    "name": "ToggleLever",
+    "pkg": "effects"
+  },
+  {
+    "id": "C8.2",
+    "title": "点阵灯切换",
+    "name": "LedToggle",
+    "pkg": "effects"
+  },
+  {
+    "id": "C8.3",
+    "title": "机械键帽",
+    "name": "KeyPress",
+    "pkg": "effects"
+  },
+  {
+    "id": "C8.4",
+    "title": "分档旋钮",
+    "name": "StepKnob",
+    "pkg": "effects"
+  },
+  {
+    "id": "C8.5",
+    "title": "惯性表针",
+    "name": "InertiaGauge",
+    "pkg": "effects"
+  },
+  {
+    "id": "C8.6",
+    "title": "光圈开合",
+    "name": "Iris",
+    "pkg": "effects"
+  },
+  {
+    "id": "C9.1",
+    "title": "流体语音球",
+    "name": "VoiceOrb",
+    "pkg": "effects"
+  },
+  {
+    "id": "C9.2",
+    "title": "过程区折叠",
+    "name": "ProcessCollapse",
+    "pkg": "effects"
+  },
+  {
+    "id": "C9.3",
+    "title": "画布分屏",
+    "name": "CanvasSplit",
+    "pkg": "effects"
+  },
+  {
+    "id": "C9.4",
+    "title": "行内差异",
+    "name": "InlineDiff",
+    "pkg": "effects"
+  },
+  {
+    "id": "C9.5",
+    "title": "任务节点协作",
+    "name": "AgentFlow",
+    "pkg": "effects"
+  },
+  {
+    "id": "C9.6",
+    "title": "工具调用变形",
+    "name": "ToolMorph",
+    "pkg": "effects"
+  },
+  {
+    "id": "sphere",
+    "title": "点云球体",
+    "name": "ParticleSphere",
+    "pkg": "particles"
+  },
+  {
+    "id": "atom",
+    "title": "原子轨道",
+    "name": "AtomOrbit",
+    "pkg": "particles"
+  },
+  {
+    "id": "ocean",
+    "title": "粒子波峰",
+    "name": "ParticleOcean",
+    "pkg": "particles"
+  },
+  {
+    "id": "warp",
+    "title": "星际穿梭",
+    "name": "StarTunnel",
+    "pkg": "particles"
+  },
+  {
+    "id": "P01",
+    "title": "星河旋臂",
+    "name": "Galaxy",
+    "pkg": "particles"
+  },
+  {
+    "id": "P02",
+    "title": "彩光流场",
+    "name": "ColorFlow",
+    "pkg": "particles"
+  },
+  {
+    "id": "P03",
+    "title": "波浪点阵",
+    "name": "DotWave",
+    "pkg": "particles"
+  },
+  {
+    "id": "P04",
+    "title": "萤火微光",
+    "name": "Fireflies",
+    "pkg": "particles"
+  },
+  {
+    "id": "P05",
+    "title": "引力连线",
+    "name": "GravityLinks",
+    "pkg": "particles"
+  },
+  {
+    "id": "P06",
+    "title": "星火拖尾",
+    "name": "SparkTrail",
+    "pkg": "particles"
+  },
+  {
+    "id": "P07",
+    "title": "点击烟花",
+    "name": "Fireworks",
+    "pkg": "particles"
+  },
+  {
+    "id": "P08",
+    "title": "收藏迸星",
+    "name": "StarBurst",
+    "pkg": "particles"
+  },
+  {
+    "id": "P09",
+    "title": "文字聚合",
+    "name": "ParticleText",
+    "pkg": "particles"
+  },
+  {
+    "id": "P10",
+    "title": "图像消散",
+    "name": "PixelDust",
+    "pkg": "particles"
+  }
+]

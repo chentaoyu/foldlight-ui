@@ -85,3 +85,104 @@ export function brief({ scenario, visual, guide }) {
     guide: guide ? resources('resources/read', { uri: guide }).contents[0].text : undefined,
   }
 }
+
+const motions = JSON.parse(readFileSync(new URL('../dist/motions.json', import.meta.url)))
+const string = { type: 'string' }
+export const motionTools = [
+  {
+    name: 'search_motion',
+    description: '按名称、动效 ID、React 组件名和用途查找动效。每页 30 项。',
+    inputSchema: {
+      type: 'object',
+      properties: { query: string, offset: { type: 'integer', minimum: 0 } },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'bind_motion',
+    description:
+      '绑定动效到选区或指定图层。page / enter 用 particles、wave、fold 或 none，effect / background 用目录 ID 或空串。entities 绑定 fx:sphere 并提供 graph，transport 绑定 fx:P02。toggle 从按钮切换 target 图层。',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        baseRevision: { type: 'integer' },
+        id: string,
+        mode: {
+          enum: ['page', 'enter', 'effect', 'background', 'entities', 'transport', 'toggle'],
+        },
+        value: string,
+        target: string,
+        graph: { type: 'object' },
+      },
+      required: ['baseRevision', 'mode'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: true },
+  },
+]
+export async function motion(name, args, call) {
+  if (name === 'search_motion') {
+    const { query = '', offset = 0 } = args
+    if (!Number.isSafeInteger(offset) || offset < 0 || typeof query !== 'string')
+      throw Error('查询参数无效')
+    const items = motions
+      .map((m) => ({
+        ...m,
+        usage: [
+          'effect',
+          'background',
+          ...(['P09', 'P10'].includes(m.id)
+            ? ['particles', 'enter', 'page', '聚散', '转场']
+            : m.id === 'sphere'
+              ? ['entities', '实体关系']
+              : m.id === 'P02'
+                ? ['transport', '数据传输']
+                : []),
+        ],
+        source: 'import { ' + m.name + ' } from "@foldlight/ui/' + m.pkg + '"',
+      }))
+      .filter((m) =>
+        [m.id, m.title, m.name, m.pkg, ...m.usage]
+          .join(' ')
+          .toLowerCase()
+          .includes(query.trim().toLowerCase()),
+      )
+    return { total: items.length, items: items.slice(offset, offset + 30) }
+  }
+  const { baseRevision, mode, value, target, graph } = args
+  const state = await call('get_canvas', {})
+  if (state.revision !== baseRevision) throw Error('版本冲突，请重读画布')
+  const id = args.id ?? state.selection
+  let op
+  if (mode === 'page' || mode === 'background') {
+    if (typeof value !== 'string') throw Error('需要 value')
+    const look = state.page.look || { theme: 'studio', mode: 'light', density: 'regular' }
+    op = {
+      action: 'page_style',
+      look: { ...look, [mode === 'page' ? 'transition' : 'background']: value },
+    }
+  } else {
+    let patch
+    if (mode === 'entities') {
+      if (!Array.isArray(graph?.nodes) || !Array.isArray(graph?.edges))
+        throw Error('需要 nodes 和 edges')
+      const ids = new Set(graph.nodes.map((n) => n.id))
+      if (
+        ids.size !== graph.nodes.length ||
+        graph.nodes.some(
+          (n) => typeof n.id !== 'string' || !n.id || typeof n.label !== 'string' || !n.label,
+        ) ||
+        graph.edges.some((e) => !ids.has(e.source) || !ids.has(e.target) || e.source === e.target)
+      )
+        throw Error('请检查实体和连线')
+      patch = { live: 'entities', text: JSON.stringify(graph) }
+    } else if (mode === 'transport') patch = { live: 'transport' }
+    else if (mode === 'toggle' && typeof target === 'string') patch = { event: 'toggle', target }
+    else if (['enter', 'effect'].includes(mode) && typeof value === 'string')
+      patch = { [mode === 'enter' ? 'motion' : 'effect']: value }
+    else throw Error('请检查动效参数')
+    op = { action: 'update', id, patch }
+  }
+  return call('apply_batch', { baseRevision, operations: [op] })
+}

@@ -1,6 +1,6 @@
 {
   "name": "@foldlight/ui",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",
@@ -94,7 +94,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "python3 -B scripts/build.py && node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/props.mjs",
+    "build": "python3 -B scripts/build.py && node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/props.mjs && node scripts/motion-index.mjs",
     "dev": "vite site --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
     "pack:cli": "npm run --silent check:license && node scripts/pack-cli.mjs",

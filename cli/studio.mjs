@@ -82,6 +82,11 @@ const tools = [
                 theme: { type: 'string' },
                 mode: { enum: ['light', 'dark'] },
                 density: { enum: ['regular', 'compact'] },
+                transition: { enum: ['particles', 'wave', 'fold', 'none'] },
+                background: { type: 'string' },
+                accent: { type: 'string' },
+                gap: { type: 'integer' },
+                radius: { type: 'integer' },
               },
               required: ['theme', 'mode', 'density'],
             },
@@ -185,7 +190,12 @@ export async function serve(html, mcp = false) {
 export async function studio(mcp, unified = false) {
   const library = unified ? await import('../bin/library.mjs') : null
   const design = unified ? await import('./design.mjs') : null
-  const available = [...tools, ...(library?.tools || []), ...(design?.designTools || [])]
+  const available = [
+    ...tools,
+    ...(library?.tools || []),
+    ...(design?.designTools || []),
+    ...(design?.motionTools || []),
+  ]
   const html = readFileSync(new URL('../preview/foldlight-ui.html', import.meta.url))
   const server = await serve(html, mcp)
   if (!mcp) {
@@ -240,8 +250,9 @@ export async function studio(mcp, unified = false) {
     } else if (method === 'tools/list') send({ result: { tools: available } })
     else if (method === 'tools/call' && available.some((t) => t.name === params?.name)) {
       try {
-        const value =
-          design && params.name === 'design_brief'
+        const value = design?.motionTools.some((t) => t.name === params.name)
+          ? await design.motion(params.name, params.arguments ?? {}, server.call)
+          : design && params.name === 'design_brief'
             ? design.brief(params.arguments ?? {})
             : library?.tools.some((t) => t.name === params.name)
               ? library.lookup(params.name, params.arguments)
