@@ -1,4 +1,5 @@
-import { choose, rail } from './choose.mjs'
+import { choose } from './choose.mjs'
+import { openExample, preview } from './template-navigation.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -18,16 +19,12 @@ try {
       waitUntil: 'domcontentloaded',
       timeout: 45000,
     })
-    const scope = page.locator('.starter')
+    const scope = preview(page)
+    await scope.waitFor()
+    assert.equal(new URL(page.url()).hash, '#studio/page-dashboard')
     for (const key of keys) {
       try {
-        await rail(page)
-        await page.locator('.layouts button[title="' + key + '"]').click()
-        await page.waitForFunction(
-          (k) =>
-            location.hash === (k==='builder'?'#preview/builder':'#'+k) && document.querySelector('.starter')?.childElementCount > 0,
-          key,
-        )
+        await openExample(page, key)
         assert(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
           'horizontal overflow',
