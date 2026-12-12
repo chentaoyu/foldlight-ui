@@ -1,0 +1,74 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chentaoyu/foldlight-ui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      digest: ${{ steps.site.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build && npm run check:license && npm test
+      - run: npm run preview:offline
+      - run: node tests/a11y.mjs
+      - id: site
+        run: |
+          mkdir public
+          cp preview/foldlight-ui.html public/index.html
+          cp LICENSE NOTICE THIRD_PARTY_NOTICES.md public/
+          echo "digest=$(sha256sum public/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Skip outdated runs
+        id: head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$head_sha" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy
+        if: steps.head.outputs.current == 'true'
+      - name: Verify deployed HTML
+        if: steps.head.outputs.current == 'true'
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+          DIGEST: ${{ needs.build.outputs.digest }}
+        run: |
+          for attempt in {1..18}; do
+            if curl -fsSL --max-time 15 "${URL%/}/?rev=$GITHUB_SHA&try=$attempt" -o live.html &&
+              echo "$DIGEST  live.html" | sha256sum -c -; then exit 0; fi
+            sleep 5
+          done
+          exit 1

@@ -47,6 +47,6 @@ npm 包提供 foldlight 命令。组件库和可选的 MCP 服务见 [Foldlight 
 
 ## License
 
-Copyright (c) 2026 chentaoyu · [Apache-2.0](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.1/LICENSE)
+Copyright (c) 2026 chentaoyu · [Apache-2.0](https://github.com/chentaoyu/foldlight-ui/blob/main/LICENSE)
 
-CLI 和模板附带 [NOTICE](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.1/NOTICE) 与[第三方声明](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.1/THIRD_PARTY_NOTICES.md)。React 项目将许可放入 `public/licenses/foldlight-ui/`，构建后保留在 `dist/licenses/foldlight-ui/`。静态页面使用 `licenses/foldlight-ui/`。这些文件仅说明随附代码和资源的许可，应用自己的代码可另选许可。
+CLI 和模板附带 [NOTICE](https://github.com/chentaoyu/foldlight-ui/blob/main/NOTICE) 与[第三方声明](https://github.com/chentaoyu/foldlight-ui/blob/main/THIRD_PARTY_NOTICES.md)。React 项目将许可放入 `public/licenses/foldlight-ui/`，构建后保留在 `dist/licenses/foldlight-ui/`。静态页面使用 `licenses/foldlight-ui/`。这些文件仅说明随附代码和资源的许可，应用自己的代码可另选许可。

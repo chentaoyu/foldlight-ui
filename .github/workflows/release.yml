@@ -1,0 +1,185 @@
+name: CLI release
+on:
+  release:
+    types: [published]
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
+      - scripts/release.mjs
+      - scripts/pack-cli.mjs
+      - scripts/publish-cli.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foldlight-${{ github.event_name == 'release' && 'publish' || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'chentaoyu/foldlight-ui' &&
+      (github.event_name != 'release' ||
+      (!github.event.release.prerelease && !github.event.release.draft && startsWith(github.ref, 'refs/tags/v')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.pack.outputs.version }}
+      integrity: ${{ steps.pack.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build && npm test && npm run preview:offline
+      - run: npm run pack:cli
+      - id: pack
+        run: node scripts/release.mjs
+      - name: Check installation and simulate npm publish
+        env:
+          EXPECTED_INTEGRITY: ${{ steps.pack.outputs.integrity }}
+        run: |
+          FOLDLIGHT_TGZ=$(echo preview/release/*.tgz) node tests/package.mjs
+          (cd preview/release && sha256sum -c SHA256SUMS)
+          node scripts/publish-cli.mjs --dry-run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate
+          path: |
+            preview/foldlight-cli-*.tgz
+            preview/release/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  templates:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate
+          path: preview
+      - name: Create and build starter projects
+        env:
+          FOLDLIGHT_PART: ${{ matrix.part }}/6
+        run: node tests/cli.mjs
+
+  # Only a published stable release may request an npm identity.
+  publish:
+    if: github.event_name == 'release' && github.event.action == 'published' && !github.event.release.prerelease && !github.event.release.draft
+    needs: [prepare, templates]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate
+          path: preview
+      - name: Confirm the release still exists and is stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" |
+            jq -e --arg tag "$GITHUB_REF_NAME" '.tag_name == $tag and .draft == false and .prerelease == false'
+      - name: Publish verified tarball via npm trusted publishing
+        env:
+          EXPECTED_INTEGRITY: ${{ needs.prepare.outputs.integrity }}
+        run: node scripts/publish-cli.mjs
+
+  verify:
+    needs: [prepare, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Install public latest with an empty cache
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          EXPECTED_INTEGRITY: ${{ needs.prepare.outputs.integrity }}
+          npm_config_cache: ${{ runner.temp }}/public-cache
+        run: |
+          mkdir -p preview
+          for attempt in {1..18}; do
+            if [[ $(npm view @foldlight/cli@latest dist.integrity --prefer-online --fetch-retries=0) == "$EXPECTED_INTEGRITY" ]]; then
+              npm pack @foldlight/cli@latest --prefer-online --pack-destination preview --ignore-scripts
+              break
+            fi
+            sleep 5
+          done
+          file="preview/foldlight-cli-$VERSION.tgz"
+          test -s "$file"
+          test "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "$EXPECTED_INTEGRITY"
+          FOLDLIGHT_ONLY=dashboard,html node tests/cli.mjs
+
+  assets:
+    needs: [prepare, verify]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate
+          path: candidate
+      - name: Attach only the UI package, preview, docs and checksums
+        working-directory: candidate/release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          sha256sum -c SHA256SUMS
+          api="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?per_page=100"
+          gh api "$api" > ../existing.json
+          files=()
+          for file in *; do
+            if jq -e --arg f "$file" 'any(.[]; .name == $f)' ../existing.json >/dev/null; then
+              test "$(jq -r --arg f "$file" '.[] | select(.name == $f).digest' ../existing.json)" = "sha256:$(sha256sum "$file" | cut -d ' ' -f1)"
+            else
+              files+=("$file")
+            fi
+          done
+          if (( ${#files[@]} )); then gh release upload "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" "${files[@]}"; fi
+          gh api "$api" > ../uploaded.json
+          for file in *; do
+            test "$(jq -r --arg f "$file" '.[] | select(.name == $f).digest' ../uploaded.json)" = "sha256:$(sha256sum "$file" | cut -d ' ' -f1)"
+          done

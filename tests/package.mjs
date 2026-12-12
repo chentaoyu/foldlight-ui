@@ -69,6 +69,8 @@ function checkScaffolds(temp, cli) {
     .split('\n')
     .map((s) => s.split(' ')[0])
   assert.deepEqual(list, Object.keys(registry))
+  const selected = process.env.FOLDLIGHT_ONLY?.split(',')
+  for (const key of selected || []) assert.ok(list.includes(key), 'Unknown template ' + key)
   const partition = process.env.FOLDLIGHT_PART
   const [part, count] = (partition || '1/1').split('/').map(Number)
   assert(
@@ -79,7 +81,7 @@ function checkScaffolds(temp, cli) {
       count <= list.length,
   )
   for (const [i, key] of list.entries()) {
-    if (i % count !== part - 1) continue
+    if ((selected && !selected.includes(key)) || i % count !== part - 1) continue
     const dir = join(temp, key)
     run(temp, cli, 'create', key, '--template', key, '--dark', '--compact')
     if (key === 'html') {

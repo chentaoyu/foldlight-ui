@@ -41,7 +41,8 @@ try {
     engines,
     publishConfig: { access: 'public', registry: 'https://registry.npmjs.org/' },
   })
-  cpSync(join(root, 'docs/cli.md'), join(stage, 'README.md'))
+  const docs = readFileSync(join(root, 'docs/cli.md'), 'utf8')
+  writeFileSync(join(stage, 'README.md'), docs.replaceAll('/blob/main/', '/blob/v' + version + '/'))
   execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm',
     ['pack', '--ignore-scripts', '--silent', '--pack-destination', out],
     { cwd: stage, stdio: 'inherit' })

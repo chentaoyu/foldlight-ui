@@ -72,7 +72,7 @@ npx @foldlight/cli create my-app --prompt '石墨主题，做一个带指标、�
 
 ![页面搭建与属性编辑](brand/showcase.png)
 
-在线预览使用 v1.1.1 的模拟数据。GitHub Pages 从 `gh-pages` 分支根目录提供 `index.html`，更新主分支不会自动替换线上预览。
+GitHub Actions 在 main 更新后自动部署官网。发布与包版本匹配的正式 GitHub Release 时，工作流会测试所有模板、发布 npm CLI、验证安装并上传附件。详见[自动发布指南](docs/release.md)。
 
 ## 现有项目安装
 
