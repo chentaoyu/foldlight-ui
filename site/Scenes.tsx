@@ -10,7 +10,8 @@ import {
   Target,
 } from 'lucide-react'
 import { catalog, getBrief, searchVisuals } from '../dist/catalog.js'
-import { Button, Dialog, Input, Row, Theme } from '../dist/react.js'
+import { Input, Theme } from '../dist/react.js'
+import { Approval } from './Approval'
 import { ExamplePanel, Movie, useVisible } from './gallery'
 import { LiveLab } from './LiveLab'
 import { motions } from './motions'
@@ -40,45 +41,6 @@ type Selection = { name: string; choose?: (name: string) => void; dark: boolean 
 // Retain the previous entry point while the site shell takes over scene navigation.
 export function SceneRail(_props: Selection) {
   return null
-}
-
-function Approval({ dark }: { dark: boolean }) {
-  const [step, move] = useState<'waiting' | 'review' | 'approved' | 'returned'>('waiting')
-  const status = {
-    waiting: '等待复核',
-    review: '请核对采购金额',
-    approved: '已通过，采购单已更新',
-    returned: '已退回，等待补充附件',
-  }
-  const done = step === 'approved' || step === 'returned'
-  return (
-    <Theme theme="11" mode={dark ? 'dark' : 'light'} className="case-approval">
-      <Row>
-        <div className="case-request">
-          <small>模拟审批　/　采购申请 0024</small>
-          <h3>设计团队设备采购 · ¥ 6,280</h3>
-          <p role="status">{status[step]}</p>
-        </div>
-        <Button onClick={() => move(done ? 'waiting' : 'review')}>
-          {done ? '重新演示' : '复核申请'}
-        </Button>
-      </Row>
-      <Dialog
-        open={step === 'review'}
-        title="确认采购申请"
-        onClose={() => move('waiting')}
-        transition="particles"
-      >
-        <p>模拟审批通过后将进入采购流程。</p>
-        <Row>
-          <Button variant="quiet" onClick={() => move('returned')}>
-            退回补充
-          </Button>
-          <Button onClick={() => move('approved')}>确认通过</Button>
-        </Row>
-      </Dialog>
-    </Theme>
-  )
 }
 
 type CaseProps = { id: string; title: string; recipe?: Entry; live?: string; dark: boolean }
