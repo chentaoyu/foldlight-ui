@@ -1,4 +1,4 @@
-import { choose } from './choose.mjs'
+import { choose, rail } from './choose.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
@@ -11,13 +11,17 @@ try {
     })
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
-    await p.goto((process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard', {
-      timeout: 65000,
-    })
+    await p.goto(
+      (process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard',
+      {
+        timeout: 65000,
+      },
+    )
     p.setDefaultTimeout(4000)
-    await p.getByRole('button', { name: '组件', exact: true }).click()
+    await p.getByRole('link', { name: '组件工作台', exact: true }).click()
     const scope = p.locator('.starter')
     const go = async (name) => {
+      await rail(p)
       await choose(p.getByLabel('查看组件用法'), name)
       assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name)
     }

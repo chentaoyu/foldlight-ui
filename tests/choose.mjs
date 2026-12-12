@@ -10,3 +10,10 @@ export async function choose(trigger, value) {
   await option.click()
   await list.waitFor({ state: 'hidden' })
 }
+
+export async function rail(page, show = true) {
+  if (page.viewportSize().width > 900) return
+  const trigger = page.locator('.gl-trigger')
+  await trigger.waitFor()
+  if (((await trigger.getAttribute('aria-expanded')) === 'true') !== show) await trigger.click()
+}

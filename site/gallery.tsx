@@ -1,9 +1,7 @@
+import { SiteHeader, type Appearance } from './SiteHeader'
 import { LicenseFooter } from './LicenseFooter'
 import { useState, useRef, useEffect, useLayoutEffect, type ReactNode } from 'react'
 import {
-  Sun,
-  Moon,
-  Github,
   Search,
   Layers,
   Star,
@@ -27,7 +25,6 @@ import {
   Copy,
   Monitor,
   Smartphone,
-  Menu,
   X,
   ExternalLink,
   Code2,
@@ -37,7 +34,6 @@ import { Theme, Input, Select, RangeField, Switch } from '../dist/react.js'
 import { themes } from '../dist/index.js'
 import { mountMotion } from '../dist/motion.js'
 import { sections, type Entry } from './entries'
-import logo from '../brand/icon.svg'
 import meta from '../package.json'
 import { usePlayground } from './playground'
 import SelectExample from './examples/Select'
@@ -100,7 +96,7 @@ function useVisible() {
   }, [])
   return { ref, visible }
 }
-function Movie({
+export function Movie({
   id,
   run,
   dark,
@@ -339,12 +335,19 @@ export default function Example() {
     item.kind === 'templates' ? '#' + id : item.kind === 'components' ? '#controls' : ''
   return (
     <div className="gl-detail">
-      <div className="gl-line">
-        <a className="gl-back" href={link(section)}>
-          <ArrowLeft size={16} />
-          返回{sections[section]}
-        </a>
-        <div className="gl-row">
+      <div className="gl-line gl-intro">
+        <h1>{item.title}</h1>
+        <div className="gl-row detail-nav">
+          <a
+            className="gl-back"
+            href={link(section)}
+            aria-label={'返回' + sections[section]}
+            title={'返回' + sections[section]}
+          >
+            <ArrowLeft size={16} />
+            <span>返回{sections[section]}</span>
+          </a>
+          {star}
           <small>
             {i + 1} / {list.length}
           </small>
@@ -359,10 +362,6 @@ export default function Example() {
             </a>
           ))}
         </div>
-      </div>
-      <div className="gl-line">
-        <h1>{item.title}</h1>
-        {star}
       </div>
       <p>
         {item.subtitle}　·　{item.note}
@@ -388,7 +387,7 @@ export default function Example() {
       </div>
       {mode === '预览' ? (
         <>
-          <div className="gl-toolbar">
+          <div className="gl-toolbar" data-demo={!!Demo}>
             {Demo ? (
               <>
                 <div className="gl-pill">
@@ -403,8 +402,10 @@ export default function Example() {
                       </option>
                     ))}
                   </Select>
-                  {tune?.controls}
-                  <Switch label="紧凑" checked={compact} onChange={() => dense(!compact)} />
+                  <div className="gl-adjust">
+                    {tune?.controls}
+                    <Switch label="紧凑" checked={compact} onChange={() => dense(!compact)} />
+                  </div>
                 </Theme>
               </>
             ) : (
@@ -566,13 +567,17 @@ export default function Example() {
   )
 }
 
-export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
+export function Gallery({
+  items,
+  hash,
+  dark,
+  toggle,
+}: Appearance & { items: Entry[]; hash: string }) {
   const [, path, id] = hash.split('/')
   const section = Object.hasOwn(sections, path) ? path : 'all'
   const selected = items.find((x) => x.id === id)
   const [q, search] = useState(''),
     [group, filter] = useState(''),
-    [dark, toggle] = useState(false),
     [list, layout] = useState(false),
     [drawer, open] = useState(false)
   const [run, setRun] = useState(() => !reduce().matches),
@@ -647,51 +652,25 @@ export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
     search('')
     filter('')
     open(false)
-    window.scrollTo(0, 0)
+    if (!id) window.scrollTo(0, 0)
   }
   return (
     <div className="gallery" data-dark={dark} data-list={list} data-paused={!run}>
-      <header className="gl-header">
-        <div className="gl-trigger">
-          {control(drawer ? '关闭分类' : '打开分类', drawer ? X : Menu, () => open(!drawer))}
-        </div>
-        <a className="gl-logo" href="#gallery" onClick={clear}>
-          <img width="36" height="36" src={logo} alt="" />
-          Foldlight UI
-        </a>
-        <nav aria-label="站点导航">
-          <a
-            href="#gallery"
-            aria-current={section !== 'templates' && section !== 'components' ? 'page' : undefined}
-            onClick={clear}
-          >
-            示例库
-          </a>
-          <a
-            href="#gallery/templates"
-            aria-current={section === 'templates' ? 'page' : undefined}
-            onClick={clear}
-          >
-            页面模板
-          </a>
-          <a
-            href="#gallery/components"
-            aria-current={section === 'components' ? 'page' : undefined}
-            onClick={clear}
-          >
-            组件
-          </a>
-          <a href="#scenes">场景与视觉</a>
-          <a href="#builder">搭建器</a>
-        </nav>
-        <a href={repo} className="gl-git" aria-label="GitHub">
-          <Github size={19} />
-          <span>GitHub</span>
-        </a>
-        {control(dark ? '切换浅色' : '切换深色', dark ? Moon : Sun, () => toggle(!dark))}
-      </header>
-      {drawer && <div className="gl-shade" onClick={() => open(false)} />}
-      <aside className="gl-rail" data-open={drawer}>
+      <SiteHeader
+        active={
+          section === 'templates'
+            ? 'templates'
+            : section === 'components' || groups[1].includes(section)
+              ? 'components'
+              : 'gallery'
+        }
+        dark={dark}
+        toggle={toggle}
+        drawer={drawer}
+        open={open}
+        clear={clear}
+      />
+      <aside className="gl-rail" id="site-rail" data-open={drawer}>
         <Theme className="gl-search" theme="11" mode={dark ? 'dark' : 'light'}>
           <Search size={17} />
           <Input
@@ -745,7 +724,7 @@ export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
         ))}
         <LicenseFooter />
       </aside>
-      <main className="gl-main">
+      <main className="gl-main" id="display" tabIndex={-1} inert={drawer || undefined}>
         {selected ? (
           <Detail
             key={selected.id}
@@ -778,9 +757,11 @@ export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
                 ? '“' + q + '” 的搜索结果'
                 : section === 'all'
                   ? '浏览组件、页面模板和创意动效，打开示例即可交互、调参和复制代码。'
-                  : section === 'favorites'
-                    ? '收藏保存在当前浏览器中。'
-                    : '打开示例查看用法，使用左右箭头切换当前分类中的示例。'}{' '}
+                  : section === 'components' || section === 'templates'
+                    ? null
+                    : section === 'favorites'
+                      ? '收藏保存在当前浏览器中。'
+                      : '打开示例查看用法，使用左右箭头切换当前分类中的示例。'}{' '}
               <span>共 {visible.length} 项</span>
               {(section === 'templates' || section === 'components') && (
                 <a className="gl-work" href={section === 'templates' ? '#dashboard' : '#controls'}>

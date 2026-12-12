@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { choose } from './choose.mjs'
+import { choose, rail } from './choose.mjs'
 const engine = process.env.ENGINE || 'chromium'
 const browser = await { chromium, webkit, firefox }[engine].launch(
   engine === 'chromium' ? { channel: 'chrome' } : {},
@@ -53,7 +53,12 @@ try {
     await scope.getByText('基础控件', { exact: true }).waitFor()
     assert.equal(await p.locator('vite-error-overlay').count(), 0)
     const theme = p.getByLabel('深色模式')
-    if (width !== 1440) await theme.uncheck()
+    if (width !== 1440) {
+      await rail(p)
+      await theme.check()
+      await theme.uncheck()
+      await rail(p, false)
+    }
     await scope.getByRole('checkbox', { name: '发送副本' }).uncheck()
     await scope.getByLabel('每月').check()
     const type = field('项目类型')
@@ -125,6 +130,7 @@ try {
       buffer: Buffer.from('ok'),
     })
     await scope.getByText('demo.txt', { exact: true }).waitFor()
+    await rail(p)
     await choose(p.getByLabel('查看组件用法'), 'Select')
     await field('区域').click()
     await checkLayer()
@@ -137,6 +143,7 @@ try {
     await field('关注指标').press('Escape')
     assert.equal(await field('关注指标').innerText(), '营收、毛利、现金流')
     assert(await field('数据源').isDisabled())
+    await rail(p)
     await choose(p.getByLabel('查看组件用法'), 'ActionMenu')
     await open('切换语言')
     await p.keyboard.press('ArrowDown')

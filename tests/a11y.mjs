@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const b = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await b.newPage({ offline: true, reducedMotion: 'reduce' })
-  await page.goto((pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard')
+  await page.goto(pathToFileURL('preview/foldlight-ui.html').href + '#dashboard')
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(() => document.activeElement.textContent), '跳到预览')
   await page.keyboard.press('Enter')
@@ -12,7 +12,8 @@ try {
   await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
   const failures = []
   for (const key of ['dashboard', 'builder', 'workspace', 'controls', 'opened']) {
-    if (key === 'controls') await page.getByRole('button', { name: '组件', exact: true }).click()
+    if (key === 'controls')
+      await page.getByRole('link', { name: '组件工作台', exact: true }).click()
     else if (key === 'opened') await page.getByRole('combobox', { name: '项目类型' }).click()
     else await page.locator('.layouts button[title="' + key + '"]').click()
     assert.equal(

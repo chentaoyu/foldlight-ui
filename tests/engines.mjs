@@ -1,4 +1,4 @@
-import { choose } from './choose.mjs'
+import { choose, rail } from './choose.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
@@ -21,9 +21,11 @@ try {
     const scope = page.locator('.starter')
     for (const key of keys) {
       try {
+        await rail(page)
         await page.locator('.layouts button[title="' + key + '"]').click()
         await page.waitForFunction(
-          (k) => location.hash === '#' + k && document.querySelector('.starter')?.childElementCount > 0,
+          (k) =>
+            location.hash === '#' + k && document.querySelector('.starter')?.childElementCount > 0,
           key,
         )
         assert(

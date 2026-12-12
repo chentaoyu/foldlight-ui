@@ -25,3 +25,4 @@ jobs:
       - name: Exercise React and static starters
         run: FOLDLIGHT_ONLY=dashboard,html node tests/cli.mjs
       - run: node tests/a11y.mjs
+      - run: node tests/layout.mjs

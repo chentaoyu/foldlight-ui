@@ -1,3 +1,17 @@
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top: 76px;
+}
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 112px;
+  }
+}
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
 .gallery {
   --ink: #11161c;
   --mute: #596373;
@@ -89,7 +103,7 @@
   letter-spacing: -0.6px;
   font-weight: 740;
   gap: 14px;
-  width: calc(var(--w) - 10px);
+  flex: 0 0 calc(var(--w) - 10px);
   white-space: nowrap;
 }
 .gl-header nav {
@@ -145,7 +159,7 @@
   fill: #ffcb52;
   stroke: #966000;
 }
-.gl-trigger,
+.gallery .gl-trigger,
 .gl-shade {
   display: none;
 }
@@ -272,6 +286,11 @@
 .gl-detail > p {
   color: var(--mute);
   margin: 5px 0 12px;
+}
+.gl-main > p:has(.gl-work) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
 }
 .gl-main > p span {
   white-space: nowrap;
@@ -449,11 +468,29 @@
   margin: 0;
 }
 .gl-detail {
-  max-width: 1280px;
-  margin: auto;
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
 }
-.gl-detail > .gl-line:first-child {
-  margin-bottom: 22px;
+.gl-intro {
+  min-height: 42px;
+}
+.detail-nav {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.detail-nav small {
+  min-width: 8ch;
+  text-align: center;
+}
+.gallery .detail-nav .gl-back {
+  margin-right: 8px;
+}
+.gallery .detail-nav .gl-back:hover {
+  text-decoration: underline;
+}
+.gl-main:focus {
+  outline: none;
 }
 .gl-external {
   margin-left: auto;
@@ -599,10 +636,6 @@
 .gl-empty {
   padding: 54px 0;
 }
-.top nav {
-  overflow-x: auto;
-  white-space: nowrap;
-}
 @media (min-width: 1850px) {
   .gl-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -634,8 +667,8 @@
     --h: 100px;
     --w: 252px;
   }
-  .gl-trigger {
-    display: block;
+  .gallery .gl-trigger {
+    display: inline-grid;
   }
   .gl-rail {
     display: none;
@@ -667,7 +700,7 @@
     z-index: 9;
   }
   .gallery .gl-logo {
-    width: auto;
+    flex: 0 0 auto;
     font-size: 19px;
     gap: 8px;
   }
@@ -712,7 +745,8 @@
     margin-bottom: 20px;
     height: 45px;
   }
-  .gl-main > p {
+  .gl-main > p,
+  .gl-detail > p {
     font-size: 13px;
     line-height: 1.7;
   }
@@ -743,6 +777,22 @@
   }
   .gallery[data-list='true'] .gl-caption span {
     font-size: 11px;
+  }
+  .gallery .detail-nav .gl-back {
+    width: 32px;
+    height: 36px;
+    justify-content: center;
+    margin: 0;
+  }
+  .detail-nav .gl-back span,
+  .detail-nav small {
+    display: none;
+  }
+  .detail-nav {
+    gap: 0;
+  }
+  .detail-nav .gl-icon {
+    width: 32px;
   }
   .gl-detail .gl-external {
     font-size: 12px;
@@ -818,5 +868,94 @@
   }
   .gl-header nav a:last-child {
     margin-right: 3px;
+  }
+}
+
+/* A stable title, summary and demo toolbar keep the tab and preview origins aligned. */
+.gl-main .gl-intro + p {
+  line-height: 24px;
+  min-height: 24px;
+}
+.gl-header nav a,
+.gallery .gl-header nav a[aria-current] {
+  font-weight: 570;
+}
+
+.gl-adjust {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gl-toolbar[data-demo='true'] .gl-controls {
+  min-height: 48px;
+}
+.gl-toolbar[data-demo='true'] .fl-select {
+  min-width: 136px;
+}
+@container (max-width: 760px) {
+  .gl-toolbar[data-demo='true'] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 8px;
+  }
+  .gl-toolbar[data-demo='true'] .gl-controls {
+    display: contents;
+  }
+  .gl-toolbar[data-demo='true'] .gl-controls > .fl-select {
+    justify-self: center;
+    min-width: 0;
+  }
+  .gl-toolbar[data-demo='true'] .gl-adjust {
+    grid-area: 2 / 1 / auto / -1;
+    min-height: 48px;
+    gap: clamp(6px, 2vw, 14px);
+  }
+  .gl-adjust .fl-switch {
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    font-size: 12px;
+    min-width: 40px;
+    white-space: nowrap;
+  }
+  .gl-adjust .fl-field.fl-select {
+    min-width: 0;
+    flex: 1;
+    max-width: 170px;
+    font-size: 13px;
+  }
+  .gl-adjust .fl-select .fl-select-trigger {
+    min-width: 0;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .gl-adjust .fl-field:not(.fl-select) {
+    min-width: 0;
+  }
+}
+.gl-detail > pre:first-of-type {
+  min-height: min(340px, 52vh);
+}
+@media (max-width: 600px) {
+  .gl-main .gl-intro + p {
+    font-size: 13px;
+    line-height: 22px;
+    min-height: 22px;
+  }
+  .gl-intro .gl-actions .gl-pill .gl-icon {
+    width: 30px;
+  }
+}
+@media (max-width: 370px) {
+  .gl-intro h1:not(.fl *) {
+    font-size: 22px;
+  }
+  .gl-detail .gl-intro {
+    gap: 2px;
+  }
+  .detail-nav .gl-icon,
+  .gallery .detail-nav .gl-back {
+    width: 28px;
   }
 }

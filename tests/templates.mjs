@@ -1,4 +1,4 @@
-import { choose } from './choose.mjs'
+import { choose, rail } from './choose.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -19,10 +19,14 @@ try {
     p.on('console', (m) => {
       if (['warning', 'error'].includes(m.type())) issues.push(m.text())
     })
-    const response = await p.goto((live || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard', {
-      timeout: 45000,
-    })
+    const response = await p.goto(
+      (live || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard',
+      {
+        timeout: 45000,
+      },
+    )
     if (live) assert.equal(response.status(), 200)
+    await rail(p)
     await p.locator('.layouts button').first().waitFor()
     assert.equal(await p.locator('.layouts button').count(), Object.keys(registry).length)
     assert.equal(
@@ -50,7 +54,8 @@ try {
             if (el.matches('select,input:is([type=file],[type=date],[type=time],[type=color])'))
               return true
             if (el.matches('summary')) return css.listStyleType !== 'none'
-            if (el.matches('button')) return css.appearance !== 'none' && css.borderStyle === 'outset'
+            if (el.matches('button'))
+              return css.appearance !== 'none' && css.borderStyle === 'outset'
             if (el.matches('textarea'))
               return !el.closest('.fl-field,.planner') && !el.classList.contains('fl-control')
             return !['none', 'textfield'].includes(css.appearance)
@@ -59,7 +64,10 @@ try {
       )
       assert.deepEqual(raw, [], name + ' exposes native controls ' + raw.join(', '))
     }
-    const go = async (key) => p.locator('.layouts button[title="' + key + '"]').click()
+    const go = async (key) => {
+      await rail(p)
+      await p.locator('.layouts button[title="' + key + '"]').click()
+    }
     if (width === 390) {
       await p.getByLabel('深色模式').uncheck()
       await p.getByLabel('紧凑布局').check()
@@ -69,7 +77,10 @@ try {
       await go(key)
       await auditFields(key)
       await fits(key)
-      assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
+      assert.match(
+        await p.locator('.command code').innerText(),
+        new RegExp('--template ' + key + ' '),
+      )
       assert.equal(new URL(p.url()).hash, '#' + key)
       switch (key) {
         case 'builder': {
@@ -493,12 +504,15 @@ try {
           await click('删除节点')
           await see('5 个节点')
           await click('全览')
-          assert(await scope.locator('.fl-board').evaluate((n) => n.scrollWidth <= n.clientWidth + 1))
+          assert(
+            await scope.locator('.fl-board').evaluate((n) => n.scrollWidth <= n.clientWidth + 1),
+          )
           await click('回放流程')
           await click('暂停回放')
           await see('继续回放')
           await click('继续回放')
-          if (width === 1440) await scope.getByText('回放完成 · 5 个节点').waitFor({ timeout: 7000 })
+          if (width === 1440)
+            await scope.getByText('回放完成 · 5 个节点').waitFor({ timeout: 7000 })
           await click('结束')
           const url = await scope.locator('a[download]').getAttribute('href')
           assert.equal(JSON.parse(decodeURIComponent(url.split(',')[1])).edges.length, 5)
@@ -518,7 +532,10 @@ try {
           await click('轮换')
           await click('确认轮换')
           await see('v2')
-          assert.equal(await scope.locator('tbody tr').first().locator('td').nth(2).innerText(), 'v2')
+          assert.equal(
+            await scope.locator('tbody tr').first().locator('td').nth(2).innerText(),
+            'v2',
+          )
           break
         case 'mail':
           await choose(field('邮件批次'), '会员周刊')
@@ -710,12 +727,18 @@ try {
       await p.close()
       continue
     }
+    await rail(p)
     await p.getByLabel('搜索模板').fill('review')
     assert.equal(await p.locator('.layouts button').count(), 1)
-    await p.getByRole('button', { name: '组件', exact: true }).click()
+    await rail(p, false)
+    await p.getByRole('link', { name: '组件工作台', exact: true }).click()
+    await p.locator('.part-picker[role=combobox]').waitFor({ state: 'attached' })
     if (width === 1440) {
       const names = await p.locator('.part-picker option').allTextContents()
-      assert.equal(names.length, JSON.parse(readFileSync('dist/components.json', 'utf8')).length + 1)
+      assert.equal(
+        names.length,
+        JSON.parse(readFileSync('dist/components.json', 'utf8')).length + 1,
+      )
       for (const name of names.slice(1)) {
         await choose(p.getByLabel('查看组件用法'), name)
         await scope.locator('h2').first().waitFor()
@@ -725,6 +748,7 @@ try {
         assert((await p.locator('.code pre').innerText()).includes('<' + name))
       }
     }
+    await rail(p)
     await choose(p.getByLabel('查看组件用法'), 'Heatmap')
     await p.locator('.examples').getByRole('button', { name: '电商分析' }).click()
     await see('留存率')
