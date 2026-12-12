@@ -11,3 +11,4 @@ export * from './documents.js';
 export * from './agents.js';
 export { PageBuilder, PageCanvas } from './builder.js';
 export { CompareChart } from './compare.js';
+export * from './enterprise.js';

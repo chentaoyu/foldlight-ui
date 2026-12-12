@@ -2787,3 +2787,38 @@
     outline-offset: -2px;
   }
 }
+
+.fl .fl-tree [role='treeitem'] {
+  padding-block: 9px;
+  cursor: pointer;
+  color: var(--vc-ink);
+  border-radius: var(--vc-control-radius);
+  overflow-wrap: anywhere;
+}
+.fl .fl-tree [aria-selected='true'] {
+  background: var(--fl-soft);
+  font-weight: 650;
+  color: var(--vc-accent);
+}
+.fl .fl-tree [role='treeitem']:hover {
+  background: var(--fl-soft);
+}
+.fl .fl-write {
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+}
+.fl .fl-rich {
+  border: var(--fl-border);
+  border-radius: var(--vc-radius);
+  padding: var(--vc-gap);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fl .fl-rich p {
+  min-height: 1em;
+}
+.fl .fl-rich code {
+  background: var(--fl-soft);
+  padding: 2px 4px;
+}

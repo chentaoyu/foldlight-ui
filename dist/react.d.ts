@@ -12,3 +12,4 @@ export * from './agents.js';
 export { PageBuilder, PageCanvas } from './builder.js';
 export { CompareChart } from './compare.js';
 export type { ComparisonSeries } from './compare.js';
+export * from './enterprise.js';
