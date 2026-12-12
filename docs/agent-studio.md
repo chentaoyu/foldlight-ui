@@ -1,6 +1,6 @@
 # Foldlight Studio 3.0
 
-[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.0.0#studio) · [旧版看板](studio.md)
+[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.0.1#studio) · [旧版看板](studio.md)
 
 ## 从设计到运行
 
@@ -25,14 +25,14 @@
 
 ## 外部 Agent
 
-本地手动编辑可运行 `npx @foldlight/cli@3.0.0 studio`。需要 Agent 共同编辑时，把以下配置加入支持 stdio 的客户端。
+本地手动编辑可运行 `npx @foldlight/cli@3.0.1 studio`。需要 Agent 共同编辑时，把以下配置加入支持 stdio 的客户端。
 
 ```json
 {
   "mcpServers": {
     "foldlight-studio": {
       "command": "npx",
-      "args": ["-y", "@foldlight/cli@3.0.0", "mcp"]
+      "args": ["-y", "@foldlight/cli@3.0.1", "mcp"]
     }
   }
 }

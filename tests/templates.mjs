@@ -741,6 +741,7 @@ try {
       )
       for (const name of names.slice(1)) {
         await choose(p.getByLabel('查看组件用法'), name)
+        assert.equal(new URL(p.url()).hash, '#controls/' + name)
         await scope.locator('h2').first().waitFor()
         assert.equal(await scope.locator('h2').first().innerText(), name)
         await auditFields(name)

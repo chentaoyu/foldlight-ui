@@ -442,7 +442,11 @@ function Showcase({
                       aria-label="查看组件用法"
                       value={part}
                       onChange={(e) => {
-                        location.hash = '#controls' + (e.target.value ? '/' + e.target.value : '')
+                        const target = '#controls' + (e.target.value ? '/' + e.target.value : '')
+                        if (location.hash !== target) {
+                          history.pushState(null, '', target)
+                          route(target)
+                        }
                         open(false)
                         window.scrollTo(0, 0)
                         setCode(false)
