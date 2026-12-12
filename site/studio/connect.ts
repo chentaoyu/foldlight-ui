@@ -1,4 +1,5 @@
 import { themes } from '../../dist/index.js'
+import { designSystem, syncStyles } from './system'
 import { capture, audit, repairs } from './quality'
 import { exportApp } from './export'
 import { inspect } from './inspect'
@@ -67,9 +68,12 @@ export function useBridge(
           a.click()
           setTimeout(() => URL.revokeObjectURL(a.href), 5000)
           value = { revision: state.revision, downloadRequested: a.download }
-        } else if (name === 'repair_canvas') {
+        } else if (name === 'get_design_system')
+          value = { revision: state.revision, ...designSystem(state) }
+        else if (name === 'sync_design_system' || name === 'repair_canvas') {
           if (state.revision !== args.baseRevision) throw Error('版本已过期')
-          const operations = repairs(state)
+          const sync = name === 'sync_design_system'
+          const operations = sync ? syncStyles(state) : repairs(state)
           if (operations.length) {
             const next = transaction(
               state,
@@ -78,8 +82,8 @@ export function useBridge(
               true,
             )
             lastEdit = next.revision
-            actions.current.commit(next)
-            actions.current.tell('已调整布局，可撤销')
+            actions.current.commit({ ...next, id: state.id })
+            actions.current.tell(sync ? '已同步未锁定页面，可撤销' : '已调整布局，可撤销')
           }
           value = { revision: current.current.revision, operations }
         } else if (name === 'propose_plans') {

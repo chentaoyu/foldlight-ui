@@ -49,6 +49,13 @@ const tools = [
     { baseRevision: { type: 'integer' } },
     true,
   ),
+  tool('get_design_system', '查看当前页面的样式和项目各页的差异、锁定状态。'),
+  tool(
+    'sync_design_system',
+    '将当前页主题、配色、密度、间距和圆角应用到其他未锁定页面。保留各页背景与转场。',
+    { baseRevision: { type: 'integer' } },
+    true,
+  ),
   tool('audit_canvas', '在 375、768、1180 像素容器下检查当前画布。'),
   tool('capture_canvas', '获取当前画布 JPEG 预览。图像可能含页面数据，勿转发。'),
   tool(

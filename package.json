@@ -1,6 +1,6 @@
 {
   "name": "@foldlight/ui",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",

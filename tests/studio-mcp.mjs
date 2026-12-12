@@ -119,6 +119,17 @@ try {
       ...form.map((node) => ({ action: 'insert', node, parent: 'form' })),
     ],
   })
+  const styles = await tool('get_design_system')
+  assert.ok(styles.pages[0].locked)
+  const skip = await tool('sync_design_system', { baseRevision: styles.revision })
+  assert.equal(skip.operations.length, 0)
+  const bound = await tool('bind_motion', {
+    baseRevision: styles.revision,
+    mode: 'page',
+    value: 'wave',
+  })
+  assert.equal((await tool('get_canvas')).page.look.transition, 'wave')
+  await tool('undo_batch', { baseRevision: bound.revision })
   await btn('预览').click()
   await p.getByLabel('公司', { exact: true }).fill('测试组')
   await p.getByText('跟踪 测试组', { exact: true }).waitFor()

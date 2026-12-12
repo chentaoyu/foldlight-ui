@@ -1,3 +1,4 @@
+import { syncStyles, tokens } from './system'
 import { useMemo, useRef, useState, useEffect, type ReactNode } from 'react'
 import { Theme, Input, Textarea, Select } from '@foldlight/ui/react'
 import {
@@ -252,7 +253,7 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     }
     return false
   }
-  function createPage(kind: string, style: Look = look) {
+  function createPage(kind: string, style: Look = tokens(look)) {
     const label = catalog[kind].label
     append({ id: uid(), name: label, look: style, children: [make(kind, label)] })
   }
@@ -563,7 +564,10 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                 '添加页面',
                 () => {
                   if (
-                    run({ action: 'page_add', id: uid(), name: '页面 ' + (s.doc.pages.length + 1) })
+                    run(
+                      { action: 'page_add', id: uid(), name: '页面 ' + (s.doc.pages.length + 1) },
+                      { action: 'page_style', look: tokens(look) },
+                    )
                   ) {
                     panel('属性')
                     tab('组件')
@@ -1125,6 +1129,18 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                     if (e.key === 'Enter') e.currentTarget.blur()
                   }}
                 />
+                <b>项目样式</b>
+                <small>新页继承当前样式。同步会跳过含锁定图层的页面，并保留各页背景与转场。</small>
+                {tool(
+                  '同步项目样式',
+                  () => {
+                    const ops = syncStyles(s)
+                    if (ops.length && run(...ops))
+                      tell('已同步 ' + (ops.length - 1) / 2 + ' 页，可撤销')
+                  },
+                  '同步到其他页面 · ' + Math.floor(syncStyles(s).length / 2),
+                  !syncStyles(s).length,
+                )}
                 <Select
                   label="主题"
                   value={look.theme}
