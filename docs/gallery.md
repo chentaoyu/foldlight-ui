@@ -1,20 +1,26 @@
-# 示例库与动效 Playground
+# 组件、场景与 Studio
 
-[在线浏览](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0) · [离线下载](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+[官网首页](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#home) · [离线下载](https://github.com/chentaoyu/foldlight-ui/releases/latest)
 
 ## 从任务开始
 
-| 想做什么 | 从这里打开 | 试一个动作 |
+| 你想做什么 | 入口 | 可以试试 |
 |---|---|---|
-| 选基础控件 | [94 个组件用例](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/components) | 选择表单，打开下拉选择。切换多选，查看代码与属性 API |
-| 搭业务页 | [59 个页面模板](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/templates) | 按场景筛选，打开模板后切换主题、宽度和密度 |
-| 看交互过程 | [52 个动画](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/motion) | 打开共享元素转场，切换基础版对照，再拖动进度条 |
-| 找材质与光影 | [45 个特效](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/effects) | 在液态玻璃透镜上移动指针，试试 0.5 倍速 |
-| 做动态背景 | [14 个粒子示例](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/particles) | 打开点云球体，移动光标，切换轻量绘制并复制接入代码 |
+| 复用一个元素 | [组件](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#components) | 进入「表单」，打开下拉选择，切换多选并查看代码与属性 API |
+| 为界面加入动效 | [动效实验室](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#components?panel=lab) | 组件下的动画、特效、粒子共 111 项，可按名称和编号检索 |
+| 看业务流程 | [场景](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#scenes) | 在「企业工作台」复核一笔模拟采购，或在[服务预约](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#scenes/booking)里试地区与城市联动 |
+| 从已有模板开始 | [Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#studio) | 预览项目或页面模板，添加到画布后可撤销 |
+| 与 Agent 搭建 | [接入指南](agent-studio.md) | 回到首页点击「复制给 Agent」，按提示在本机允许连接 |
 
-精选页把 264 项铺开，推荐项排在前面。按 / 或 ⌘/Ctrl + K 搜索当前分类的名称、编号、关键词。点星标保存在当前浏览器。手机从左上角打开分类。详情页可点上一项和下一项，焦点在页面空白处时也可以用左右方向键。用返回链接回到同一分类和浏览位置。收藏与搜索内容均在本机处理。
+组件包含 78 个 UI 组件及 111 个动效。48 个场景按 12 类业务任务组织，其中嵌入 16 个组合示例。场景标注了指南或局部交互，演示数据为模拟数据。Studio 有 6 个项目模板和 59 个页面模板。合计 302 个详情页，组合示例沿用对应场景地址。业务项目实际使用的动效在[覆盖清单](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#studio?cat=projects&panel=coverage)中单列。
 
-组件用例包括 78 个具名 React 导出各自的独立用法与 16 个组合示例。常用属性从发布的类型声明生成。Button、Select、Input、Textarea、Checkbox、Switch、Badge、Alert 和 Progress 提供专属参数，代码随面板调整。主题与密度由外层 Theme 负责。手机宽度按钮限制预览容器宽度，视口媒体查询仍由当前浏览器决定。
+## 在目录和详情之间切换
+
+点击 Foldlight 标志回到首页。选择栏目后，子菜单只显示这个栏目的分类。分类、筛选词和详情面板会保留在地址中。例如 [Select 的属性](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#components/Select?view=api) 可以直接分享。按 / 或 ⌘/Ctrl + K 搜索全站，按 Esc 关闭。星标保存在当前浏览器，旧收藏会按资源标识迁移。通过浏览器返回上一个列表时会恢复筛选和浏览位置。
+
+旧组件、示例和项目链接会自动跳转。原财务项目 `#scenes/ledger` 归入 `#studio/project-ledger`，记账场景使用 `#scenes/bookkeeping`。旧搭建器 `#builder` 进入画布，开发示例 `#preview/builder` 进入页面模板详情。
+
+常用属性从发布的类型声明生成。Button、Select、Input、Textarea、Checkbox、Switch、Badge、Alert 和 Progress 提供专属参数，代码随面板调整。主题与密度由外层 Theme 负责。手机宽度按钮限制预览容器宽度，视口媒体查询仍由当前浏览器决定。
 
 ## 在项目里用动效
 
@@ -36,7 +42,8 @@ player.play(true)
 
 | 参数 | 用法 |
 |---|---|
-| theme / mode | 与组件共用 11 个主题。传主题名或编号以及 light 或 dark。切换时销毁旧实例，重新挂载并传入原进度。金属、机械键帽和发光材质保留物理色彩。 |\n| running | 默认尊重系统减少动态效果偏好。手动播放传 true，暂停传 false |
+| theme / mode | 与组件共用 11 个主题。传主题名或编号以及 light 或 dark。切换时销毁旧实例，重新挂载并传入原进度。金属、机械键帽和发光材质保留物理色彩。 |
+| running | 默认尊重系统减少动态效果偏好。手动播放传 true，暂停传 false |
 | progress / onProgress | 初始位置和绘制回调都用 0 到 1 的数值。页面上的滑杆换算为百分比 |
 | speed | 播放倍率，1 为默认。教学预览的循环时长适合观察，生产界面按实际反馈时长调节 |
 | low | Canvas 场景降低绘制分辨率，部分场景也减少粒子或采样点 |
@@ -50,4 +57,4 @@ player.play(true)
 
 ## 本地复验
 
-执行 npm run build、npm run preview:offline 和 npm run test:gallery。测试覆盖 264 个桌面详情入口和 1440、390、320 像素宽度下的导航、收藏、搜索、参数与代码切换。ENGINE 可设为 webkit 或 firefox。线上运行 npm run test:live 会先比对完整 HTML 的 SHA-256。
+执行 `npm run build`、`npm run preview:offline`、`node --test tests/ia.mjs` 和 `npm run test:gallery`。分别检查 302 个详情地址、264 个原始示例入口和 1440、390、320 像素宽度下的导航、收藏、搜索、参数与代码切换。ENGINE 可设为 webkit 或 firefox。线上运行 npm run test:live 会先比对完整 HTML 的 SHA-256。

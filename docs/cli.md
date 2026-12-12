@@ -4,13 +4,13 @@
 
 v1.1.1 的 `plan` 输出已使用 `npx @foldlight/cli create`，可直接复制执行。
 
-使用 59 个模板、11 套主题创建 React + TypeScript + Vite 工程或静态 HTML 页面。支持中文需求选型和Studio 导出的看板 JSON v1（page.json）。
+使用 59 个模板、11 套主题创建 React + TypeScript + Vite 工程或静态 HTML 页面。支持中文需求选型和 Studio 导出的看板 JSON v1（page.json）。
 
-[在线示例库](https://chentaoyu.github.io/foldlight-ui/) · [Studio](https://chentaoyu.github.io/foldlight-ui/#studio) · [GitHub](https://github.com/chentaoyu/foldlight-ui)
+[官网](https://chentaoyu.github.io/foldlight-ui/) · [Studio](https://chentaoyu.github.io/foldlight-ui/#studio/canvas) · [GitHub](https://github.com/chentaoyu/foldlight-ui)
 
-## Studio 3.0
+## Studio 3.1
 
-本机运行 `npx @foldlight/cli@3.0.2 studio`。外部客户端使用 `npx -y @foldlight/cli@3.0.2 mcp`。调用 open_studio，打开其返回的本机地址，在 Agent 面板点击允许连接。[完整指南](https://github.com/chentaoyu/foldlight-ui/blob/main/docs/agent-studio.md)
+本机运行 `npx @foldlight/cli@3.1.0 studio`。外部客户端使用 `npx -y @foldlight/cli@3.1.0 mcp`。调用 open_studio，打开其返回的本机地址，在 Agent 面板点击允许连接。[完整指南](https://github.com/chentaoyu/foldlight-ui/blob/main/docs/agent-studio.md)
 
 ## 快速开始
 
