@@ -1,0 +1,320 @@
+{
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js",
+      "default": "./dist/catalog.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./icon.svg": "./brand/icon.svg",
+    "./package.json": "./package.json",
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js",
+      "default": "./dist/icons.js"
+    },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "import": "./dist/studio.js",
+      "default": "./dist/studio.js"
+    }
+  },
+  "components": [
+    "Accordion",
+    "ActionMenu",
+    "ActivityList",
+    "AgentTimeline",
+    "Alert",
+    "AppShell",
+    "AuthForm",
+    "Avatar",
+    "Badge",
+    "BarChart",
+    "Breadcrumbs",
+    "BudgetCard",
+    "Button",
+    "CandleChart",
+    "Card",
+    "ChatComposer",
+    "Checkbox",
+    "CompareChart",
+    "ConfirmDialog",
+    "DataGrid",
+    "DataTable",
+    "DateRange",
+    "Dialog",
+    "DonutChart",
+    "Drawer",
+    "DualAxisChart",
+    "EmptyState",
+    "FileDropzone",
+    "FilterBuilder",
+    "Funnel",
+    "Gauge",
+    "Grid",
+    "Heatmap",
+    "Icon",
+    "Input",
+    "InvoiceSummary",
+    "KeyValues",
+    "MessageList",
+    "NetworkGraph",
+    "NoteEditor",
+    "PageBuilder",
+    "PageCanvas",
+    "PageHeader",
+    "Pagination",
+    "PasswordInput",
+    "PaymentCard",
+    "PdfViewer",
+    "Popover",
+    "Progress",
+    "RadioGroup",
+    "RangeField",
+    "Ranking",
+    "Row",
+    "SankeyChart",
+    "SearchField",
+    "Segmented",
+    "Select",
+    "Skeleton",
+    "SparkStat",
+    "SplitPane",
+    "Stack",
+    "Stat",
+    "Steps",
+    "Switch",
+    "Tabs",
+    "TagEditor",
+    "Textarea",
+    "Theme",
+    "Toast",
+    "TreeMap",
+    "Trend",
+    "WorkflowCanvas"
+  ],
+  "templates": {
+    "dashboard": [
+      "经营看板",
+      "经营"
+    ],
+    "builder": [
+      "可视化搭建器",
+      "设计"
+    ],
+    "evidence": [
+      "PDF 联动复核",
+      "内容"
+    ],
+    "research": [
+      "投研对比",
+      "财务"
+    ],
+    "workspace": [
+      "多标签工作台",
+      "协作"
+    ],
+    "documents": [
+      "PDF 阅读器",
+      "内容"
+    ],
+    "filters": [
+      "组合筛选",
+      "经营"
+    ],
+    "icons": [
+      "图标中心",
+      "设计"
+    ],
+    "assistant": [
+      "智能体协作",
+      "智能体"
+    ],
+    "ledger": [
+      "万行数据表",
+      "经营"
+    ],
+    "markets": [
+      "行情研究",
+      "财务"
+    ],
+    "canvas": [
+      "流程画布",
+      "智能体"
+    ],
+    "attribution": [
+      "渠道归因",
+      "经营"
+    ],
+    "network": [
+      "依赖关系",
+      "智能体"
+    ],
+    "customers": [
+      "客户管理",
+      "经营"
+    ],
+    "settings": [
+      "权限管理",
+      "系统"
+    ],
+    "landing": [
+      "产品首页",
+      "网站"
+    ],
+    "html": [
+      "静态网页",
+      "网站"
+    ],
+    "analytics": [
+      "电商分析",
+      "经营"
+    ],
+    "secrets": [
+      "密钥管理",
+      "安全"
+    ],
+    "mail": [
+      "邮件分析",
+      "营销"
+    ],
+    "campaigns": [
+      "营销活动",
+      "营销"
+    ],
+    "agents": [
+      "智能体管理",
+      "智能体"
+    ],
+    "pipeline": [
+      "管线分析",
+      "智能体"
+    ],
+    "performance": [
+      "团队业绩",
+      "经营"
+    ],
+    "finance": [
+      "财务总览",
+      "财务"
+    ],
+    "spending": [
+      "支出分析",
+      "财务"
+    ],
+    "team-spend": [
+      "团队费用",
+      "财务"
+    ],
+    "subscriptions": [
+      "订阅管理",
+      "财务"
+    ],
+    "security": [
+      "AI 安全概览",
+      "安全"
+    ],
+    "video": [
+      "视频巡检",
+      "安全"
+    ],
+    "evaluation": [
+      "智能体评测",
+      "智能体"
+    ],
+    "auth": [
+      "账号入口",
+      "系统"
+    ],
+    "approvals": [
+      "费用审批",
+      "财务"
+    ],
+    "transactions": [
+      "交易流水",
+      "财务"
+    ],
+    "cards": [
+      "企业卡片",
+      "财务"
+    ],
+    "invoices": [
+      "账单管理",
+      "财务"
+    ],
+    "workflow": [
+      "工作流编排",
+      "智能体"
+    ],
+    "integrations": [
+      "应用集成",
+      "系统"
+    ],
+    "content": [
+      "内容编辑",
+      "营销"
+    ],
+    "segments": [
+      "读者分群",
+      "营销"
+    ],
+    "audit": [
+      "审计日志",
+      "安全"
+    ],
+    "help": [
+      "帮助中心",
+      "网站"
+    ],
+    "review": [
+      "字段复核",
+      "智能体"
+    ],
+    "comparison": [
+      "模型对比",
+      "智能体"
+    ],
+    "runs": [
+      "运行日志",
+      "智能体"
+    ],
+    "datasets": [
+      "数据集管理",
+      "智能体"
+    ],
+    "goals": [
+      "储蓄目标",
+      "财务"
+    ],
+    "forecast": [
+      "现金流预测",
+      "财务"
+    ],
+    "policies": [
+      "访问策略",
+      "安全"
+    ],
+    "notifications": [
+      "通知偏好",
+      "系统"
+    ],
+    "reports": [
+      "报告中心",
+      "经营"
+    ],
+    "board": [
+      "任务看板",
+      "经营"
+    ]
+  }
+}

@@ -17,3 +17,4 @@ console.log('PASS', url, actual)
 process.env.FOLDLIGHT_URL = url
 await import('./templates.mjs')
 await import('./browser.mjs')
+await import('./enterprise.mjs')

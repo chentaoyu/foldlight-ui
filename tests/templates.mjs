@@ -4,6 +4,9 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
+const selected = process.env.FOLDLIGHT_ONLY?.split(',')
+if (selected)
+  for (const key of selected) assert(Object.hasOwn(registry, key), 'Unknown template ' + key)
 const live = process.env.FOLDLIGHT_URL
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
@@ -42,7 +45,7 @@ try {
       await p.getByLabel('紧凑布局').check()
     }
     for (const key of Object.keys(registry)) {
-      if (process.env.FOLDLIGHT_ONLY && !process.env.FOLDLIGHT_ONLY.split(',').includes(key)) continue
+      if (selected && !selected.includes(key)) continue
       await go(key)
       await fits(key)
       assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
@@ -336,6 +339,9 @@ try {
           break
         case 'icons':
           await see('找到 256 个图标')
+          assert.equal(await scope.locator('button[title]').count(), 32)
+          await click('下一页图标')
+          await see('第 2 / 8 页')
           await field('查找图标').fill('放大')
           await click('放大')
           await see('放大 · maximize')
