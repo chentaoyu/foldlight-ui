@@ -1,6 +1,6 @@
 {
   "name": "@foldlight/ui",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",
@@ -15,6 +15,7 @@
     "THIRD_PARTY_NOTICES.md",
     "dist",
     "bin/mcp.mjs",
+    "bin/library.mjs",
     "starters",
     "brand/icon.svg",
     "site/examples",

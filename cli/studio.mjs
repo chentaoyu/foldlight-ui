@@ -182,7 +182,9 @@ export async function serve(html, mcp = false) {
   }
 }
 
-export async function studio(mcp) {
+export async function studio(mcp, unified = false) {
+  const library = unified ? await import('../bin/library.mjs') : null
+  const available = [...tools, ...(library?.tools || [])]
   const html = readFileSync(new URL('../preview/foldlight-ui.html', import.meta.url))
   const server = await serve(html, mcp)
   if (!mcp) {
@@ -218,16 +220,18 @@ export async function studio(mcp) {
             : '2025-11-25',
           capabilities: { tools: {} },
           serverInfo: {
-            name: 'foldlight-studio',
+            name: unified ? 'foldlight' : 'foldlight-studio',
             version: JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version,
           },
         },
       })
     else if (method === 'ping') send({ result: {} })
-    else if (method === 'tools/list') send({ result: { tools } })
-    else if (method === 'tools/call' && tools.some((t) => t.name === params?.name)) {
+    else if (method === 'tools/list') send({ result: { tools: available } })
+    else if (method === 'tools/call' && available.some((t) => t.name === params?.name)) {
       try {
-        const value = await server.call(params.name, params.arguments ?? {})
+        const value = library?.tools.some((t) => t.name === params.name)
+          ? library.lookup(params.name, params.arguments)
+          : await server.call(params.name, params.arguments ?? {})
         send({ result: { content: [{ type: 'text', text: JSON.stringify(value) }] } })
       } catch (e) {
         send({ result: { isError: true, content: [{ type: 'text', text: e.message }] } })

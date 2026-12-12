@@ -25,6 +25,8 @@ try {
   for (const file of [
     'cli/foldlight.mjs',
     'cli/studio.mjs',
+    'bin/library.mjs',
+    'site/examples',
     'preview/foldlight-ui.html',
     'dist',
     'starters',
