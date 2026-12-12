@@ -155,7 +155,7 @@ export function resolve(hash: string, items: Entry[], names?: string[]): string 
       const item = items.find((e) => e.id === id)
       if (!item || (view !== undefined && !supportsView(item, view))) return null
       target = routeFor(item)
-      if (view && !target.startsWith('#scenes/')) p.set('view', view)
+      if (view) p.set('view', view)
     }
   } else if (base === '#controls') {
     if (
@@ -200,14 +200,15 @@ export function resolve(hash: string, items: Entry[], names?: string[]): string 
     return null
   if (key) {
     const resource = root === 'studio' && key.startsWith('page-') ? key.slice(5) : key
-    const item = items.find((e) => e.id === resource && routeFor(e) === destination)
+    const recipe = root === 'scenes' ? cases.find((c) => c.id === key)?.recipe : undefined
+    const item = items.find((e) => e.id === (recipe ?? resource) && routeFor(e) === destination)
     if (
       !item &&
       !(root === 'scenes' && cases.some((c) => c.id === key)) &&
       !(root === 'studio' && projects.some((project) => 'project-' + project.id === key))
     )
       return null
-    if (tab && (!item || root === 'scenes' || !supportsView(item, tab))) return null
+    if (tab && (!item || !supportsView(item, tab))) return null
   } else if (tab) return null
   const list = url(root, cat, p.get('q') || '', p.get('group') || '', panel)
   return key

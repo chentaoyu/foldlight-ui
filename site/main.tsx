@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useRef, type ComponentType } from 'react'
+import { useState, useLayoutEffect, useRef, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Star } from 'lucide-react'
 import '../dist/style.css'
@@ -168,7 +168,7 @@ function Root() {
       find(true)
     }
   }, [route])
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (isCanvas) {
       // Older bridge and draft readers also clear their one-shot parameters
       // in a mount effect. Keep their clean URL on the canvas across refresh.
@@ -356,7 +356,7 @@ function Root() {
           <div key={path} className="ia-resource">
             <div className="ia-save">{star(detail)}</div>
             {detail.project ? (
-              <ProjectDetail id={detail.project.id} dark={dark} />
+              <ProjectDetail id={detail.project.id} dark={dark} items={items} />
             ) : (
               <CasePage
                 id={detail.id}

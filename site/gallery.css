@@ -1204,9 +1204,12 @@ html {
   scrollbar-width: none;
 }
 .fl-path a::after {
-  content: ' /';
-  padding-left: 10px;
-  color: var(--mute);
+  content: '';
+  display: inline-block;
+  height: 0.85em;
+  margin-left: 12px;
+  border-inline-start: 1px solid var(--mute);
+  transform: skew(-18deg);
   opacity: 0.6;
 }
 .fl-path a:hover {
