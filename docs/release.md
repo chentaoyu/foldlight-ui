@@ -9,7 +9,7 @@
 ## 发布正式版
 
 1. 在 main 合入版本变更，保持 package.json 和 package-lock.json 的版本一致，例如运行 `npm version patch --no-git-tag-version` 后核对改动，更新文档及安装示例。仓库根包保持私有。运行 `npm run build && npm run pack:ui` 可单独生成不含开发脚本的组件包。正式发布前确认 UI 和 CLI 均已在 npm 公开，并分别配置可信发布者。
-2. CI 和 Pages 通过后，在 GitHub Releases 选择该提交，创建与 package.json 对应的稳定标签，例如版本 1.2.0 使用 `v1.2.0`。点击 Publish release。只推送标签、保存草稿或发布预发行版都不会向 npm 发布。
+2. CI 和 Pages 通过后，在 GitHub Releases 选择该提交，创建与 package.json 对应的稳定标签，例如版本 2.0.0 使用 `v2.0.0`。点击 Publish release。只推送标签、保存草稿或发布预发行版都不会向 npm 发布。
 3. 在 Actions → Foldlight npm release 查看结果。工作流核对提交来自 main、标签、包名和许可证，使用同一个 CLI 压缩包分组构建全部模板。通过后用 GitHub OIDC 依次发布 `@foldlight/ui` 和 `@foldlight/cli` 并生成来源证明。
 4. 在独立任务中从 npm 下载 latest，校验 SHA-512，创建 React 和 HTML 项目。成功后将 UI 组件包、离线预览、授权、文档和 SHA256SUMS 等附件上传至原 Release，并核对各附件摘要。CLI 仅通过 npm 分发。
 

@@ -1,43 +1,86 @@
-import {inspect} from './inspect'
-import {useEffect,useRef,useState} from 'react'
-import {transaction,pageOf,type StudioState,type Batch} from '@foldlight/ui/canvas'
-import type {library} from './model'
-const pairing=()=>{
- if(location.hostname!=='127.0.0.1'||location.protocol!=='http:')return ''
- const pair=new URLSearchParams(location.hash.split('?')[1]).get('pair')
- return pair&&/^[a-f0-9]{64}$/.test(pair)?pair:''
+import { themes } from '../../dist/index.js'
+import { inspect } from './inspect'
+import { useEffect, useRef, useState } from 'react'
+import { travel, transaction, pageOf, type StudioState, type Batch } from '@foldlight/ui/canvas'
+import type { library } from './model'
+const pairing = () => {
+  if (location.hostname !== '127.0.0.1' || location.protocol !== 'http:') return ''
+  const pair = new URLSearchParams(location.hash.split('?')[1]).get('pair')
+  return pair && /^[a-f0-9]{64}$/.test(pair) ? pair : ''
 }
-export function useBridge(current:{current:StudioState},commit:(s:StudioState)=>void,catalog:ReturnType<typeof library>,tell:(m:string)=>void,propose:(rev:number,plans:import('./plans').Plan[])=>void){
- const [token]=useState(pairing)
- const [active,allow]=useState(false)
- const [status,set]=useState('未连接')
- const actions=useRef({commit,tell,propose})
- actions.current={commit,tell,propose}
- useEffect(()=>{if(token)history.replaceState(null,'','#studio')},[token])
- useEffect(()=>{
-  if(!active||!token)return
-  const ws=new WebSocket('ws://'+location.host+'/canvas',token)
-  set('连接中')
-  ws.onopen=()=>{actions.current.commit({...current.current,revision:Math.floor(Math.random()*1e12)});set('已连接')}
-  ws.onclose=()=>{set('连接已断开');allow(false)}
-  ws.onmessage=e=>{
-   const {key,name,args}=JSON.parse(e.data)
-   try{
-    const state=current.current
-    let value:unknown
-    if(name==='get_canvas')value={revision:state.revision,selection:state.id,page:pageOf(state),pages:state.doc.pages.map(({name,id})=>({name,id})),catalog,help:'页面用 page_open 切换。Button 的 event 取 notice/navigate/get/post，target 取消息、页面 ID 或 /api/ 路径。Input 等可用 field 绑定到 {{字段名}}。容器 Grid Row Stack Card；Grid columns 为 1–6。Timeline 每行 时间|事件，Metric 数值|单位，Chart 逗号分隔数列，motion 取 fade/rise/none。复杂组件使用组合示例。'}
-    else if(name==='inspect_canvas')value={revision:state.revision,...inspect()}
-    else if(name==='propose_plans'){actions.current.propose(args.baseRevision,args.plans);value={pendingReview:true}}
-    else if(name==='apply_batch'){
-     const next=transaction(state,args as Batch,Object.keys(catalog),true)
-     actions.current.commit(next)
-     actions.current.tell('Agent 已编辑 '+args.operations.length+' 步，可撤销')
-     value={revision:next.revision,selection:next.id}
-    }else throw Error('未知操作')
-    ws.send(JSON.stringify({key,value}))
-   }catch(err){ws.send(JSON.stringify({key,error:String(err)}))}
-  }
-  return ()=>{ws.onmessage=null;ws.onopen=null;ws.onclose=null;ws.close();set('未连接')}
- },[active,token,catalog,current])
- return {token,active,status,allow}
+export function useBridge(
+  current: { current: StudioState },
+  commit: (s: StudioState) => void,
+  catalog: ReturnType<typeof library>,
+  tell: (m: string) => void,
+  propose: (rev: number, plans: import('./plans').Plan[]) => void,
+) {
+  const [token] = useState(pairing)
+  const [active, allow] = useState(false)
+  const [status, set] = useState('未连接')
+  const actions = useRef({ commit, tell, propose })
+  actions.current = { commit, tell, propose }
+  useEffect(() => {
+    if (token) history.replaceState(null, '', '#studio')
+  }, [token])
+  useEffect(() => {
+    if (!active || !token) return
+    let lastEdit: number | undefined
+    const ws = new WebSocket('ws://' + location.host + '/canvas', token)
+    set('连接中')
+    ws.onopen = () => {
+      actions.current.commit({ ...current.current, revision: Math.floor(Math.random() * 1e12) })
+      set('已连接')
+    }
+    ws.onclose = () => {
+      set('连接已断开')
+      allow(false)
+    }
+    ws.onmessage = (e) => {
+      const { key, name, args } = JSON.parse(e.data)
+      try {
+        const state = current.current
+        let value: unknown
+        if (name === 'get_canvas')
+          value = {
+            revision: state.revision,
+            selection: state.id,
+            themes: ['studio', ...Object.values(themes).map((t) => t.slug)],
+            page: pageOf(state),
+            pages: state.doc.pages.map(({ name, id }) => ({ name, id })),
+            catalog,
+            help: '页面用 page_open 切换。Button 的 event 取 notice/navigate/get/post，target 取消息、页面 ID 或 /api/ 路径。Input 等可用 field 绑定到 {{字段名}}。容器 Grid Row Stack Card；Grid columns 为 1–6。Timeline 每行 时间|事件，Metric 数值|单位，Chart 逗号分隔数列，motion 取 fade/rise/none。复杂组件使用组合示例。',
+          }
+        else if (name === 'inspect_canvas') value = { revision: state.revision, ...inspect() }
+        else if (name === 'propose_plans') {
+          actions.current.propose(args.baseRevision, args.plans)
+          value = { pendingReview: true }
+        } else if (name === 'undo_batch') {
+          if (lastEdit !== state.revision || args.baseRevision !== lastEdit)
+            throw Error('只能撤销本会话最近一次且未被后续操作修改的批次')
+          const back = travel(state)
+          actions.current.commit(back)
+          lastEdit = undefined
+          value = { revision: back.revision }
+        } else if (name === 'apply_batch') {
+          const next = transaction(state, args as Batch, Object.keys(catalog), true)
+          lastEdit = next.revision
+          actions.current.commit(next)
+          actions.current.tell('Agent 已编辑 ' + args.operations.length + ' 步，可撤销')
+          value = { revision: next.revision, selection: next.id }
+        } else throw Error('未知操作')
+        ws.send(JSON.stringify({ key, value }))
+      } catch (err) {
+        ws.send(JSON.stringify({ key, error: String(err) }))
+      }
+    }
+    return () => {
+      ws.onmessage = null
+      ws.onopen = null
+      ws.onclose = null
+      ws.close()
+      set('未连接')
+    }
+  }, [active, token, catalog, current])
+  return { token, active, status, allow }
 }

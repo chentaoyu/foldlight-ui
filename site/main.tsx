@@ -591,6 +591,7 @@ function Studio({
                 <Theme
                   hidden={code}
                   className="starter"
+                  data-preview-route={tab==='templates'?key:'controls'}
                   theme={theme}
                   mode={dark ? 'dark' : 'light'}
                   density={compact ? 'compact' : 'regular'}

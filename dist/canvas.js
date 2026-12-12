@@ -1,3 +1,4 @@
+import { themeId } from './index.js';
 export const containers = ['Stack', 'Grid', 'Row', 'Card'];
 export const core = ['Heading', 'Text', 'Metric', 'Chart', 'Timeline', ...containers];
 export const probe = (v, message = '无效参数') => {
@@ -40,11 +41,17 @@ export function validate(doc, kinds = core) {
             if (n.motion !== undefined)
                 probe(['rise', 'fade', 'none'].includes(n.motion));
             if (n.field !== undefined)
-                probe(['Input', 'Textarea', 'Switch', 'Checkbox', 'Select'].includes(n.kind) && typeof n.field === 'string' && /^(?:[A-Za-z][a-zA-Z0-9_]{0,39})?$/.test(n.field), '字段名须以字母开头，仅含字母、数字、下划线');
+                probe(['Input', 'Textarea', 'Switch', 'Checkbox', 'Select'].includes(n.kind) &&
+                    typeof n.field === 'string' &&
+                    /^(?:[A-Za-z][a-zA-Z0-9_]{0,39})?$/.test(n.field), '字段名须以字母开头，仅含字母、数字、下划线');
             if (n.event !== undefined || n.target !== undefined) {
-                probe(n.kind === 'Button' && n.event && ['notice', 'navigate', 'get', 'post'].includes(n.event) && typeof n.target === 'string' && n.target.length <= 200, '无效按钮事件');
+                probe(n.kind === 'Button' &&
+                    n.event &&
+                    ['notice', 'navigate', 'get', 'post'].includes(n.event) &&
+                    typeof n.target === 'string' &&
+                    n.target.length <= 200, '无效按钮事件');
                 if (n.event === 'navigate')
-                    probe(doc.pages.some(p => p.id === n.target), '目标页面不存在');
+                    probe(doc.pages.some((p) => p.id === n.target), '目标页面不存在');
                 if (n.event === 'post' || n.event === 'get')
                     probe(/^\/api\/[\w/-]+$/.test(n.target || ''), '仅支持 /api/ 下的同源路径');
             }
@@ -57,11 +64,21 @@ export function validate(doc, kinds = core) {
         }
     }
     for (const p of doc.pages) {
-        fields(p, 'id name children');
+        fields(p, 'id name children look');
+        if (p.look !== undefined) {
+            fields(p.look, 'theme mode density');
+            probe(typeof p.look.theme === 'string' &&
+                ['light', 'dark'].includes(p.look.mode) &&
+                ['regular', 'compact'].includes(p.look.density), '主题设置无效');
+            if (p.look.theme !== 'studio')
+                themeId(p.look.theme);
+        }
         add(p.id);
         probe(typeof p.name === 'string' && p.name.trim() && p.name.length <= 64, '页面名称无效');
         walk(p.children, 1);
-        const names = flatten(p.children).map(n => n.field).filter(Boolean);
+        const names = flatten(p.children)
+            .map((n) => n.field)
+            .filter(Boolean);
         probe(names.length === new Set(names).size, '同页字段名不能重复');
     }
     probe(JSON.stringify(doc).length <= 300000, '文档过大');
@@ -133,13 +150,18 @@ export function transaction(s, b, kinds = core, agent = false) {
             page = pageOf(next);
             next.id = '';
         }
+        else if (op.action === 'page_style') {
+            fields(op, 'action look');
+            probe(!flatten(page.children).some((n) => n.locked), '请先解锁图层再更换页面主题');
+            page.look = op.look;
+        }
         else if (op.action === 'page_rename') {
             fields(op, 'action name');
             page.name = op.name;
         }
         else if (op.action === 'page_remove') {
             fields(op, 'action');
-            probe(next.doc.pages.length > 1 && !flatten(page.children).some(n => n.locked), '不可删除唯一页面或包含锁定图层的页面');
+            probe(next.doc.pages.length > 1 && !flatten(page.children).some((n) => n.locked), '不可删除唯一页面或包含锁定图层的页面');
             next.doc.pages.splice(next.doc.pages.indexOf(page), 1);
             page = next.doc.pages[0];
             next.page = page.id;

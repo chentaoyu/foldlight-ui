@@ -13,10 +13,16 @@ export type Layer = {
     event?: 'notice' | 'navigate' | 'get' | 'post';
     target?: string;
 };
+export type Look = {
+    theme: string;
+    mode: 'dark' | 'light';
+    density: 'regular' | 'compact';
+};
 export type CanvasPage = {
     id: string;
     name: string;
     children: Layer[];
+    look?: Look;
 };
 export type CanvasDoc = {
     version: 2;
@@ -43,6 +49,9 @@ export type ToolOp = {
 } | {
     action: 'remove';
     id: string;
+} | {
+    action: 'page_style';
+    look: Look;
 } | {
     action: 'page_add';
     id: string;

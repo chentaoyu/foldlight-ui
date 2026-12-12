@@ -8,6 +8,10 @@ v1.1.1 的 `plan` 输出已使用 `npx @foldlight/cli create`，可直接复制�
 
 [在线示例库](https://chentaoyu.github.io/foldlight-ui/) · [搭建器](https://chentaoyu.github.io/foldlight-ui/#builder) · [GitHub](https://github.com/chentaoyu/foldlight-ui)
 
+## Studio 2.0
+
+本机运行 `npx @foldlight/cli@2.0.0 studio`。外部客户端使用 `npx -y @foldlight/cli@2.0.0 studio --mcp`。调用 open_studio，打开其返回的本机地址，在 Agent 面板点击允许连接。[完整指南](https://github.com/chentaoyu/foldlight-ui/blob/main/docs/agent-studio.md)
+
 ## 快速开始
 
 建议使用 Node.js 22.12+ 和 npm。请指定一个尚未创建的目录。

@@ -1,6 +1,6 @@
 {
   "name": "@foldlight/ui",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",
@@ -50,7 +50,11 @@
       "import": "./dist/icons.js",
       "default": "./dist/icons.js"
     },
-    "./canvas": { "types": "./dist/canvas.d.ts", "import": "./dist/canvas.js", "default":"./dist/canvas.js" },
+    "./canvas": {
+      "types": "./dist/canvas.d.ts",
+      "import": "./dist/canvas.js",
+      "default": "./dist/canvas.js"
+    },
     "./studio": {
       "types": "./dist/studio.d.ts",
       "import": "./dist/studio.js",
@@ -99,6 +103,7 @@
     "check:license": "node scripts/check-license.mjs",
     "prepack": "npm run --silent check:license",
     "pack:ui": "npm run --silent check:license && node scripts/pack-ui.mjs",
+    "test:studio": "node tests/studio-browser.mjs && node tests/studio-mcp.mjs",
     "test:motion": "node tests/motion.mjs"
   },
   "peerDependencies": {

@@ -2,15 +2,19 @@
 
 # Foldlight UI · 折光
 
+[**打开 Foldlight Studio 2.0**](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#studio) · [Agent 配对、设计方案与多页工程导出](docs/agent-studio.md)
+
+运行 `npx @foldlight/cli@2.0.0 studio` 开启本机编辑。外部 Agent 使用 `studio --mcp`，读取当前选区并提交可撤销的批量操作。旧版看板与只读 MCP 继续可用。
+
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-12695f.svg)](LICENSE)
 
 一套可离线使用的 Web 组件库和项目脚手架。默认主题「极光 Aurora」以深海蓝为底，薄荷色折带构成字母 F。11 套主题各有亮暗、常规和紧凑模式。浏览器预览、React 组件和静态网页使用同一组语义变量。
 
-[在线体验 Foldlight UI](https://chentaoyu.github.io/foldlight-ui/) · [版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.1.1) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
+[在线体验 Foldlight UI](https://chentaoyu.github.io/foldlight-ui/) · [版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/latest) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
 
-[**264 个可浏览示例**](docs/gallery.md) · [组件](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/components) · [模板](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/templates) · [动画](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/motion) · [特效](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/effects) · [粒子](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/particles)
+[**264 个可浏览示例**](docs/gallery.md) · [组件](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/components) · [模板](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/templates) · [动画](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/motion) · [特效](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/effects) · [粒子](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#gallery/particles)
 
-**v1.2.0** · [动效实验室](https://chentaoyu.github.io/foldlight-ui/#gallery/lab) · [111 个具名 React 动效](docs/motion.md) · [6 个业务项目](projects/README.md) · [覆盖清单](https://chentaoyu.github.io/foldlight-ui/#scenes/coverage)
+**v2.0.0** · [动效实验室](https://chentaoyu.github.io/foldlight-ui/#gallery/lab) · [111 个具名 React 动效](docs/motion.md) · [6 个业务项目](projects/README.md) · [覆盖清单](https://chentaoyu.github.io/foldlight-ui/#scenes/coverage)
 
 52 个动画、45 个特效和 14 个粒子场景分别从 `@foldlight/ui/animation`、`@foldlight/ui/effects`、`@foldlight/ui/particles` 导入。6 个业务项目使用 78 个 UI 组件和 16 种动效。所有动效均可在实验室单独运行。
 
@@ -20,7 +24,7 @@
 
 **78 个 React 组件 · 59 个起步模板**　[按任务查模板与对照结果](docs/coverage.md) · [单组件用例](site/examples/)
 
-[基础控件在线体验](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#controls) · [控件与键盘操作指南](docs/controls.md) · [打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#builder) · [页面配置、导出与 AI 辅助生成指南](docs/studio.md)
+[基础控件在线体验](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#controls) · [控件与键盘操作指南](docs/controls.md) · [打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#builder) · [页面配置、导出与 AI 辅助生成指南](docs/studio.md)
 
 [分版计划与验收标准](docs/roadmap.md) · [旧项目迁移](docs/upgrade.md)
 
@@ -52,20 +56,20 @@ npx @foldlight/cli create my-app --prompt '石墨主题，做一个带指标、�
 
 | 模板 | 试用 |
 |---|---|
-| [组合压力测试](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#portfolio) | 设置资产权重，检查输入约束，切换压力情景。 |
-| [知识库问答](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#copilot) | 输入制度问题，按关键词查找条款并回到出处。 |
-| [数据中台](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#warehouse) | 按树选表，定位缺失字段，搜索和隐藏列。 |
-| [租户开通](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#tenant) | 填写租户资料，设置角色权限，模拟开通。 |
-| [内容发布台](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#publisher) | 编辑轻量 Markdown，管理附件，模拟发布与恢复。 |
-| [工作室官网](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#agency) | 筛选案例，生成本机咨询草稿。 |
-| [可视化搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#builder) | 拖入区块，调整主题和布局，下载 JSON、TSX 与 CSS。 |
-| [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#evidence) | 选择字段跳转原文页码，核对并导出 JSON。 |
-| [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#research) | 切换自选标的与区间，查看相对表现和最大回撤。 |
-| [多标签工作台](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#workspace) | 展开侧栏，切换研报批注与收藏夹，拖动分隔条。 |
-| [PDF 阅读器](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#documents) | 预览示例或拖入本机 PDF，浏览器本地读取。 |
-| [组合筛选](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#filters) | 选择日期范围，叠加项目、金额和地区条件。 |
-| [图标中心](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#icons) | 中英文搜索 256 个图标，复制 SVG 或 JSX。 |
-| [智能体协作](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#assistant) | 发送消息，分步查看模拟的资料检索、统计与审核记录。 |
+| [组合压力测试](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#portfolio) | 设置资产权重，检查输入约束，切换压力情景。 |
+| [知识库问答](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#copilot) | 输入制度问题，按关键词查找条款并回到出处。 |
+| [数据中台](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#warehouse) | 按树选表，定位缺失字段，搜索和隐藏列。 |
+| [租户开通](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#tenant) | 填写租户资料，设置角色权限，模拟开通。 |
+| [内容发布台](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#publisher) | 编辑轻量 Markdown，管理附件，模拟发布与恢复。 |
+| [工作室官网](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#agency) | 筛选案例，生成本机咨询草稿。 |
+| [可视化搭建器](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#builder) | 拖入区块，调整主题和布局，下载 JSON、TSX 与 CSS。 |
+| [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#evidence) | 选择字段跳转原文页码，核对并导出 JSON。 |
+| [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#research) | 切换自选标的与区间，查看相对表现和最大回撤。 |
+| [多标签工作台](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#workspace) | 展开侧栏，切换研报批注与收藏夹，拖动分隔条。 |
+| [PDF 阅读器](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#documents) | 预览示例或拖入本机 PDF，浏览器本地读取。 |
+| [组合筛选](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#filters) | 选择日期范围，叠加项目、金额和地区条件。 |
+| [图标中心](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#icons) | 中英文搜索 256 个图标，复制 SVG 或 JSX。 |
+| [智能体协作](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#assistant) | 发送消息，分步查看模拟的资料检索、统计与审核记录。 |
 | [万行数据表](https://chentaoyu.github.io/foldlight-ui/#ledger) | 下滑到第 10,000 行，按编号排序。点击已收款金额，输入数字后按回车，再撤销。 |
 | [流程画布](https://chentaoyu.github.io/foldlight-ui/#canvas) | 拖动节点，用「开始连线」指定目标。试着把末节点连到入口，查看循环校验。 |
 | [行情研究](https://chentaoyu.github.io/foldlight-ui/#markets) | 切换区间，滑动时间点查看 OHLC、成交量和换手率。 |
@@ -80,12 +84,12 @@ GitHub Actions 在 main 更新后自动部署官网。发布与包版本匹配�
 
 ## 现有项目安装
 
-组件库为 `@foldlight/ui`，创建新项目使用 `@foldlight/cli`。官网示例使用 v1.2.0 的导入路径。旧版 CLI 生成的项目请先阅读[迁移说明](docs/upgrade.md)。
+组件库为 `@foldlight/ui`，创建新项目使用 `@foldlight/cli`。官网示例使用 v2.0.0 的导入路径。旧版 CLI 生成的项目请先阅读[迁移说明](docs/upgrade.md)。
 
-直接用 `npm install https://chentaoyu.github.io/foldlight-ui/foldlight-ui-1.2.0.tgz` 安装。离线使用时，下载[官网配套组件包](https://chentaoyu.github.io/foldlight-ui/foldlight-ui-1.2.0.tgz)，放入项目的 vendor 目录并提交到版本控制。组件包提供 ESM、类型声明、CSS、图标、MCP 和模板。
+直接用 `npm install https://chentaoyu.github.io/foldlight-ui/foldlight-ui-2.0.0.tgz` 安装。离线使用时，下载[官网配套组件包](https://chentaoyu.github.io/foldlight-ui/foldlight-ui-2.0.0.tgz)，放入项目的 vendor 目录并提交到版本控制。组件包提供 ESM、类型声明、CSS、图标、MCP 和模板。
 
 ```sh
-npm install ./vendor/foldlight-ui-1.2.0.tgz
+npm install ./vendor/foldlight-ui-2.0.0.tgz
 ```
 
 React 18 或 19 项目在应用入口引入一次 CSS。Next.js App Router 可以在根布局引入 CSS，交互式组件的回调放在客户端组件内。

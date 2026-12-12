@@ -16,6 +16,8 @@ try {
       await page.getByRole('link', { name: '组件工作台', exact: true }).click()
     else if (key === 'opened') await page.getByRole('combobox', { name: '项目类型' }).click()
     else await page.locator('.layouts button[title="' + key + '"]').click()
+    const route = key === 'opened' ? 'controls' : key
+    await page.locator('.starter[data-preview-route="' + route + '"]').waitFor()
     assert.equal(
       await page
         .locator('.starter button')
@@ -33,6 +35,12 @@ try {
     console.log(key, issues)
     failures.push(...issues)
   }
+  await page.getByRole('link', { name: 'Studio', exact: true }).click()
+  await page.locator('.fs-frame').waitFor()
+  const studio = await page.evaluate(async () =>
+    (await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]))
+  console.log('studio',studio)
+  failures.push(...studio)
   assert.equal(failures.length, 0)
 } finally {
   await b.close()
