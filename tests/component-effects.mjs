@@ -11,12 +11,12 @@ export async function interactionChecks(page, url, width) {
   const pos = () => aside.evaluate((a) => [a.scrollTop, a.scrollLeft])
   const key = width > 985 ? 'date-picker' : 'tabs'
   await aside.evaluate((el, key) => {
-    const a = el.querySelector('[href="#' + key + '"]')
+    const a = el.querySelector('[href="#/' + key + '"]')
     if (innerWidth > 985) el.scrollTop = a.offsetTop - 126
     else el.scrollLeft = a.offsetLeft - 140
   }, key)
   const previous = await pos()
-  await aside.locator('[href="#' + key + '"]').click()
+  await aside.locator('[href="#/' + key + '"]').click()
   await page.locator('#example-' + key + '-0').waitFor()
   assert.deepEqual(await pos(), previous, 'navigation must not recenter the menu')
   await page.goto(url + '#link')
@@ -24,7 +24,7 @@ export async function interactionChecks(page, url, width) {
   await links.first().waitFor()
   for (const [index, target] of ['b', 'icons'].entries()) {
     const [other] = await Promise.all([page.waitForEvent('popup'), links.nth(index).click()])
-    await other.waitForURL(url + '#' + target)
+    await other.waitForURL(url + '#/' + target)
     assert.equal(await other.evaluate(() => window.opener === null), true)
     await other.close()
     assert.equal(page.url(), url + '#link')
@@ -162,10 +162,15 @@ export async function interactionChecks(page, url, width) {
         const issues = []
         let checked = 0
         for (const key of keys) {
-          await new Promise((resolve) => {
-            window.addEventListener('hashchange', resolve, { once: true })
-            location.hash = key
-          })
+          document.querySelector('aside a[href="#/' + key + '"]').click()
+          for (
+            let frame = 0;
+            document.querySelector('main').dataset.page !== key && frame < 30;
+            frame++
+          )
+            await new Promise(requestAnimationFrame)
+          if (document.querySelector('main').dataset.page !== key)
+            throw Error('Menu navigation failed: ' + key)
           for (const section of document.querySelectorAll('.sample')) {
             const stage = section.querySelector('.stage')
             const select = section.querySelector('[data-prop=effect]')

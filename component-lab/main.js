@@ -1,8 +1,9 @@
+import { mountLab } from './router.jsx'
 import { directory } from './foundation/directory.js'
 import { createParticles } from './particles.js'
-import { icon as ico, library } from './icons.js'
+import { icon as ico } from './icons.js'
 import { catalog, themes, activeEffect, colors, motion } from './catalog.js'
-import { details, resetExamples } from './details.js'
+import { resetExamples } from './details.js'
 import { selectControl, dismiss } from './controls.js'
 import { animate, stopEffect, cancelExit, exit } from './motion.js'
 import { count } from './examples.js'
@@ -16,8 +17,6 @@ const dlg = $('dialog'),
   star = $('#star')
 const themeKeys = Object.keys(themes)
 let theme = themes[themeKeys[0]],
-  page,
-  dispose,
   noticeTimer,
   saveTimer,
   dialogFx = 'none'
@@ -50,7 +49,7 @@ else
       () => themeKeys.find((k) => themes[k] === theme),
       (key) => {
         setTheme(key)
-        route()
+        refreshPage()
       },
     ).btn,
   )
@@ -74,7 +73,7 @@ for (const key of ['b', 'i', 's', 't', 'd']) {
       (key === 't'
         ? '<button class="btn soft" id="update">' + ico('refresh-cw') + '更新数据</button>'
         : '') +
-      '<a class="go icon" href="#' +
+      '<a class="go icon" href="#/' +
       key +
       '" aria-label="单独预览' +
       title +
@@ -83,44 +82,16 @@ for (const key of ['b', 'i', 's', 't', 'd']) {
       '</a></div>',
   )
 }
-function route() {
-  dismiss()
-  dispose?.()
-  dispose = null
-  if (dlg.open) finish(false, true)
-  const key = location.hash.slice(1)
-  page = Object.hasOwn(menu, key) || key === 'spec' ? key : 'all'
-  const spec = page === 'spec',
-    all = page === 'all',
-    root = $('#detail')
-  $('.grid').hidden = !all
-  $('#guide').hidden = !spec
-  root.hidden = spec || all
-  root.replaceChildren()
-  $('h1').innerHTML = all
-    ? '基础组件'
-    : spec
-      ? '设计规范'
-      : menu[page].title + '<small>' + menu[page].name + '</small>'
-  document.title = (menu[page]?.title || $('h1').textContent) + ' · Foldlight'
-  $$('aside a,header nav a').forEach((a) => {
-    const on = a.hash === '#' + (a.closest('nav') && !spec ? 'all' : page)
-    a.classList.toggle('on', on)
-    if (on) a.setAttribute('aria-current', 'page')
-    else a.removeAttribute('aria-current')
-  })
-  $('#title-links').innerHTML = all
-    ? '<a href="#icons">' + ico('ui-icon') + '图标库 · ' + library.length + '</a>'
-    : spec
-      ? ''
-      : '<a href="#all">' + ico('arrow-left') + '全部组件</a>'
-  if (all) $('#title-links').prepend(index.action)
-  index.show(all)
-  if (!root.hidden) dispose = details({ root, key: page, theme, tell, openDialog: openBox })
-  if (key === 'directory') index.jump(false)
-  else window.scrollTo(0, 0)
-  drawArt()
-}
+const refreshPage = mountLab({
+  index,
+  theme: () => theme,
+  tell,
+  openDialog: openBox,
+  drawArt,
+  closeDialog: () => {
+    if (dlg.open) finish(false, true)
+  },
+})
 function clearSave() {
   clearTimeout(saveTimer)
   save.innerHTML = ico('save') + '保存'
@@ -275,7 +246,7 @@ function finish(ok, immediate = false) {
   check()
   clearSave()
   paintTable()
-  if (Object.hasOwn(catalog, page)) route()
+  refreshPage()
   tell('已恢复默认值')
 }
 for (const el of [$('#launch'), $('#reset'), $('#del')])
@@ -306,9 +277,8 @@ function applyMotion() {
   document.body.classList.toggle('off', motion.matches)
   if (motion.matches) stopEffect(document.body)
   setTheme(themeKeys.find((k) => themes[k] === theme))
-  route()
+  refreshPage()
 }
-addEventListener('hashchange', route)
 motion.addEventListener('change', applyMotion)
 paintTable()
 applyMotion()

@@ -11,28 +11,11 @@ export function directory(sidebar, grid) {
     placeholder: '中文或英文名称',
     type: 'search',
   })
-  const open = ib(
-    'search',
-    '查找组件',
-    () => {
-      if (location.hash === '#directory') jump(true)
-      else {
-        window.addEventListener('hashchange', () => jump(true), { once: true })
-        location.hash = 'directory'
-      }
-    },
-    { class: 'mobile-find' },
-  )
+  const open = ib('search', '查找组件', null, { class: 'mobile-find' })
   function jump(focus) {
     area.scrollIntoView()
     if (focus) search.focus({ preventScroll: true })
   }
-  const action = n(
-    'a',
-    { class: 'inline-action', href: '#directory', 'aria-label': '组件目录 · ' + total + ' 项' },
-    g('ui-grid'),
-    total + ' 项',
-  )
   const head = (field) => box('fl-search', g('search'), field)
   const status = n('span', { role: 'status' })
   area.append(box('fl-between', n('h2', {}, '组件目录', status), head(search)))
@@ -40,7 +23,7 @@ export function directory(sidebar, grid) {
   sidebar.replaceChildren(
     open,
     head(sideSearch),
-    n('a', { href: '#all' }, g('ui-grid'), '全部组件', n('small', {}, total)),
+    n('a', { href: '#/all' }, g('ui-grid'), '全部组件', n('small', {}, total)),
   )
   const records = groups.map(([group, rows]) => {
     const heading = n('p', {}, group, n('small', {}, rows.length))
@@ -58,7 +41,7 @@ export function directory(sidebar, grid) {
       const link = () =>
         n(
           'a',
-          { href: '#' + route },
+          { href: '#/' + route },
           g('ui-' + slug(name)),
           n('span', {}, title),
           n('small', {}, name),
@@ -99,7 +82,8 @@ export function directory(sidebar, grid) {
       if (e.key === 'Enter' && e.target.value.trim()) area.querySelector('a:not([hidden])')?.click()
     }
   return {
-    action,
+    open,
+    total,
     jump,
     show(all) {
       area.hidden = !all

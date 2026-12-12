@@ -1,3 +1,4 @@
+import { mobileRoutes } from './component-routing.mjs'
 import { interactionChecks } from './component-effects.mjs'
 import { foundation } from './component-foundation.mjs'
 import assert from 'node:assert/strict'
@@ -19,6 +20,7 @@ try {
   await server.listen()
   const url = server.resolvedUrls.local[0]
   browser = await launcher.launch()
+  await mobileRoutes(browser, url)
   for (const width of [1440, 390, 320]) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },
@@ -68,7 +70,7 @@ try {
     await find('dialog').waitFor({ state: 'hidden' })
     assert.equal(await find('#pick span').innerText(), '松石绿')
     const visit = async (key, total) => {
-      await click('aside a[href="#' + key + '"]')
+      await click('aside a[href="#/' + key + '"]')
       await find('#example-' + key + '-0').waitFor()
       assert.equal(await find('.sample').count(), total)
       assert.equal(await find('.sample [data-prop=effect]').count(), total)
@@ -163,7 +165,7 @@ try {
     assert.equal(await find('#b-0-label').inputValue(), '添加任务')
     await click('#example-b-0 .sample-head button:first-of-type')
     assert.equal(await find('#b-0-label').inputValue(), '新建')
-    await click('aside a[href="#icons"]')
+    await click('aside a[href="#/icons"]')
     await find('.glyph').first().waitFor()
     assert.equal(await find('.glyph').count(), 316)
     assert.equal(

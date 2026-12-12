@@ -124,11 +124,11 @@ aside a span:not(.fl-g) {
   gap: var(--gap);
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
-  scroll-margin-top: calc(var(--nav-offset) + 4rem);
+  scroll-margin-top: 4rem;
 }
 #directory {
   margin-top: 2rem;
-  scroll-margin-top: calc(var(--nav-offset) + 1.5rem);
+  scroll-margin-top: 1.5rem;
 }
 .fl-between {
   justify-content: space-between;
@@ -789,9 +789,6 @@ input:indeterminate + .fl-mark:before {
   height: auto;
   max-width: 100%;
   border-radius: 16px 16px 0 0;
-}
-body:has(.fl-drawer[open]:not(:modal)):not(:has(dialog:modal)) {
-  overflow: visible;
 }
 .fl-float {
   background: white;

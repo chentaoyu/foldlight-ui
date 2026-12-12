@@ -92,7 +92,7 @@ export const navigation = {
         p.expanded && keys(box('fl-menu', links), 'button', false),
         n(
           'a',
-          { class: 'fl-link', href: '#' + p.active },
+          { class: 'fl-link', href: '#/' + p.active },
           '打开' + navigationTargets[p.active],
           g('arrow-right'),
         ),
@@ -137,7 +137,7 @@ export const navigation = {
       n(
         'nav',
         { class: 'fl-row', 'aria-label': '面包屑' },
-        n('a', { class: 'fl-link', href: '#all' }, '全部组件'),
+        n('a', { class: 'fl-link', href: '#/all' }, '全部组件'),
         p.separator === 'slash' ? '/' : g('chevron-right'),
         n('span', { 'aria-current': 'page' }, navigationTargets[p.current]),
       ),

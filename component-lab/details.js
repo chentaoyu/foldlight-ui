@@ -200,7 +200,7 @@ function docs(key, theme, schema) {
     '</tbody></table></div>'
   return section
 }
-export function details({ root, key, theme, tell, openDialog }) {
+export function details({ root, key, theme, tell, openDialog, content, scrollTop }) {
   const schema = properties(key, theme)
   const nav = el('nav', 'jumps')
   nav.setAttribute('aria-label', '页内目录')
@@ -224,12 +224,13 @@ export function details({ root, key, theme, tell, openDialog }) {
     nav.append(link)
   }
   root.replaceChildren(nav, ...sections)
+  content.scrollTo({ top: scrollTop, behavior: 'instant' })
   let previous = -1
   const update = () => {
     let current = sections.findLastIndex(
       (s) => s.getBoundingClientRect().top <= nav.getBoundingClientRect().bottom + 36,
     )
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2)
+    if (content.clientHeight + content.scrollTop >= content.scrollHeight - 2)
       current = sections.length - 1
     current = Math.max(current, 0)
     if (current === previous) return
@@ -249,9 +250,9 @@ export function details({ root, key, theme, tell, openDialog }) {
       nav.scrollLeft = active.offsetLeft - 10
   }
   update()
-  window.addEventListener('scroll', update)
+  content.addEventListener('scroll', update)
   return () => {
-    window.removeEventListener('scroll', update)
+    content.removeEventListener('scroll', update)
     root.querySelectorAll('.stage').forEach(unmount)
   }
 }

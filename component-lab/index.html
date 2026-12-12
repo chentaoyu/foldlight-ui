@@ -8,7 +8,7 @@
   </head>
   <body>
     <header>
-      <a href="#all" class="brand" aria-label="Foldlight 总览"
+      <a href="#/all" class="brand" aria-label="Foldlight 总览"
         ><svg viewBox="0 0 34 40" aria-hidden="true">
           <defs>
             <linearGradient id="a" x2="1" y2=".5">
@@ -24,9 +24,7 @@
           <path fill="url(#a)" d="M1 27V12Q1 10 3 9L13 1h19q3 0 0 2z" /></svg
         >Foldlight</a
       ><span class="divider"></span>
-      <nav aria-label="顶部导航">
-        <a href="#all" id="top">基础组件</a><a href="#spec" id="spec">设计规范</a>
-      </nav>
+      <nav aria-label="顶部导航"></nav>
       <div class="end inline">
         <span id="theme" class="inline"></span><span class="divider"></span
         ><button class="icon" id="reset" title="恢复默认设置" aria-label="恢复默认设置">
@@ -36,10 +34,7 @@
     </header>
     <aside aria-label="组件目录"><p>组件目录</p></aside>
     <main>
-      <div class="title">
-        <h1>基础组件</h1>
-        <div id="title-links"></div>
-      </div>
+      <div class="title"></div>
       <div class="grid">
         <section class="panel" id="b">
           <div class="actions">
@@ -103,7 +98,7 @@
           <button class="btn primary" id="launch">打开对话框</button>
         </section>
       </div>
-      <div id="detail" hidden></div>
+      <div id="outlet"></div>
       <div id="guide" hidden>
         <section class="panel">
           <h2 id="current-theme">极光 Aurora</h2>

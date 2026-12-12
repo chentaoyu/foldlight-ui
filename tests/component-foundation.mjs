@@ -15,7 +15,7 @@ export async function foundation(page, url, width) {
   assert.equal(groups.length, 7)
   const links = await page
     .locator('#directory a')
-    .evaluateAll((nodes) => nodes.map((el) => el.hash.slice(1)))
+    .evaluateAll((nodes) => nodes.map((el) => el.hash.slice(2)))
   assert.deepEqual(links, keys)
   const filter = page.locator('#directory input')
   await filter.fill('datepicker')
@@ -23,7 +23,7 @@ export async function foundation(page, url, width) {
   await filter.fill('分割面板')
   assert.equal(
     await page.locator('#directory a:visible').first().getAttribute('href'),
-    '#split-pane',
+    '#/split-pane',
   )
   await filter.press('Escape')
   const audit = await page.evaluate(async (routes) => {
@@ -31,19 +31,27 @@ export async function foundation(page, url, width) {
     const issues = []
     let samples = 0
     for (const key of routes) {
-      await new Promise((resolve) => {
-        window.addEventListener('hashchange', resolve, { once: true })
-        location.hash = key
-      })
+      // Exercise all pre-router bookmarks as well as the canonical links.
+      location.hash = key
+      for (
+        let frame = 0;
+        document.querySelector('main').dataset.page !== key && frame < 30;
+        frame++
+      )
+        await new Promise(requestAnimationFrame)
+      if (document.querySelector('main').dataset.page !== key)
+        throw Error('Legacy link failed: ' + key)
       const sections = q('.sample')
       const props = q('.api tbody th code').map((el) => el.textContent)
       if (
         sections.length < 2 ||
         !props.includes('effect') ||
-        q('aside a.on')[0]?.hash !== '#' + key
+        q('aside a.on')[0]?.hash !== '#/' + key
       )
         issues.push(key + ' navigation')
       if (
+        document.querySelector('main').scrollWidth >
+          document.querySelector('main').clientWidth + 1 ||
         document.body.scrollWidth > innerWidth ||
         document.documentElement.scrollWidth > innerWidth
       )

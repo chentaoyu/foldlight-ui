@@ -29,6 +29,11 @@ p {
   margin: 0;
 }
 body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   font-size: 0.9375rem;
 }
 button,
@@ -103,6 +108,7 @@ button[aria-disabled='true'] {
   display: none !important;
 }
 header {
+  flex: none;
   height: var(--head);
   background: white;
   display: flex;
@@ -227,6 +233,11 @@ aside a:first-of-type {
   margin-bottom: 0.45rem;
 }
 main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
   margin-left: var(--side);
   padding: 0 1.45rem 1.5rem;
   max-width: 1400px;
@@ -654,6 +665,7 @@ dialog .row:last-of-type {
     --gap: 0.94rem;
   }
   aside {
+    flex: none;
     width: auto;
     position: sticky;
     top: var(--head);
@@ -950,7 +962,7 @@ dialog .row:last-of-type {
 .artbox {
   mask-image: linear-gradient(transparent, black 9%, black 90%, transparent);
 }
-body:has(dialog[open]) {
+body:has(dialog:modal) main {
   overflow: hidden;
 }
 #save {

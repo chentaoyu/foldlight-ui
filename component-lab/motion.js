@@ -407,7 +407,7 @@ export function replay(host, explicit = false, before) {
     const top = document.querySelector('.jumps')?.getBoundingClientRect().bottom || 0
     const center = rect.top + rect.height / 2
     if (center < top + 28 || center > innerHeight - 28)
-      window.scrollBy({ top: center - (top + innerHeight) / 2, behavior: 'instant' })
+      host.closest('main').scrollBy({ top: center - (top + innerHeight) / 2, behavior: 'instant' })
   }
   const get = (sel) => host.querySelector(sel)
   if (name === 'Switch') return switchMotion(get('[role=switch]'), fx, !before)
