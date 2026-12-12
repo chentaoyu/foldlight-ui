@@ -64,3 +64,19 @@ test('MCP compose_page returns validated, reusable artifacts', () => {
   assert.equal(out.css, pageCSS(page))
   assert(replies[1].isError)
 })
+
+test('comparison chart covers constant series, negatives and missing cells', async () => {
+  const { CompareChart } = await import('@chentaoyu/foldlight-ui/react')
+  const render = (values) =>
+    renderToString(
+      createElement(CompareChart, {
+        label: '例',
+        labels: ['A', 'B'],
+        series: [{ name: '指数', values }],
+      }),
+    )
+  assert.doesNotMatch(render([2, 2]), /NaN|Infinity/)
+  assert.match(render([-1, 3]), /polyline/)
+  assert.match(render([1]), /暂无有效数据/)
+  assert.match(render([Infinity, 1]), /暂无有效数据/)
+})

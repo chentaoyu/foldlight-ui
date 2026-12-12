@@ -21,6 +21,10 @@ try {
     if (live) assert.equal(response.status(), 200)
     await p.locator('.layouts button').first().waitFor()
     assert.equal(await p.locator('.layouts button').count(), Object.keys(registry).length)
+    assert.equal(
+      await p.locator('.version').textContent(),
+      'v' + JSON.parse(readFileSync('package.json', 'utf8')).version,
+    )
     const scope = p.locator('.starter')
     const click = async (name) => scope.getByRole('button', { name, exact: true }).first().click()
     const field = (name) => scope.getByLabel(name, { exact: true }).first()

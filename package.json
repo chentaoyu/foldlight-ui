@@ -1,6 +1,6 @@
 {
   "name": "@chentaoyu/foldlight-ui",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",
@@ -14,7 +14,10 @@
     "bin",
     "starters",
     "brand/icon.svg",
-    "site/examples"
+    "site/examples",
+    "docs",
+    "brand/showcase.png",
+    "brand/icon.png"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -63,7 +66,8 @@
     "test:templates": "npm run preview:offline && node tests/templates.mjs",
     "test:browser": "node tests/browser.mjs",
     "build:site": "tsc -p tsconfig.site.json && vite build site",
-    "preview:offline": "npm run build:site && python3 -B scripts/preview.py"
+    "preview:offline": "npm run build:site && python3 -B scripts/preview.py",
+    "test:live": "node tests/live.mjs"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"

@@ -3,10 +3,13 @@ import { createServer } from 'vite'
 import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 
-const server = await createServer({ root: resolve('site'), server: { host: '127.0.0.1', port: 0 } })
-await server.listen()
+const live = process.env.FOLDLIGHT_URL
+const server = live
+  ? null
+  : await createServer({ root: resolve('site'), server: { host: '127.0.0.1', port: 0 } })
+await server?.listen()
 const browser = await chromium.launch({ channel: 'chrome' }).catch(async (error) => {
-  await server.close()
+  await server?.close()
   throw error
 })
 try {
@@ -28,12 +31,16 @@ try {
         ),
         width + ' overflow',
       )
-    const url = server.resolvedUrls.local[0]
-    await page.goto(url)
+    const url = live || server.resolvedUrls.local[0]
+    await page.goto(url, { timeout: 45000 })
     assert.equal(page.url(), url)
     assert.match(await page.title(), /Foldlight/)
     await page.getByText('销售概览').waitFor()
     await fits()
+    await click('搭建器')
+    await page.locator('.fl-builder').waitFor()
+    await page.goBack()
+    await page.getByText('销售概览').waitFor()
     await click('近 30 天')
     await click('每日明细')
     assert.equal(await page.locator('tbody tr').count(), 30)
@@ -77,5 +84,5 @@ try {
   }
 } finally {
   await browser.close()
-  await server.close()
+  await server?.close()
 }

@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
 import assert from 'node:assert/strict'
 const temp = mkdtempSync(join(tmpdir(), 'foldlight-pack-'))
 const run = (cwd, bin, ...args) =>
@@ -12,8 +12,12 @@ try {
   const pkg =
     process.env.FOLDLIGHT_TGZ ||
     run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
-  install(temp, join(temp, pkg))
+  install(temp, process.env.FOLDLIGHT_TGZ ? resolve(pkg) : join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
+  assert.equal(
+    run(temp, cli, '--version').trim(),
+    JSON.parse(readFileSync('package.json', 'utf8')).version,
+  )
   assert.equal(
     run(temp, cli, 'list', 'components').trim().split('\n').length,
     JSON.parse(readFileSync('dist/components.json', 'utf8')).length,
@@ -30,7 +34,17 @@ try {
     .split('\n')
     .map((s) => s.split(' ')[0])
   assert.deepEqual(list, Object.keys(registry))
-  for (const key of list) {
+  const partition = process.env.FOLDLIGHT_PART
+  const [part, count] = (partition || '1/1').split('/').map(Number)
+  assert(
+    Number.isInteger(part) &&
+      Number.isInteger(count) &&
+      part >= 1 &&
+      part <= count &&
+      count <= list.length,
+  )
+  for (const [i, key] of list.entries()) {
+    if (i % count !== part - 1) continue
     const dir = join(temp, key)
     run(temp, cli, 'create', key, '--template', key, '--dark', '--compact')
     if (key === 'html') {

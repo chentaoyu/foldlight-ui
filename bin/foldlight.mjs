@@ -154,10 +154,13 @@ async function main() {
       dark: { type: 'boolean' },
       compact: { type: 'boolean' },
       visual: { type: 'string', multiple: true },
+      version: { type: 'boolean', short: 'v' },
       help: { type: 'boolean', short: 'h' },
     },
   })
   const [cmd, arg] = positionals
+  if (values.version)
+    return console.log(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version)
   if (values.help || !cmd) return console.log(usage)
   if (positionals.length > 2) throw Error(usage)
   const options = {

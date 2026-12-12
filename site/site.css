@@ -367,7 +367,7 @@
     flex-wrap: nowrap;
   }
   .catalog-filter select {
-    width: 110px;
+    flex: 0 0 104px;
   }
   .layouts small {
     display: none;

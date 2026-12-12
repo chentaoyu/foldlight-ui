@@ -1,11 +1,11 @@
-# Foldlight UI v0.4.0 · 对照与使用索引
+# Foldlight UI v1.0.0 · 对照与使用索引
 
 对照日期为 2026-12-12。参考 [Ingot UI 组件与页面分类](https://ingotui.com/categories/page-templates)、[公开模板](https://ingotui.com/templates)及[官网](https://ingotui.com/)。这里只比较可见的任务类型，折光独立编写代码、交互、示例数据和图形。
 
 | 口径 | Ingot UI 公开页面 | 折光 |
 |---|---|---|
-| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 69 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
-| 页面 | 分类显示 188 条，另列 17 个免费示例 | 50 个可用 CLI 创建的模板，共 49 个 React 与 1 个 HTML |
+| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 72 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
+| 页面 | 分类显示 188 条，另列 17 个免费示例 | 53 个可用 CLI 创建的模板，共 52 个 React 与 1 个 HTML |
 | 视觉 | 11 套设计系统 | 11 套主题，含排版、间距、导航、阴影与控件形状 |
 | 图表 | 499 个目录条目 | 趋势、柱形、环图、排名、漏斗、热力图、仪表盘、K 线、双轴、桑基、矩形树图与关系图 |
 
@@ -31,6 +31,7 @@
 
 | 分类 | 折光导出 |
 |---|---|
+| 搭建器 | PageBuilder、PageCanvas |
 | 工作台与图标 | AppShell、SplitPane、Icon |
 | 文档与筛选 | FileDropzone、PdfViewer、DateRange、FilterBuilder |
 | 智能体协作 | ChatComposer、MessageList、AgentTimeline |
@@ -48,13 +49,23 @@
 | 编辑 | TagEditor、NoteEditor、WorkflowCanvas |
 | 反馈 | Skeleton、EmptyState、Alert、Toast |
 | 操作与标记 | Button、Badge、Accordion |
-| 图表 | Trend、BarChart、DonutChart、Funnel、Heatmap、Ranking、Gauge、CandleChart、DualAxisChart、SankeyChart、TreeMap、NetworkGraph |
+| 图表 | CompareChart、Trend、BarChart、DonutChart、Funnel、Heatmap、Ranking、Gauge、CandleChart、DualAxisChart、SankeyChart、TreeMap、NetworkGraph |
 
 在预览的「组件」里选择名称，可看实时用例、复制源码、跳到使用此组件的模板。引入 `@chentaoyu/foldlight-ui/style.css` 并把选中的用例放在 `Theme` 内。图表使用传入的数值，柱形、环图和排名面向非负值。漏斗按从大到小的步骤展示。热力图用 null 表示空单元格。弹窗和抽屉由调用方控制开关。菜单以按钮组方式支持 Tab 与 Esc。
 
 ## 按任务创建页面
 
-在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，换页或切到源码会重置。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
+在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，切换模板会重置，搭建器可导出草稿。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
+
+### v1.0 新增
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [可视化搭建器](../starters/builder.tsx) | `builder` | 拖拽组合、修改属性、调主题、导入和导出 |
+| [PDF 联动复核](../starters/evidence.tsx) | `evidence` | 按字段页码定位、确认、导出和恢复 |
+| [投研对比](../starters/research.tsx) | `research` | 多标的区间收益与回撤对比 |
+
+[接入指南和页面配置示例](studio.md)
 
 ### v0.4 新增
 

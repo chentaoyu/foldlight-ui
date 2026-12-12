@@ -28,6 +28,7 @@ import '../dist/style.css'
 import '../starters/layout.css'
 import './site.css'
 import logo from '../brand/icon.svg'
+import meta from '../package.json'
 import registry from '../starters/templates.json'
 import * as parts from '../dist/react.js'
 import type { ComponentType } from 'react'
@@ -282,7 +283,7 @@ function Studio() {
       <header className="top">
         <div className="wordmark">
           <img src={logo} width="36" height="36" alt="" />
-          Foldlight UI <small className="version">v1.0</small>
+          Foldlight UI <small className="version">v{meta.version}</small>
         </div>
         <nav>
           {[
