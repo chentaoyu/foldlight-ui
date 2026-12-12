@@ -8,13 +8,19 @@ const url = 'https://chentaoyu.github.io/foldlight-ui/?v=' + version
 const hash = (b) => createHash('sha256').update(b).digest('hex')
 const expected = hash(readFileSync('preview/foldlight-ui.html'))
 const actual = hash(
-  execFileSync('curl', ['-q', '-fsSL', '--retry', '3', '--max-time', '30', url], {
-    maxBuffer: 5 * 1024 * 1024,
-  }),
+  // Allow the same transfer time as fields.mjs while bounding retries on network errors.
+  execFileSync(
+    'curl',
+    ['-q', '-fsSL', '--retry', '3', '--retry-max-time', '180', '--max-time', '60', url],
+    {
+      maxBuffer: 5 * 1024 * 1024,
+    },
+  ),
 )
 assert.equal(actual, expected, 'Pages has different HTML than the local release')
 console.log('PASS', url, actual)
 process.env.FOLDLIGHT_URL = url
+// Import sequentially after the digest check. Each suite reads FOLDLIGHT_URL at module load.
 await import('./templates.mjs')
 await import('./browser.mjs')
 await import('./enterprise.mjs')
