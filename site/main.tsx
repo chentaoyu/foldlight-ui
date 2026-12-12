@@ -372,7 +372,11 @@ function Studio() {
                     )}
                     {p.label}
                     <small aria-hidden="true">
-                      {['builder', 'evidence', 'research'].includes(p.key) ? '新' : p.group}
+                      {['portfolio', 'copilot', 'warehouse', 'tenant', 'publisher', 'agency'].includes(
+                        p.key,
+                      )
+                        ? '新'
+                        : p.group}
                     </small>
                   </button>
                 ))}

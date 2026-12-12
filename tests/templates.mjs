@@ -200,6 +200,71 @@ try {
           await see('已全部确认')
           break
         }
+        case 'portfolio': {
+          await see('-10.50%')
+          await click('加倍冲击')
+          await see('-21.00%')
+          await field('成长权重').fill('100')
+          await see('合计须为 100%')
+          await click('重置组合')
+          await see('-10.50%')
+          break
+        }
+        case 'copilot': {
+          await field('询问制度').fill('年假')
+          await click('发送')
+          await click('设备管理')
+          await click('查看出处 · 年假制度')
+          await see('原文 · 2 / 3')
+          await field('询问制度').fill('火星')
+          await click('发送')
+          await see('没有找到对应条款')
+          break
+        }
+        case 'warehouse': {
+          for (const name of ['全部数据', '用户画像'])
+            await scope.getByRole('treeitem', { name, exact: true }).click()
+          await click('执行质量检查')
+          await see('请核查所在城市')
+          await field('搜索字段').fill('所在城市')
+          await see('共 1 条记录')
+          break
+        }
+        case 'tenant': {
+          await field('空间名称').fill('示例')
+          await field('订阅方案').selectOption('企业')
+          await field('企业抬头').fill('示例公司')
+          await field('席位数量').fill('101')
+          await click('设置角色')
+          await see('请填写 1 到 100 的整数')
+          await field('席位数量').fill('12')
+          await click('设置角色')
+          await field('访客 · 发布').check()
+          await click('确认开通')
+          await see('访客 · 查看、发布')
+          break
+        }
+        case 'publisher': {
+          await field('正文').fill('第一篇')
+          await field('正文').selectText()
+          await click('加粗')
+          await click('模拟发布')
+          await see('已保存第 1 版')
+          await field('文章标题').fill('第二篇')
+          await click('恢复版本 1')
+          assert.equal(await field('文章标题').inputValue(), '编辑部周报')
+          break
+        }
+        case 'agency': {
+          await click('数据可视化')
+          assert(!(await scope.innerText()).includes('林间书房'))
+          await click('项目咨询')
+          await field('服务类型').selectOption('产品设计')
+          await field('项目描述').fill('规划')
+          await click('生成咨询草稿')
+          await see('本地咨询草稿')
+          break
+        }
         case 'workspace': {
           const sep = scope.getByRole('separator')
           if (width === 1440) {
