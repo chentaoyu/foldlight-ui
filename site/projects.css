@@ -71,6 +71,20 @@
 .project-details summary {
   cursor: pointer;
 }
+.project-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.project-detail .gl-intro {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.project-details[open] {
+  flex-basis: 100%;
+}
+.project-details[open] ~ .gl-send {
+  margin-left: auto;
+}
 .project-details section {
   margin-top: 18px;
 }
@@ -111,6 +125,7 @@
 }
 .project-links {
   gap: 6px;
+  overflow-wrap: anywhere;
 }
 .gallery .project-links a {
   padding: 6px 10px;
@@ -123,6 +138,15 @@
   color: var(--accent);
 }
 @media (max-width: 740px) {
+  .project-details {
+    flex-basis: 100%;
+  }
+  .project-bar {
+    justify-content: flex-start;
+  }
+  .project-details[open] ~ .gl-send {
+    margin-left: 0;
+  }
   .project-index article {
     grid-template-columns: 1fr;
   }

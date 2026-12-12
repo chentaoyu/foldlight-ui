@@ -56,12 +56,16 @@ export function library(items: Entry[]) {
     map.set('block:' + kind, { label, group: '数据区块', mode: '编辑' })
   for (const e of items) {
     if (e.kind === 'templates' && e.id !== 'builder')
-      map.set('template:' + e.id, { label: e.title, group: '页面模板', mode: '组合示例' })
+      map.set('template:' + e.id, {
+        label: e.title,
+        group: '页面模板',
+        mode: e.id === 'html' ? '静态 HTML' : '组合示例',
+      })
     if (e.note === '组合用法')
       map.set('recipe:' + e.id, { label: e.title, group: '组合用法', mode: '组合示例' })
   }
   for (const p of projects)
-    map.set('project:' + p.id, { label: p.name, group: '示例项目', mode: '组合示例' })
+    map.set('project:' + p.id, { label: p.name, group: '项目模板', mode: '组合示例' })
   return Object.fromEntries(map)
 }
 export function make(kind: string, label: string): Layer {

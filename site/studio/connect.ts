@@ -6,11 +6,7 @@ import { inspect } from './inspect'
 import { useEffect, useRef, useState } from 'react'
 import { travel, transaction, pageOf, type StudioState, type Batch } from '@foldlight/ui/canvas'
 import type { library } from './model'
-const pairing = () => {
-  if (location.hostname !== '127.0.0.1' || location.protocol !== 'http:') return ''
-  const pair = new URLSearchParams(location.hash.split('?')[1]).get('pair')
-  return pair && /^[a-f0-9]{64}$/.test(pair) ? pair : ''
-}
+import { usePairing } from './pairing'
 export function useBridge(
   current: { current: StudioState },
   commit: (s: StudioState) => void,
@@ -18,18 +14,16 @@ export function useBridge(
   tell: (m: string) => void,
   propose: (rev: number, plans: import('./plans').Plan[]) => void,
 ) {
-  const [token] = useState(pairing)
-  const [active, allow] = useState(false)
+  const pairing = usePairing()
+  const [consent, grant] = useState<typeof pairing>(null)
+  const active = !!pairing && consent === pairing
   const [status, set] = useState('未连接')
   const actions = useRef({ commit, tell, propose })
   actions.current = { commit, tell, propose }
   useEffect(() => {
-    if (token) history.replaceState(null, '', '#studio')
-  }, [token])
-  useEffect(() => {
-    if (!active || !token) return
+    if (!active) return
     let lastEdit: number | undefined
-    const ws = new WebSocket('ws://' + location.host + '/canvas', token)
+    const ws = pairing.connect()
     set('连接中')
     ws.onopen = () => {
       actions.current.commit({ ...current.current, revision: Math.floor(Math.random() * 1e12) })
@@ -37,7 +31,7 @@ export function useBridge(
     }
     ws.onclose = () => {
       set('连接已断开')
-      allow(false)
+      grant(null)
     }
     ws.onmessage = async (e) => {
       const { key, name, args } = JSON.parse(e.data)
@@ -115,6 +109,6 @@ export function useBridge(
       ws.close()
       set('未连接')
     }
-  }, [active, token, catalog, current])
-  return { token, active, status, allow }
+  }, [active, pairing, catalog, current])
+  return { pairing, active, status, allow: (ok: boolean) => grant(ok ? pairing : null) }
 }
