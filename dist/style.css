@@ -2379,3 +2379,18 @@
 .fl .fl-compare small {
   color: var(--vc-muted);
 }
+
+.fl .fl-builder[data-narrow='true'] .fl-page {
+  width: min(100%, 375px);
+  margin-inline: auto;
+}
+.fl .fl-drafts {
+  gap: 6px;
+}
+.fl .fl-drafts .fl-button:last-child {
+  margin-inline-start: auto;
+}
+.fl .fl-drafts [aria-pressed='true'] {
+  background: var(--fl-soft);
+  color: var(--vc-accent);
+}

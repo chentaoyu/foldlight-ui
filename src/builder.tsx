@@ -1,17 +1,6 @@
 import { useState, useRef } from 'react'
 import type { CSSProperties, ReactNode, DragEvent } from 'react'
-import {
-  Button,
-  Card,
-  DataTable,
-  Input,
-  Row,
-  Select,
-  Stack,
-  Stat,
-  Theme,
-  Trend,
-} from './core.js'
+import { Button, Card, DataTable, Input, Row, Select, Stack, Stat, Theme, Trend } from './core.js'
 import { BarChart, DonutChart, Ranking, Progress } from './analytics.js'
 import { Icon } from './workspace.js'
 import {
@@ -177,7 +166,9 @@ const choices = Object.keys(kinds) as BlockKind[]
 export function PageBuilder({
   initial = starterPage,
   onChange,
+  draftKey,
 }: {
+  draftKey?: string
   initial?: PageSpec
   onChange?: (value: PageSpec) => void
 }) {
@@ -185,6 +176,7 @@ export function PageBuilder({
   const { page, index } = current
   const [past, back] = useState<Snapshot[]>([])
   const [future, forward] = useState<Snapshot[]>([])
+  const [narrow, resize] = useState(false)
   const [preview, toggle] = useState(false)
   const [notice, tell] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -259,6 +251,30 @@ export function PageBuilder({
     if (kind) insert(defaults[kind], i)
     else if (/^\d+$/.test(raw)) move(Number(raw), Math.min(i, list.length - 1))
   }
+  function draft(action: 'save' | 'restore' | 'clear') {
+    if (!draftKey) return
+    const key = 'foldlight:page:1:' + draftKey
+    try {
+      if (action === 'clear') {
+        localStorage.removeItem(key)
+        tell('已删除本机草稿')
+        return
+      }
+      if (action === 'save') {
+        localStorage.setItem(key, JSON.stringify(parsePage(page)))
+        tell('已保存到本机浏览器')
+        return
+      }
+      const raw = localStorage.getItem(key)
+      if (!raw) return tell('本机没有已保存的草稿')
+      change(parsePage(JSON.parse(raw)), 0)
+      toggle(false)
+      pick('field')
+      tell('已恢复本机草稿')
+    } catch {
+      tell('本机存储不可用或草稿不兼容，请使用 JSON 文件')
+    }
+  }
   async function load(file: File) {
     try {
       if (file.size > 512 * 1024) throw Error('配置不能超过 512 KB')
@@ -271,7 +287,7 @@ export function PageBuilder({
     }
   }
   return (
-    <div className="fl-builder">
+    <div className="fl-builder" data-narrow={narrow}>
       <Row className="fl-build-head">
         <Row>
           <Button
@@ -330,6 +346,24 @@ export function PageBuilder({
             下载 TSX
           </Button>
         </Row>
+      </Row>
+      <Row className="fl-drafts">
+        {draftKey && (
+          <>
+            <Button variant="outline" disabled={!!invalid} onClick={() => draft('save')}>
+              保存草稿
+            </Button>
+            <Button variant="quiet" onClick={() => draft('restore')}>
+              恢复草稿
+            </Button>
+            <Button variant="quiet" onClick={() => draft('clear')}>
+              清除草稿
+            </Button>
+          </>
+        )}
+        <Button variant="quiet" aria-pressed={narrow} onClick={() => resize(!narrow)}>
+          {narrow ? '自适应画布' : '手机画布'}
+        </Button>
       </Row>
       {(invalid || notice) && <p role="status">{notice || invalid}</p>}
       {preview ? (
@@ -548,8 +582,8 @@ export function PageBuilder({
       <details>
         <summary>查看页面代码与配置说明</summary>
         <p>
-          切换模板或刷新会清空草稿。下载 JSON 可稍后恢复，下载 TSX 可替换折光工程里的
-          App.tsx。配置可由已连接 MCP 的助手通过 compose_page 生成。
+          切换或刷新前请保存。本机草稿会覆盖上次保存的内容，请勿写入敏感数据。下载 JSON 可稍后恢复，下载
+          TSX 可替换折光工程里的 App.tsx。配置可由已连接 MCP 的助手通过 compose_page 生成。
         </p>
         {!invalid && <pre>{pageSource(page)}</pre>}
       </details>

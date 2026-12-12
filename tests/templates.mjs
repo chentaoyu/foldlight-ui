@@ -42,6 +42,7 @@ try {
       await p.getByLabel('紧凑布局').check()
     }
     for (const key of Object.keys(registry)) {
+      if (process.env.FOLDLIGHT_ONLY && !process.env.FOLDLIGHT_ONLY.split(',').includes(key)) continue
       await go(key)
       await fits(key)
       assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
@@ -100,6 +101,16 @@ try {
             writeFileSync(process.env.FOLDLIGHT_EXPORT + '/page.json', json)
             writeFileSync(process.env.FOLDLIGHT_EXPORT + '/App.tsx', tsx)
           }
+          await click('保存草稿')
+          await see('已保存到本机浏览器')
+          await field('页面标题').fill('临时改动')
+          await click('恢复草稿')
+          await see('月度看板')
+          await click('清除草稿')
+          await click('手机画布')
+          assert((await zone.boundingBox()).width <= 376)
+          await click('自适应画布')
+          await click('页面主题')
           await field('页面标题').fill('改动')
           const file = scope.locator('input[type=file]')
           await file.setInputFiles({
@@ -600,6 +611,12 @@ try {
           throw new Error('Missing interaction: ' + key)
       }
       await fits(key)
+    }
+    if (process.env.FOLDLIGHT_ONLY) {
+      assert.deepEqual(issues, [])
+      console.log('PASS', width, process.env.FOLDLIGHT_ONLY)
+      await p.close()
+      continue
     }
     await p.getByLabel('搜索模板').fill('review')
     assert.equal(await p.locator('.layouts button').count(), 1)

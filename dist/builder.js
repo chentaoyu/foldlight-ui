@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useState, useRef } from 'react';
-import { Button, Card, DataTable, Input, Row, Select, Stack, Stat, Theme, Trend, } from './core.js';
+import { Button, Card, DataTable, Input, Row, Select, Stack, Stat, Theme, Trend } from './core.js';
 import { BarChart, DonutChart, Ranking, Progress } from './analytics.js';
 import { Icon } from './workspace.js';
 import { blocks, chartLine, chartBar, chartPie, percent, type as textGlyph, table, listFilter, undo, redo, download, upload, copy, trash2, plus, } from './icons.js';
@@ -71,11 +71,12 @@ function downloadFile(name, body) {
 }
 const dragType = 'application/x-foldlight-block';
 const choices = Object.keys(kinds);
-export function PageBuilder({ initial = starterPage, onChange, }) {
+export function PageBuilder({ initial = starterPage, onChange, draftKey, }) {
     const [current, set] = useState(() => ({ page: parsePage(initial), index: 0 }));
     const { page, index } = current;
     const [past, back] = useState([]);
     const [future, forward] = useState([]);
+    const [narrow, resize] = useState(false);
     const [preview, toggle] = useState(false);
     const [notice, tell] = useState('');
     const input = useRef(null);
@@ -153,6 +154,33 @@ export function PageBuilder({ initial = starterPage, onChange, }) {
         else if (/^\d+$/.test(raw))
             move(Number(raw), Math.min(i, list.length - 1));
     }
+    function draft(action) {
+        if (!draftKey)
+            return;
+        const key = 'foldlight:page:1:' + draftKey;
+        try {
+            if (action === 'clear') {
+                localStorage.removeItem(key);
+                tell('已删除本机草稿');
+                return;
+            }
+            if (action === 'save') {
+                localStorage.setItem(key, JSON.stringify(parsePage(page)));
+                tell('已保存到本机浏览器');
+                return;
+            }
+            const raw = localStorage.getItem(key);
+            if (!raw)
+                return tell('本机没有已保存的草稿');
+            change(parsePage(JSON.parse(raw)), 0);
+            toggle(false);
+            pick('field');
+            tell('已恢复本机草稿');
+        }
+        catch {
+            tell('本机存储不可用或草稿不兼容，请使用 JSON 文件');
+        }
+    }
     async function load(file) {
         try {
             if (file.size > 512 * 1024)
@@ -166,12 +194,12 @@ export function PageBuilder({ initial = starterPage, onChange, }) {
             tell('导入失败 · ' + (e instanceof SyntaxError ? '请使用有效 JSON' : e.message));
         }
     }
-    return (_jsxs("div", { className: "fl-builder", children: [_jsxs(Row, { className: "fl-build-head", children: [_jsxs(Row, { children: [_jsx(Button, { variant: "outline", disabled: !past.length, onClick: () => travel(true), "aria-label": "\u64A4\u9500\u7F16\u8F91", children: _jsx(Icon, { glyph: undo, size: 16 }) }), _jsx(Button, { variant: "outline", disabled: !future.length, onClick: () => travel(false), "aria-label": "\u91CD\u505A\u7F16\u8F91", children: _jsx(Icon, { glyph: redo, size: 16 }) }), _jsx(Button, { variant: "quiet", onClick: () => toggle(!preview), children: preview ? '返回编辑' : '预览成品' })] }), _jsxs(Row, { children: [_jsx("input", { hidden: true, ref: input, type: "file", "aria-label": "\u9875\u9762\u914D\u7F6E\u6587\u4EF6", accept: ".json", onChange: (e) => {
+    return (_jsxs("div", { className: "fl-builder", "data-narrow": narrow, children: [_jsxs(Row, { className: "fl-build-head", children: [_jsxs(Row, { children: [_jsx(Button, { variant: "outline", disabled: !past.length, onClick: () => travel(true), "aria-label": "\u64A4\u9500\u7F16\u8F91", children: _jsx(Icon, { glyph: undo, size: 16 }) }), _jsx(Button, { variant: "outline", disabled: !future.length, onClick: () => travel(false), "aria-label": "\u91CD\u505A\u7F16\u8F91", children: _jsx(Icon, { glyph: redo, size: 16 }) }), _jsx(Button, { variant: "quiet", onClick: () => toggle(!preview), children: preview ? '返回编辑' : '预览成品' })] }), _jsxs(Row, { children: [_jsx("input", { hidden: true, ref: input, type: "file", "aria-label": "\u9875\u9762\u914D\u7F6E\u6587\u4EF6", accept: ".json", onChange: (e) => {
                                     const f = e.target.files?.[0];
                                     e.target.value = '';
                                     if (f)
                                         void load(f);
-                                } }), _jsxs(Button, { variant: "outline", onClick: () => input.current?.click(), children: [_jsx(Icon, { glyph: upload, size: 16 }), "\u5BFC\u5165"] }), _jsx(Button, { variant: "outline", disabled: !!invalid, onClick: () => downloadFile('page.json', JSON.stringify(parsePage(page), null, 2)), children: "\u5BFC\u51FA JSON" }), _jsx(Button, { variant: "outline", disabled: !!invalid, onClick: () => downloadFile('brand.css', pageCSS(page)), children: "\u4E3B\u9898 CSS" }), _jsxs(Button, { disabled: !!invalid, onClick: () => downloadFile('App.tsx', pageSource(page)), children: [_jsx(Icon, { glyph: download, size: 16 }), "\u4E0B\u8F7D TSX"] })] })] }), (invalid || notice) && _jsx("p", { role: "status", children: notice || invalid }), preview ? (_jsx(Surface, { page: page })) : (_jsxs(_Fragment, { children: [_jsx("div", { className: "fl-palette", "aria-label": "\u6DFB\u52A0\u533A\u5757", children: choices.map((k) => (_jsxs(Button, { variant: "quiet", draggable: !full, disabled: full, onDragStart: (e) => e.dataTransfer.setData(dragType, k), onClick: () => insert(defaults[k]), "aria-label": '添加' + kinds[k], children: [_jsx(Icon, { glyph: glyphs[k], size: 17 }), kinds[k]] }, k))) }), _jsxs("div", { className: "fl-build-grid", children: [_jsxs("div", { className: "fl-board-pad", onDrop: (e) => drop(e, list.length), onDragOver: (e) => e.preventDefault(), children: [_jsx(Surface, { page: page, editor: {
+                                } }), _jsxs(Button, { variant: "outline", onClick: () => input.current?.click(), children: [_jsx(Icon, { glyph: upload, size: 16 }), "\u5BFC\u5165"] }), _jsx(Button, { variant: "outline", disabled: !!invalid, onClick: () => downloadFile('page.json', JSON.stringify(parsePage(page), null, 2)), children: "\u5BFC\u51FA JSON" }), _jsx(Button, { variant: "outline", disabled: !!invalid, onClick: () => downloadFile('brand.css', pageCSS(page)), children: "\u4E3B\u9898 CSS" }), _jsxs(Button, { disabled: !!invalid, onClick: () => downloadFile('App.tsx', pageSource(page)), children: [_jsx(Icon, { glyph: download, size: 16 }), "\u4E0B\u8F7D TSX"] })] })] }), _jsxs(Row, { className: "fl-drafts", children: [draftKey && (_jsxs(_Fragment, { children: [_jsx(Button, { variant: "outline", disabled: !!invalid, onClick: () => draft('save'), children: "\u4FDD\u5B58\u8349\u7A3F" }), _jsx(Button, { variant: "quiet", onClick: () => draft('restore'), children: "\u6062\u590D\u8349\u7A3F" }), _jsx(Button, { variant: "quiet", onClick: () => draft('clear'), children: "\u6E05\u9664\u8349\u7A3F" })] })), _jsx(Button, { variant: "quiet", "aria-pressed": narrow, onClick: () => resize(!narrow), children: narrow ? '自适应画布' : '手机画布' })] }), (invalid || notice) && _jsx("p", { role: "status", children: notice || invalid }), preview ? (_jsx(Surface, { page: page })) : (_jsxs(_Fragment, { children: [_jsx("div", { className: "fl-palette", "aria-label": "\u6DFB\u52A0\u533A\u5757", children: choices.map((k) => (_jsxs(Button, { variant: "quiet", draggable: !full, disabled: full, onDragStart: (e) => e.dataTransfer.setData(dragType, k), onClick: () => insert(defaults[k]), "aria-label": '添加' + kinds[k], children: [_jsx(Icon, { glyph: glyphs[k], size: 17 }), kinds[k]] }, k))) }), _jsxs("div", { className: "fl-build-grid", children: [_jsxs("div", { className: "fl-board-pad", onDrop: (e) => drop(e, list.length), onDragOver: (e) => e.preventDefault(), children: [_jsx(Surface, { page: page, editor: {
                                             index,
                                             select: (i) => {
                                                 set({ page, index: i });
@@ -183,5 +211,5 @@ export function PageBuilder({ initial = starterPage, onChange, }) {
                                                             ? '显示内容'
                                                             : block.kind === 'progress'
                                                                 ? '进度（0–100）'
-                                                                : '数列（名称:数字，逗号分隔）', _jsx("textarea", { "aria-label": "\u533A\u5757\u5185\u5BB9", rows: 3, className: "fl-control", maxLength: 2000, value: block.value, onChange: (e) => edit({ value: e.target.value }) })] }), _jsx(Select, { label: "\u5360\u7528\u5217\u6570", value: block.span, onChange: (e) => edit({ span: Number(e.target.value) }), children: [1, 2, 3].map((n) => (_jsxs("option", { value: n, children: [n, " \u5217"] }, n))) }), _jsxs(Row, { children: [_jsx(Button, { variant: "outline", disabled: !index, onClick: () => move(index, index - 1), children: "\u524D\u79FB" }), _jsx(Button, { variant: "outline", disabled: index === list.length - 1, onClick: () => move(index, index + 1), children: "\u540E\u79FB" })] }), _jsxs(Row, { children: [_jsxs(Button, { variant: "quiet", disabled: full, onClick: () => insert(block, index + 1), children: [_jsx(Icon, { glyph: copy, size: 15 }), "\u590D\u5236"] }), _jsxs(Button, { variant: "quiet", disabled: list.length === 1, onClick: () => change({ blocks: list.filter((_, i) => i !== index) }, Math.min(index, list.length - 2)), children: [_jsx(Icon, { glyph: trash2, size: 15 }), "\u5220\u9664"] })] })] })) : (_jsxs(_Fragment, { children: [_jsx(Input, { label: "\u9875\u9762\u6807\u9898", maxLength: 80, value: page.title, onChange: (e) => change({ title: e.target.value }) }), _jsx(Select, { label: "\u57FA\u7840\u4E3B\u9898", value: page.theme, onChange: (e) => change({ theme: e.target.value }), children: Object.values(themes).map((t) => (_jsx("option", { value: t.slug, children: t.name }, t.slug))) }), _jsxs(Row, { children: [_jsxs("label", { children: [_jsx("input", { type: "checkbox", checked: page.mode === 'dark', onChange: (e) => change({ mode: e.target.checked ? 'dark' : 'light' }) }), "\u6DF1\u8272\u753B\u5E03"] }), _jsxs("label", { children: [_jsx("input", { type: "checkbox", checked: page.density === 'compact', onChange: (e) => change({ density: e.target.checked ? 'compact' : 'regular' }) }), "\u7D27\u51D1\u95F4\u8DDD"] })] }), _jsx(Input, { label: "\u54C1\u724C\u8272", type: "color", value: vars['--vc-accent'], onChange: (e) => change({ accent: e.target.value }) }), _jsx(Input, { label: '圆角 · ' + vars['--vc-radius'], type: "range", min: 0, max: 32, value: parseInt(vars['--vc-radius']), onChange: (e) => change({ radius: Number(e.target.value) }) }), _jsx(Input, { label: '间距 · ' + vars['--vc-gap'], type: "range", min: 6, max: 36, value: parseInt(vars['--vc-gap']), onChange: (e) => change({ gap: Number(e.target.value) }) }), _jsx(Button, { variant: "outline", onClick: () => change({ accent: undefined, gap: undefined, radius: undefined }), children: "\u6062\u590D\u4E3B\u9898\u9ED8\u8BA4\u503C" })] }))] }) })] })] })), _jsxs("details", { children: [_jsx("summary", { children: "\u67E5\u770B\u9875\u9762\u4EE3\u7801\u4E0E\u914D\u7F6E\u8BF4\u660E" }), _jsx("p", { children: "\u5207\u6362\u6A21\u677F\u6216\u5237\u65B0\u4F1A\u6E05\u7A7A\u8349\u7A3F\u3002\u4E0B\u8F7D JSON \u53EF\u7A0D\u540E\u6062\u590D\uFF0C\u4E0B\u8F7D TSX \u53EF\u66FF\u6362\u6298\u5149\u5DE5\u7A0B\u91CC\u7684 App.tsx\u3002\u914D\u7F6E\u53EF\u7531\u5DF2\u8FDE\u63A5 MCP \u7684\u52A9\u624B\u901A\u8FC7 compose_page \u751F\u6210\u3002" }), !invalid && _jsx("pre", { children: pageSource(page) })] })] }));
+                                                                : '数列（名称:数字，逗号分隔）', _jsx("textarea", { "aria-label": "\u533A\u5757\u5185\u5BB9", rows: 3, className: "fl-control", maxLength: 2000, value: block.value, onChange: (e) => edit({ value: e.target.value }) })] }), _jsx(Select, { label: "\u5360\u7528\u5217\u6570", value: block.span, onChange: (e) => edit({ span: Number(e.target.value) }), children: [1, 2, 3].map((n) => (_jsxs("option", { value: n, children: [n, " \u5217"] }, n))) }), _jsxs(Row, { children: [_jsx(Button, { variant: "outline", disabled: !index, onClick: () => move(index, index - 1), children: "\u524D\u79FB" }), _jsx(Button, { variant: "outline", disabled: index === list.length - 1, onClick: () => move(index, index + 1), children: "\u540E\u79FB" })] }), _jsxs(Row, { children: [_jsxs(Button, { variant: "quiet", disabled: full, onClick: () => insert(block, index + 1), children: [_jsx(Icon, { glyph: copy, size: 15 }), "\u590D\u5236"] }), _jsxs(Button, { variant: "quiet", disabled: list.length === 1, onClick: () => change({ blocks: list.filter((_, i) => i !== index) }, Math.min(index, list.length - 2)), children: [_jsx(Icon, { glyph: trash2, size: 15 }), "\u5220\u9664"] })] })] })) : (_jsxs(_Fragment, { children: [_jsx(Input, { label: "\u9875\u9762\u6807\u9898", maxLength: 80, value: page.title, onChange: (e) => change({ title: e.target.value }) }), _jsx(Select, { label: "\u57FA\u7840\u4E3B\u9898", value: page.theme, onChange: (e) => change({ theme: e.target.value }), children: Object.values(themes).map((t) => (_jsx("option", { value: t.slug, children: t.name }, t.slug))) }), _jsxs(Row, { children: [_jsxs("label", { children: [_jsx("input", { type: "checkbox", checked: page.mode === 'dark', onChange: (e) => change({ mode: e.target.checked ? 'dark' : 'light' }) }), "\u6DF1\u8272\u753B\u5E03"] }), _jsxs("label", { children: [_jsx("input", { type: "checkbox", checked: page.density === 'compact', onChange: (e) => change({ density: e.target.checked ? 'compact' : 'regular' }) }), "\u7D27\u51D1\u95F4\u8DDD"] })] }), _jsx(Input, { label: "\u54C1\u724C\u8272", type: "color", value: vars['--vc-accent'], onChange: (e) => change({ accent: e.target.value }) }), _jsx(Input, { label: '圆角 · ' + vars['--vc-radius'], type: "range", min: 0, max: 32, value: parseInt(vars['--vc-radius']), onChange: (e) => change({ radius: Number(e.target.value) }) }), _jsx(Input, { label: '间距 · ' + vars['--vc-gap'], type: "range", min: 6, max: 36, value: parseInt(vars['--vc-gap']), onChange: (e) => change({ gap: Number(e.target.value) }) }), _jsx(Button, { variant: "outline", onClick: () => change({ accent: undefined, gap: undefined, radius: undefined }), children: "\u6062\u590D\u4E3B\u9898\u9ED8\u8BA4\u503C" })] }))] }) })] })] })), _jsxs("details", { children: [_jsx("summary", { children: "\u67E5\u770B\u9875\u9762\u4EE3\u7801\u4E0E\u914D\u7F6E\u8BF4\u660E" }), _jsx("p", { children: "\u5207\u6362\u6216\u5237\u65B0\u524D\u8BF7\u4FDD\u5B58\u3002\u672C\u673A\u8349\u7A3F\u4F1A\u8986\u76D6\u4E0A\u6B21\u4FDD\u5B58\u7684\u5185\u5BB9\uFF0C\u8BF7\u52FF\u5199\u5165\u654F\u611F\u6570\u636E\u3002\u4E0B\u8F7D JSON \u53EF\u7A0D\u540E\u6062\u590D\uFF0C\u4E0B\u8F7D TSX \u53EF\u66FF\u6362\u6298\u5149\u5DE5\u7A0B\u91CC\u7684 App.tsx\u3002\u914D\u7F6E\u53EF\u7531\u5DF2\u8FDE\u63A5 MCP \u7684\u52A9\u624B\u901A\u8FC7 compose_page \u751F\u6210\u3002" }), !invalid && _jsx("pre", { children: pageSource(page) })] })] }));
 }
