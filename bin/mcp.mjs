@@ -170,7 +170,7 @@ function run(name, args) {
       tokens: getTokens({ theme: record.id, mode: args.mode, density: args.density }),
     }
   if (kind === 'template')
-    return { ...record, command: 'npx foldlight create my-app --template ' + record.id }
+    return { ...record, command: 'npx @foldlight/cli create my-app --template ' + record.id }
   if (kind === 'icon')
     return { ...record, glyph: icons[record.id], license: read('dist/LUCIDE-LICENSE') }
   return {

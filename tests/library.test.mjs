@@ -71,7 +71,7 @@ test('scaffolds do not overwrite existing projects', () => {
     const create = (target, template) =>
       execFileSync(
         process.execPath,
-        ['bin/foldlight.mjs', 'create', join(dir, target), '--template', template],
+        ['cli/foldlight.mjs', 'create', join(dir, target), '--template', template],
         { stdio: 'pipe' },
       )
     create('site', 'html')
@@ -87,7 +87,7 @@ test('scaffolds do not overwrite existing projects', () => {
 
 test('the public React API, CLI and standalone examples stay in sync', async () => {
   const ui = await import('@chentaoyu/foldlight-ui/react')
-  const list = execFileSync(process.execPath, ['bin/foldlight.mjs', 'list', 'components'], {
+  const list = execFileSync(process.execPath, ['cli/foldlight.mjs', 'list', 'components'], {
     encoding: 'utf8',
   })
     .trim()

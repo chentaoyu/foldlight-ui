@@ -15,6 +15,28 @@ try {
     run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
   install(temp, cliOnly || process.env.FOLDLIGHT_TGZ ? resolve(pkg) : join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
+  if (!cliOnly) {
+    const ui = join(temp, 'node_modules/@chentaoyu/foldlight-ui')
+    const manifest = JSON.parse(readFileSync(join(ui, 'package.json')))
+    assert.deepEqual(Object.keys(manifest.bin), ['foldlight-mcp'])
+    assert(!existsSync(cli), 'UI install must not expose the old CLI')
+    for (const path of ['bin/foldlight.mjs', 'cli/foldlight.mjs']) assert(!existsSync(join(ui, path)))
+    run(temp, 'node', '--input-type=module', '-e', "import '@chentaoyu/foldlight-ui/studio'")
+    const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
+      cwd: temp,
+      input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
+      encoding: 'utf8',
+    })
+    assert.equal(JSON.parse(tools).result.tools.length, 7)
+    console.log('PASS UI library and standalone MCP without a bundled CLI')
+  } else {
+    checkScaffolds(temp, cli)
+  }
+} finally {
+  rmSync(temp, { recursive: true, force: true })
+}
+
+function checkScaffolds(temp, cli) {
   assert.equal(
     run(temp, cli, '--version').trim(),
     JSON.parse(readFileSync('package.json', 'utf8')).version,
@@ -23,21 +45,14 @@ try {
     run(temp, cli, 'list', 'components').trim().split('\n').length,
     JSON.parse(readFileSync('dist/components.json', 'utf8')).length,
   )
-  if (cliOnly) {
-    const manifest = JSON.parse(readFileSync(join(temp, 'node_modules/@foldlight/cli/package.json')))
-    assert.deepEqual(Object.keys(manifest.bin), ['foldlight'])
-    assert.equal(manifest.version, run(temp, cli, '--version').trim())
-    assert.equal(run(temp, cli, 'list', 'themes').trim().split('\n').length, 11)
-    assert.ok(JSON.parse(run(temp, cli, 'plan', '深色数据中台')).template)
-    assert.ok(JSON.parse(run(temp, cli, 'search', '面积')).length)
-  } else {
-    const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
-      cwd: temp,
-      input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
-      encoding: 'utf8',
-    })
-    assert.equal(JSON.parse(tools).result.tools.length, 7)
-  }
+  const manifest = JSON.parse(readFileSync(join(temp, 'node_modules/@foldlight/cli/package.json')))
+  assert.deepEqual(Object.keys(manifest.bin), ['foldlight'])
+  assert.equal(manifest.version, run(temp, cli, '--version').trim())
+  assert.equal(run(temp, cli, 'list', 'themes').trim().split('\n').length, 11)
+  const plan = JSON.parse(run(temp, cli, 'plan', '深色数据中台'))
+  assert.ok(plan.template)
+  assert.ok(plan.command.startsWith('npx @foldlight/cli create '))
+  assert.ok(JSON.parse(run(temp, cli, 'search', '面积')).length)
   const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
   const list = run(temp, cli, 'list', 'templates')
     .trim()
@@ -68,6 +83,4 @@ try {
     console.log('PASS', key)
     rmSync(dir, { recursive: true, force: true })
   }
-} finally {
-  rmSync(temp, { recursive: true, force: true })
 }

@@ -42,13 +42,13 @@ test('plan a project from a single intent and reject invalid combinations', () =
     assert.throws(() => planProject(prompt))
   assert.equal(
     planProject('dark compact warehouse 石墨; echo abc').command,
-    'npx foldlight create my-app --template warehouse --theme graphite --dark --compact',
+    'npx @foldlight/cli create my-app --template warehouse --theme graphite --dark --compact',
   )
 })
 test('CLI uses the same ordered blocks as the planner, independent from template options', () => {
   const dir = mkdtempSync(join(tmpdir(), 'plan-'))
   const cli = (...args) =>
-    execFileSync(process.execPath, ['bin/foldlight.mjs', ...args], { encoding: 'utf8', stdio: 'pipe' })
+    execFileSync(process.execPath, ['cli/foldlight.mjs', ...args], { encoding: 'utf8', stdio: 'pipe' })
   try {
     const prompt = '创建「日常运营」看板，排名、趋势、指标'
     const plan = JSON.parse(cli('plan', prompt))

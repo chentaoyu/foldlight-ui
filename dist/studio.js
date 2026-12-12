@@ -231,7 +231,7 @@ export function planProject(prompt) {
         : undefined;
     const components = hits[0]?.[2].slice() ??
         (page ? ['PageCanvas', ...blocks.map(([, , name]) => name)] : ['Stat', 'Trend', 'DataTable']);
-    const command = 'npx foldlight create my-app ' +
+    const command = 'npx @foldlight/cli create my-app ' +
         (page
             ? '--spec page.json'
             : '--template ' +

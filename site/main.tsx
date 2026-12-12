@@ -310,7 +310,7 @@ function Studio() {
   const { Component, key, source } = pages[index]
   const shownSource = tab === 'components' ? "'use client'\n" + snippets[demoPath] : source
   const command =
-    'npx foldlight create my-app --template ' +
+    'npx @foldlight/cli create my-app --template ' +
     key +
     ' --theme ' +
     themes[theme].slug +

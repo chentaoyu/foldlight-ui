@@ -481,7 +481,7 @@ export default function Example() {
           </pre>
           {item.kind === 'templates' ? (
             <pre>
-              npx foldlight create my-app --template {id} --theme {themes[theme].slug}
+              npx @foldlight/cli create my-app --template {id} --theme {themes[theme].slug}
               {dark ? ' --dark' : ''}
               {compact ? ' --compact' : ''}
             </pre>

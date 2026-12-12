@@ -1,6 +1,6 @@
 # Foldlight UI · 折光
 
-[在线预览](https://chentaoyu.github.io/foldlight-ui/) · [GitHub 仓库](https://github.com/chentaoyu/foldlight-ui) 的 `skill/` 保存技能源码。项目根目录含库、交互站点和脚手架。开发工作区若只有已安装的技能，先在目标项目检查 `@chentaoyu/foldlight-ui`，也可用 Git 标签安装。只需要视觉选型时可直接使用离线选型册。
+[在线预览](https://chentaoyu.github.io/foldlight-ui/) · [GitHub 仓库](https://github.com/chentaoyu/foldlight-ui) 的 `skill/` 保存技能源码。项目根目录含库、交互站点和脚手架。开发工作区若只有已安装的技能，先在目标项目检查 `@chentaoyu/foldlight-ui`，现有项目可从 GitHub Release 下载 foldlight-ui-library 组件包。CLI 首发为 npm 的 `@foldlight/cli@1.1.0`。只需要视觉选型时可直接使用离线选型册。
 
 ## 已有项目
 
@@ -18,11 +18,11 @@ v1.0.2 的[基础控件](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.0/d
 
 v1.0.1 支持 plan_project 和 CLI 的 plan、create --prompt。关键词匹配只用于初选。组合压力测试用 portfolio，问答用 copilot，数据中台用 warehouse，租户用 tenant，内容发布用 publisher，官网用 agency。
 
-v1.0.0 新增 PageBuilder、PageCanvas、CompareChart。搭建器可导出 page.json 和 App.tsx。使用 `npx foldlight create my-app --spec ./page.json` 生成工程。连接 MCP 时可以先规划页面内容，再用 compose_page 校验并生成配置。详见[页面搭建指南](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.0/docs/studio.md)。
+v1.0.0 新增 PageBuilder、PageCanvas、CompareChart。搭建器可导出 page.json 和 App.tsx。使用 `npx @foldlight/cli create my-app --spec ./page.json` 生成工程。连接 MCP 时可以先规划页面内容，再用 compose_page 校验并生成配置。详见[页面搭建指南](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.0/docs/studio.md)。
 
 ## 新目录
 
-在能运行库 CLI 的目录执行 `npx foldlight create my-app --template dashboard --theme aurora --dark`。也可以在源码仓库把 `npx foldlight` 换成 `node bin/foldlight.mjs`。使用 `npx foldlight list templates` 查看当前版本模板，`npx foldlight list components` 列出具名导出。v1.1.0 共 78 个 React 组件，59 个起步模板。html 直接打开 index.html，其余 58 个模板在生成目录运行 `npm install` 和 `npm run dev`。
+在目标项目的父目录执行 `npx @foldlight/cli create my-app --template dashboard --theme aurora --dark`。使用 `npx @foldlight/cli list templates` 查看当前版本模板，`npx @foldlight/cli list components` 列出具名导出。v1.1.0 共 78 个 React 组件，59 个起步模板。html 直接打开 index.html，其余 58 个模板在生成目录运行 `npm install` 和 `npm run dev`。
 
 - 协作、内容与设计　builder、evidence、workspace、documents、icons
 - 经营　filters、ledger、attribution、dashboard、customers、analytics、performance、reports、board

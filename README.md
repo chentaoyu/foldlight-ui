@@ -18,6 +18,10 @@
 
 ## 使用 npm 创建项目
 
+**@foldlight/cli 1.1.0** 是折光脚手架的首个 npm 正式版。后续只通过这个包提供 `foldlight` 命令。
+
+> 1.1.0 的 `plan` 输出中，`command` 字段仍使用旧包名。请用 `npx @foldlight/cli create` 开头，保留后面的目录名和参数。直接运行下方创建命令即可。
+
 [折光 CLI](https://www.npmjs.com/package/@foldlight/cli) · [命令说明](docs/cli.md)
 
 ```sh
@@ -32,8 +36,8 @@ CLI 会把组件库复制到项目的 vendor 目录，现有组件导入路径�
 从页面模板分类进入工作台，在模板侧栏展开「用一句话选型」，输入「深色数据中台」试用。已安装本库后，也可在终端执行以下命令。
 
 ```sh
-npx foldlight plan '深色数据中台'
-npx foldlight create my-app --prompt '石墨主题，做一个带指标、趋势和排名的看板'
+npx @foldlight/cli plan '深色数据中台'
+npx @foldlight/cli create my-app --prompt '石墨主题，做一个带指标、趋势和排名的看板'
 ```
 
 ## v1.1.0 交互示例
@@ -68,17 +72,11 @@ npx foldlight create my-app --prompt '石墨主题，做一个带指标、趋势
 
 ## 现有项目安装
 
-使用 GitHub CLI 下载版本包，在目标项目根目录执行。包内带编译后的 ESM、声明、CSS、图标、CLI 和起步模板。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
+使用 GitHub CLI 下载版本包，在目标项目根目录执行。组件包提供 ESM、类型声明、CSS、图标、MCP 和模板。脚手架独立通过 npm 分发。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
 
 ```sh
-gh release download v1.1.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
-npm install ./vendor/chentaoyu-foldlight-ui-1.1.0.tgz
-```
-
-也可用 Git 客户端安装固定标签。
-
-```sh
-npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v1.1.0'
+gh release download v1.1.0 -R chentaoyu/foldlight-ui --pattern 'foldlight-ui-library-*.tgz' --dir vendor
+npm install ./vendor/foldlight-ui-library-1.1.0.tgz
 ```
 
 React 18 或 19 项目在应用入口引入一次 CSS。Next.js App Router 可以在根布局引入 CSS，交互式组件的回调放在客户端组件内。
@@ -101,16 +99,16 @@ export function Overview() {
 
 ## 创建独立项目
 
-已安装库的项目可以运行 `npx foldlight`。已克隆仓库可以直接用 `node bin/foldlight.mjs` 代替。目标路径须为新目录。请使用 Node 20.19+ 或 22.12+ 和 npm。
+使用独立的 npm 包 `@foldlight/cli` 创建项目。目标路径须为新目录。请使用 Node 20.19+ 或 22.12+ 和 npm。
 
 ```sh
-npx foldlight create my-app --template dashboard --theme aurora --dark
+npx @foldlight/cli create my-app --template dashboard --theme aurora --dark
 cd my-app
 npm install
 npm run dev
 ```
 
-运行 `npx foldlight list templates` 查看完整目录，运行 `npx foldlight list components` 查看可导入的 React 组件。
+运行 `npx @foldlight/cli list templates` 查看完整目录，运行 `npx @foldlight/cli list components` 查看可导入的 React 组件。
 
 - 经营　ledger、attribution、dashboard、customers、analytics、performance、reports、board
 - 系统　settings、auth、integrations、notifications
@@ -137,12 +135,12 @@ npm run dev
 在 Vue、原生网页或其他框架中，加载 CSS 后即可写 `<section class="fl" data-theme="aurora" data-mode="dark"><div class="fl-card">内容</div></section>`。也可调用 `applyTheme(element, { theme: 'cobalt', density: 'compact' })`。主题支持编号、中英文名。覆盖颜色时同时检查文字、背景、焦点与状态的对比度。
 
 ```sh
-npx foldlight --version
-npx foldlight list themes
-npx foldlight list cases
-npx foldlight brief 市场日报 --visual V09 --theme cobalt --dark
-npx foldlight search 面积
-npx foldlight css --theme aurora --dark
+npx @foldlight/cli --version
+npx @foldlight/cli list themes
+npx @foldlight/cli list cases
+npx @foldlight/cli brief 市场日报 --visual V09 --theme cobalt --dark
+npx @foldlight/cli search 面积
+npx @foldlight/cli css --theme aurora --dark
 ```
 
 ## 维护和验证
@@ -160,13 +158,13 @@ node tests/fields.mjs
 # 安装相应 Playwright 浏览器后，可分别选 chromium、firefox、webkit
 ENGINE=firefox node tests/engines.mjs
 npm run test:package
-npm run pack:cli
+npm run test:cli
 npm pack
 # GitHub Pages 发布完成后执行
 npm run test:live
 ```
 
-源码构建需要 Python 3.9+，浏览器回归使用本机 Chrome 和 Playwright。开发预览使用 Vite，离线版本输出到 `preview/foldlight-ui.html`。test:templates 重新构建离线页，test:package 从压缩包在临时目录逐个安装与构建。测试覆盖 React 服务端渲染、场景与 Python 原版逐项核对、创建目录保护，以及 1440、390、320 像素的交互回归。
+源码构建需要 Python 3.9+，浏览器回归使用本机 Chrome 和 Playwright。开发预览使用 Vite，离线版本输出到 `preview/foldlight-ui.html`。test:templates 重新构建离线页，test:package 验证组件包和 MCP，test:cli 从独立包逐个创建和构建模板。测试覆盖 React 服务端渲染、场景与 Python 原版逐项核对、创建目录保护，以及 1440、390、320 像素的交互回归。
 
 - [skill/](skill/) 是 visual-choice 的项目源，含原选型册、阅读器、工作台、目录、脚本和对应测试。页面预览可直接打开 [flows.html](skill/assets/studio/flows.html) 或 [atlas.html](skill/assets/studio/atlas.html)。原本机的帖子快照、视频与上游压缩档是可选个人资料，只在本机保存。涉及这些资料的旧离线链接需要本机收藏。
 - [scripts/build.py](scripts/build.py) 从原技能的场景、元素和视觉目录生成类型化数据与 CSS，合并品牌主题。更新时从 `skill/`、[主题英文名](brand/themes.json)、[组件](src/react.tsx) 和 [样式](src/style.css) 修改，再构建并提交生成物。技能原有的 01–10 和库的 11 极光独立编号。

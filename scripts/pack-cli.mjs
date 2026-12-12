@@ -16,7 +16,7 @@ const manifest = (dir, data) =>
 try {
   const runtime = join(stage, 'runtime')
   mkdirSync(out, { recursive: true })
-  for (const file of ['bin/foldlight.mjs', 'dist', 'starters', 'brand/icon.svg']) {
+  for (const file of ['cli/foldlight.mjs', 'dist', 'starters', 'brand/icon.svg']) {
     cpSync(join(root, file), join(runtime, file), { recursive: true })
   }
   const { name, exports, types, main, peerDependencies, sideEffects } = library
@@ -30,7 +30,7 @@ try {
     version,
     description: 'Foldlight UI · 折光 CLI · Scaffold React and HTML projects with templates and themes',
     type: 'module',
-    bin: { foldlight: 'runtime/bin/foldlight.mjs' },
+    bin: { foldlight: 'runtime/cli/foldlight.mjs' },
     files: ['runtime'],
     keywords: ['foldlight', 'cli', 'react', 'vite', 'scaffold', 'ui'],
     homepage: 'https://chentaoyu.github.io/foldlight-ui/',

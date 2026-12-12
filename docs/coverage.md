@@ -58,7 +58,7 @@
 
 ## 按任务创建页面
 
-在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，切换模板会重置，搭建器可主动保存本机草稿或导出 JSON。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
+在目标项目的父目录运行 `npx @foldlight/cli create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，切换模板会重置，搭建器可主动保存本机草稿或导出 JSON。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
 
 ### 六个行业起点
 

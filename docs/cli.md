@@ -1,5 +1,9 @@
 # @foldlight/cli · 折光
 
+首个 npm 正式版为 `@foldlight/cli@1.1.0`。之前随 UI 库提供的测试命令已移除。
+
+> 1.1.0 的 `plan` 输出中，`command` 字段仍使用旧包名。请用 `npx @foldlight/cli create` 开头，保留后面的目录名和参数。直接运行下方创建命令即可。
+
 使用 59 个模板、11 套主题创建 React + TypeScript + Vite 工程或静态 HTML 页面。支持中文需求选型和搭建器导出的 page.json。
 
 [在线示例库](https://chentaoyu.github.io/foldlight-ui/) · [搭建器](https://chentaoyu.github.io/foldlight-ui/#builder) · [GitHub](https://github.com/chentaoyu/foldlight-ui)

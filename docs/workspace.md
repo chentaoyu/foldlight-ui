@@ -1,9 +1,9 @@
 # 折光 v1.1.0 · 从一个工作台开始
 
-在已经安装折光的项目内运行以下命令，生成可移动的 React 工程。需要 Node.js 20.19+，具体版本同时满足本地 Vite 要求。
+在目标项目的父目录运行以下命令，生成可移动的 React 工程。需要 Node.js 20.19+，具体版本同时满足本地 Vite 要求。
 
 ```sh
-npx foldlight create research --template workspace --theme graphite
+npx @foldlight/cli create research --template workspace --theme graphite
 cd research
 npm install
 npm run dev

@@ -10,17 +10,17 @@
 4. 点击「预览成品」核对页面。下载 JSON 后可重新导入继续编辑。切换模板、切换到其他栏目或刷新前请先导出，页面没有云端保存。导入时仅接收通过校验的配置，失败保留草稿。
 5. 下载 TSX，把文件放进已安装折光的 React 项目。导出的 App.tsx 依赖库的 PageCanvas。另可下载品牌 CSS，在加载折光样式后，给主题容器加上 foldlight-brand 类。
 
-已安装 1.1.0 的项目也可用 CLI 直接创建一个新目录。第二条命令中的 page.json 是搭建器导出的文件。
+用 npm 直接创建一个新目录。第二条命令中的 page.json 是搭建器导出的文件。
 
 ```sh
-npx foldlight --version
-npx foldlight create my-report --spec ./page.json
+npx @foldlight/cli --version
+npx @foldlight/cli create my-report --spec ./page.json
 cd my-report
 npm install
 npm run dev
 ```
 
-要从编辑器本身起步，请用 `npx foldlight create my-editor --template builder`。--spec 自带主题，不与 --template、--theme、--dark 或 --compact 合用。CLI 拒绝覆盖已有目录。
+要从编辑器本身起步，请用 `npx @foldlight/cli create my-editor --template builder`。--spec 自带主题，不与 --template、--theme、--dark 或 --compact 合用。CLI 拒绝覆盖已有目录。
 
 ### 草稿与窄屏预览
 
@@ -31,9 +31,9 @@ npm run dev
 展开模板侧栏的选型框，或从 studio 导入 planProject。输入 1–1000 个字符，指定一套主题、明暗和密度。离线规则识别压力测试、知识库、数据中台、租户、内容管理、官网、PDF 复核、投研、万行、搭建器和看板等关键词。优先选专用模板。没有专用场景时，可用指标、趋势、柱状、环形、排名、进度、摘要、明细表按出现顺序各生成一个区块，中文引号内可指定看板标题。多场景或风格冲突时请拆分。示例数值只用于预览。
 
 ```sh
-npx foldlight plan '深色投研'
-npx foldlight create desk --prompt '石墨紧凑数据中台'
-npx foldlight create report --prompt '「销售月报」看板，趋势、指标、排名'
+npx @foldlight/cli plan '深色投研'
+npx @foldlight/cli create desk --prompt '石墨紧凑数据中台'
+npx @foldlight/cli create report --prompt '「销售月报」看板，趋势、指标、排名'
 ```
 
 plan 只返回建议。create --prompt 自动生成工程，不能同时指定主题、模板或配置。plan_project 返回含 page 的方案时，请将 page 对象单独保存为 page.json，再运行返回的 --spec 命令。网页会在搭建器内打开这些区块，可下载 JSON 和成品 TSX。复杂语义和多次重复区块可用 compose_page。
@@ -96,4 +96,4 @@ export function Editor() {
 
 v0.4 的组件名、模板名、工具和包入口保留。早期脚手架创建的项目使用 vendor 中的本地副本，升级需同时替换编译文件、包描述和 CSS。暂不向 npm registry 发布，安装使用 GitHub Release 压缩包或指定版本的 Git 地址。
 
-源码仓库运行 npm ci、npm run build、npm test、npm run test:browser、npm run test:templates、npm run test:package。线上发布后，在相同提交下执行 npm run test:live，先比较公开 HTML 与本地预览的 SHA-256，再运行三个窗口宽度的浏览器回归。
+源码仓库运行 npm ci、npm run build、npm test、npm run test:browser、npm run test:templates、npm run test:package 和 npm run test:cli。线上发布后，在相同提交下执行 npm run test:live，先比较公开 HTML 与本地预览的 SHA-256，再运行三个窗口宽度的浏览器回归。

@@ -11,7 +11,7 @@
   "license": "UNLICENSED",
   "files": [
     "dist",
-    "bin",
+    "bin/mcp.mjs",
     "starters",
     "brand/icon.svg",
     "site/examples",
@@ -59,7 +59,6 @@
     }
   },
   "bin": {
-    "foldlight": "bin/foldlight.mjs",
     "foldlight-mcp": "bin/mcp.mjs"
   },
   "sideEffects": [
