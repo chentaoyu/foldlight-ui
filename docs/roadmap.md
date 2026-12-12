@@ -19,3 +19,17 @@
 - 在线演示使用样例数据。权限和文件管理演示前端状态，接入生产需要服务端授权和存储。自然语言推理可由 MCP 客户端的模型提供，离线路径明确标注规则匹配。
 - 真实项目验证仅在隔离副本运行，不提交私有代码、测试数据或本机路径。版本发布不修改外部项目或生产环境。
 - 未通过验收不标记完成。正式发布后需要回退时，安装上一正式版附件，保留历史标签。
+
+## 本轮候选版验收结果
+
+| 阶段 | 可复核的结果 |
+|---|---|
+| [v0.5.0](https://github.com/chentaoyu/foldlight-ui/tree/v0.5.0) | 拖放、撤销、手机画布、本机保存恢复、导出再建工程通过 |
+| [v0.6.0](https://github.com/chentaoyu/foldlight-ui/tree/v0.6.0) | 11 套主题 × 4 种组合、256 个图标，三处页面的 axe 规则检查和键盘跳转通过 |
+| [v0.7.0](https://github.com/chentaoyu/foldlight-ui/tree/v0.7.0) | 6 项企业控件各有独立示例和交互回归 |
+| [v0.8.0](https://github.com/chentaoyu/foldlight-ui/tree/v0.8.0) | 6 个行业模板的桌面、手机、窄屏交互通过 |
+| [v0.9.0](https://github.com/chentaoyu/foldlight-ui/tree/v0.9.0) | SDK 调用 7 个 MCP 工具通过。CLI 校验需求冲突、工程生成和区块顺序 |
+| [v0.9.1](https://github.com/chentaoyu/foldlight-ui/tree/v0.9.1) | Chrome、Firefox、WebKit 各两档检查 59 个模板和部分交互。独立 React 项目副本编译及弹窗搜索通过 |
+| [v1.0.1-rc.1](https://github.com/chentaoyu/foldlight-ui/tree/v1.0.1-rc.1) | 干净源码运行 20 项单测，59 个模板的三档 Chrome 交互与独立打包验收通过。旧版搭建器工程保留原入口文件升级、编译通过 |
+
+参见[升级说明与验证边界](upgrade.md)。GitHub Pages 展示最新发布版本，历史预览请下载对应正式版 HTML。
