@@ -148,11 +148,8 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     return () => obs.disconnect()
   }, [side, s, mobile, preview])
   useEffect(() => {
-    const prior = document.title
+    // The destination route owns the title on exit, even when its layout effect runs first.
     document.title = 'Foldlight Studio · 折光'
-    return () => {
-      document.title = prior
-    }
   }, [])
   const current = useRef(s)
   const [plans, choose] = useState<ReturnType<typeof previewOptions>>([]),

@@ -16,10 +16,13 @@ try {
   })
   p.setDefaultTimeout(5000)
   await p.goto(
-    (process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) + '#studio',
+    (process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) +
+      '#studio/canvas',
   )
   const btn = (name) => p.getByRole('button', { name, exact: true })
   await btn('检查').click()
+  assert.equal(new URL(p.url()).hash, '#studio/canvas')
+  assert.match(await p.title(), /Studio|画布/)
   await p.getByText('8 个图层 · 0 项提醒').waitFor()
   await btn('属性').click()
   await btn('组件').click()
@@ -57,6 +60,17 @@ try {
     await btn('撤销').click()
     await btn('编辑面板').click()
   }
+  // The previous editor's passive cleanup ran after the new route had set its title.
+  await p.evaluate(() => (location.hash = '#components/Button'))
+  await p.locator('.gl-send-row').waitFor()
+  await p.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  )
+  assert.match(await p.title(), /按钮/)
+  await p.goBack()
+  await p.locator('.fs-editor').waitFor()
+  assert.equal(new URL(p.url()).hash, '#studio/canvas')
+  assert.match(await p.title(), /Studio|画布/)
   assert.deepEqual(errors, [])
   console.log('Studio rendered and undid', keys.length, 'entries, mobile lock verified')
 } finally {
