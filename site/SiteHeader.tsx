@@ -89,7 +89,7 @@ export function SiteHeader({ active, group, dark, toggle, find }: HeaderProps) {
           <div className="ia-actions">
             <button
               className="ia-find"
-              aria-label="全站搜索"
+              aria-label="全站搜索 ⌘ K"
               aria-keyshortcuts="Control+k Meta+k /"
               aria-haspopup="dialog"
               onClick={() => find?.(false)}
