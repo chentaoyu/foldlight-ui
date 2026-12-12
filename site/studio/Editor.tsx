@@ -2,6 +2,7 @@ import { syncStyles, tokens } from './system'
 import { useMemo, useRef, useState, useEffect, type ReactNode } from 'react'
 import { Theme, Input, Textarea, Select } from '@foldlight/ui/react'
 import {
+  ArrowLeft,
   ChevronUp,
   ChevronDown,
   Copy,
@@ -44,7 +45,7 @@ import {
   type CanvasDoc,
 } from '@foldlight/ui/canvas'
 import { pageCSS, pageSource, starterPage } from '@foldlight/ui/studio'
-import { takeRequest, session } from './transfer'
+import { canvasRoute, takeRequest, session, templateRoute } from './transfer'
 import { themes } from '../../dist/index.js'
 import { inspect } from './inspect'
 import { localOptions, previewOptions, type Plan } from './plans'
@@ -56,6 +57,8 @@ import type { Entry } from '../entries'
 import logo from '../../brand/icon.svg'
 import './editor.css'
 const key = 'foldlight:studio:2'
+// Keep the last successfully read/written value alongside the in-memory undo session.
+let savedDraft: string | null = null
 function icon(kind: string) {
   const Icon =
     kind === 'Grid'
@@ -88,10 +91,12 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
   const kinds = useMemo(() => Object.keys(catalog), [catalog])
   const [s, set] = useState<StudioState>(() => {
     if (session.state) return session.state
+    savedDraft = null
     try {
       const old = localStorage.getItem(key)
       if (old) {
         const state = start(JSON.parse(old), kinds)
+        savedDraft = old
         try {
           const last = JSON.parse(sessionStorage.getItem(key + ':focus') || 'null')
           const page = state.doc.pages.find((p) => p.id === last?.page)
@@ -115,14 +120,15 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     }
   })
   const [downloads, menu] = useState(false)
-  const [side, panel] = useState(location.hash.includes('?pair=') ? 'Agent' : '属性'),
+  const [side, panel] = useState('属性'),
     [left, tab] = useState('图层'),
     [mobile, resize] = useState(false),
     [preview, show] = useState(false),
     [drawer, open] = useState(''),
     [query, search] = useState(''),
     [group, filter] = useState('全部'),
-    [notice, tell] = useState('')
+    [notice, tell] = useState(''),
+    [saveWarning, warn] = useState('')
   const file = useRef<HTMLInputElement>(null)
   const page = pageOf(s),
     hit = locate(page.children, s.id),
@@ -169,6 +175,12 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     }
   }
   const bridge = useBridge(current, commit, catalog, tell, propose)
+  useEffect(() => {
+    if (!bridge.pairing) return
+    panel('Agent')
+    show(false)
+    open('right')
+  }, [bridge.pairing])
   function commit(next: StudioState) {
     session.state = next
     current.current = next
@@ -179,9 +191,16 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
   useEffect(() => {
     if (!s.revision) return
     try {
-      localStorage.setItem(key, JSON.stringify(s.doc))
+      if (localStorage.getItem(key) !== savedDraft) {
+        warn('本机草稿已变更或无法读取，已暂停自动保存。请导出画布 JSON 以保留本次修改。')
+        return
+      }
+      const value = JSON.stringify(s.doc)
+      localStorage.setItem(key, value)
+      savedDraft = value
+      warn('')
     } catch {
-      tell('本机保存失败，请导出 JSON')
+      warn('本机保存失败，请导出画布 JSON 以保留本次修改。')
     }
   }, [s.doc])
   useEffect(() => {
@@ -287,11 +306,15 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
   useEffect(() => {
     if (legacy) {
       dismiss(available)
-      history.replaceState(null, '', '#studio')
+      if (location.hash.split('?')[0] === '#builder') history.replaceState(null, '', canvasRoute)
       if (!available) tell('搭建器已合并到 Studio · 可以导入原版 JSON')
     }
     const request = takeRequest()
     if (!request) return
+    if ('kind' in request && !Object.hasOwn(catalog, request.kind)) {
+      tell('找不到该资源，已保留当前草稿')
+      return
+    }
     switch (request.action) {
       case 'legacy':
         load(request.page)
@@ -456,9 +479,10 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     <Theme className="fs-editor" data-preview={preview} data-drawer={drawer}>
       <header className="fs-bar">
         <div>
-          <a href="#gallery" aria-label="Foldlight Studio · 返回示例库">
+          <a href="#studio" aria-label="返回 Studio 模板" title="返回 Studio 模板">
+            <ArrowLeft />
             <img src={logo} alt="" />
-            <b>Foldlight Studio</b>
+            <b>返回 Studio</b>
           </a>
           <span className="fs-crumb">{page.name}</span>
         </div>
@@ -553,9 +577,10 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
       {!preview && (
         <aside className="fs-left">
           <div className="fs-sources">
-            <a href="#gallery/components">组件库</a>
-            <a href="#gallery/lab">动效库</a>
-            <a href="#scenes">项目库</a>
+            <a href="#components">组件</a>
+            <a href="#scenes">场景</a>
+            <a href="#studio?cat=projects">项目模板</a>
+            <a href="#studio?cat=pages">页面模板</a>
           </div>
           <div className="fs-pages">
             <div>
@@ -646,11 +671,14 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                   <option key={g}>{g}</option>
                 ))}
               </Select>
-              <small>
-                {left === '模板'
-                  ? '在当前项目中新建页面'
-                  : '添加到 ' + (locate(page.children, insertTarget)?.node.title || page.name)}
-              </small>
+              {left === '模板' ? (
+                <small>
+                  模板会新建一页，内部内容请在导出工程中修改。静态网页保留 HTML 源文件。
+                  <a href={templateRoute('builder')}>打开可视化搭建器</a>
+                </small>
+              ) : (
+                <small>添加到 {locate(page.children, insertTarget)?.node.title || page.name}</small>
+              )}
               {matches.map(([k, c]) => (
                 <button
                   className="fs-layer"
@@ -698,6 +726,11 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
           }
         }}
       >
+        {saveWarning && (
+          <div className="fs-compare" role="alert">
+            {saveWarning}
+          </div>
+        )}
         {oldDraft && !preview && (
           <div className="fs-compare fs-migrate">
             <span>发现旧搭建器草稿</span>
@@ -803,7 +836,7 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                   {tool('只改选区', () => generate(true), '只改选区', !node)}
                 </div>
                 <b>本机 Agent · {bridge.status}</b>
-                {bridge.token ? (
+                {bridge.pairing ? (
                   <>
                     <p>
                       连接后，当前 MCP

@@ -14,9 +14,10 @@ export type Transfer =
 
 // In-memory handoff only. Refreshing or following a shared URL cannot repeat an edit.
 export const session: { state?: StudioState; request?: Transfer } = {}
+export const canvasRoute = '#studio/canvas'
 export function toStudio(request: Transfer) {
   session.request = request
-  location.hash = 'studio'
+  location.hash = canvasRoute
 }
 export function takeRequest() {
   const request = session.request
@@ -24,5 +25,5 @@ export function takeRequest() {
   return request
 }
 export function templateRoute(key: string) {
-  return key === 'builder' ? '#preview/builder' : '#' + key
+  return '#studio/page-' + key
 }

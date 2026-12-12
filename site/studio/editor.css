@@ -287,6 +287,7 @@
     gap: 0;
   }
   .fs-bar b,
+  .fs-bar img,
   .fs-bar span,
   .fs-bar i {
     display: none;
@@ -405,6 +406,7 @@
 
 .fs-sources {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-around;
   margin: 3px 0 16px;
@@ -421,6 +423,9 @@
 .fs-sources a:hover {
   color: var(--brand);
   text-decoration: underline;
+}
+.fs-lib small a {
+  color: var(--brand);
 }
 .fs-editor .fs-lib [draggable='true'] {
   cursor: grab;

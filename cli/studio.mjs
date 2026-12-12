@@ -174,7 +174,7 @@ export async function serve(html, mcp = false) {
   })
   await new Promise((ok, fail) => http.once('error', fail).listen(0, '127.0.0.1', ok))
   origin = 'http://127.0.0.1:' + http.address().port
-  const url = origin + '/#studio' + (mcp ? '?pair=' + token : '')
+  const url = origin + '/#studio/canvas' + (mcp ? '?pair=' + token : '')
   async function call(name, args) {
     if (name === 'open_studio') return { url }
     if (!peer || peer.readyState !== 1) throw Error('请先用 open_studio 返回的地址连接画布')
