@@ -1,0 +1,177 @@
+import { getTokens, themeId, themes } from './index.js';
+export { themes };
+export const kinds = {
+    stat: '指标',
+    trend: '趋势图',
+    bar: '柱状图',
+    donut: '环形图',
+    ranking: '排名',
+    progress: '进度',
+    text: '文字',
+    table: '明细表',
+};
+export const defaults = {
+    stat: { kind: 'stat', title: '新增客户', value: '3,204', span: 1 },
+    trend: {
+        kind: 'trend',
+        title: '近两周成交趋势',
+        value: '12,20,14,28,24,34,31,29,40,38,48,42,43,55',
+        span: 2,
+    },
+    bar: { kind: 'bar', title: '渠道订单', value: '门店:92,线上:68,分销:45', span: 1 },
+    donut: { kind: 'donut', title: '来源构成', value: '搜索:48,推荐:32,直接:20', span: 1 },
+    ranking: { kind: 'ranking', title: '区域业绩', value: '华东:91,华北:65,华南:54', span: 1 },
+    progress: { kind: 'progress', title: '目标完成率', value: '78', span: 1 },
+    text: {
+        kind: 'text',
+        title: '工作摘要',
+        value: '本周新增客户主要来自站内搜索，下一步复核转化率。',
+        span: 2,
+    },
+    table: { kind: 'table', title: '订单明细', value: '待发货:12,配送中:31,已完成:286', span: 2 },
+};
+export const starterPage = {
+    version: 1,
+    title: '增长概览',
+    theme: 'aurora',
+    mode: 'light',
+    density: 'regular',
+    blocks: [
+        { ...defaults.stat, title: '本周营收', value: '¥ 86,450' },
+        defaults.stat,
+        { ...defaults.stat, title: '订单转化率', value: '6.8%' },
+        defaults.trend,
+        defaults.ranking,
+    ],
+};
+export function points(value) {
+    return value.split(/[,，\n]/).map((entry, i) => {
+        const parts = entry.trim().split(/[:：]/);
+        const raw = parts.at(-1).trim();
+        return {
+            label: parts.length === 2 ? parts[0].trim() : String(i + 1),
+            value: parts.length <= 2 && /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(raw) ? Number(raw) : NaN,
+        };
+    });
+}
+export function blockError(block) {
+    if (!block.title.trim() || !block.value.trim())
+        return '请补齐标题和内容';
+    if (block.kind === 'stat' || block.kind === 'text')
+        return '';
+    const items = points(block.value);
+    if (items.length > 60 ||
+        items.some((d) => !d.label || !Number.isFinite(d.value) || Math.abs(d.value) > 1e15))
+        return '请输入 1 至 60 项数字，用逗号隔开，可用 名称:数字';
+    if (block.kind === 'progress' && (items.length !== 1 || items[0].value < 0 || items[0].value > 100))
+        return '进度应为 0 到 100 之间的单个数字';
+    if (['bar', 'donut', 'ranking'].includes(block.kind) && items.some((d) => d.value < 0))
+        return '此图只接受非负数';
+    if (block.kind === 'donut' && !items.some((d) => d.value > 0))
+        return '环形图需要至少一个正数';
+    return '';
+}
+function object(raw, keys) {
+    if (!raw ||
+        typeof raw !== 'object' ||
+        Array.isArray(raw) ||
+        Object.keys(raw).some((k) => !keys.includes(k)))
+        throw Error('无法识别的配置字段');
+    return raw;
+}
+function text(value, max) {
+    if (typeof value !== 'string' || !value.trim() || value.length > max)
+        throw Error('文字不能为空且最多 ' + max + ' 个字符');
+    return value;
+}
+function number(value, min, max) {
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < min || value > max)
+        throw Error('需要 ' + min + ' 至 ' + max + ' 的整数');
+    return value;
+}
+// Validate at all external boundaries, including AI tool calls and CLI input.
+export function parsePage(input) {
+    const page = object(input, [
+        'version',
+        'title',
+        'theme',
+        'mode',
+        'density',
+        'accent',
+        'radius',
+        'gap',
+        'blocks',
+    ]);
+    if (page.version !== 1)
+        throw Error('仅支持版本 1 的页面配置');
+    if ((page.mode !== 'light' && page.mode !== 'dark') ||
+        (page.density !== 'regular' && page.density !== 'compact'))
+        throw Error('主题模式或密度无效');
+    if (!Array.isArray(page.blocks) || page.blocks.length < 1 || page.blocks.length > 36)
+        throw Error('页面需包含 1 至 36 个区块');
+    const blocks = page.blocks.map((entry, i) => {
+        const raw = object(entry, ['kind', 'title', 'value', 'span']);
+        if (typeof raw.kind !== 'string' || !Object.hasOwn(kinds, raw.kind))
+            throw Error('第 ' + (i + 1) + ' 个区块类型无效');
+        const block = {
+            kind: raw.kind,
+            title: text(raw.title, 80),
+            value: text(raw.value, 2000),
+            span: number(raw.span, 1, 3),
+        };
+        const issue = blockError(block);
+        if (issue)
+            throw Error('第 ' + (i + 1) + ' 个区块 · ' + issue);
+        return block;
+    });
+    const result = {
+        version: 1,
+        title: text(page.title, 80),
+        theme: themes[themeId(text(page.theme, 30))].slug,
+        mode: page.mode,
+        density: page.density,
+        blocks,
+    };
+    if (page.accent !== undefined) {
+        if (typeof page.accent !== 'string' || !/^#[a-f0-9]{6}$/i.test(page.accent))
+            throw Error('品牌色需要六位十六进制色值');
+        result.accent = page.accent;
+    }
+    if (page.radius !== undefined)
+        result.radius = number(page.radius, 0, 32);
+    if (page.gap !== undefined)
+        result.gap = number(page.gap, 6, 36);
+    return result;
+}
+export function brandVars(page) {
+    const v = getTokens(page);
+    const accent = page.accent ?? v.accent;
+    const [r, g, b] = [1, 3, 5]
+        .map((i) => parseInt(accent.slice(i, i + 2), 16) / 255)
+        .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    const ink = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : '#ffffff';
+    return {
+        '--vc-accent': accent,
+        '--vc-on-accent': page.accent ? ink : v['on-accent'],
+        '--vc-radius': page.radius === undefined ? v.radius : page.radius + 'px',
+        '--vc-gap': page.gap === undefined ? v.gap : page.gap + 'px',
+    };
+}
+export function pageCSS(input) {
+    const page = parsePage(input);
+    const vars = Object.fromEntries(Object.entries(getTokens(page)).map(([k, v]) => ['--vc-' + k, v]));
+    Object.assign(vars, brandVars(page));
+    return ('.fl.foldlight-brand {\n  color-scheme: ' +
+        page.mode +
+        ' !important;\n' +
+        Object.entries(vars)
+            .map(([k, v]) => '  ' + k + ': ' + v + ' !important;')
+            .join('\n') +
+        '\n}\n');
+}
+export function pageSource(input) {
+    const json = JSON.stringify(parsePage(input), null, 2).replaceAll('<', '\\u003c');
+    return ("'use client'\nimport { PageCanvas } from '@chentaoyu/foldlight-ui/react'\nimport type { PageSpec } from '@chentaoyu/foldlight-ui/studio'\nimport '@chentaoyu/foldlight-ui/style.css'\n\nconst page: PageSpec = " +
+        json +
+        '\n\nexport default function App() {\n  return <PageCanvas page={page} />\n}\n');
+}

@@ -376,3 +376,34 @@
     max-height: none;
   }
 }
+
+.wordmark .version {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #08675e;
+  background: #e6f2ee;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+.top .launch {
+  background: #0d655d;
+  color: white;
+}
+.shell[data-builder='true'] .display .starter {
+  padding: clamp(10px, 1.4vw, 22px);
+}
+@media (max-width: 850px) {
+  .top nav {
+    flex-wrap: wrap;
+  }
+  .top button {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .top .version {
+    display: none;
+  }
+}

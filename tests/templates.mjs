@@ -1,20 +1,26 @@
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 
 const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
+const live = process.env.FOLDLIGHT_URL
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   for (const width of [1440, 390, 320]) {
-    const p = await browser.newPage({ viewport: { width, height: 920 }, offline: true })
-    p.setDefaultTimeout(3000)
+    const p = await browser.newPage({ viewport: { width, height: 920 }, offline: !live })
+    p.setDefaultTimeout(live ? 12000 : 4500)
     const issues = []
     p.on('pageerror', (e) => issues.push(e.message))
     p.on('console', (m) => {
       if (['warning', 'error'].includes(m.type())) issues.push(m.text())
     })
-    await p.goto(pathToFileURL('preview/foldlight-ui.html').href)
+    const response = await p.goto(live || pathToFileURL('preview/foldlight-ui.html').href, {
+      timeout: 45000,
+    })
+    if (live) assert.equal(response.status(), 200)
+    await p.locator('.layouts button').first().waitFor()
+    assert.equal(await p.locator('.layouts button').count(), Object.keys(registry).length)
     const scope = p.locator('.starter')
     const click = async (name) => scope.getByRole('button', { name, exact: true }).first().click()
     const field = (name) => scope.getByLabel(name, { exact: true }).first()
@@ -37,6 +43,77 @@ try {
       assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
       assert.equal(new URL(p.url()).hash, '#' + key)
       switch (key) {
+        case 'builder': {
+          const zone = scope.locator('.fl-page')
+          await click('添加进度')
+          await field('区块内容').fill('200')
+          assert(await scope.getByRole('button', { name: '下载 TSX' }).isDisabled())
+          await field('区块内容').fill('64')
+          await field('区块标题').fill('业务完成率')
+          await field('占用列数').selectOption('3')
+          await click('前移')
+          assert.equal(await field('选中区块').inputValue(), '4')
+          await click('复制')
+          await click('删除')
+          await click('撤销编辑')
+          assert.equal(await zone.locator('.fl-tile').count(), 7)
+          await click('重做编辑')
+          if (width === 1440) {
+            await scope
+              .getByRole('button', { name: '添加文字' })
+              .dragTo(zone.locator('.fl-tile').first())
+            assert.equal(await field('选中区块').inputValue(), '0')
+            assert.equal(await field('区块标题').inputValue(), '工作摘要')
+            await zone.locator('.fl-tile').first().dragTo(zone.locator('.fl-tile').nth(2))
+            assert.equal(await field('选中区块').inputValue(), '2')
+          }
+          await click('页面主题')
+          await field('页面标题').fill('月度看板')
+          await field('基础主题').selectOption('graphite')
+          await field('品牌色').fill('#8545a1')
+          await field('深色画布').check()
+          await click('预览成品')
+          await see('月度看板')
+          await p.getByRole('button', { name: '源码', exact: true }).click()
+          await p.getByRole('button', { name: '预览', exact: true }).click()
+          await see('月度看板')
+          await click('返回编辑')
+          const save = async (button) => {
+            const done = p.waitForEvent('download')
+            await click(button)
+            const download = await done
+            return readFileSync(await download.path(), 'utf8')
+          }
+          const json = await save('导出 JSON')
+          const page = JSON.parse(json)
+          assert.equal(page.accent, '#8545a1')
+          assert.equal(page.mode, 'dark')
+          assert.equal(page.blocks.find((b) => b.title === '业务完成率').span, 3)
+          assert.match(await save('主题 CSS'), /--vc-accent: #8545a1/)
+          const tsx = await save('下载 TSX')
+          assert.match(tsx, /月度看板/)
+          if (process.env.FOLDLIGHT_EXPORT && width === 1440) {
+            writeFileSync(process.env.FOLDLIGHT_EXPORT + '/page.json', json)
+            writeFileSync(process.env.FOLDLIGHT_EXPORT + '/App.tsx', tsx)
+          }
+          await field('页面标题').fill('改动')
+          const file = scope.locator('input[type=file]')
+          await file.setInputFiles({
+            name: 'bad.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from('{}'),
+          })
+          await scope.getByText(/导入失败/).waitFor()
+          await see('改动')
+          await file.setInputFiles({
+            name: 'page.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from(json),
+          })
+          await scope.getByText('已导入配置').waitFor()
+          await see('月度看板')
+          break
+        }
         case 'workspace': {
           const sep = scope.getByRole('separator')
           if (width === 1440) {
@@ -454,20 +531,25 @@ try {
     await p.getByRole('button', { name: '组件', exact: true }).click()
     if (width === 1440) {
       const names = await p.locator('.part-picker option').allTextContents()
-      assert.equal(names.length, 70)
+      assert.equal(names.length, JSON.parse(readFileSync('dist/components.json', 'utf8')).length + 1)
       for (const name of names.slice(1)) {
         await p.getByLabel('查看组件用法').selectOption(name)
         await scope.locator('h2').first().waitFor()
         assert.equal(await scope.locator('h2').first().innerText(), name)
         await p.getByRole('button', { name: '源码', exact: true }).click()
-        assert((await p.locator('pre').innerText()).includes('<' + name))
+        assert((await p.locator('.code pre').innerText()).includes('<' + name))
       }
     }
     await p.getByLabel('查看组件用法').selectOption('Heatmap')
     await p.locator('.examples').getByRole('button', { name: '电商分析' }).click()
     await see('留存率')
     assert.deepEqual(issues, [])
-    console.log('PASS', width, Object.keys(registry).length, 'offline templates and actions')
+    console.log(
+      'PASS',
+      width,
+      Object.keys(registry).length,
+      live ? 'online templates and actions' : 'offline templates and actions',
+    )
     await p.close()
   }
 } finally {

@@ -2,6 +2,7 @@
 // Read-only stdio transport. All filenames come from the packaged registry.
 import { createInterface } from 'node:readline'
 import { readFileSync } from 'node:fs'
+import { parsePage, pageSource, pageCSS, kinds } from '../dist/studio.js'
 import { themes, getTokens } from '../dist/index.js'
 import * as icons from '../dist/icons.js'
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -51,6 +52,48 @@ function tool(name, description, properties, required) {
 }
 const tools = [
   tool(
+    'compose_page',
+    '将用户的自然语言需求转为页面。请先自行规划布局和文案，再传入配置。返回可导入搭建器的 JSON、TSX 与 CSS。',
+    {
+      page: {
+        type: 'object',
+        required: ['version', 'title', 'theme', 'mode', 'density', 'blocks'],
+        additionalProperties: false,
+        properties: {
+          version: { type: 'integer', enum: [1] },
+          title: str,
+          theme: { ...str, enum: Object.values(themes).map((t) => t.slug) },
+          mode: { ...str, enum: ['light', 'dark'] },
+          density: { ...str, enum: ['regular', 'compact'] },
+          accent: { ...str, pattern: '^#[0-9a-fA-F]{6}$' },
+          gap: { type: 'integer', minimum: 6, maximum: 36 },
+          radius: { type: 'integer', minimum: 0, maximum: 32 },
+          blocks: {
+            type: 'array',
+            minItems: 1,
+            maxItems: 36,
+            items: {
+              type: 'object',
+              required: ['kind', 'title', 'span', 'value'],
+              additionalProperties: false,
+              properties: {
+                kind: { ...str, enum: Object.keys(kinds) },
+                title: str,
+                span: { type: 'integer', minimum: 1, maximum: 3 },
+                value: {
+                  ...str,
+                  description:
+                    'stat 或 text 用文字，progress 用 0 到 100 的数字字符串，其他区块用逗号分隔数列，如 华东:60,华南:40。样例数据需明确标注。',
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+    ['page'],
+  ),
+  tool(
     'search_library',
     '按名称、分类或示例内容检索折光库，最多返回 30 项。可传空 query 并用 offset 分页。',
     {
@@ -75,6 +118,10 @@ const tools = [
   ),
 ]
 function run(name, args) {
+  if (name === 'compose_page') {
+    const page = parsePage(args.page)
+    return { page, source: pageSource(page), css: pageCSS(page) }
+  }
   if (name === 'search_library') {
     const q = args.query.trim().toLowerCase(),
       start = args.offset ?? 0
@@ -160,6 +207,7 @@ function handle(line) {
     Object.entries(args).some(([k, v]) => {
       if (!Object.hasOwn(schema.properties, k)) return true
       const field = schema.properties[k]
+      if (field.type === 'object') return !v || typeof v !== 'object' || Array.isArray(v)
       return field.type === 'integer'
         ? !Number.isSafeInteger(v) || v < 0
         : typeof v !== 'string' || (field.enum && !field.enum.includes(v))

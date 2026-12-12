@@ -12,3 +12,5 @@ export type { FlowNode, Workflow } from './workflow.js'
 export * from './workspace.js'
 export * from './documents.js'
 export * from './agents.js'
+
+export { PageBuilder, PageCanvas } from './builder.js'

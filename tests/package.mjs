@@ -9,16 +9,21 @@ const run = (cwd, bin, ...args) =>
 const install = (cwd, ...args) =>
   run(cwd, 'npm', 'install', '--no-audit', '--no-fund', '--prefer-offline', ...args)
 try {
-  const pkg = run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
+  const pkg =
+    process.env.FOLDLIGHT_TGZ ||
+    run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
   install(temp, join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
-  assert.equal(run(temp, cli, 'list', 'components').trim().split('\n').length, 69)
+  assert.equal(
+    run(temp, cli, 'list', 'components').trim().split('\n').length,
+    JSON.parse(readFileSync('dist/components.json', 'utf8')).length,
+  )
   const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
     cwd: temp,
     input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
     encoding: 'utf8',
   })
-  assert.equal(JSON.parse(tools).result.tools.length, 5)
+  assert.equal(JSON.parse(tools).result.tools.length, 6)
   const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
   const list = run(temp, cli, 'list', 'templates')
     .trim()

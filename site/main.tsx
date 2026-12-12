@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from '../dist/react.js'
-import { panelsTopLeft, fileText, listFilter, blocks, bot, type Glyph } from '../dist/icons.js'
+import { panelsTopLeft, palette, fileText, listFilter, blocks, bot, type Glyph } from '../dist/icons.js'
 import { themes } from '../dist/index.js'
 import { catalog, getBrief, searchVisuals } from '../dist/catalog.js'
 import {
@@ -40,6 +40,7 @@ const sources = import.meta.glob<string>('../starters/*.tsx', {
   import: 'default',
 })
 const badges: Record<string, Glyph> = {
+  builder: palette,
   workspace: panelsTopLeft,
   documents: fileText,
   filters: listFilter,
@@ -279,7 +280,7 @@ function Studio() {
       <header className="top">
         <div className="wordmark">
           <img src={logo} width="36" height="36" alt="" />
-          Foldlight UI
+          Foldlight UI <small className="version">v1.0</small>
         </div>
         <nav>
           {[
@@ -298,10 +299,20 @@ function Studio() {
               {label}
             </button>
           ))}
+          <button
+            className="launch"
+            onClick={() => {
+              search('')
+              filter('')
+              choose(pages.find((p) => p.key === 'builder')!)
+            }}
+          >
+            搭建器
+          </button>
         </nav>
         <a href="https://github.com/chentaoyu/foldlight-ui">GitHub ↗</a>
       </header>
-      <div className="shell">
+      <div className="shell" data-builder={key === 'builder' && tab === 'templates'}>
         <aside className="tools">
           {tab === 'templates' && (
             <section>
@@ -347,7 +358,7 @@ function Studio() {
                       <i className={'wire ' + p.key} aria-hidden="true" />
                     )}
                     {p.label}
-                    <small aria-hidden="true">{badges[p.key] ? 'v0.4' : p.group}</small>
+                    <small aria-hidden="true">{p.key === 'builder' ? '新' : p.group}</small>
                   </button>
                 ))}
               </div>
@@ -373,7 +384,7 @@ function Studio() {
             </section>
           )}
           <section>
-            <h2>界面主题</h2>
+            <h2>{key === 'builder' && tab === 'templates' ? '编辑器外观' : '界面主题'}</h2>
             <div className="palette">
               {Object.entries(themes)
                 .sort(([a], [b]) => Number(b === '11') - Number(a === '11') || a.localeCompare(b))
@@ -459,13 +470,15 @@ function Studio() {
               )}
             </section>
           )}
-          {code ? (
+          {code && (
             <div className="code">
               <button onClick={() => copy(shownSource)}>复制源码</button>
               <pre>{shownSource}</pre>
             </div>
-          ) : (
+          )}
+          {(!code || (tab === 'templates' && key === 'builder')) && (
             <Theme
+              hidden={code}
               className="starter"
               theme={theme}
               mode={dark ? 'dark' : 'light'}

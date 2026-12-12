@@ -38,6 +38,8 @@
   "MessageList",
   "NetworkGraph",
   "NoteEditor",
+  "PageBuilder",
+  "PageCanvas",
   "PageHeader",
   "Pagination",
   "PasswordInput",

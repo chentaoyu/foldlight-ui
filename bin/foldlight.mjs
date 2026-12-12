@@ -12,19 +12,21 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
+import { parsePage, pageSource } from '../dist/studio.js'
 import { themes, themeId, themeCSS } from '../dist/index.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const templates = JSON.parse(readFileSync(join(root, 'starters/templates.json'), 'utf8'))
 const usage = `Foldlight UI · 折光
   foldlight create <目录> [--template <名称，见 list templates>] [--theme aurora] [--dark] [--compact]
+  foldlight create <目录> --spec <page.json>
   foldlight list [templates|themes|cases|components]
   foldlight brief <场景名> [--visual V09] [--theme 09] [--dark] [--compact]
   foldlight search <视觉关键词>
   foldlight css [--theme celadon] [--dark] [--compact]`
 const json = (value) => JSON.stringify(value, null, 2) + '\n'
 
-function createProject(target, template, options) {
+function createProject(target, template, options, page) {
   if (!target || !Object.hasOwn(templates, template)) throw Error(usage)
   const dest = resolve(target)
   if (existsSync(dest)) throw Error('目标已存在，请指定新目录 ' + dest)
@@ -107,7 +109,8 @@ function createProject(target, template, options) {
         }),
       )
       write('.gitignore', 'node_modules/\ndist/\n.env*\n')
-      copy('starters/' + template + '.tsx', 'App.tsx')
+      if (page) write('App.tsx', pageSource(page))
+      else copy('starters/' + template + '.tsx', 'App.tsx')
       copy('starters/layout.css', 'layout.css')
       write(
         'index.html',
@@ -145,7 +148,8 @@ async function main() {
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {
-      template: { type: 'string', default: 'dashboard' },
+      template: { type: 'string' },
+      spec: { type: 'string' },
       theme: { type: 'string' },
       dark: { type: 'boolean' },
       compact: { type: 'boolean' },
@@ -161,7 +165,19 @@ async function main() {
     mode: values.dark ? 'dark' : 'light',
     density: values.compact ? 'compact' : 'regular',
   }
-  if (cmd === 'create') return createProject(arg, values.template, options)
+  if (values.spec !== undefined) {
+    if (
+      cmd !== 'create' ||
+      values.template !== undefined ||
+      values.dark ||
+      values.compact ||
+      values.theme !== undefined
+    )
+      throw Error('--spec 独立指定页面及主题，请勿同时设置模板或主题参数')
+    const page = parsePage(JSON.parse(readFileSync(values.spec, 'utf8')))
+    return createProject(arg, 'builder', page, page)
+  }
+  if (cmd === 'create') return createProject(arg, values.template ?? 'dashboard', options)
   if (cmd === 'css') return console.log(':root {\n' + themeCSS(options) + '\n}')
   if (cmd === 'list' && (!arg || arg === 'templates'))
     return console.log(

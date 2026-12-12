@@ -41,6 +41,11 @@
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js",
       "default": "./dist/icons.js"
+    },
+    "./studio": {
+      "types": "./dist/studio.d.ts",
+      "import": "./dist/studio.js",
+      "default": "./dist/studio.js"
     }
   },
   "bin": {

@@ -1053,3 +1053,169 @@
   color: var(--vc-accent);
   font-size: 14px;
 }
+
+/* Page studio */
+.fl.fl-page {
+  container-type: inline-size;
+  padding: var(--vc-gap);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: var(--vc-radius);
+  text-align: left;
+}
+.fl.fl-page h1 {
+  font-size: clamp(22px, 4cqi, 32px);
+  margin-bottom: var(--vc-gap);
+}
+.fl.fl-page .fl-page-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vc-gap);
+}
+.fl.fl-page .fl-tile {
+  position: relative;
+  min-width: 0;
+  grid-column: span 1;
+}
+.fl.fl-page .fl-tile[data-size='2'] {
+  grid-column: span 2;
+}
+.fl.fl-page .fl-tile[data-size='3'] {
+  grid-column: 1/-1;
+}
+.fl.fl-page .fl-tile > .fl-card {
+  height: 100%;
+  overflow: auto;
+}
+.fl.fl-page .fl-tile h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.fl.fl-page .fl-tile .fl-stat strong {
+  font-size: clamp(20px, 4cqi, 32px);
+}
+.fl.fl-page .fl-tile[data-selected] {
+  cursor: grab;
+  border-radius: var(--vc-radius);
+}
+.fl.fl-page .fl-tile[data-selected]:hover {
+  outline: 1px dashed var(--vc-accent);
+}
+.fl.fl-page .fl-tile[data-selected='true'] {
+  outline: 2px solid var(--vc-accent);
+  outline-offset: 1px;
+}
+.fl.fl-page .fl-handle {
+  position: absolute;
+  inset: -5px -4px auto auto;
+  background: var(--vc-surface);
+  color: var(--vc-muted);
+  border: var(--fl-border);
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 24px;
+  min-height: 23px;
+  font-size: 12px;
+  z-index: 1;
+}
+.fl.fl-page .fl-handle[aria-pressed='true'] {
+  background: var(--vc-accent);
+  color: var(--vc-on-accent);
+  border-color: transparent;
+}
+@container (max-width:560px) {
+  .fl.fl-page .fl-page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl.fl-page .fl-tile[data-size] {
+    grid-column: 1/-1;
+  }
+}
+.fl .fl-builder {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+}
+.fl .fl-builder .fl-build-head {
+  justify-content: space-between;
+}
+.fl .fl-builder :is(.fl-build-head, .fl-inspector) .fl-row,
+.fl .fl-builder .fl-build-head {
+  gap: 6px;
+}
+.fl .fl-builder .fl-button {
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 36px;
+}
+.fl .fl-palette {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-block: var(--fl-border);
+  padding-block: 8px;
+}
+.fl .fl-palette button {
+  cursor: grab;
+}
+.fl .fl-palette svg {
+  color: var(--vc-accent);
+}
+.fl .fl-build-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 238px;
+  gap: 16px;
+  align-items: start;
+}
+.fl .fl-board-pad {
+  min-width: 0;
+  border: var(--fl-border);
+  border-radius: var(--vc-radius);
+  background: radial-gradient(var(--vc-rule) 0.8px, transparent 1px) 0 0 / 10px 10px;
+  padding: 12px;
+}
+.fl .fl-drop-end {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  padding: 18px 4px 6px;
+  color: var(--vc-muted);
+}
+.fl .fl-inspector {
+  padding: 14px;
+}
+.fl .fl-inspector > .fl-stack {
+  gap: 14px;
+}
+.fl .fl-inspector textarea {
+  font: inherit;
+  resize: vertical;
+  color: inherit;
+  min-height: 60px;
+}
+.fl .fl-builder pre {
+  overflow: auto;
+  max-height: 45vh;
+  font-size: 13px;
+}
+.fl .fl-builder details {
+  min-width: 0;
+  font-size: 14px;
+}
+.fl .fl-builder summary {
+  cursor: pointer;
+}
+@container (max-width:770px) {
+  .fl .fl-build-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fl .fl-board-pad {
+    padding: 5px;
+  }
+  .fl .fl-inspector > .fl-stack {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  }
+}
