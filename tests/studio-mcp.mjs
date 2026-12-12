@@ -9,11 +9,9 @@ import { createInterface } from 'node:readline'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { WebSocket } from 'ws'
-const proc = spawn(
-  process.execPath,
-  [process.env.STUDIO_CLI || 'cli/foldlight.mjs', 'studio', '--mcp'],
-  { stdio: ['pipe', 'pipe', 'inherit'] },
-)
+const proc = spawn(process.execPath, [process.env.STUDIO_CLI || 'cli/foldlight.mjs', 'mcp'], {
+  stdio: ['pipe', 'pipe', 'inherit'],
+})
 const replies = createInterface({ input: proc.stdout })[Symbol.asyncIterator]()
 const browser = await chromium.launch({ channel: 'chrome' })
 let id = 0
@@ -52,6 +50,17 @@ try {
   await p.getByText('本机 Agent · 已连接').waitFor()
   const first = await tool('get_canvas')
   assert.equal(first.selection, 'feed')
+  const shot = await rpc('tools/call', { name: 'capture_canvas', arguments: {} })
+  assert.equal(shot.content[0].type, 'image', shot.content[0].text)
+  assert.ok(shot.content[0].data.startsWith('/9j/'))
+  assert.deepEqual(
+    (await tool('audit_canvas')).views.map((v) => v.width),
+    [375, 768, 1180],
+  )
+  await tool('repair_canvas', { baseRevision: first.revision - 1 }, true)
+  const download = p.waitForEvent('download')
+  await tool('export_app', { baseRevision: first.revision })
+  assert.ok(unzipSync(readFileSync(await (await download).path()))['package.json'])
   const operations = [
     { action: 'update', id: 'feed', patch: { title: '今日公告', motion: 'fade', width: 400 } },
   ]

@@ -20,7 +20,7 @@ const notices = read('THIRD_PARTY_NOTICES.md').replaceAll('\r\n', '\n')
 for (const path of [
   'dist/LUCIDE-LICENSE', 'dist/continuity-license.txt',
   'skill/assets/offline/continuity-craft/LICENSE',
-  ...['react', 'react-dom', 'scheduler', 'lucide-react'].map((pkg) => 'node_modules/' + pkg + '/LICENSE'),
+  ...['react', 'react-dom', 'scheduler', 'lucide-react', 'html-to-image'].map((pkg) => 'node_modules/' + pkg + '/LICENSE'),
 ]) {
   assert.ok(notices.includes(read(path).replaceAll('\r\n', '\n').trim()), 'Update notices for ' + path)
 }

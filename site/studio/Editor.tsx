@@ -803,7 +803,7 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                   <>
                     <p>
                       连接后，当前 MCP
-                      会话可以读取和修改本页，锁定图层受保护。仅连接你启动的本机服务。
+                      会话可读取和修改项目、截取画布并触发工程下载。锁定图层受保护。仅连接你启动的本机服务。
                     </p>
                     {tool(
                       bridge.active ? '断开' : '允许连接',

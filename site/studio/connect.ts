@@ -1,4 +1,6 @@
 import { themes } from '../../dist/index.js'
+import { capture, audit, repairs } from './quality'
+import { exportApp } from './export'
 import { inspect } from './inspect'
 import { useEffect, useRef, useState } from 'react'
 import { travel, transaction, pageOf, type StudioState, type Batch } from '@foldlight/ui/canvas'
@@ -36,7 +38,7 @@ export function useBridge(
       set('连接已断开')
       allow(false)
     }
-    ws.onmessage = (e) => {
+    ws.onmessage = async (e) => {
       const { key, name, args } = JSON.parse(e.data)
       try {
         const state = current.current
@@ -52,7 +54,35 @@ export function useBridge(
             help: '页面用 page_open 切换。Button 的 event 取 notice/navigate/get/post/toggle，target 取消息、页面 ID 或 /api/ 路径。Input 等可用 field 绑定到 {{字段名}}。容器 Grid Row Stack Card；Grid columns 为 1–6。Timeline 每行 时间|事件，Metric 数值|单位，Chart 逗号分隔数列，motion 取 fade/rise/none/particles/wave/fold。toggle 指向同页图层。页面转场用 look.transition。fx:sphere 可设 live=entities 和 text JSON，fx:P02 可设 live=transport。图层 effect 和页面 look.background 使用去掉 fx: 前缀的动效 ID，空字符串可移除。block: 数据区块支持 span 1–3。template: 和 project: 是完整组合示例。',
           }
         else if (name === 'inspect_canvas') value = { revision: state.revision, ...inspect() }
-        else if (name === 'propose_plans') {
+        else if (name === 'audit_canvas') value = { revision: state.revision, views: audit() }
+        else if (name === 'capture_canvas') {
+          const image = await capture()
+          if (current.current.revision !== state.revision) throw Error('截图期间画布有变化，请重试')
+          value = { revision: state.revision, image }
+        } else if (name === 'export_app') {
+          if (state.revision !== args.baseRevision) throw Error('版本已过期')
+          const a = document.createElement('a')
+          a.download = 'foldlight-app.zip'
+          a.href = URL.createObjectURL(exportApp(state.doc))
+          a.click()
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+          value = { revision: state.revision, downloadRequested: a.download }
+        } else if (name === 'repair_canvas') {
+          if (state.revision !== args.baseRevision) throw Error('版本已过期')
+          const operations = repairs(state)
+          if (operations.length) {
+            const next = transaction(
+              state,
+              { baseRevision: state.revision, operations },
+              Object.keys(catalog),
+              true,
+            )
+            lastEdit = next.revision
+            actions.current.commit(next)
+            actions.current.tell('已调整布局，可撤销')
+          }
+          value = { revision: current.current.revision, operations }
+        } else if (name === 'propose_plans') {
           actions.current.propose(args.baseRevision, args.plans)
           value = { pendingReview: true }
         } else if (name === 'undo_batch') {
@@ -69,9 +99,9 @@ export function useBridge(
           actions.current.tell('Agent 已编辑 ' + args.operations.length + ' 步，可撤销')
           value = { revision: next.revision, selection: next.id }
         } else throw Error('未知操作')
-        ws.send(JSON.stringify({ key, value }))
+        if (ws.readyState === 1) ws.send(JSON.stringify({ key, value }))
       } catch (err) {
-        ws.send(JSON.stringify({ key, error: String(err) }))
+        if (ws.readyState === 1) ws.send(JSON.stringify({ key, error: String(err) }))
       }
     }
     return () => {
