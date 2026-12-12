@@ -24,7 +24,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "11px",
+                "space-lg": "44px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#0b605d",
@@ -48,7 +56,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "8px",
+                "space-lg": "32px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#85dfca",
@@ -72,7 +88,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "11px",
+                "space-lg": "44px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#85dfca",
@@ -96,7 +120,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "8px",
+                "space-lg": "32px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "celadon"
@@ -126,7 +158,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "12px",
+                "space-lg": "48px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#9c3920",
@@ -150,7 +190,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#ffaa83",
@@ -174,7 +222,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "12px",
+                "space-lg": "48px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#ffaa83",
@@ -198,7 +254,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "cinnabar"
@@ -228,7 +292,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#304988",
@@ -252,7 +324,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "6px",
+                "space-lg": "24px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#a9c5ff",
@@ -276,7 +356,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#a9c5ff",
@@ -300,7 +388,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "6px",
+                "space-lg": "24px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "indigo"
@@ -330,7 +426,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "7px",
+                "space-lg": "28px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#314154",
@@ -354,7 +458,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "4px",
+                "space-lg": "16px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#bfcee7",
@@ -378,7 +490,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "7px",
+                "space-lg": "28px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#bfcee7",
@@ -402,7 +522,15 @@ export const themes = {
                 "rail": "2px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "4px",
+                "space-lg": "16px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "graphite"
@@ -432,7 +560,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "12px",
+                "space-lg": "48px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#68369c",
@@ -456,7 +592,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#d6b2ff",
@@ -480,7 +624,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "12px",
+                "space-lg": "48px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#d6b2ff",
@@ -504,7 +656,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "lilac"
@@ -534,7 +694,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "10px",
+                "space-lg": "40px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#276039",
@@ -558,7 +726,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "7px",
+                "space-lg": "28px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#a8e595",
@@ -582,7 +758,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "10px",
+                "space-lg": "40px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#a8e595",
@@ -606,7 +790,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "7px",
+                "space-lg": "28px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "pine"
@@ -636,7 +828,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#814607",
@@ -660,7 +860,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "6px",
+                "space-lg": "24px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#fac06a",
@@ -684,7 +892,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "9px",
+                "space-lg": "36px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#fac06a",
@@ -708,7 +924,15 @@ export const themes = {
                 "rail": "3px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "6px",
+                "space-lg": "24px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "amber"
@@ -738,7 +962,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "13px",
+                "space-lg": "52px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#923654",
@@ -762,7 +994,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "10px",
+                "space-lg": "40px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#ffb3cc",
@@ -786,7 +1026,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "13px",
+                "space-lg": "52px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#ffb3cc",
@@ -810,7 +1058,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "10px",
+                "space-lg": "40px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "rose"
@@ -840,7 +1096,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "8px",
+                "space-lg": "32px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#204db0",
@@ -864,7 +1128,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "5px",
+                "space-lg": "20px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#a1c9ff",
@@ -888,7 +1160,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "8px",
+                "space-lg": "32px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#a1c9ff",
@@ -912,7 +1192,15 @@ export const themes = {
                 "rail": "4px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "5px",
+                "space-lg": "20px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "cobalt"
@@ -942,7 +1230,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "8px",
+                "space-lg": "32px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#614c00",
@@ -966,7 +1262,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "5px",
+                "space-lg": "20px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#e3e76d",
@@ -990,7 +1294,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "8px",
+                "space-lg": "32px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#e3e76d",
@@ -1014,7 +1326,15 @@ export const themes = {
                 "rail": "5px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "5px",
+                "space-lg": "20px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         },
         "slug": "citron"
@@ -1045,7 +1365,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "10px",
+                "space-lg": "40px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "light-compact": {
                 "accent": "#08675e",
@@ -1069,7 +1397,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "7px",
+                "space-lg": "28px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-regular": {
                 "accent": "#79e9ce",
@@ -1093,7 +1429,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "42px",
                 "row": "54px",
-                "motion": "160ms"
+                "motion": "180ms",
+                "body-size": "15px",
+                "title-size": "38px",
+                "subtitle-size": "20px",
+                "leading": "1.6",
+                "space-sm": "10px",
+                "space-lg": "40px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             },
             "dark-compact": {
                 "accent": "#79e9ce",
@@ -1117,7 +1461,15 @@ export const themes = {
                 "rail": "0px",
                 "control": "34px",
                 "row": "40px",
-                "motion": "160ms"
+                "motion": "120ms",
+                "body-size": "14px",
+                "title-size": "32px",
+                "subtitle-size": "18px",
+                "leading": "1.45",
+                "space-sm": "7px",
+                "space-lg": "28px",
+                "ease": "cubic-bezier(.2, .7, .2, 1)",
+                "mono": "ui-monospace, \"SFMono-Regular\", Consolas, monospace"
             }
         }
     }

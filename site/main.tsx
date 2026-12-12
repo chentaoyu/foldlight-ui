@@ -280,6 +280,16 @@ function Studio() {
   }
   return (
     <div className="studio">
+      <a
+        className="fl-skip"
+        href="#display"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('display')?.focus()
+        }}
+      >
+        跳到预览
+      </a>
       <header className="top">
         <div className="wordmark">
           <img src={logo} width="36" height="36" alt="" />
@@ -419,7 +429,7 @@ function Studio() {
             </label>
           </section>
         </aside>
-        <div className="display">
+        <div className="display" id="display" tabIndex={-1}>
           <div className="display-head">
             <h1>
               {tab === 'templates'

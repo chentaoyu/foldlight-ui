@@ -407,3 +407,21 @@
     display: none;
   }
 }
+
+.fl-skip {
+  position: fixed;
+  top: 6px;
+  left: 8px;
+  transform: translateY(-150%);
+  color: white;
+  background: #07594d;
+  padding: 10px;
+  z-index: 20;
+}
+.fl-skip:focus {
+  transform: none;
+}
+.studio :where(.tools, .top, .view, .command) :focus-visible {
+  outline: 3px solid #08675e;
+  outline-offset: 1px;
+}

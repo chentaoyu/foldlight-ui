@@ -36,7 +36,15 @@ def tokens(theme, dark, compact, theme_id):
         "focus": "#" + accent, "font": font, "radius": f'{theme["r"]}px',
         **system, "gap": f"{gap}px",
         "control": "34px" if compact else "42px",
-        "row": "40px" if compact else "54px", "motion": "160ms",
+        "row": "40px" if compact else "54px", "motion": "120ms" if compact else "180ms",
+        "body-size": "14px" if compact else "15px",
+        "title-size": "32px" if compact else "38px",
+        "subtitle-size": "18px" if compact else "20px",
+        "leading": "1.45" if compact else "1.6",
+        "space-sm": f"{max(4, gap // 2)}px",
+        "space-lg": f"{gap * 2}px",
+        "ease": "cubic-bezier(.2, .7, .2, 1)",
+        "mono": 'ui-monospace, "SFMono-Regular", Consolas, monospace',
     }
 
 

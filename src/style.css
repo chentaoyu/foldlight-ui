@@ -3,7 +3,7 @@
   --fl-border: 1px solid var(--vc-rule);
   background: var(--vc-canvas);
   color: var(--vc-ink);
-  font: 15px/1.55 var(--vc-font);
+  font: var(--vc-body-size) / var(--vc-leading) var(--vc-font);
   font-variant-numeric: tabular-nums;
   accent-color: var(--vc-accent);
 }
@@ -21,10 +21,10 @@
   font-weight: var(--vc-title-weight);
 }
 .fl h1 {
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(24px, 3vw, var(--vc-title-size));
 }
 .fl h2 {
-  font-size: 20px;
+  font-size: var(--vc-subtitle-size);
 }
 .fl :where(button, input, select) {
   color: inherit;
@@ -94,7 +94,7 @@
   padding: 7px 14px;
   transition:
     background-color var(--vc-motion),
-    box-shadow var(--vc-motion);
+    box-shadow var(--vc-motion) var(--vc-ease);
 }
 .fl .fl-button {
   display: inline-flex;
@@ -1245,4 +1245,45 @@
 .fl .fl-drafts [aria-pressed='true'] {
   background: var(--fl-soft);
   color: var(--vc-accent);
+}
+
+.fl :where(code, pre, kbd, samp) {
+  font-family: var(--vc-mono);
+}
+.fl .fl-row {
+  gap: var(--vc-space-sm);
+}
+.fl .fl-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fl,
+  .fl *,
+  .fl *::before,
+  .fl *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .fl .fl-button:active:not(:disabled) {
+    transform: none;
+  }
+}
+@media (max-width: 560px) {
+  .fl .fl-button,
+  .fl .fl-control {
+    min-height: 40px;
+  }
+  .fl .fl-control {
+    font-size: 16px;
+  }
+}
+@media (forced-colors: active) {
+  .fl :focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .fl [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }

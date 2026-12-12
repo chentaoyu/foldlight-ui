@@ -270,7 +270,7 @@ try {
           await see('匹配 4 项')
           break
         case 'icons':
-          await see('找到 128 个图标')
+          await see('找到 256 个图标')
           await field('查找图标').fill('放大')
           await click('放大')
           await see('放大 · maximize')

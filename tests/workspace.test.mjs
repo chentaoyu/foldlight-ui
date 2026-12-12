@@ -16,7 +16,7 @@ test('all themes have distinct structure in regular and compact modes', () => {
   })
   assert.equal(new Set(shapes).size, 11)
 })
-test('128 icon names and SVGs, accessible labels and splitter limits', () => {
+test('256 icon names and SVGs, accessible labels and splitter limits', () => {
   const names = new Set()
   for (const glyph of Object.values(glyphs)) {
     names.add(glyph.name)
@@ -24,7 +24,7 @@ test('128 icon names and SVGs, accessible labels and splitter limits', () => {
     assert.match(svg, /aria-label=/)
     assert.match(svg, /<(path|line|circle|rect|polygon|polyline|ellipse) /)
   }
-  assert.equal(names.size, 128)
+  assert.equal(names.size, 256)
   assert.match(
     renderToStaticMarkup(h(SplitPane, { left: 'x', right: 'y', initial: 100 })),
     /aria-valuenow="75"/,
@@ -44,7 +44,7 @@ test('MCP stdio negotiates, serves only catalog entries and handles invalid call
     call('get_template', { id: '../package.json' }),
     call('get_component', { id: 'constructor' }),
     call('get_theme', { id: '11', mode: 'wrong' }),
-    call('search_library', { query: '', kind: 'icon', offset: 120 }),
+    call('search_library', { query: '', kind: 'icon', offset: 248 }),
     call('write_file', {}),
     request('ping'),
   ]

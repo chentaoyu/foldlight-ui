@@ -1,0 +1,36 @@
+import { chromium } from 'playwright'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+const b = await chromium.launch({ channel: 'chrome' })
+try {
+  const page = await b.newPage({ offline: true, reducedMotion: 'reduce' })
+  await page.goto(pathToFileURL('preview/foldlight-ui.html').href)
+  await page.keyboard.press('Tab')
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), '跳到预览')
+  await page.keyboard.press('Enter')
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'display')
+  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+  const failures = []
+  for (const key of ['dashboard', 'builder', 'workspace']) {
+    await page.locator('.layouts button[title="' + key + '"]').click()
+    assert.equal(
+      await page
+        .locator('.starter button')
+        .first()
+        .evaluate((el) => getComputedStyle(el).transitionDuration),
+      '0s',
+    )
+    const issues = await page.evaluate(async () =>
+      (
+        await window.axe.run(document, {
+          runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+        })
+      ).violations.map((v) => [v.id, v.nodes.length, v.nodes[0].target, v.nodes[0].failureSummary]),
+    )
+    console.log(key, issues)
+    failures.push(...issues)
+  }
+  assert.equal(failures.length, 0)
+} finally {
+  await b.close()
+}
