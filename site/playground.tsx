@@ -1,7 +1,7 @@
 import { useState } from 'react'
+import InputExample from './examples/Input'
 import {
   Button,
-  Input,
   Checkbox,
   Select,
   Switch,
@@ -80,6 +80,10 @@ export function usePlayground(id: string) {
       case 'Alert':
       case 'Badge':
         return raw.replace('tone="positive"', 'tone="' + tone + '"')
+      case 'Input':
+        return raw
+          .replace(/function Example\([^)]*\)/, 'function Example()')
+          .replace(' {...titleProps}', attrs)
       case 'Select':
         return raw
           .replace(
@@ -112,7 +116,7 @@ export function usePlayground(id: string) {
       case 'Button':
         return <Counter variant={variant} disabled={disabled} busy={busy} />
       case 'Input':
-        return <Input label="标题" placeholder="填写标题" {...props} />
+        return <InputExample {...props} />
       case 'Textarea':
         return <Textarea label="备注" {...props} />
       case 'Checkbox':
