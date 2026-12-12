@@ -10,21 +10,24 @@
 - `@chentaoyu/foldlight-ui/catalog` 提供 `catalog`、`getBrief`、`searchVisuals`。用 `getBrief("市场日报", {theme:"cobalt", visuals:["V09"]})` 取任务、恢复路径和视觉参考。
 - 主要页面组件有 PageHeader、Grid、Stack、Row、Card、Stat、DataTable、Trend。交互组件有 Button、Input、Select、Switch、Segmented、Dialog、Badge、Alert、EmptyState。对话框受控，表格传稳定行键，趋势图提供文字说明和等价数据。
 
-v0.3.0 新增 DataGrid、CandleChart、DualAxisChart、SankeyChart、TreeMap、NetworkGraph、WorkflowCanvas。长表选 ledger，K 线和双轴选 markets，流向与占比选 attribution，关系图选 network，拖动和回放选 canvas。画布按有向无环图回放，不执行真实任务。预览支持在网址末尾追加 # 和模板名。见[进阶组件](https://github.com/chentaoyu/foldlight-ui/blob/v0.3.0/docs/advanced.md)。
+v0.3.0 新增 DataGrid、CandleChart、DualAxisChart、SankeyChart、TreeMap、NetworkGraph、WorkflowCanvas。长表选 ledger，K 线和双轴选 markets，流向与占比选 attribution，关系图选 network，拖动和回放选 canvas。画布按有向无环图回放，不执行真实任务。预览支持在网址末尾追加 # 和模板名。见[进阶组件](https://github.com/chentaoyu/foldlight-ui/blob/v0.4.0/docs/advanced.md)。
+
+v0.4.0 新增 AppShell、SplitPane、FileDropzone、PdfViewer、DateRange、FilterBuilder、Icon、ChatComposer、MessageList、AgentTimeline。用 `@chentaoyu/foldlight-ui/icons` 按需导入图标。PDF 仅在浏览器预览，智能体任务为手动模拟。客户端已接入折光 MCP 时，先用 search_library 检索，再用 get_component、get_template、get_icon 或 get_theme 查看详情。见[使用与接入](https://github.com/chentaoyu/foldlight-ui/blob/v0.4.0/docs/workspace.md)。
 
 ## 新目录
 
-在能运行库 CLI 的目录执行 `npx foldlight create my-app --template dashboard --theme aurora --dark`。也可以在源码仓库把 `npx foldlight` 换成 `node bin/foldlight.mjs`。使用 `npx foldlight list templates` 查看当前版本模板，`npx foldlight list components` 列出具名导出。v0.3.0 共 59 个 React 组件，45 个起步模板。html 直接打开 index.html，其余 44 个模板在生成目录运行 `npm install` 和 `npm run dev`。
+在能运行库 CLI 的目录执行 `npx foldlight create my-app --template dashboard --theme aurora --dark`。也可以在源码仓库把 `npx foldlight` 换成 `node bin/foldlight.mjs`。使用 `npx foldlight list templates` 查看当前版本模板，`npx foldlight list components` 列出具名导出。v0.4.0 共 69 个 React 组件，50 个起步模板。html 直接打开 index.html，其余 49 个模板在生成目录运行 `npm install` 和 `npm run dev`。
 
-- 经营　ledger、attribution、dashboard、customers、analytics、performance、reports、board
+- 协作、内容与设计　workspace、documents、icons
+- 经营　filters、ledger、attribution、dashboard、customers、analytics、performance、reports、board
 - 系统　settings、auth、integrations、notifications
 - 网站　landing、html、help
 - 安全　secrets、security、video、audit、policies
 - 营销　mail、campaigns、content、segments
-- 智能体　canvas、network、agents、pipeline、evaluation、workflow、review、comparison、runs、datasets
+- 智能体　assistant、canvas、network、agents、pipeline、evaluation、workflow、review、comparison、runs、datasets
 - 财务　markets、finance、spending、team-spend、subscriptions、approvals、transactions、cards、invoices、goals、forecast
 
-预览站的组件下拉框提供可复制用例和使用该组件的模板入口。可对照[模板索引](https://github.com/chentaoyu/foldlight-ui/blob/v0.3.0/docs/coverage.md)。演示只在当前页面内存中操作，生产接入另行处理数据、权限及错误恢复。
+预览站的组件下拉框提供可复制用例和使用该组件的模板入口。可对照[模板索引](https://github.com/chentaoyu/foldlight-ui/blob/v0.4.0/docs/coverage.md)。演示只在当前页面内存中操作，生产接入另行处理数据、权限及错误恢复。
 
 脚手架要求新的目标目录。对已有业务项目只引用需要的组件，保留现有路由、状态和构建工具。
 

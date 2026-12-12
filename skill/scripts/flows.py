@@ -15,7 +15,12 @@ def read(file):
     return json.loads(source.split("=", 1)[1].strip().rstrip(";"))
 
 
-def tokens(theme, dark, compact):
+SYSTEMS = json.loads((ROOT / "references/systems.json").read_text(encoding="utf-8"))
+
+
+def tokens(theme, dark, compact, theme_id):
+    system = SYSTEMS[theme_id]
+    gap = int(system["gap"][:-2]) - (6 if compact else 0)
     accent, canvas = theme["dark" if dark else "light"]
     font = {"sans": 'Inter, "PingFang SC", system-ui, sans-serif',
             "serif": 'Georgia, "Songti SC", serif',
@@ -29,7 +34,7 @@ def tokens(theme, dark, compact):
         "danger": "#ffafb7" if dark else "#ad263f",
         "rule": "#414c58" if dark else "#dfe5e8",
         "focus": "#" + accent, "font": font, "radius": f'{theme["r"]}px',
-        "gap": "12px" if compact else "20px",
+        **system, "gap": f"{gap}px",
         "control": "34px" if compact else "42px",
         "row": "40px" if compact else "54px", "motion": "160ms",
     }
@@ -69,7 +74,7 @@ def registry():
         raise ValueError("请同步工作流和项目场景")
     themes = {}
     for i, theme in enumerate(catalog["themes"], 1):
-        variants = {mode + "-" + density: tokens(theme, mode == "dark", density == "compact")
+        variants = {mode + "-" + density: tokens(theme, mode == "dark", density == "compact", f"{i:02}")
                     for mode in ("light", "dark") for density in ("regular", "compact")}
         themes[f"{i:02}"] = dict(name=theme["name"], variants=variants)
     for case in cases.values():

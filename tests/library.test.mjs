@@ -19,7 +19,17 @@ test('theme names, CSS variables and SSR', () => {
       for (const density of ['regular', 'compact']) {
         const values = getTokens({ theme: id, mode, density })
         assert.ok(css.includes('--vc-accent: ' + values.accent))
-        assert.equal(Object.keys(values).length, 15)
+        for (const key of [
+          'tracking',
+          'nav-width',
+          'rail',
+          'gap',
+          'control-radius',
+          'chip-radius',
+          'title-weight',
+          'elevation',
+        ])
+          assert.ok(values[key])
       }
   }
   assert.throws(() => getTokens({ theme: 'constructor' }))

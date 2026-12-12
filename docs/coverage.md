@@ -1,15 +1,15 @@
-# Foldlight UI v0.3.0 · 对照与使用索引
+# Foldlight UI v0.4.0 · 对照与使用索引
 
 对照日期为 2026-12-12。参考 [Ingot UI 组件与页面分类](https://ingotui.com/categories/page-templates)、[公开模板](https://ingotui.com/templates)及[官网](https://ingotui.com/)。这里只比较可见的任务类型，折光独立编写代码、交互、示例数据和图形。
 
 | 口径 | Ingot UI 公开页面 | 折光 |
 |---|---|---|
-| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 59 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
-| 页面 | 分类显示 188 条，另列 17 个免费示例 | 45 个可用 CLI 创建的模板，共 44 个 React 与 1 个 HTML |
-| 视觉 | 11 套设计系统 | 11 组主题配色，复用同一组控件 |
+| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 69 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
+| 页面 | 分类显示 188 条，另列 17 个免费示例 | 50 个可用 CLI 创建的模板，共 49 个 React 与 1 个 HTML |
+| 视觉 | 11 套设计系统 | 11 套主题，含排版、间距、导航、阴影与控件形状 |
 | 图表 | 499 个目录条目 | 趋势、柱形、环图、排名、漏斗、热力图、仪表盘、K 线、双轴、桑基、矩形树图与关系图 |
 
-两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库、Figma 图层和 MCP 服务。多级流量布局、大规模图自动排版、实时任务调度、服务端分页、富文本排版和支付服务仍需专门实现。详见[进阶使用说明](advanced.md)。
+两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库和 Figma 图层。已支持 128 个图标与[本地只读 MCP](workspace.md)。多级流量布局、大规模图自动排版、实时任务调度、服务端分页、富文本排版和支付服务仍需专门实现。详见[进阶使用说明](advanced.md)。
 
 ## 17 个公开示例的场景映射
 
@@ -31,6 +31,9 @@
 
 | 分类 | 折光导出 |
 |---|---|
+| 工作台与图标 | AppShell、SplitPane、Icon |
+| 文档与筛选 | FileDropzone、PdfViewer、DateRange、FilterBuilder |
+| 智能体协作 | ChatComposer、MessageList、AgentTimeline |
 | 身份与支付 | AuthForm、PasswordInput、PaymentCard、InvoiceSummary |
 | 指标 | Stat、SparkStat、Progress |
 | 列表与表格 | DataGrid、DataTable、ActivityList、KeyValues、Pagination |
@@ -52,6 +55,16 @@
 ## 按任务创建页面
 
 在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，换页或切到源码会重置。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
+
+### v0.4 新增
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [多标签工作台](../starters/workspace.tsx) | `workspace` | 展开侧栏，切换研报批注与收藏夹，拖动分隔条。 |
+| [PDF 阅读器](../starters/documents.tsx) | `documents` | 预览示例或拖入本机 PDF，浏览器本地读取。 |
+| [组合筛选](../starters/filters.tsx) | `filters` | 选择日期范围，叠加项目、金额和地区条件。 |
+| [图标中心](../starters/icons.tsx) | `icons` | 中英文搜索 128 个图标，复制 SVG 或 JSX。 |
+| [智能体协作](../starters/assistant.tsx) | `assistant` | 发送消息，分步查看模拟的资料检索、统计与审核记录。 |
 
 ### 经营
 

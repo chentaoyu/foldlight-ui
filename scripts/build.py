@@ -19,7 +19,7 @@ aurora = dict(light=["08675e", "f2f6f5"], dark=["79e9ce", "101e2a"], font="sans"
 variants = {}
 for mode in ("light", "dark"):
     for density in ("regular", "compact"):
-        values = tokens(aurora, mode == "dark", density == "compact")
+        values = tokens(aurora, mode == "dark", density == "compact", "11")
         if mode == "dark":
             values.update(surface="#192d3b", rule="#344957", muted="#b4cbd4")
         variants[f"{mode}-{density}"] = values

@@ -7,6 +7,7 @@ export default defineConfig({
   server: { fs: { allow: [source('')] } },
   resolve: {
     alias: [
+      { find: '@chentaoyu/foldlight-ui/icons', replacement: source('dist/icons.js') },
       { find: '@chentaoyu/foldlight-ui/react', replacement: source('dist/react.js') },
       { find: '@chentaoyu/foldlight-ui/style.css', replacement: source('dist/style.css') },
     ],

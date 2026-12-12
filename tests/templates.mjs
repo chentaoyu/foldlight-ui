@@ -37,6 +37,118 @@ try {
       assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
       assert.equal(new URL(p.url()).hash, '#' + key)
       switch (key) {
+        case 'workspace': {
+          const sep = scope.getByRole('separator')
+          if (width === 1440) {
+            await sep.press('ArrowRight')
+            assert.equal(await sep.getAttribute('aria-valuenow'), '63')
+            const rect = await sep.boundingBox()
+            await p.mouse.move(rect.x + 10, rect.y + 24)
+            await p.mouse.down()
+            await p.mouse.move(rect.x - 50, rect.y + 24)
+            await p.mouse.up()
+            assert(Number(await sep.getAttribute('aria-valuenow')) < 63)
+          } else assert.equal(await sep.count(), 0)
+          await click('加入收藏')
+          await see('2 篇收藏')
+          await click('研报批注')
+          await field('我的批注').fill('关注成本')
+          await click('收藏夹')
+          await click('关闭收藏夹')
+          assert.equal(await field('我的批注').inputValue(), '关注成本')
+          await click('切换侧栏')
+          assert(await scope.locator('nav').isHidden())
+          await click('切换侧栏')
+          break
+        }
+        case 'documents': {
+          const f = scope.locator('input[type=file]')
+          await scope.locator('iframe').waitFor()
+          const url = await scope.locator('iframe').getAttribute('src')
+          assert.match(url, /^blob:/)
+          const sample = await p.evaluate(
+            async (url) => Array.from(new Uint8Array(await (await fetch(url)).arrayBuffer())),
+            url,
+          )
+          for (const [name, expected] of [
+            ['bad.txt', '格式不支持'],
+            ['broken.pdf', '找不到 PDF 文件头'],
+          ]) {
+            await f.setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from('x') })
+            await scope.getByText(expected, { exact: false }).waitFor()
+          }
+          await f.setInputFiles({
+            name: 'new.pdf',
+            mimeType: 'application/pdf',
+            buffer: Buffer.from(sample),
+          })
+          await scope.locator('iframe[title="new.pdf"]').waitFor()
+          assert.equal(await scope.locator('[role=alert]').count(), 0)
+          await click('关闭文档')
+          await see('请选择 PDF 文件')
+          await click('打开示例')
+          await scope.getByText('weekly.pdf', { exact: true }).waitFor()
+          break
+        }
+        case 'filters':
+          await field('条件值 1').fill('采购')
+          await see('匹配 2 项')
+          await click('添加条件')
+          await field('字段 2').selectOption('amount')
+          await field('条件值 2').fill('5000')
+          await see('匹配 1 项')
+          await field('匹配方式').selectOption('any')
+          await see('匹配 2 项')
+          await field('开始日期').fill('2026-06-01')
+          await see('匹配 1 项')
+          await field('结束日期').fill('2026-05-02')
+          await see('结束日期不能早于开始日期')
+          await click('重置筛选')
+          await see('匹配 4 项')
+          break
+        case 'icons':
+          await see('找到 128 个图标')
+          await field('查找图标').fill('放大')
+          await click('放大')
+          await see('放大 · maximize')
+          await field('查找图标').fill('house')
+          await click('首页')
+          await see('首页 · house')
+          await scope.locator('summary').click()
+          await see('glyph={house}')
+          // Keep the system clipboard untouched.
+          await p.evaluate(() =>
+            Object.defineProperty(navigator, 'clipboard', {
+              configurable: true,
+              value: {
+                writeText: async (value) => {
+                  window.lastCopy = value
+                },
+              },
+            }),
+          )
+          await click('复制 SVG')
+          assert(
+            await p.evaluate(
+              () =>
+                new DOMParser().parseFromString(window.lastCopy, 'image/svg+xml').documentElement
+                  .localName === 'svg',
+            ),
+          )
+          await click('复制 JSX')
+          assert.match(await p.evaluate(() => window.lastCopy), /glyph=\{house\}/)
+          await p.evaluate(() => delete navigator.clipboard)
+          break
+        case 'assistant':
+          await field('消息').fill('本周有多少篇？')
+          await click('发送')
+          for (let i = 0; i < 3; i++) await click('完成当前步骤')
+          await see('82.8%')
+          await scope.locator('summary').first().click()
+          await see('search_reports')
+          await click('清空会话')
+          await see('0 / 3')
+          break
         case 'ledger': {
           const view = scope.locator('.fl-data-grid')
           const count = await view.locator('tbody tr').count()
@@ -342,7 +454,7 @@ try {
     await p.getByRole('button', { name: '组件', exact: true }).click()
     if (width === 1440) {
       const names = await p.locator('.part-picker option').allTextContents()
-      assert.equal(names.length, 60)
+      assert.equal(names.length, 70)
       for (const name of names.slice(1)) {
         await p.getByLabel('查看组件用法').selectOption(name)
         await scope.locator('h2').first().waitFor()

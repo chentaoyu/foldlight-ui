@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Icon } from '../dist/react.js'
+import { panelsTopLeft, fileText, listFilter, blocks, bot, type Glyph } from '../dist/icons.js'
 import { themes } from '../dist/index.js'
 import { catalog, getBrief, searchVisuals } from '../dist/catalog.js'
 import {
@@ -37,6 +39,13 @@ const sources = import.meta.glob<string>('../starters/*.tsx', {
   query: '?raw',
   import: 'default',
 })
+const badges: Record<string, Glyph> = {
+  workspace: panelsTopLeft,
+  documents: fileText,
+  filters: listFilter,
+  icons: blocks,
+  assistant: bot,
+}
 const pages = Object.entries(registry).map(([key, [label, group]]) => {
   const path = '../starters/' + key + '.tsx'
   return {
@@ -332,13 +341,13 @@ function Studio() {
                     aria-pressed={key === p.key}
                     onClick={() => choose(p)}
                   >
-                    <i className={'wire ' + p.key} aria-hidden="true" />
+                    {badges[p.key] ? (
+                      <Icon glyph={badges[p.key]} size={19} />
+                    ) : (
+                      <i className={'wire ' + p.key} aria-hidden="true" />
+                    )}
                     {p.label}
-                    <small aria-hidden="true">
-                      {['ledger', 'markets', 'canvas', 'attribution', 'network'].includes(p.key)
-                        ? 'v0.3'
-                        : p.group}
-                    </small>
+                    <small aria-hidden="true">{badges[p.key] ? 'v0.4' : p.group}</small>
                   </button>
                 ))}
               </div>
@@ -364,7 +373,7 @@ function Studio() {
             </section>
           )}
           <section>
-            <h2>主题配色</h2>
+            <h2>界面主题</h2>
             <div className="palette">
               {Object.entries(themes)
                 .sort(([a], [b]) => Number(b === '11') - Number(a === '11') || a.localeCompare(b))

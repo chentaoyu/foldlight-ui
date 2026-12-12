@@ -12,7 +12,13 @@ try {
   const pkg = run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
   install(temp, join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
-  assert.equal(run(temp, cli, 'list', 'components').trim().split('\n').length, 59)
+  assert.equal(run(temp, cli, 'list', 'components').trim().split('\n').length, 69)
+  const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
+    cwd: temp,
+    input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
+    encoding: 'utf8',
+  })
+  assert.equal(JSON.parse(tools).result.tools.length, 5)
   const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
   const list = run(temp, cli, 'list', 'templates')
     .trim()
