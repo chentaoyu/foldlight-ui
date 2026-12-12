@@ -83,10 +83,12 @@ export function PdfViewer({
   file,
   title = 'PDF 预览',
   height = 500,
+  page,
 }: {
   file: Blob | null
   title?: string
   height?: number
+  page?: number
 }) {
   const [entry, set] = useState<{ file: Blob; url: string } | null>(null)
   useEffect(() => {
@@ -100,18 +102,22 @@ export function PdfViewer({
   }, [file])
   if (!file) return <Alert>请选择 PDF 文件</Alert>
   if (!entry || entry.file !== file) return <Alert>正在准备预览…</Alert>
+  const src =
+    page && Number.isSafeInteger(page) && page > 0
+      ? entry.url + '#page=' + page + '&zoom=page-width&navpanes=0'
+      : entry.url
   return (
     <Stack>
       <Row>
         <strong style={{ overflowWrap: 'anywhere' }}>{title}</strong>
-        <a href={entry.url} target="_blank" rel="noopener noreferrer">
+        <a href={src} target="_blank" rel="noopener noreferrer">
           新窗口打开
         </a>
         <a href={entry.url} download={'name' in file ? String(file.name) : 'document.pdf'}>
           下载 PDF
         </a>
       </Row>
-      <iframe className="fl-pdf" src={entry.url} title={title} height={height} />
+      <iframe key={src} className="fl-pdf" src={src} title={title} height={height} />
       <span className="fl-muted">浏览器无法显示时，可下载后阅读。</span>
     </Stack>
   )

@@ -114,6 +114,77 @@ try {
           await see('月度看板')
           break
         }
+        case 'research': {
+          await see('38.46%')
+          await see('20.46 个百分点')
+          await see('-3.17%')
+          await click('3 个月')
+          await field('自选标的').selectOption('FL-04')
+          await see('基础材料 vs. 模拟基准')
+          await see('4.17%')
+          const range = field('累计涨跌幅时间点')
+          await range.press('Home')
+          assert.match(await range.getAttribute('aria-valuetext'), /10 月 基础材料0.00%/)
+          await click('港口物流')
+          await see('港口物流 vs. 模拟基准')
+          await scope.locator('summary').click()
+          assert.equal(await scope.locator('details tbody tr').count(), 3)
+          break
+        }
+        case 'evidence': {
+          await scope.locator('iframe').waitFor()
+          const uri = await scope.locator('iframe').getAttribute('src')
+          assert.match(uri, /#page=1/)
+          const sample = await p.evaluate(
+            async (url) => Array.from(new Uint8Array(await (await fetch(url)).arrayBuffer())),
+            uri,
+          )
+          await field('核对值 · 营业收入').fill('4200')
+          await click('确认并继续')
+          await click('确认并继续')
+          await see('第 2 页 · Net income')
+          assert.match(await scope.locator('iframe').getAttribute('src'), /#page=2/)
+          if (width === 1440 && process.env.FOLDLIGHT_EXPORT) {
+            await p.waitForTimeout(650)
+            await scope
+              .locator('iframe')
+              .screenshot({ path: process.env.FOLDLIGHT_EXPORT + '/second.png' })
+          }
+          await field('原文定位').selectOption('1')
+          assert.equal(await field('核对值 · 营业收入').inputValue(), '4200')
+          await click('撤回确认')
+          await see('已确认 1 / 4')
+          const d = p.waitForEvent('download')
+          await click('导出字段')
+          const data = readFileSync(await (await d).path(), 'utf8')
+          assert.equal(JSON.parse(data)[0].value, '4200')
+          await scope.locator('summary').click()
+          await field('原始 PDF').setInputFiles({
+            name: 'doc.pdf',
+            mimeType: 'application/pdf',
+            buffer: Buffer.from(sample),
+          })
+          await field('字段 JSON').setInputFiles({
+            name: 'fields.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from('[{}]'),
+          })
+          await click('载入文档与字段')
+          await scope.getByText(/缺少有效/).waitFor()
+          await field('字段 JSON').setInputFiles({
+            name: 'fields.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from(data),
+          })
+          await click('载入文档与字段')
+          await scope.locator('iframe[title="doc.pdf"]').waitFor()
+          await see('已确认 1 / 4')
+          await click('确认并继续')
+          await click('确认并继续')
+          await click('确认并继续')
+          await see('已全部确认')
+          break
+        }
         case 'workspace': {
           const sep = scope.getByRole('separator')
           if (width === 1440) {

@@ -4,10 +4,11 @@ export declare function FileDropzone({ onFile, accept, maxBytes, label, }: {
     maxBytes?: number;
     label?: string;
 }): import("react").JSX.Element;
-export declare function PdfViewer({ file, title, height, }: {
+export declare function PdfViewer({ file, title, height, page, }: {
     file: Blob | null;
     title?: string;
     height?: number;
+    page?: number;
 }): import("react").JSX.Element;
 export type DateInterval = {
     start: string;

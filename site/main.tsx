@@ -41,6 +41,8 @@ const sources = import.meta.glob<string>('../starters/*.tsx', {
 })
 const badges: Record<string, Glyph> = {
   builder: palette,
+  evidence: fileText,
+  research: listFilter,
   workspace: panelsTopLeft,
   documents: fileText,
   filters: listFilter,
@@ -358,7 +360,9 @@ function Studio() {
                       <i className={'wire ' + p.key} aria-hidden="true" />
                     )}
                     {p.label}
-                    <small aria-hidden="true">{p.key === 'builder' ? '新' : p.group}</small>
+                    <small aria-hidden="true">
+                      {['builder', 'evidence', 'research'].includes(p.key) ? '新' : p.group}
+                    </small>
                   </button>
                 ))}
               </div>

@@ -1219,3 +1219,15 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
   }
 }
+
+.fl .fl-compare svg {
+  display: block;
+  cursor: crosshair;
+  overflow: visible;
+  touch-action: pan-y;
+  width: 100%;
+  height: clamp(165px, 24vw, 275px);
+}
+.fl .fl-compare small {
+  color: var(--vc-muted);
+}

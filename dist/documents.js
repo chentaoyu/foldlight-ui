@@ -45,7 +45,7 @@ export function FileDropzone({ onFile, accept = '.pdf', maxBytes = 20 * 1024 * 1
                     e.target.value = '';
                 } }), _jsxs(Button, { onClick: () => ref.current?.click(), children: [_jsx(Icon, { glyph: upload, size: 16 }), label] }), _jsxs("span", { className: "fl-muted", children: ["\u6216\u62D6\u5230\u8FD9\u91CC \u00B7 ", accept || '任意格式', " \u00B7 \u2264 ", maxBytes / 1048576, " MB"] }), error && _jsx(Alert, { tone: "danger", children: error })] }));
 }
-export function PdfViewer({ file, title = 'PDF 预览', height = 500, }) {
+export function PdfViewer({ file, title = 'PDF 预览', height = 500, page, }) {
     const [entry, set] = useState(null);
     useEffect(() => {
         set(null);
@@ -59,7 +59,10 @@ export function PdfViewer({ file, title = 'PDF 预览', height = 500, }) {
         return _jsx(Alert, { children: "\u8BF7\u9009\u62E9 PDF \u6587\u4EF6" });
     if (!entry || entry.file !== file)
         return _jsx(Alert, { children: "\u6B63\u5728\u51C6\u5907\u9884\u89C8\u2026" });
-    return (_jsxs(Stack, { children: [_jsxs(Row, { children: [_jsx("strong", { style: { overflowWrap: 'anywhere' }, children: title }), _jsx("a", { href: entry.url, target: "_blank", rel: "noopener noreferrer", children: "\u65B0\u7A97\u53E3\u6253\u5F00" }), _jsx("a", { href: entry.url, download: 'name' in file ? String(file.name) : 'document.pdf', children: "\u4E0B\u8F7D PDF" })] }), _jsx("iframe", { className: "fl-pdf", src: entry.url, title: title, height: height }), _jsx("span", { className: "fl-muted", children: "\u6D4F\u89C8\u5668\u65E0\u6CD5\u663E\u793A\u65F6\uFF0C\u53EF\u4E0B\u8F7D\u540E\u9605\u8BFB\u3002" })] }));
+    const src = page && Number.isSafeInteger(page) && page > 0
+        ? entry.url + '#page=' + page + '&zoom=page-width&navpanes=0'
+        : entry.url;
+    return (_jsxs(Stack, { children: [_jsxs(Row, { children: [_jsx("strong", { style: { overflowWrap: 'anywhere' }, children: title }), _jsx("a", { href: src, target: "_blank", rel: "noopener noreferrer", children: "\u65B0\u7A97\u53E3\u6253\u5F00" }), _jsx("a", { href: entry.url, download: 'name' in file ? String(file.name) : 'document.pdf', children: "\u4E0B\u8F7D PDF" })] }), _jsx("iframe", { className: "fl-pdf", src: src, title: title, height: height }, src), _jsx("span", { className: "fl-muted", children: "\u6D4F\u89C8\u5668\u65E0\u6CD5\u663E\u793A\u65F6\uFF0C\u53EF\u4E0B\u8F7D\u540E\u9605\u8BFB\u3002" })] }));
 }
 export function DateRange({ value, onChange, }) {
     return (_jsxs(Grid, { minWidth: 160, children: [_jsx(Input, { type: "date", label: "\u5F00\u59CB\u65E5\u671F", value: value.start, max: value.end || undefined, onChange: (e) => onChange({ ...value, start: e.target.value }) }), _jsx(Input, { type: "date", label: "\u7ED3\u675F\u65E5\u671F", value: value.end, min: value.start || undefined, error: value.start && value.end && value.start > value.end ? '结束日期不能早于开始日期' : undefined, onChange: (e) => onChange({ ...value, end: e.target.value }) })] }));
