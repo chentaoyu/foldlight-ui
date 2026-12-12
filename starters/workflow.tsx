@@ -8,7 +8,7 @@ import {
   Row,
   Stack,
   Steps,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [steps, set] = useState(['读取文档', '抽取字段', '人工复核']),

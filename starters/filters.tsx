@@ -8,7 +8,7 @@ import {
   FilterBuilder,
   DataTable,
   type FilterGroup,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const fields = [
   { id: 'name', label: '项目' },
   { id: 'amount', label: '金额', numeric: true },

@@ -9,7 +9,7 @@ import {
   Segmented,
   Stack,
   Stat,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [period, set] = useState('20')

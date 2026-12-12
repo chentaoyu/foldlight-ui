@@ -8,7 +8,7 @@ import {
   PageHeader,
   Stack,
   Textarea,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [text, edit] = useState('年度营收,4250\n毛利率,61%')

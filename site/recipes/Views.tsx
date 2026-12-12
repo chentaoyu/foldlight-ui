@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Segmented } from '@chentaoyu/foldlight-ui/react'
+import { Segmented } from '@foldlight/ui/react'
 export default function Example() {
   const [view, set] = useState('概览')
   return (

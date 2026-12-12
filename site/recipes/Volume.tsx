@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stack, Segmented, BarChart } from '@chentaoyu/foldlight-ui/react'
+import { Stack, Segmented, BarChart } from '@foldlight/ui/react'
 export default function Example() {
   const [key, set] = useState('订单')
   return (

@@ -8,7 +8,7 @@ import {
   Card,
   Select,
   Row,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 export default function Example() {
   const [days, set] = useState('30')
   const month = days === '30'

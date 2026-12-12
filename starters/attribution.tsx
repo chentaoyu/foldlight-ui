@@ -8,7 +8,7 @@ import {
   Segmented,
   Stack,
   TreeMap,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [month, set] = useState('11 月')

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Grid, Select } from '@chentaoyu/foldlight-ui/react'
+import { Grid, Select } from '@foldlight/ui/react'
 export default function Example() {
   const [area, set] = useState('华东')
   return (

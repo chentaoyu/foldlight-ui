@@ -10,7 +10,7 @@ import {
   Alert,
   FileManager,
   RichTextEditor,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 export default function Publisher() {
   const [draft, edit] = useState('本周内容摘要')
   const [title, name] = useState('编辑部周报')

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ConditionalForm } from '@chentaoyu/foldlight-ui/react'
+import { ConditionalForm } from '@foldlight/ui/react'
 export default function Example() {
   const [v, set] = useState('')
   return (

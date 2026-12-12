@@ -11,7 +11,7 @@ import {
   Row,
   Stack,
   Stat,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [events, set] = useState(

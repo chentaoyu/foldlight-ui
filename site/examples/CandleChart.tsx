@@ -1,4 +1,4 @@
-import { CandleChart } from '@chentaoyu/foldlight-ui/react'
+import { CandleChart } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <CandleChart

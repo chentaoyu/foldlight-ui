@@ -11,7 +11,7 @@ import {
   PdfViewer,
   Alert,
   Select,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 type Field = { name: string; page: number; value: string; source: string; done: boolean }
 const sample = [
   { page: 1, name: '营业收入', source: 'Revenue', value: '4250' },

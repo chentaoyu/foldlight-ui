@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Drawer } from '@chentaoyu/foldlight-ui/react'
+import { Button, Drawer } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState(false)

@@ -1,4 +1,4 @@
-import { DualAxisChart } from '@chentaoyu/foldlight-ui/react'
+import { DualAxisChart } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <DualAxisChart

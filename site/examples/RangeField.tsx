@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RangeField } from '@chentaoyu/foldlight-ui/react'
+import { RangeField } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState(40)

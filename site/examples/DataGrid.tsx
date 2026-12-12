@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DataGrid } from '@chentaoyu/foldlight-ui/react'
+import { DataGrid } from '@foldlight/ui/react'
 export default function Example() {
   const [rows, set] = useState([
     { name: '笔记本', n: 41 },

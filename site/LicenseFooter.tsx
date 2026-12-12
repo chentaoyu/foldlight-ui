@@ -1,7 +1,7 @@
 import meta from '../package.json'
 
 export function LicenseFooter() {
-  const base = 'https://github.com/chentaoyu/foldlight-ui/blob/v' + meta.version + '/'
+  const base = 'https://github.com/chentaoyu/foldlight-ui/blob/main/'
   return (
     <footer className="license-footer">
       <div>

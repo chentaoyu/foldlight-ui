@@ -1,5 +1,5 @@
 
-import { Tabs } from '@chentaoyu/foldlight-ui/react'
+import { Tabs } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

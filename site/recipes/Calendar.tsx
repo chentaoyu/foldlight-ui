@@ -1,4 +1,4 @@
-import { Grid, Input } from '@chentaoyu/foldlight-ui/react'
+import { Grid, Input } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <Grid minWidth={140}>

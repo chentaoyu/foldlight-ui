@@ -611,6 +611,12 @@ html {
   color: #d6f7eb;
   max-height: 62vh;
 }
+.gl-install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
 .gl-detail > table {
   width: 100%;
   table-layout: fixed;

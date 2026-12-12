@@ -12,7 +12,7 @@ import {
   Stack,
   Stat,
   Trend,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 const daily = [
   7, 6, 10, 8, 14, 10, 16, 21, 13, 18, 17, 12, 19, 20, 17, 23, 19, 15, 22, 18, 24, 20, 26, 18, 24, 21,

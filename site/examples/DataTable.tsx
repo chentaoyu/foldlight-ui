@@ -1,5 +1,5 @@
 
-import { DataTable } from '@chentaoyu/foldlight-ui/react'
+import { DataTable } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

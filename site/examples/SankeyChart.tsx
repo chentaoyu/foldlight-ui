@@ -1,4 +1,4 @@
-import { SankeyChart } from '@chentaoyu/foldlight-ui/react'
+import { SankeyChart } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <SankeyChart

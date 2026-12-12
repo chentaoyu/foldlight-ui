@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { WorkflowCanvas } from '@chentaoyu/foldlight-ui/react'
+import { WorkflowCanvas } from '@foldlight/ui/react'
 export default function Example() {
   const [flow, set] = useState({
     nodes: [

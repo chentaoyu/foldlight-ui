@@ -6,9 +6,9 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createElement as h } from 'react'
 import { renderToString } from 'react-dom/server'
-import { themeId, getTokens, themes } from '@chentaoyu/foldlight-ui'
-import { catalog, searchVisuals, getBrief } from '@chentaoyu/foldlight-ui/catalog'
-import { Theme, Stat, Trend } from '@chentaoyu/foldlight-ui/react'
+import { themeId, getTokens, themes } from '@foldlight/ui'
+import { catalog, searchVisuals, getBrief } from '@foldlight/ui/catalog'
+import { Theme, Stat, Trend } from '@foldlight/ui/react'
 
 test('theme names, CSS variables and SSR', () => {
   const css = readFileSync('dist/style.css', 'utf8')
@@ -86,7 +86,7 @@ test('scaffolds do not overwrite existing projects', () => {
 })
 
 test('the public React API, CLI and standalone examples stay in sync', async () => {
-  const ui = await import('@chentaoyu/foldlight-ui/react')
+  const ui = await import('@foldlight/ui/react')
   const list = execFileSync(process.execPath, ['cli/foldlight.mjs', 'list', 'components'], {
     encoding: 'utf8',
   })
@@ -97,7 +97,7 @@ test('the public React API, CLI and standalone examples stay in sync', async () 
     assert(readFileSync('site/examples/' + name + '.tsx', 'utf8').includes('<' + name))
 })
 test('charts handle missing, invalid and zero values without invalid SVG', async () => {
-  const ui = await import('@chentaoyu/foldlight-ui/react')
+  const ui = await import('@foldlight/ui/react')
   for (const [component, props] of [
     [ui.BarChart, { data: [] }],
     [ui.DonutChart, { data: [{ label: 'A', value: 0 }] }],

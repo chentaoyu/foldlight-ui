@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RadioGroup } from '@chentaoyu/foldlight-ui/react'
+import { RadioGroup } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState('week')

@@ -1,11 +1,10 @@
-# 从 v1.0.0 升级
+# 迁移到 @foldlight/ui
 
-历史标签保留。早期随 UI 包分发的脚手架仅用于测试，现已移除。0.5–0.9.1 是补做的开发快照，按[验收计划](roadmap.md)逐项检查。稳定用户直接升级到 v1.1.1。这个补充版本沿用既有公开入口、旧模板和 version 1 页面结构。后续修复升补丁号，兼容新增功能升次版本号，移除或不兼容变化升主版本号并附迁移说明。
+v1.1.2 起，组件、图标、样式、动效、MCP 示例和搭建器导出共用 `@foldlight/ui`。原有项目可以继续使用锁定的旧版。迁移时先保存源码和锁文件。
 
-1. 保存原锁文件、页面 JSON 和自定义源码。下载[正式版本附件](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.1.1)，在附件目录按 SHA256SUMS 校验。
-2. 普通 React 工程执行 `npm install ./foldlight-ui-library-1.1.1.tgz`。旧脚手架使用 file 依赖，也可直接把依赖改为相对 tgz 路径后重装。若要继续使用目录依赖，在临时目录用新 CLI 生成模板，只更新原有 vendor/foldlight-ui，保留业务 App.tsx 和自定义布局。检查锁文件和实际安装版本。
-3. 纯 HTML 复制新包的 dist/style.css，检查字号、留白、焦点和主题对比度。页面 JSON 继续用 parsePage 读取。MCP 客户端更新本机包后重启服务，保留原六项工具，并增加 plan_project。
-4. 用原业务数据跑类型检查、构建、核心交互和窄屏回归。需回退时恢复依赖和锁文件，重新安装原版并恢复自定义样式。不要覆盖现有业务目录。
+1. 从[官网代码页](https://chentaoyu.github.io/foldlight-ui/#gallery/components/Select)下载组件包，放到项目的 vendor 目录。执行 `npm install ./vendor/foldlight-ui-1.1.2.tgz`。
+2. 在源码、样式和构建别名中把旧组件包名替换为 `@foldlight/ui`，保留 `/react`、`/style.css` 等后缀。更新 MCP 的本地启动路径。旧 CLI 生成的项目也可以将 vendor/foldlight-ui 的 package.json 名称和项目依赖键一起改为新名称，保留原 file: 路径。
+3. 移除不再使用的旧依赖，重新安装并提交锁文件。检查 TypeScript、构建和交互。回退时恢复原源码、依赖文件和锁文件。
 
 ## 从 v1.0.1 更新基础控件
 

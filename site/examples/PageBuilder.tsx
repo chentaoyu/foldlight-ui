@@ -1,4 +1,4 @@
-import { PageBuilder } from '@chentaoyu/foldlight-ui/react'
+import { PageBuilder } from '@foldlight/ui/react'
 export default function Example() {
   return <PageBuilder />
 }

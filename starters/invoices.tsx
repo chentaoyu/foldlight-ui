@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Card, Grid, InvoiceSummary, PageHeader, Stack } from '@chentaoyu/foldlight-ui/react'
+import { Button, Card, Grid, InvoiceSummary, PageHeader, Stack } from '@foldlight/ui/react'
 
 export default function App() {
   const [rows, set] = useState(

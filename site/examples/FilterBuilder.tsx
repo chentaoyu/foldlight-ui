@@ -1,6 +1,6 @@
-import { FilterBuilder } from '@chentaoyu/foldlight-ui/react'
+import { FilterBuilder } from '@foldlight/ui/react'
 import { useState } from 'react'
-import type { FilterGroup } from '@chentaoyu/foldlight-ui/react'
+import type { FilterGroup } from '@foldlight/ui/react'
 export default function Example() {
   const [group, set] = useState<FilterGroup>({ mode: 'all', rules: [] })
   return (

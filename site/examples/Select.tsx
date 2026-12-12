@@ -1,4 +1,4 @@
-import { Select, Grid } from '@chentaoyu/foldlight-ui/react'
+import { Select, Grid } from '@foldlight/ui/react'
 export default function Example({
   multiple = false,
   disabled = false,

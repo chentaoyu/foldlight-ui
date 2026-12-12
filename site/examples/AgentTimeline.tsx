@@ -1,4 +1,4 @@
-import { AgentTimeline } from '@chentaoyu/foldlight-ui/react'
+import { AgentTimeline } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

@@ -1,5 +1,5 @@
 
-import { InvoiceSummary } from '@chentaoyu/foldlight-ui/react'
+import { InvoiceSummary } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

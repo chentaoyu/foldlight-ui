@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Row, Badge } from '@chentaoyu/foldlight-ui/react'
+import { Button, Row, Badge } from '@foldlight/ui/react'
 export default function Example() {
   const [status, set] = useState('待提交')
   return (

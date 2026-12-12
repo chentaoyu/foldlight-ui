@@ -1,4 +1,4 @@
-import { Button, Row } from '@chentaoyu/foldlight-ui/react'
+import { Button, Row } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <Row>

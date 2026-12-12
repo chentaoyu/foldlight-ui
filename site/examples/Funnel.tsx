@@ -1,5 +1,5 @@
 
-import { Funnel } from '@chentaoyu/foldlight-ui/react'
+import { Funnel } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

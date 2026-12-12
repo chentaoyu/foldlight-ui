@@ -10,7 +10,7 @@ import {
   Button,
   CompareChart,
   Alert,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const basket = [
   { name: '成长', values: [100, 113, 107, 125, 119, 132], shock: -18 },
   { name: '稳健', values: [100, 101, 105, 102, 110, 109], shock: -5 },

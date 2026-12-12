@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NoteEditor } from '@chentaoyu/foldlight-ui/react'
+import { NoteEditor } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState('# 周报')

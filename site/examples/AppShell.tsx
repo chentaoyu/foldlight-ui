@@ -1,4 +1,4 @@
-import { AppShell } from '@chentaoyu/foldlight-ui/react'
+import { AppShell } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

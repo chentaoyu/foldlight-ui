@@ -1,4 +1,4 @@
-import { SmartTable } from '@chentaoyu/foldlight-ui/react'
+import { SmartTable } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <SmartTable

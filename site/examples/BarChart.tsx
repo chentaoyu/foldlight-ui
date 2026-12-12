@@ -1,5 +1,5 @@
 
-import { BarChart } from '@chentaoyu/foldlight-ui/react'
+import { BarChart } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

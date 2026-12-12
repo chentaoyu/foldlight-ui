@@ -1,4 +1,4 @@
-# 折光 v1.1.1 · 从一个工作台开始
+# 折光 v1.1.2 · 从一个工作台开始
 
 在目标项目的父目录运行以下命令，生成可移动的 React 工程。需要 Node.js 20.19+，具体版本同时满足本地 Vite 要求。
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-也可以[直接试用工作台](https://chentaoyu.github.io/foldlight-ui/?v=1.1.1#workspace)。先打开「研报批注」，写下一句话，再切到「收藏夹」并关闭收藏夹标签。批注会保留在页面内存中，刷新或切换模板会清空。
+也可以[直接试用工作台](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#workspace)。先打开「研报批注」，写下一句话，再切到「收藏夹」并关闭收藏夹标签。批注会保留在页面内存中，刷新或切换模板会清空。
 
 ## v0.4 的十个工作区组件
 
@@ -24,8 +24,8 @@ npm run dev
 ### 单独使用一个图标
 
 ```tsx
-import { Icon } from '@chentaoyu/foldlight-ui/react'
-import { fileText } from '@chentaoyu/foldlight-ui/icons'
+import { Icon } from '@foldlight/ui/react'
+import { fileText } from '@foldlight/ui/icons'
 export const DocumentIcon = () => <Icon glyph={fileText} size={20} label="文档" />
 ```
 
@@ -39,7 +39,7 @@ export const DocumentIcon = () => <Icon glyph={fileText} size={20} label="文档
 
 在仓库根目录执行 `node bin/mcp.mjs`，或让支持本地进程的客户端直接启动它。服务使用 [stdio 传输](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)和 [MCP 工具接口](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)，等待标准输入，每行一条 JSON-RPC 消息。它不启动网络端口、调用模型或写入业务项目。读取库内随包分发的目录、示例和模板，并在内存中校验与转换页面配置，不访问任意路径。
 
-以下是使用 mcpServers 配置格式的示例。将路径替换成克隆仓库的绝对路径，或安装包中的 `node_modules/@chentaoyu/foldlight-ui/bin/mcp.mjs`。具体字段以客户端为准。仅支持远程 HTTP 的客户端无法直接使用该入口。
+以下是使用 mcpServers 配置格式的示例。将路径替换成克隆仓库的绝对路径，或安装包中的 `node_modules/@foldlight/ui/bin/mcp.mjs`。具体字段以客户端为准。仅支持远程 HTTP 的客户端无法直接使用该入口。
 
 ```json
 {

@@ -10,7 +10,7 @@ import {
   Badge,
   Button,
   Row,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const tables = [
   { id: 'sales', label: '交易明细', fields: ['交易编号', '成交时间', '金额'] },
   { id: 'users', label: '用户画像', fields: ['用户编号', '所在城市', '加入时间'] },

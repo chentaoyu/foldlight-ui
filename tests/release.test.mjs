@@ -11,7 +11,7 @@ test('publish only a matching stable tag', () => {
   assert.throws(() => checkTag('1.2.3', 'v1.2.2'))
   assert.throws(() => checkTag('1.2.3', 'main'))
 })
-test('never publish the private UI package or redirect the CLI', () => {
+test('the CLI publisher rejects UI tarballs and unexpected registries', () => {
   const valid = {
     name: '@foldlight/cli', version: '1.2.3', license: 'Apache-2.0',
     repository: { url: 'git+https://github.com/chentaoyu/foldlight-ui.git' },
@@ -19,7 +19,7 @@ test('never publish the private UI package or redirect the CLI', () => {
     publishConfig: { access: 'public', registry: 'https://registry.npmjs.org/' },
   }
   verifyCli(valid, valid.version)
-  for (const override of [{name:'@chentaoyu/foldlight-ui'}, {private:true}, {version:'1.0.0'},
+  for (const override of [{name:'@foldlight/ui'}, {private:true}, {version:'1.0.0'},
     {publishConfig:{registry:'https://example.org'}}, {scripts:{prepublishOnly:'echo hello'}}]) {
     assert.throws(() => verifyCli({...valid, ...override}, valid.version))
   }

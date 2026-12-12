@@ -6,7 +6,7 @@ import {
   Button,
   Alert,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 // ASCII-only fixture. Offsets in the cross-reference table count bytes.
 function sample() {

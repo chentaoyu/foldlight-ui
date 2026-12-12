@@ -8,7 +8,7 @@ import {
   RadioGroup,
   RangeField,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [min, set] = useState(3),

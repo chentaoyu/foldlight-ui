@@ -191,7 +191,7 @@ export function pageCSS(input: unknown) {
 export function pageSource(input: unknown) {
   const json = JSON.stringify(parsePage(input), null, 2).replaceAll('<', '\\u003c')
   return (
-    "'use client'\nimport { PageCanvas } from '@chentaoyu/foldlight-ui/react'\nimport type { PageSpec } from '@chentaoyu/foldlight-ui/studio'\nimport '@chentaoyu/foldlight-ui/style.css'\n\nconst page: PageSpec = " +
+    "'use client'\nimport { PageCanvas } from '@foldlight/ui/react'\nimport type { PageSpec } from '@foldlight/ui/studio'\nimport '@foldlight/ui/style.css'\n\nconst page: PageSpec = " +
     json +
     '\n\nexport default function App() {\n  return <PageCanvas page={page} />\n}\n'
   )

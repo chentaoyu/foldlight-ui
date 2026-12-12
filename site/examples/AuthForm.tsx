@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AuthForm } from '@chentaoyu/foldlight-ui/react'
+import { AuthForm } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState(false)

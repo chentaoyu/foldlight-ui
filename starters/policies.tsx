@@ -8,7 +8,7 @@ import {
   RadioGroup,
   Stack,
   Switch,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [role, set] = useState('访客'),

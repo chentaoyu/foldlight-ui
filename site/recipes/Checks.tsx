@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Input } from '@chentaoyu/foldlight-ui/react'
+import { Input } from '@foldlight/ui/react'
 export default function Example() {
   const [email, set] = useState('team@')
   return (

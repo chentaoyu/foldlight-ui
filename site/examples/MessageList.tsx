@@ -1,4 +1,4 @@
-import { MessageList } from '@chentaoyu/foldlight-ui/react'
+import { MessageList } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

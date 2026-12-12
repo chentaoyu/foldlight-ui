@@ -39,7 +39,7 @@ import { usePlayground } from './playground'
 import SelectExample from './examples/Select'
 import api from './props.json'
 import './gallery.css'
-const repo = 'https://github.com/chentaoyu/foldlight-ui'
+const uiPackage = 'https://chentaoyu.github.io/foldlight-ui/foldlight-ui-' + meta.version + '.tgz'
 const icons: Record<string, LucideIcon> = {
   all: Layers,
   favorites: Star,
@@ -309,11 +309,11 @@ function Detail({
   const code = Demo
     ? id === 'html'
       ? item.source
-      : "'use client'\nimport '@chentaoyu/foldlight-ui/style.css'\n" +
+      : "'use client'\nimport '@foldlight/ui/style.css'\n" +
         (tune?.source(item.source) ?? item.source)
     : `'use client'
 import { useEffect, useRef } from 'react'
-import { mountMotion } from '@chentaoyu/foldlight-ui/motion'
+import { mountMotion } from '@foldlight/ui/motion'
 
 export default function Example() {
   const host = useRef<HTMLDivElement>(null)
@@ -517,14 +517,20 @@ export default function Example() {
           ) : (
             Demo && (
               <p>
-                请在外层使用 Theme，当前主题为 {themes[theme].slug}。示例代码可放到已创建的
-                Foldlight 项目中。
+                请在外层使用 Theme，当前主题为 {themes[theme].slug}。旧版脚手架项目请先安装 @foldlight/ui。
               </p>
             )
           )}
-          <a className="gl-back" href={repo + '/releases/tag/v' + meta.version}>
-            获取 v{meta.version} 安装包 <ExternalLink size={14} />
-          </a>
+          {id !== 'html' && (
+            <div className="gl-install">
+              <a className="gl-back" href={uiPackage}>
+                下载 @foldlight/ui v{meta.version} <ExternalLink size={14} />
+              </a>
+              <button className="gl-small" onClick={() => copy('npm install ' + uiPackage)}>
+                <Copy size={15} /> 复制安装命令
+              </button>
+            </div>
+          )}
         </>
       ) : (
         <table>

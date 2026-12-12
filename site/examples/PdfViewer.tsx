@@ -1,4 +1,4 @@
-import { Input, PdfViewer } from '@chentaoyu/foldlight-ui/react'
+import { Input, PdfViewer } from '@foldlight/ui/react'
 import { useState } from 'react'
 
 export default function Example() {

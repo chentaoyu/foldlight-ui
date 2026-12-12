@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SearchField } from '@chentaoyu/foldlight-ui/react'
+import { SearchField } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState('')

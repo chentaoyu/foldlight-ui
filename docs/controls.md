@@ -1,6 +1,6 @@
 # 基础控件与下拉菜单
 
-[在线试用](https://chentaoyu.github.io/foldlight-ui/?v=1.1.1#controls) · [Select 示例](../site/examples/Select.tsx) · [操作菜单](../site/examples/ActionMenu.tsx)
+[在线试用](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#controls) · [Select 示例](../site/examples/Select.tsx) · [操作菜单](../site/examples/ActionMenu.tsx)
 
 ## 控件的视觉状态
 
@@ -25,8 +25,8 @@
 ## 组件接入
 
 ```tsx
-import { Theme, Select } from '@chentaoyu/foldlight-ui/react'
-import '@chentaoyu/foldlight-ui/style.css'
+import { Theme, Select } from '@foldlight/ui/react'
+import '@foldlight/ui/style.css'
 
 export function Region() {
   return <Theme theme="aurora" mode="dark">

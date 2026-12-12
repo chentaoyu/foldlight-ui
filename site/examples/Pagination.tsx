@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pagination } from '@chentaoyu/foldlight-ui/react'
+import { Pagination } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState(1)

@@ -1,5 +1,5 @@
 
-import { KeyValues } from '@chentaoyu/foldlight-ui/react'
+import { KeyValues } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

@@ -9,7 +9,7 @@ import {
   Ranking,
   Select,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [month, set] = useState('11 月')

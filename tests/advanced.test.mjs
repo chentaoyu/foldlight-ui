@@ -11,7 +11,7 @@ import {
   SankeyChart,
   DataGrid,
   WorkflowCanvas,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const nodes = ['a', 'b', 'c', 'd'].map((id, i) => ({ id, label: id, x: i * 170, y: 10 }))
 const edges = [
   { from: 'a', to: 'b' },

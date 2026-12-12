@@ -1,4 +1,4 @@
-import { TreeMap } from '@chentaoyu/foldlight-ui/react'
+import { TreeMap } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <TreeMap

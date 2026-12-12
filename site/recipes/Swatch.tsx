@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Input, Stack } from '@chentaoyu/foldlight-ui/react'
+import { Input, Stack } from '@foldlight/ui/react'
 export default function Example() {
   const [color, set] = useState('#00aa88')
   return (

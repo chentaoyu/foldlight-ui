@@ -31,7 +31,7 @@ npx @foldlight/cli create custom --spec ./page.json
 npx @foldlight/cli create landing-page --template html
 ```
 
-静态 HTML 项目直接打开 index.html。React 项目自带 vendor/foldlight-ui，保留现有的 @chentaoyu/foldlight-ui 导入路径。请保留 vendor 目录。安装项目依赖时仍需获取 React、Vite 等包。模板数据仅供演示。
+静态 HTML 项目直接打开 index.html。React 项目自带 vendor/foldlight-ui，从 v1.1.2 起通过 `@foldlight/ui` 导入这个本地副本。请保留 vendor 目录。安装项目依赖时仍需获取 React、Vite 等包。模板数据仅供演示。
 
 ## 全局使用
 

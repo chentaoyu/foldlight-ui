@@ -9,8 +9,8 @@ import {
   PageHeader,
   Card,
   Button,
-} from '@chentaoyu/foldlight-ui/react'
-import * as glyphs from '@chentaoyu/foldlight-ui/icons'
+} from '@foldlight/ui/react'
+import * as glyphs from '@foldlight/ui/icons'
 const items = Object.entries(glyphs)
 export default function Icons() {
   const [query, search] = useState('')
@@ -27,9 +27,9 @@ export default function Icons() {
       [g.name, key, g.label, g.category].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
   const jsx =
-    "import { Icon } from '@chentaoyu/foldlight-ui/react'\nimport { " +
+    "import { Icon } from '@foldlight/ui/react'\nimport { " +
     id +
-    " } from '@chentaoyu/foldlight-ui/icons'\n\nexport const SymbolView = () => <Icon glyph={" +
+    " } from '@foldlight/ui/icons'\n\nexport const SymbolView = () => <Icon glyph={" +
     id +
     '} size={24} />'
   async function copy(text: string) {

@@ -1,5 +1,5 @@
 
-import { ActivityList } from '@chentaoyu/foldlight-ui/react'
+import { ActivityList } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

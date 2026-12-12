@@ -9,7 +9,7 @@ import {
   Row,
   Stack,
   TagEditor,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [saved, save] = useState({ body: '# 每周灵感\n本周精选作品已上线。', tags: ['周刊'] })

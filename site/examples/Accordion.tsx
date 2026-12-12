@@ -1,5 +1,5 @@
 
-import { Accordion } from '@chentaoyu/foldlight-ui/react'
+import { Accordion } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

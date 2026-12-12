@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, ConfirmDialog, Alert, Row } from '@chentaoyu/foldlight-ui/react'
+import { Button, ConfirmDialog, Alert, Row } from '@foldlight/ui/react'
 export default function Example() {
   const [open, toggle] = useState(false),
     [done, set] = useState(false)

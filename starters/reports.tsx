@@ -7,7 +7,7 @@ import {
   Row,
   Segmented,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [period, set] = useState('月报')

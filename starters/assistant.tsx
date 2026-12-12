@@ -10,7 +10,7 @@ import {
   Stack,
   Card,
   type ChatMessage,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const tasks = [
   ['资料员', '检索本周文档', 'search_reports · 128 篇样例'],
   ['分析员', '统计复核进度', 'group_by_status · 已复核 106，待复核 22'],

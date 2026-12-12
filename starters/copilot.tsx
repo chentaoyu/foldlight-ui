@@ -9,7 +9,7 @@ import {
   Button,
   Badge,
   type ChatMessage,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const library = [
   {
     title: '报销指南',

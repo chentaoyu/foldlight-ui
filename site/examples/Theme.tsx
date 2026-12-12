@@ -1,5 +1,5 @@
 
-import { Theme, Card, Badge } from '@chentaoyu/foldlight-ui/react'
+import { Theme, Card, Badge } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

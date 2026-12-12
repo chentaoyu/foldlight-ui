@@ -1,4 +1,4 @@
-# Foldlight UI v1.1.1 · 对照与使用索引
+# Foldlight UI v1.1.2 · 对照与使用索引
 
 [264 个示例和动效接入](gallery.md) · [基础控件与下拉菜单](controls.md)
 
@@ -54,7 +54,7 @@
 | 操作与标记 | Button、Badge、Accordion |
 | 图表 | CompareChart、Trend、BarChart、DonutChart、Funnel、Heatmap、Ranking、Gauge、CandleChart、DualAxisChart、SankeyChart、TreeMap、NetworkGraph |
 
-在预览的「组件」里选择名称，可看实时用例、复制源码、跳到使用此组件的模板。引入 `@chentaoyu/foldlight-ui/style.css` 并把选中的用例放在 `Theme` 内。图表使用传入的数值，柱形、环图和排名面向非负值。漏斗按从大到小的步骤展示。热力图用 null 表示空单元格。弹窗和抽屉由调用方控制开关。菜单以按钮组方式支持 Tab 与 Esc。
+在预览的「组件」里选择名称，可看实时用例、复制源码、跳到使用此组件的模板。引入 `@foldlight/ui/style.css` 并把选中的用例放在 `Theme` 内。图表使用传入的数值，柱形、环图和排名面向非负值。漏斗按从大到小的步骤展示。热力图用 null 表示空单元格。弹窗和抽屉由调用方控制开关。菜单以按钮组方式支持 Tab 与 Esc。
 
 ## 按任务创建页面
 

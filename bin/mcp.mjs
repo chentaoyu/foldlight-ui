@@ -28,9 +28,9 @@ for (const [id, g] of Object.entries(icons))
     category: g.category,
     alias: g.name,
     source:
-      "import { Icon } from '@chentaoyu/foldlight-ui/react'\nimport { " +
+      "import { Icon } from '@foldlight/ui/react'\nimport { " +
       id +
-      " } from '@chentaoyu/foldlight-ui/icons'\nexport default () => <Icon glyph={" +
+      " } from '@foldlight/ui/icons'\nexport default () => <Icon glyph={" +
       id +
       '} />',
   })
@@ -175,7 +175,7 @@ function run(name, args) {
     return { ...record, glyph: icons[record.id], license: read('dist/LUCIDE-LICENSE') }
   return {
     ...record,
-    css: "import '@chentaoyu/foldlight-ui/style.css'",
+    css: "import '@foldlight/ui/style.css'",
     templates: records
       .filter((r) => r.kind === 'template' && r.source.includes('<' + record.id))
       .map((r) => r.id),

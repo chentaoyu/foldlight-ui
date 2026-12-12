@@ -1,6 +1,6 @@
 # Foldlight UI v0.3.0 进阶组件
 
-入口使用 `@chentaoyu/foldlight-ui/react`，在应用入口加载 `@chentaoyu/foldlight-ui/style.css` 并用 Theme 包裹页面。已有 DataTable 和 workflow 模板保持兼容。所有示例都用本地数据。
+入口使用 `@foldlight/ui/react`，在应用入口加载 `@foldlight/ui/style.css` 并用 Theme 包裹页面。已有 DataTable 和 workflow 模板保持兼容。所有示例都用本地数据。
 
 ## 长表 DataGrid
 

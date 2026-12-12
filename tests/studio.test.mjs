@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import { PageCanvas, PageBuilder } from '@chentaoyu/foldlight-ui/react'
-import { parsePage, pageSource, pageCSS, starterPage, defaults } from '@chentaoyu/foldlight-ui/studio'
+import { PageCanvas, PageBuilder } from '@foldlight/ui/react'
+import { parsePage, pageSource, pageCSS, starterPage, defaults } from '@foldlight/ui/studio'
 const page = { ...starterPage, radius: 0, gap: 12, accent: '#782e90', blocks: Object.values(defaults) }
 test('all eight editable blocks render in SSR and CSS export uses the same brand', () => {
   const parsed = parsePage(page)
@@ -66,7 +66,7 @@ test('MCP compose_page returns validated, reusable artifacts', () => {
 })
 
 test('comparison chart covers constant series, negatives and missing cells', async () => {
-  const { CompareChart } = await import('@chentaoyu/foldlight-ui/react')
+  const { CompareChart } = await import('@foldlight/ui/react')
   const render = (values) =>
     renderToString(
       createElement(CompareChart, {

@@ -8,7 +8,7 @@ import {
   PageHeader,
   SearchField,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [q, set] = useState('')

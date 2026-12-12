@@ -1,4 +1,4 @@
-import { NetworkGraph } from '@chentaoyu/foldlight-ui/react'
+import { NetworkGraph } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <NetworkGraph

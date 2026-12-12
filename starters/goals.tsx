@@ -9,7 +9,7 @@ import {
   KeyValues,
   PageHeader,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [balance, set] = useState(26000),

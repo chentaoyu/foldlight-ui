@@ -9,7 +9,7 @@ import {
   SparkStat,
   Stack,
   Stat,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [batch, set] = useState('冬季上新')

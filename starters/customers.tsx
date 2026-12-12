@@ -11,7 +11,7 @@ import {
   Row,
   Select,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 const initial = ['松野设计', '格物科技', '远山书局', '青川创意', '林间文化'].map((name, id) => ({
   id,

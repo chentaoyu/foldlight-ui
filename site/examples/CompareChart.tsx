@@ -1,4 +1,4 @@
-import { CompareChart } from '@chentaoyu/foldlight-ui/react'
+import { CompareChart } from '@foldlight/ui/react'
 export default function Example() {
   return (
     <CompareChart

@@ -1,5 +1,5 @@
 
-import { Grid, Card } from '@chentaoyu/foldlight-ui/react'
+import { Grid, Card } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

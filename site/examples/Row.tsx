@@ -1,5 +1,5 @@
 
-import { Row, Badge } from '@chentaoyu/foldlight-ui/react'
+import { Row, Badge } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

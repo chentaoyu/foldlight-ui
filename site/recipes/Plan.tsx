@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RangeField, Stat, Stack, Switch } from '@chentaoyu/foldlight-ui/react'
+import { RangeField, Stat, Stack, Switch } from '@foldlight/ui/react'
 export default function Example() {
   const [n, set] = useState(5),
     [annual, toggle] = useState(true)

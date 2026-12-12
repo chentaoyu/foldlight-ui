@@ -1,6 +1,6 @@
 # Foldlight UI 1.0 · 从画布到项目
 
-[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.1.1#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.1.1)
+[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
 
 ## 一次完整操作
 
@@ -41,9 +41,9 @@ plan 只返回建议。create --prompt 自动生成工程，不能同时指定�
 ## 稳定入口
 
 ```tsx
-import { PageBuilder, PageCanvas } from '@chentaoyu/foldlight-ui/react'
-import { parsePage, starterPage } from '@chentaoyu/foldlight-ui/studio'
-import '@chentaoyu/foldlight-ui/style.css'
+import { PageBuilder, PageCanvas } from '@foldlight/ui/react'
+import { parsePage, starterPage } from '@foldlight/ui/studio'
+import '@foldlight/ui/style.css'
 
 export function Report({ data }: { data: unknown }) {
   return <PageCanvas page={parsePage(data)} />
@@ -89,8 +89,8 @@ export function Editor() {
 
 ## 两个业务模板
 
-- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.1.1#evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
-- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.1.1#research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
+- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
+- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
 
 ## 升级与验证
 

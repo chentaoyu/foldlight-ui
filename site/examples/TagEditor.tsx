@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TagEditor } from '@chentaoyu/foldlight-ui/react'
+import { TagEditor } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState(['网站', '产品'])

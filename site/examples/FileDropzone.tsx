@@ -1,4 +1,4 @@
-import { FileDropzone } from '@chentaoyu/foldlight-ui/react'
+import { FileDropzone } from '@foldlight/ui/react'
 import { useState } from 'react'
 
 export default function Example() {

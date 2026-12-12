@@ -1,4 +1,4 @@
-// Keep the CLI's npm identity separate from the import path in existing templates.
+// The CLI bundles a private snapshot of @foldlight/ui for portable starter projects.
 import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'

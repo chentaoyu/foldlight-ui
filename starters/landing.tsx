@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Card, Dialog, Grid, Row, Stack, Trend } from '@chentaoyu/foldlight-ui/react'
+import { Button, Card, Dialog, Grid, Row, Stack, Trend } from '@foldlight/ui/react'
 
 export default function Landing() {
   const [open, setOpen] = useState(false)

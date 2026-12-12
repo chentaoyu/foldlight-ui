@@ -1,5 +1,5 @@
 
-import { Ranking } from '@chentaoyu/foldlight-ui/react'
+import { Ranking } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

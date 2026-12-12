@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Row, Checkbox, Switch } from '@chentaoyu/foldlight-ui/react'
+import { Row, Checkbox, Switch } from '@foldlight/ui/react'
 export default function Example() {
   const [on, set] = useState(true)
   return (

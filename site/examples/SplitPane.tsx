@@ -1,4 +1,4 @@
-import { SplitPane } from '@chentaoyu/foldlight-ui/react'
+import { SplitPane } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

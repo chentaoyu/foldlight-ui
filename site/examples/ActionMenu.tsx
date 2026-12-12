@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ActionMenu } from '@chentaoyu/foldlight-ui/react'
+import { ActionMenu } from '@foldlight/ui/react'
 
 export default function Example() {
   const [value, set] = useState('中文')

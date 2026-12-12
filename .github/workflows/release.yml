@@ -9,6 +9,7 @@ on:
       - .github/workflows/release.yml
       - scripts/release.mjs
       - scripts/pack-cli.mjs
+      - scripts/pack-ui.mjs
       - scripts/publish-cli.mjs
 
 permissions:

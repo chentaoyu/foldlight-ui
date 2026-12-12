@@ -9,7 +9,7 @@ import {
   Progress,
   Row,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [runs, set] = useState(

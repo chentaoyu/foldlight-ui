@@ -1,5 +1,5 @@
 
-import { Card } from '@chentaoyu/foldlight-ui/react'
+import { Card } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

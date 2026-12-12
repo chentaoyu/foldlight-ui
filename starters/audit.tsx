@@ -7,7 +7,7 @@ import {
   Row,
   Segmented,
   Stack,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [kind, pick] = useState('全部')

@@ -185,6 +185,19 @@ try {
             )
           assert.deepEqual(framed, [], id + ' has framed controls ' + framed.join(', '))
         }
+        await button('代码').click()
+        const source = await page.locator('.gl-detail pre code').innerText()
+        if (key !== 'html') {
+          // Hand-drawn SVG recipes only use the stylesheet.
+          const entry = motionIds.includes(key) ? 'motion' : 'style.css'
+          assert.ok(source.includes('@foldlight/ui/' + entry), key + ' import')
+          for (const [, specifier] of source.matchAll(/(?:from|import)\s+['"](@[^'"]+)['"]/g)) {
+            assert.ok(specifier.startsWith('@foldlight/ui/'), key + ' imports ' + specifier)
+          }
+          const url = await page.locator('.gl-install a').getAttribute('href')
+          const version = (await page.locator('.version').textContent()).slice(1)
+          assert.ok(url.endsWith('/foldlight-ui-' + version + '.tgz'))
+        }
         await fit()
         if (errors.length) throw new Error(JSON.stringify(errors.slice(0, 4)))
       }

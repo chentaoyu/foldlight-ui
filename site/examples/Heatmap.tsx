@@ -1,5 +1,5 @@
 
-import { Heatmap } from '@chentaoyu/foldlight-ui/react'
+import { Heatmap } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

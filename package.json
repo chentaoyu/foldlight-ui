@@ -1,6 +1,6 @@
 {
-  "name": "@chentaoyu/foldlight-ui",
-  "version": "1.1.1",
+  "name": "@foldlight/ui",
+  "version": "1.1.2",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",
@@ -81,7 +81,8 @@
     "test:live": "node tests/live.mjs",
     "test:gallery": "node tests/gallery.mjs",
     "check:license": "node scripts/check-license.mjs",
-    "prepack": "npm run --silent check:license"
+    "prepack": "npm run --silent check:license",
+    "pack:ui": "npm run --silent check:license && node scripts/pack-ui.mjs"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"

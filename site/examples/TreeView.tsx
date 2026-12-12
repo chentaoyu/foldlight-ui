@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TreeView } from '@chentaoyu/foldlight-ui/react'
+import { TreeView } from '@foldlight/ui/react'
 export default function Example() {
   const [v, set] = useState('desk')
   return (

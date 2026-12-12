@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Row, Stack, Checkbox, Button, Alert } from '@chentaoyu/foldlight-ui/react'
+import { Row, Stack, Checkbox, Button, Alert } from '@foldlight/ui/react'
 export default function Example() {
   const [ids, set] = useState(['日报']),
     [done, save] = useState(false)

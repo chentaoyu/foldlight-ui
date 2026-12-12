@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createElement as h } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Icon, SplitPane } from '@chentaoyu/foldlight-ui/react'
-import * as glyphs from '@chentaoyu/foldlight-ui/icons'
-import { getTokens, themes } from '@chentaoyu/foldlight-ui'
+import { Icon, SplitPane } from '@foldlight/ui/react'
+import * as glyphs from '@foldlight/ui/icons'
+import { getTokens, themes } from '@foldlight/ui'
 
 test('all themes have distinct structure in regular and compact modes', () => {
   const ids = Object.keys(themes)

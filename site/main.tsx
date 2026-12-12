@@ -268,7 +268,7 @@ function Studio({
   )
   const demoPath = './examples/' + part + '.tsx'
   const Demo = demos[demoPath]
-  const snippet = 'import { ' + part + " } from '@chentaoyu/foldlight-ui/react'"
+  const snippet = 'import { ' + part + " } from '@foldlight/ui/react'"
 
   const [theme, setTheme] = useState('11')
   const [compact, setCompact] = useState(false)
@@ -535,7 +535,7 @@ function Studio({
                     <code>{snippet}</code>
                     <button onClick={() => copy(snippet)}>复制导入</button>
                   </div>
-                  <p>使用前在入口导入 @chentaoyu/foldlight-ui/style.css，并用 Theme 包裹应用。</p>
+                  <p>使用前在入口导入 @foldlight/ui/style.css，并用 Theme 包裹应用。</p>
                   {examples.length ? (
                     <>
                       <b>在模板中查看 {part}</b>

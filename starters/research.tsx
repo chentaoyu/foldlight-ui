@@ -12,7 +12,7 @@ import {
   CompareChart,
   Button,
   Badge,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const instruments = [
   { code: 'FL-01', name: '云端设备', prices: [52, 53, 56, 55, 61, 60, 62, 63, 61, 65, 68, 72] },
   { code: 'FL-02', name: '轻工制造', prices: [33, 35, 33, 37, 36, 35, 37, 38, 43, 42, 41, 39] },

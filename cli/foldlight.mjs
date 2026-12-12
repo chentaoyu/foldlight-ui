@@ -130,8 +130,8 @@ function createProject(target, template, options, page) {
       write(
         'main.tsx',
         `import {createRoot} from 'react-dom/client'
-import {Theme} from '@chentaoyu/foldlight-ui/react'
-import '@chentaoyu/foldlight-ui/style.css'
+import {Theme} from '@foldlight/ui/react'
+import '@foldlight/ui/style.css'
 import './layout.css'
 import App from './App'
 

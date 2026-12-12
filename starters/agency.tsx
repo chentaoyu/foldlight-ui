@@ -10,8 +10,8 @@ import {
   Icon,
   Alert,
   Segmented,
-} from '@chentaoyu/foldlight-ui/react'
-import { aperture, blocks, panelsTopLeft, chartLine } from '@chentaoyu/foldlight-ui/icons'
+} from '@foldlight/ui/react'
+import { aperture, blocks, panelsTopLeft, chartLine } from '@foldlight/ui/icons'
 const projects = [
   {
     title: '山海出行',

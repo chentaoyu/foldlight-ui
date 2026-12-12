@@ -45,7 +45,8 @@ function prepare() {
   const digest = createHash('sha512').update(readFileSync(cli)).digest('base64')
   const out = 'preview/release'
   mkdirSync(out)
-  const packed = run('npm', 'pack', '--silent', '--pack-destination', out)
+  const packed = run('node', 'scripts/pack-ui.mjs', out)
+  assert.equal(packed, 'foldlight-ui-' + version + '.tgz')
   renameSync(out + '/' + packed, out + '/foldlight-ui-library-' + version + '.tgz')
   for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'preview/foldlight-ui.html',
     'brand/icon.svg', 'brand/icon.png', 'brand/showcase.png', 'brand/gallery.png',

@@ -18,17 +18,29 @@ try {
   const cliOnly = process.env.FOLDLIGHT_CLI_TGZ
   const pkg =
     cliOnly || process.env.FOLDLIGHT_TGZ ||
-    run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
+    run(process.cwd(), 'node', 'scripts/pack-ui.mjs', temp).trim()
   install(temp, cliOnly || process.env.FOLDLIGHT_TGZ ? resolve(pkg) : join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
   if (!cliOnly) {
-    const ui = join(temp, 'node_modules/@chentaoyu/foldlight-ui')
+    const ui = join(temp, 'node_modules/@foldlight/ui')
     checkNotices(ui, true)
     const manifest = JSON.parse(readFileSync(join(ui, 'package.json')))
+    assert.equal(manifest.name, '@foldlight/ui')
+    assert.equal(manifest.version, JSON.parse(readFileSync('package.json')).version)
+    assert.ok(!manifest.private && !manifest.scripts && !manifest.devDependencies)
+    assert.deepEqual(manifest.publishConfig, { access: 'public', registry: 'https://registry.npmjs.org/' })
     assert.deepEqual(Object.keys(manifest.bin), ['foldlight-mcp'])
     assert(!existsSync(cli), 'UI install must not expose the old CLI')
     for (const path of ['bin/foldlight.mjs', 'cli/foldlight.mjs']) assert(!existsSync(join(ui, path)))
-    run(temp, 'node', '--input-type=module', '-e', "import '@chentaoyu/foldlight-ui/studio'")
+    run(temp, 'node', '--input-type=module', '-e', `
+      import assert from 'node:assert/strict'
+      import { pageSource, starterPage } from '@foldlight/ui/studio'
+      import { existsSync } from 'node:fs'
+      for (const entry of ['', '/catalog', '/icons', '/motion', '/react', '/style.css', '/icon.svg']) {
+        assert.ok(existsSync(new URL(import.meta.resolve('@foldlight/ui' + entry))), entry)
+      }
+      assert.ok(pageSource(starterPage).includes('@foldlight/ui/react'))
+    `)
     const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
       cwd: temp,
       input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
@@ -90,6 +102,11 @@ function checkScaffolds(temp, cli) {
       assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /data-mode="dark"/)
     } else {
       checkNotices(join(dir, 'vendor/foldlight-ui'), true)
+      const project = JSON.parse(readFileSync(join(dir, 'package.json')))
+      assert.equal(project.dependencies['@foldlight/ui'], 'file:vendor/foldlight-ui')
+      for (const file of ['App.tsx', 'main.tsx']) {
+        assert.ok(readFileSync(join(dir, file), 'utf8').includes('@foldlight/ui/react'), file)
+      }
       checkNotices(join(dir, 'public/licenses/foldlight-ui'))
       install(dir)
       run(dir, 'npm', 'run', 'build')

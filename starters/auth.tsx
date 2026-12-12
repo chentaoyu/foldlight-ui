@@ -8,7 +8,7 @@ import {
   Row,
   Stack,
   Toast,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [mode, set] = useState<'login' | 'signup' | 'reset'>('login'),

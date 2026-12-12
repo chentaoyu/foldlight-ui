@@ -1,5 +1,5 @@
 
-import { DonutChart } from '@chentaoyu/foldlight-ui/react'
+import { DonutChart } from '@foldlight/ui/react'
 
 export default function Example() {
   return (

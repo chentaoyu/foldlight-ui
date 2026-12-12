@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Select, Button, Stack, Alert } from '@chentaoyu/foldlight-ui/react'
+import { Select, Button, Stack, Alert } from '@foldlight/ui/react'
 export default function Example() {
   const [done, set] = useState(false)
   return (

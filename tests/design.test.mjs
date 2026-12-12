@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { themes } from '@chentaoyu/foldlight-ui'
+import { themes } from '@foldlight/ui'
 function light(hex) {
   const [r, g, b] = [1, 3, 5]
     .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)

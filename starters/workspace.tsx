@@ -11,8 +11,8 @@ import {
   Stat,
   Trend,
   Input,
-} from '@chentaoyu/foldlight-ui/react'
-import { layoutDashboard, files, bookmark, users } from '@chentaoyu/foldlight-ui/icons'
+} from '@foldlight/ui/react'
+import { layoutDashboard, files, bookmark, users } from '@foldlight/ui/icons'
 
 const reports = ['消费行业周报', '算力成本追踪', '供应链月度观察']
 export default function Workspace() {

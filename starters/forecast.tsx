@@ -7,7 +7,7 @@ import {
   RangeField,
   Stack,
   Stat,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 
 export default function App() {
   const [income, set] = useState(48),

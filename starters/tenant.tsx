@@ -9,7 +9,7 @@ import {
   ConditionalForm,
   PermissionMatrix,
   Badge,
-} from '@chentaoyu/foldlight-ui/react'
+} from '@foldlight/ui/react'
 const initial = { 所有者: ['查看', '发布', '计费'], 编辑: ['查看', '发布'], 访客: ['查看'] }
 export default function Tenant() {
   const [info, set] = useState<Record<string, string>>()

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Stack, SearchField, EmptyState, Badge } from '@chentaoyu/foldlight-ui/react'
+import { Stack, SearchField, EmptyState, Badge } from '@foldlight/ui/react'
 export default function Example() {
   const [q, set] = useState('')
   const hits = ['设计系统', '产品周报', '研发计划'].filter((v) => v.includes(q))

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Card, PageHeader, Row, Stack, WorkflowCanvas } from '@chentaoyu/foldlight-ui/react'
+import { Button, Card, PageHeader, Row, Stack, WorkflowCanvas } from '@foldlight/ui/react'
 
 export default function App() {
   const initial = {
