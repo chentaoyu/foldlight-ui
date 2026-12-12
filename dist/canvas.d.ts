@@ -1,3 +1,4 @@
+import { type PageSpec } from './studio.js';
 /** Studio document protocol. No React, DOM or transport dependencies. */
 export type Layer = {
     id: string;
@@ -9,11 +10,17 @@ export type Layer = {
     children?: Layer[];
     motion?: 'rise' | 'fade' | 'none';
     columns?: number;
+    span?: 1 | 2 | 3;
+    effect?: string;
     field?: string;
     event?: 'notice' | 'navigate' | 'get' | 'post';
     target?: string;
 };
 export type Look = {
+    accent?: string;
+    radius?: number;
+    gap?: number;
+    background?: string;
     theme: string;
     mode: 'dark' | 'light';
     density: 'regular' | 'compact';
@@ -82,10 +89,15 @@ export type StudioState = View & {
     future: View[];
 };
 export declare const containers: string[];
+export declare const blockKinds: string[];
 export declare const core: string[];
 export declare const probe: (v: unknown, message?: string) => void;
 export declare const flatten: (nodes: Layer[]) => Layer[];
 export declare function validate(doc: CanvasDoc, kinds?: readonly string[]): CanvasDoc;
+/** Keep the v1 block values verbatim, including punctuation and numeric formatting. */
+export declare function migratePage(input: unknown, uid?: () => string): CanvasPage;
+/** Refuse lossy legacy export after the canvas grows beyond PageSpec. */
+export declare function legacyPage(p: CanvasPage): PageSpec;
 export declare function start(doc: CanvasDoc, kinds?: readonly string[]): StudioState;
 export declare function locate(list: Layer[], id: string, blocked?: boolean): {
     list: Layer[];

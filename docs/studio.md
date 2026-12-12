@@ -1,6 +1,8 @@
-# Foldlight UI 1.0 · 从画布到项目
+# PageBuilder · 嵌入式看板组件
 
-[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=2.1.0#studio) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+
+新项目请使用 [Studio 工作台](agent-studio.md)。以下说明适用于嵌入到其他应用中的 [PageBuilder 示例](https://chentaoyu.github.io/foldlight-ui/#preview/builder)。原有 page.json 可直接导入 Studio，作为新页保存。
 
 ## 一次完整操作
 
@@ -94,6 +96,6 @@ export function Editor() {
 
 ## 升级与验证
 
-v0.4 的组件名、模板名、工具和包入口保留。早期脚手架创建的项目使用 vendor 中的本地副本，升级需同时替换编译文件、包描述和 CSS。暂不向 npm registry 发布，安装使用 GitHub Release 压缩包或指定版本的 Git 地址。
+v0.4 的组件名、模板名、工具和包入口保留。早期脚手架创建的项目使用 vendor 中的本地副本，升级需同时替换编译文件、包描述和 CSS。也可从 npm 安装 @foldlight/ui 和 @foldlight/cli。
 
 源码仓库运行 npm ci、npm run build、npm test、npm run test:browser、npm run test:templates、npm run test:package 和 npm run test:cli。线上发布后，在相同提交下执行 npm run test:live，先比较公开 HTML 与本地预览的 SHA-256，再运行三个窗口宽度的浏览器回归。

@@ -1,7 +1,8 @@
 import type { PageSpec } from './studio.js';
-export declare function PageCanvas({ page }: {
+export declare function PageCanvas({ page, block }: {
     page: PageSpec;
-}): import("react").JSX.Element;
+    block?: number;
+}): import("react").JSX.Element | null;
 export declare function PageBuilder({ initial, onChange, draftKey, }: {
     draftKey?: string;
     initial?: PageSpec;

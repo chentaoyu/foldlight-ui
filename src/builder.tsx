@@ -149,7 +149,11 @@ function Surface({ page, editor }: { page: PageSpec; editor?: Editor }) {
     </Theme>
   )
 }
-export function PageCanvas({ page }: { page: PageSpec }) {
+export function PageCanvas({ page, block }: { page: PageSpec; block?: number }) {
+  if (block !== undefined) {
+    const item = page.blocks[block]
+    return item ? renderBlock(item) : null
+  }
   return <Surface page={parsePage(page)} />
 }
 
@@ -487,7 +491,11 @@ export function PageBuilder({
                       </Button>
                     </Row>
                     <Row>
-                      <Button variant="quiet" disabled={full} onClick={() => insert(block, index + 1)}>
+                      <Button
+                        variant="quiet"
+                        disabled={full}
+                        onClick={() => insert(block, index + 1)}
+                      >
                         <Icon glyph={copy} size={15} />
                         复制
                       </Button>
@@ -534,7 +542,9 @@ export function PageBuilder({
                       <Checkbox
                         label="紧凑间距"
                         checked={page.density === 'compact'}
-                        onChange={(e) => change({ density: e.target.checked ? 'compact' : 'regular' })}
+                        onChange={(e) =>
+                          change({ density: e.target.checked ? 'compact' : 'regular' })
+                        }
                       />
                     </Row>
                     <Input
@@ -561,7 +571,9 @@ export function PageBuilder({
                     />
                     <Button
                       variant="outline"
-                      onClick={() => change({ accent: undefined, gap: undefined, radius: undefined })}
+                      onClick={() =>
+                        change({ accent: undefined, gap: undefined, radius: undefined })
+                      }
                     >
                       恢复主题默认值
                     </Button>
@@ -575,8 +587,9 @@ export function PageBuilder({
       <details>
         <summary>查看页面代码与配置说明</summary>
         <p>
-          切换或刷新前请保存。本机草稿会覆盖上次保存的内容，请勿写入敏感数据。下载 JSON 可稍后恢复，下载
-          TSX 可替换折光工程里的 App.tsx。配置可由已连接 MCP 的助手通过 compose_page 生成。
+          切换或刷新前请保存。本机草稿会覆盖上次保存的内容，请勿写入敏感数据。下载 JSON
+          可稍后恢复，下载 TSX 可替换折光工程里的 App.tsx。配置可由已连接 MCP 的助手通过
+          compose_page 生成。
         </p>
         {!invalid && <pre>{pageSource(page)}</pre>}
       </details>

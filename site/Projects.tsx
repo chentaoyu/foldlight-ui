@@ -1,3 +1,4 @@
+import { toStudio } from './studio/transfer'
 import { projectMotionIds } from './Lab'
 import { motions } from './motions'
 import usage from '../projects/motions.json'
@@ -142,6 +143,18 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
                 </section>
               ))}
             </details>
+            <button
+              className="gl-send"
+              onClick={() =>
+                toStudio({
+                  action: 'page',
+                  kind: 'project:' + project.id,
+                  look: { theme: 'studio', mode: dark ? 'dark' : 'light', density: 'regular' },
+                })
+              }
+            >
+              复制到 Studio
+            </button>
             <a
               className="project-download"
               href={'https://chentaoyu.github.io/foldlight-ui/projects/' + project.id + '.zip'}

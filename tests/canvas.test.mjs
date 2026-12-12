@@ -80,3 +80,52 @@ test('Forms reject duplicate fields, off-site calls and dangling routes', () => 
   ]
   validate(doc, kinds)
 })
+
+import { migratePage, legacyPage, blockKinds } from '../dist/canvas.js'
+import { defaults, starterPage } from '../dist/studio.js'
+test('PageSpec migration keeps all block kinds, original data and brand tokens', () => {
+  const spec = {
+    ...starterPage,
+    accent: '#abcDEF',
+    radius: 0,
+    gap: 11,
+    title: '标'.repeat(80),
+    blocks: Object.values(defaults),
+  }
+  const page = migratePage(spec)
+  validate({ version: 2, pages: [page] })
+  assert.deepEqual(legacyPage(page), spec)
+  assert.deepEqual(
+    page.children[1].children.map((n) => n.kind),
+    blockKinds,
+  )
+  assert.throws(() => migratePage({ ...spec, gap: -1 }))
+  assert.throws(() =>
+    legacyPage({
+      ...page,
+      children: [...page.children, { id: 'extra', kind: 'Text', title: 'new' }],
+    }),
+  )
+})
+test('reject unknown effects and unsafe brand values, preserve locks', () => {
+  const s = init()
+  const change = (look) =>
+    transaction(s, {
+      baseRevision: 0,
+      operations: [
+        {
+          action: 'page_style',
+          look: { theme: 'studio', mode: 'light', density: 'compact', ...look },
+        },
+      ],
+    })
+  for (const patch of [{ accent: 'url(1)' }, { gap: 0 }, { radius: 40 }, { background: 'bogus' }])
+    assert.throws(() => change(patch))
+  assert.throws(() =>
+    transaction(s, {
+      baseRevision: 0,
+      operations: [{ action: 'update', id: 'b', patch: { effect: 'unknown' } }],
+    }),
+  )
+  assert.equal(change({ accent: '#112233', gap: 25, radius: 0 }).doc.pages[0].look.radius, 0)
+})

@@ -1,6 +1,7 @@
 import { useId, useState, type ComponentType, type CSSProperties } from 'react'
 import {
   Theme,
+  PageCanvas,
   Card,
   Grid,
   Stack,
@@ -16,9 +17,28 @@ import {
   DataTable,
 } from '@foldlight/ui/react'
 import type { Layer, CanvasPage } from '@foldlight/ui/canvas'
+import { brandVars, starterPage, type BlockKind } from '@foldlight/ui/studio'
+import logo from '../../brand/icon.svg'
 import { motions } from '../motions'
 import './runtime.css'
 const examples = import.meta.glob<ComponentType>('../examples/*.tsx', {
+  eager: true,
+  import: 'default',
+})
+const templates = import.meta.glob<ComponentType>('../../starters/*.tsx', {
+  eager: true,
+  import: 'default',
+})
+const recipes = import.meta.glob<ComponentType>('../recipes/*.tsx', {
+  eager: true,
+  import: 'default',
+})
+const projects = import.meta.glob<ComponentType<{ dark?: boolean }>>(
+  ['../../projects/*.tsx', '!../../projects/frame.tsx'],
+  { eager: true, import: 'default' },
+)
+const staticPages = import.meta.glob<string>('../../starters/static.html', {
+  query: '?raw',
   eager: true,
   import: 'default',
 })
@@ -171,8 +191,20 @@ export function Canvas({ page, selected, select, navigate }: Props) {
       pending(false)
     }
   }
+  const look = page.look
+  const Background = motions.get(look?.background || '')?.Component
+  const vars = brandVars({
+    ...starterPage,
+    theme: look?.theme === 'studio' ? 'aurora' : look?.theme || 'aurora',
+    mode: look?.mode || 'light',
+    density: look?.density || 'regular',
+    accent: look?.accent,
+    radius: look?.radius,
+    gap: look?.gap,
+  })
   function draw(n: Layer) {
     const { kind, id } = n
+    const Effect = motions.get(n.effect || '')?.Component
     const title = expand(n.title),
       text = expand(n.text || '')
     const set = (v: string) => {
@@ -193,6 +225,51 @@ export function Canvas({ page, selected, select, navigate }: Props) {
     const children = n.children?.map(draw)
     function render() {
       const lines = text.split('\n').filter(Boolean)
+      if (kind.startsWith('block:'))
+        return (
+          <PageCanvas
+            block={0}
+            page={{
+              ...starterPage,
+              blocks: [
+                {
+                  kind: kind.slice(6) as BlockKind,
+                  title: n.title,
+                  value: n.text || '',
+                  span: n.span || 1,
+                },
+              ],
+            }}
+          />
+        )
+      if (kind === 'template:html') {
+        const pageHTML = staticPages['../../starters/static.html']
+        const html = new DOMParser()
+          .parseFromString(pageHTML, 'text/html')
+          .querySelector('main')
+          ?.innerHTML.replace('./icon.svg', logo)
+        return <div className="fl-stack" dangerouslySetInnerHTML={{ __html: html || '' }} />
+      }
+      const [type, key] = kind.split(':')
+      const Template =
+        type === 'template'
+          ? templates['../../starters/' + key + '.tsx']
+          : type === 'recipe'
+            ? recipes['../recipes/' + key + '.tsx']
+            : undefined
+      const Project = type === 'project' ? projects['../../projects/' + key + '.tsx'] : undefined
+      if (Template)
+        return (
+          <div className={type === 'template' ? 'starter fs-template' : 'fs-example'}>
+            <Template />
+          </div>
+        )
+      if (Project)
+        return (
+          <div className="fs-project">
+            <Project dark={look?.mode === 'dark'} />
+          </div>
+        )
       switch (kind) {
         case 'Heading':
           return <h1>{title}</h1>
@@ -274,13 +351,11 @@ export function Canvas({ page, selected, select, navigate }: Props) {
               label={title}
               rows={lines.map((s, i) => ({ cells: s.split('|'), i }))}
               rowKey={(r) => String(r.i)}
-              columns={title
-                .split('|')
-                .map((header, i) => ({
-                  id: String(i),
-                  header,
-                  cell: (r: { cells: string[] }) => r.cells[i] ?? '',
-                }))}
+              columns={title.split('|').map((header, i) => ({
+                id: String(i),
+                header,
+                cell: (r: { cells: string[] }) => r.cells[i] ?? '',
+              }))}
             />
           )
         default: {
@@ -310,6 +385,8 @@ export function Canvas({ page, selected, select, navigate }: Props) {
         data-kind={kind}
         data-selected={id === selected || undefined}
         data-motion={n.motion}
+        data-span={n.span}
+        data-effect={n.effect || undefined}
         style={{ width: n.width || undefined }}
         onClickCapture={
           select
@@ -324,19 +401,41 @@ export function Canvas({ page, selected, select, navigate }: Props) {
             : undefined
         }
       >
-        {render()}
+        {Effect ? (
+          <Effect low label={title}>
+            {render()}
+          </Effect>
+        ) : (
+          render()
+        )}
       </section>
     )
   }
   return (
     <Theme
       className="fs-paper"
+      style={
+        {
+          ...(look?.accent
+            ? { '--vc-accent': vars['--vc-accent'], '--vc-on-accent': vars['--vc-on-accent'] }
+            : {}),
+          ...(look?.radius !== undefined ? { '--vc-radius': vars['--vc-radius'] } : {}),
+          ...(look?.gap !== undefined
+            ? { '--vc-gap': vars['--vc-gap'], '--fs-space': vars['--vc-gap'] }
+            : {}),
+        } as CSSProperties
+      }
       theme={page.look?.theme === 'studio' ? undefined : page.look?.theme}
       data-studio={!page.look || page.look.theme === 'studio' || undefined}
       mode={page.look?.mode}
       density={page.look?.density}
       data-editing={!!select || undefined}
     >
+      {Background && (
+        <div aria-hidden="true" className="fs-backdrop">
+          <Background low style={{ width: '100%', height: '100%', display: 'block' }} />
+        </div>
+      )}
       {page.children.map(draw)}
       {message && <p role="status">{message}</p>}
     </Theme>

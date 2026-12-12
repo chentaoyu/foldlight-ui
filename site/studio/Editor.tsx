@@ -27,6 +27,10 @@ import {
 } from 'lucide-react'
 import {
   containers,
+  migratePage,
+  legacyPage,
+  type CanvasPage,
+  type Look,
   start,
   locate,
   pageOf,
@@ -37,6 +41,8 @@ import {
   type StudioState,
   type CanvasDoc,
 } from '@foldlight/ui/canvas'
+import { pageCSS, pageSource, starterPage } from '@foldlight/ui/studio'
+import { takeRequest, session } from './transfer'
 import { themes } from '../../dist/index.js'
 import { inspect } from './inspect'
 import { localOptions, previewOptions, type Plan } from './plans'
@@ -68,15 +74,43 @@ function save(name: string, blob: Blob) {
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
-export function Editor({ items }: { items: Entry[] }) {
+function readOldDraft() {
+  try {
+    return localStorage.getItem('foldlight:page:1:studio')
+  } catch {
+    return null
+  }
+}
+export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boolean }) {
   const catalog = useMemo(() => library(items), [items])
   const kinds = useMemo(() => Object.keys(catalog), [catalog])
   const [s, set] = useState<StudioState>(() => {
+    if (session.state) return session.state
     try {
       const old = localStorage.getItem(key)
-      if (old) return start(JSON.parse(old), kinds)
+      if (old) {
+        const state = start(JSON.parse(old), kinds)
+        try {
+          const last = JSON.parse(sessionStorage.getItem(key + ':focus') || 'null')
+          const page = state.doc.pages.find((p) => p.id === last?.page)
+          if (page) {
+            state.page = page.id
+            state.id = locate(page.children, last.id)?.node.id || ''
+          }
+        } catch {}
+        return state
+      }
     } catch {}
     return { ...start(seed, kinds), id: 'feed' }
+  })
+  const [available] = useState(readOldDraft)
+  const [oldDraft, dismiss] = useState(() => {
+    const raw = available
+    try {
+      return legacy || !localStorage.getItem(key) ? raw : null
+    } catch {
+      return null
+    }
   })
   const [downloads, menu] = useState(false)
   const [side, panel] = useState(location.hash.includes('?pair=') ? 'Agent' : '属性'),
@@ -130,19 +164,25 @@ export function Editor({ items }: { items: Entry[] }) {
   }
   const bridge = useBridge(current, commit, catalog, tell, propose)
   function commit(next: StudioState) {
+    session.state = next
     current.current = next
     set(next)
     choose([])
     tell('')
   }
   useEffect(() => {
-    if (!current.current.revision) return
+    if (!s.revision) return
     try {
       localStorage.setItem(key, JSON.stringify(s.doc))
     } catch {
       tell('本机保存失败，请导出 JSON')
     }
   }, [s.doc])
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(key + ':focus', JSON.stringify({ page: s.page, id: s.id }))
+    } catch {}
+  }, [s.page, s.id])
   useEffect(() => {
     if (!notice) return
     const t = setTimeout(() => tell(''), 4500)
@@ -161,12 +201,30 @@ export function Editor({ items }: { items: Entry[] }) {
       return false
     }
   }
-  const look = page.look || { theme: 'studio', mode: 'light' as const, density: 'regular' as const }
+  const look: Look = page.look || {
+    theme: 'studio',
+    mode: 'light' as const,
+    density: 'regular' as const,
+  }
   function update(patch: Partial<Layer>) {
     run({ action: 'update', id: s.id, patch })
   }
-  function insert(layer: Layer) {
-    const dest = node && containers.includes(node.kind) ? node.id : page.id
+  function parentId(list: Layer[], nodes = page.children, pid = page.id): string {
+    if (nodes === list) return pid
+    for (const n of nodes) {
+      if (!n.children) continue
+      const id = parentId(list, n.children, n.id)
+      if (id) return id
+    }
+    return ''
+  }
+  const insertTarget =
+    node && containers.includes(node.kind)
+      ? node.id
+      : node?.kind.startsWith('block:') && hit
+        ? parentId(hit.list)
+        : page.id
+  function insert(layer: Layer, dest = insertTarget) {
     if (run({ action: 'insert', parent: dest, node: layer })) {
       open('')
       panel('属性')
@@ -175,15 +233,106 @@ export function Editor({ items }: { items: Entry[] }) {
       )
     }
   }
-  function load(doc: CanvasDoc) {
+  function append(p: CanvasPage) {
+    const ops: ToolOp[] = [{ action: 'page_add', id: p.id, name: p.name }]
+    if (p.look) ops.push({ action: 'page_style', look: p.look })
+    for (const n of p.children) ops.push({ action: 'insert', parent: p.id, node: n })
+    if (run(...ops)) {
+      document.querySelector('.fs-stage')?.scrollTo(0, 0)
+      open('')
+      tab('图层')
+      panel('属性')
+      tell('已新建「' + p.name + '」 · 可撤销')
+      return true
+    }
+    return false
+  }
+  function createPage(kind: string, style: Look = look) {
+    const label = catalog[kind].label
+    append({ id: uid(), name: label, look: style, children: [make(kind, label)] })
+  }
+  function migrateLocal() {
     try {
+      const raw = readOldDraft()
+      if (!raw) throw Error('找不到旧版草稿')
+      if (append(migratePage(JSON.parse(raw), uid))) dismiss(null)
+    } catch (e) {
+      tell('原稿已保留 · ' + String(e))
+    }
+  }
+  function load(doc: CanvasDoc | { version: 1 }) {
+    try {
+      if (doc.version === 1) {
+        append(migratePage(doc, uid))
+        return
+      }
       const next = start(doc, kinds)
       if (!confirm('用导入的文档替换当前草稿？可撤销此操作。')) return
+      open('')
       commit({
         ...next,
         revision: s.revision + 1,
         past: [...s.past.slice(-59), { page: s.page, id: s.id, doc: s.doc }],
       })
+    } catch (e) {
+      tell(String(e))
+    }
+  }
+  useEffect(() => {
+    if (legacy) {
+      dismiss(available)
+      history.replaceState(null, '', '#studio')
+      if (!available) tell('搭建器已合并到 Studio · 可以导入原版 JSON')
+    }
+    const request = takeRequest()
+    if (!request) return
+    switch (request.action) {
+      case 'legacy':
+        load(request.page)
+        break
+      case 'insert':
+        insert(make(request.kind, catalog[request.kind].label))
+        break
+      case 'page':
+        createPage(request.kind, request.look)
+        break
+      case 'theme':
+        if (run({ action: 'page_style', look: { ...look, ...request.look, accent: undefined } }))
+          tell('已应用到当前页主题')
+        break
+      case 'effect':
+        if (!node) tell('请先在画布选中图层')
+        else if (run({ action: 'update', id: node.id, patch: { effect: request.kind.slice(3) } }))
+          tell('动效已应用到「' + node.title + '」')
+        break
+      case 'background':
+        if (run({ action: 'page_style', look: { ...look, background: request.kind.slice(3) } }))
+          tell('已设为当前页背景')
+    }
+  }, [legacy])
+  function exportPage(format: 'css' | 'tsx' | 'json') {
+    menu(false)
+    try {
+      if (format === 'css') {
+        const { background, theme, ...rest } = look
+        const css = pageCSS({
+          ...starterPage,
+          ...rest,
+          theme: theme === 'studio' ? 'aurora' : theme,
+          accent:
+            rest.accent ||
+            (theme === 'studio' ? (look.mode === 'dark' ? '#b99bff' : '#6735ed') : undefined),
+        })
+        save('brand.css', new Blob([css], { type: 'text/css' }))
+        return
+      }
+      const spec = legacyPage(page)
+      save(
+        format === 'tsx' ? 'App.tsx' : 'page.json',
+        new Blob([format === 'tsx' ? pageSource(spec) : JSON.stringify(spec, null, 2)], {
+          type: format === 'tsx' ? 'text/plain' : 'application/json',
+        }),
+      )
     } catch (e) {
       tell(String(e))
     }
@@ -240,14 +389,10 @@ export function Editor({ items }: { items: Entry[] }) {
   }
   function move(dir: number) {
     if (!hit) return
-    const find = (nodes: Layer[], pid: string): string =>
-      nodes === hit.list
-        ? pid
-        : nodes.map((n) => n.children && find(n.children, n.id)).find(Boolean) || ''
     run({
       action: 'move',
       id: s.id,
-      parent: find(page.children, page.id),
+      parent: parentId(hit.list),
       index: hit.list.indexOf(hit.node) + dir,
     })
   }
@@ -262,7 +407,15 @@ export function Editor({ items }: { items: Entry[] }) {
       </div>
     )
   }
-  const matches = Object.entries(catalog).filter(
+  const pageResource = (k: string) => k.startsWith('template:') || k.startsWith('project:')
+  const resources = Object.entries(catalog).filter(([k]) =>
+    left === '模板'
+      ? pageResource(k)
+      : left === '区块'
+        ? k.startsWith('block:') || k.startsWith('recipe:')
+        : !pageResource(k) && !k.startsWith('block:') && !k.startsWith('recipe:'),
+  )
+  const matches = resources.filter(
     ([k, c]) =>
       (group === '全部' || group === c.group) &&
       [k, c.label, c.group, c.mode].join(' ').toLowerCase().includes(query.toLowerCase()),
@@ -275,6 +428,7 @@ export function Editor({ items }: { items: Entry[] }) {
             <img src={logo} alt="" />
             <b>Foldlight Studio</b>
           </a>
+          <span className="fs-crumb">{page.name}</span>
         </div>
         <div>
           {bridge.active && tool('断开 Agent', () => bridge.allow(false), '断开')}{' '}
@@ -330,6 +484,14 @@ export function Editor({ items }: { items: Entry[] }) {
                   },
                   '画布 JSON',
                 )}
+                {tool('品牌 CSS', () => exportPage('css'), '品牌 CSS')}
+                {page.children[1]?.kind === 'Grid' &&
+                  page.children[1].children?.some((n) => n.kind.startsWith('block:')) && (
+                    <>
+                      {tool('看板 TSX', () => exportPage('tsx'), '看板 TSX')}
+                      {tool('看板 JSON v1', () => exportPage('json'), '看板 JSON v1')}
+                    </>
+                  )}
                 {tool('关闭菜单', () => menu(false), '关闭')}
               </div>
             )}
@@ -358,6 +520,11 @@ export function Editor({ items }: { items: Entry[] }) {
       )}
       {!preview && (
         <aside className="fs-left">
+          <div className="fs-sources">
+            <a href="#gallery/components">组件库</a>
+            <a href="#gallery/lab">动效库</a>
+            <a href="#scenes">项目库</a>
+          </div>
           <div className="fs-pages">
             <div>
               <b style={{ flex: 1 }}>页面</b>
@@ -408,7 +575,12 @@ export function Editor({ items }: { items: Entry[] }) {
               </button>
             ))}
           </div>
-          {tabs(['图层', '组件'], left, tab)}
+          {available && !oldDraft && tool('导入旧版草稿', migrateLocal, '导入旧版草稿')}
+          {tabs(['图层', '组件', '区块', '模板'], left, (t) => {
+            tab(t)
+            filter('全部')
+            search('')
+          })}
           {left === '图层' ? (
             <div className="fs-tree">
               <button
@@ -429,24 +601,30 @@ export function Editor({ items }: { items: Entry[] }) {
               <Input
                 label={'搜索 · ' + matches.length}
                 value={query}
-                placeholder="组件或动效"
+                placeholder={
+                  left === '组件' ? '组件或动效' : left === '模板' ? '模板或项目' : '区块或组合'
+                }
                 onChange={(e) => search(e.target.value)}
               />
               <Select label="分类" value={group} onChange={(e) => filter(e.target.value)}>
-                {['全部', ...new Set(Object.values(catalog).map((c) => c.group))].map((g) => (
+                {['全部', ...new Set(resources.map(([, c]) => c.group))].map((g) => (
                   <option key={g}>{g}</option>
                 ))}
               </Select>
               <small>
-                添加到 {node && containers.includes(node.kind) ? node.title : page.name}
+                {left === '模板'
+                  ? '在当前项目中新建页面'
+                  : '添加到 ' + (locate(page.children, insertTarget)?.node.title || page.name)}
               </small>
               {matches.map(([k, c]) => (
                 <button
                   className="fs-layer"
+                  draggable={!pageResource(k)}
+                  onDragStart={(e) => e.dataTransfer.setData('application/x-foldlight-kind', k)}
                   data-kind-key={k}
                   key={k}
                   title={k + ' · ' + c.mode}
-                  onClick={() => insert(make(k, c.label))}
+                  onClick={() => (pageResource(k) ? createPage(k) : insert(make(k, c.label)))}
                 >
                   <Plus />
                   {c.label}
@@ -459,6 +637,25 @@ export function Editor({ items }: { items: Entry[] }) {
       <main
         id="display"
         className="fs-stage"
+        onDragOver={(e) => {
+          if (
+            !preview &&
+            !candidate &&
+            e.dataTransfer.types.includes('application/x-foldlight-kind')
+          )
+            e.preventDefault()
+        }}
+        onDrop={(e) => {
+          const k = e.dataTransfer.getData('application/x-foldlight-kind')
+          if (!Object.hasOwn(catalog, k) || preview || candidate || pageResource(k)) return
+          e.preventDefault()
+          const target = (e.target as Element).closest<HTMLElement>('[data-layer]')?.dataset.layer
+          const parent = target && locate(page.children, target)?.node
+          insert(
+            make(k, catalog[k].label),
+            parent && containers.includes(parent.kind) ? parent.id : page.id,
+          )
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) {
             open('')
@@ -466,6 +663,13 @@ export function Editor({ items }: { items: Entry[] }) {
           }
         }}
       >
+        {oldDraft && !preview && (
+          <div className="fs-compare fs-migrate">
+            <span>发现旧搭建器草稿</span>
+            {tool('迁移为新页面', migrateLocal, '迁移为新页面')}
+            {tool('暂不迁移', () => dismiss(null), '暂不迁移')}
+          </div>
+        )}
         {candidate && (
           <div className="fs-compare">
             {plans.map((plan, i) => (
@@ -599,7 +803,21 @@ export function Editor({ items }: { items: Entry[] }) {
                   value={node.title}
                   onChange={(e) => update({ title: e.target.value })}
                 />
-                {direct.includes(node.kind) &&
+                {node.kind.startsWith('block:') && (
+                  <Select
+                    label="占用列数"
+                    value={node.span || 1}
+                    disabled={locked}
+                    onChange={(e) => update({ span: Number(e.target.value) as 1 | 2 | 3 })}
+                  >
+                    {[1, 2, 3].map((i) => (
+                      <option key={i} value={i}>
+                        {i} 列
+                      </option>
+                    ))}
+                  </Select>
+                )}
+                {(direct.includes(node.kind) || node.kind.startsWith('block:')) &&
                   ![
                     'Button',
                     'Badge',
@@ -616,6 +834,18 @@ export function Editor({ items }: { items: Entry[] }) {
                       value={node.text || ''}
                       onChange={(e) => update({ text: e.target.value })}
                     />
+                  )}
+                {pageResource(node.kind) && (
+                  <small>
+                    这是完整的组合示例，预览可交互。可编辑图层名称、宽度和动效，内部业务逻辑请在导出工程中修改。
+                  </small>
+                )}
+                {node.effect &&
+                  tool(
+                    '移除图层动效',
+                    () => update({ effect: '' }),
+                    '移除动效 · ' + catalog['fx:' + node.effect].label,
+                    !!locked,
                   )}
                 {node.kind === 'Grid' && (
                   <Select
@@ -741,7 +971,13 @@ export function Editor({ items }: { items: Entry[] }) {
                   )}
                   {tool(
                     '复制',
-                    () => run({ action: 'insert', parent: page.id, node: copy(node) }),
+                    () =>
+                      run({
+                        action: 'insert',
+                        parent: parentId(hit.list),
+                        index: hit.list.indexOf(node) + 1,
+                        node: copy(node),
+                      }),
                     <>
                       <Copy />
                       复制
@@ -819,6 +1055,50 @@ export function Editor({ items }: { items: Entry[] }) {
                   <option value="regular">常规</option>
                   <option value="compact">紧凑</option>
                 </Select>
+                <Input
+                  label="品牌色"
+                  placeholder="#6735ed"
+                  defaultValue={look.accent || ''}
+                  key={page.id + look.accent}
+                  onBlur={(e) => {
+                    const accent = e.target.value.trim() || undefined
+                    if (
+                      accent !== look.accent &&
+                      !run({ action: 'page_style', look: { ...look, accent } })
+                    )
+                      e.target.value = look.accent || ''
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') e.currentTarget.blur()
+                  }}
+                />
+                {(['gap', 'radius'] as const).map((prop) => (
+                  <Input
+                    type="number"
+                    key={page.id + prop + look[prop]}
+                    label={prop === 'gap' ? '间距 (6–36 px)' : '圆角 (0–32 px)'}
+                    placeholder="跟随主题"
+                    defaultValue={look[prop] ?? ''}
+                    onBlur={(e) => {
+                      const val = e.target.value === '' ? undefined : Number(e.target.value)
+                      if (
+                        val !== look[prop] &&
+                        !run({ action: 'page_style', look: { ...look, [prop]: val } })
+                      )
+                        e.target.value = String(look[prop] ?? '')
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.currentTarget.blur()
+                    }}
+                  />
+                ))}
+                {look.background &&
+                  tool(
+                    '移除页面背景',
+                    () => run({ action: 'page_style', look: { ...look, background: '' } }),
+                    '移除背景 · ' + catalog['fx:' + look.background].label,
+                  )}
+                {tool('新建数据看板', () => append(migratePage(starterPage, uid)), '新建数据看板')}
                 <p>选择图层编辑，或从组件库添加内容。</p>
                 {tool(
                   '删除页面',

@@ -1,6 +1,8 @@
+import { parsePage, kinds as blocks } from './studio.js';
 import { themeId } from './index.js';
 export const containers = ['Stack', 'Grid', 'Row', 'Card'];
-export const core = ['Heading', 'Text', 'Metric', 'Chart', 'Timeline', ...containers];
+export const blockKinds = Object.keys(blocks).map((k) => 'block:' + k);
+export const core = ['Heading', 'Text', 'Metric', 'Chart', 'Timeline', ...containers, ...blockKinds];
 export const probe = (v, message = '无效参数') => {
     if (!v)
         throw Error(message);
@@ -28,7 +30,7 @@ export function validate(doc, kinds = core) {
     function walk(nodes, depth) {
         probe(Array.isArray(nodes) && depth <= 12, '无效子层或嵌套过深');
         for (const n of nodes) {
-            fields(n, 'id kind title text width locked children motion columns field event target');
+            fields(n, 'id kind title text width locked children motion columns span effect field event target');
             add(n.id);
             probe(kinds.includes(n.kind), '未注册的组件 ' + n.kind);
             probe(typeof n.title === 'string' && n.title.length <= 120, '标题最多 120 字');
@@ -38,6 +40,12 @@ export function validate(doc, kinds = core) {
                 probe(Number.isInteger(n.width) && (n.width === 0 || (n.width >= 80 && n.width <= 1600)), '宽度取 0 或 80–1600');
             if (n.columns !== undefined)
                 probe(n.kind === 'Grid' && Number.isInteger(n.columns) && n.columns >= 1 && n.columns <= 6, '网格列数为 1–6');
+            if (n.span !== undefined)
+                probe(blockKinds.includes(n.kind) && [1, 2, 3].includes(n.span), '区块列宽须为 1–3');
+            if (n.effect)
+                probe(typeof n.effect === 'string' && kinds.includes('fx:' + n.effect), '未注册的图层动效');
+            else if (n.effect !== undefined)
+                probe(n.effect === '');
             if (n.motion !== undefined)
                 probe(['rise', 'fade', 'none'].includes(n.motion));
             if (n.field !== undefined)
@@ -66,7 +74,16 @@ export function validate(doc, kinds = core) {
     for (const p of doc.pages) {
         fields(p, 'id name children look');
         if (p.look !== undefined) {
-            fields(p.look, 'theme mode density');
+            fields(p.look, 'theme mode density accent radius gap background');
+            const { accent, radius, gap, background } = p.look;
+            if (accent !== undefined)
+                probe(typeof accent === 'string' && /^#[a-f0-9]{6}$/i.test(accent), '品牌色需要六位十六进制色值');
+            if (radius !== undefined)
+                probe(Number.isInteger(radius) && radius >= 0 && radius <= 32, '圆角范围 0–32');
+            if (gap !== undefined)
+                probe(Number.isInteger(gap) && gap >= 6 && gap <= 36, '间距范围 6–36');
+            if (background !== undefined)
+                probe(typeof background === 'string' && (!background || kinds.includes('fx:' + background)), '未注册的背景');
             probe(typeof p.look.theme === 'string' &&
                 ['light', 'dark'].includes(p.look.mode) &&
                 ['regular', 'compact'].includes(p.look.density), '主题设置无效');
@@ -74,7 +91,7 @@ export function validate(doc, kinds = core) {
                 themeId(p.look.theme);
         }
         add(p.id);
-        probe(typeof p.name === 'string' && p.name.trim() && p.name.length <= 64, '页面名称无效');
+        probe(typeof p.name === 'string' && p.name.trim() && p.name.length <= 80, '页面名称无效');
         walk(p.children, 1);
         const names = flatten(p.children)
             .map((n) => n.field)
@@ -83,6 +100,57 @@ export function validate(doc, kinds = core) {
     }
     probe(JSON.stringify(doc).length <= 300000, '文档过大');
     return doc;
+}
+/** Keep the v1 block values verbatim, including punctuation and numeric formatting. */
+export function migratePage(input, uid = () => 'n' + crypto.randomUUID().replaceAll('-', '')) {
+    const { title, blocks, version, ...look } = parsePage(input);
+    return {
+        id: uid(),
+        name: title,
+        look,
+        children: [
+            { id: uid(), kind: 'Heading', title },
+            {
+                id: uid(),
+                kind: 'Grid',
+                columns: 3,
+                title: '数据区块',
+                children: blocks.map((b) => ({
+                    id: uid(),
+                    kind: 'block:' + b.kind,
+                    title: b.title,
+                    text: b.value,
+                    span: b.span,
+                })),
+            },
+        ],
+    };
+}
+/** Refuse lossy legacy export after the canvas grows beyond PageSpec. */
+export function legacyPage(p) {
+    const [heading, grid] = p.children;
+    const { background, ...look } = p.look || {};
+    probe(!background &&
+        p.children.length === 2 &&
+        heading?.kind === 'Heading' &&
+        grid?.kind === 'Grid' &&
+        (grid.columns ?? 3) === 3 &&
+        grid.children?.length &&
+        flatten(p.children).every((n) => !n.effect && !n.width && (!n.motion || n.motion === 'none')), '此布局需要导出 Studio JSON 或 React 工程');
+    return parsePage({
+        version: 1,
+        title: heading.title,
+        ...look,
+        blocks: grid.children.map((n) => {
+            probe(blockKinds.includes(n.kind), '此布局需要导出 Studio JSON 或 React 工程');
+            return {
+                kind: n.kind.slice(6),
+                title: n.title,
+                value: n.text,
+                span: n.span ?? 1,
+            };
+        }),
+    });
 }
 export function start(doc, kinds = core) {
     validate(doc, kinds);
@@ -201,7 +269,7 @@ export function transaction(s, b, kinds = core, agent = false) {
         }
         else if (op.action === 'update') {
             fields(op, 'action id patch');
-            fields(op.patch, 'kind title text width motion columns field event target');
+            fields(op.patch, 'kind title text width motion columns span effect field event target');
             const { node } = lookup(op.id);
             if (node.children?.length)
                 probe(!flatten(node.children).some((n) => n.locked), '包含锁定图层');

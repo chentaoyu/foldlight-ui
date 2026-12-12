@@ -177,3 +177,66 @@
 .fs-paper[data-density='compact'] .fs-event {
   padding-block: 5px;
 }
+
+.fl.fs-paper {
+  position: relative;
+  isolation: isolate;
+}
+.fs-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  overflow: hidden;
+  z-index: -1;
+}
+.fs-paper .starter.fs-template {
+  min-height: 0;
+  padding: 0;
+  overflow: auto;
+}
+.fs-project {
+  overflow: auto;
+}
+.fs-paper .fl-grid.fs-grid {
+  gap: var(--fs-space, 12px);
+}
+.fl.fs-paper > [data-layer] + [data-layer] {
+  margin-top: var(--fs-space, 18px);
+}
+.fl.fs-paper[data-density='compact'] > [data-layer] + [data-layer] {
+  margin-top: var(--fs-space, 9px);
+}
+@container (min-width:561px) {
+  .fs-grid > [data-span='2'] {
+    grid-column: span min(2, var(--count));
+  }
+  .fs-grid > [data-span='3'] {
+    grid-column: span min(3, var(--count));
+  }
+}
+@container (max-width:560px) {
+  .fs-paper .fs-grid:has(> [data-span]) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fs-backdrop {
+  display: flex;
+  align-items: center;
+}
+.fs-backdrop > div {
+  display: flex !important;
+  align-items: center;
+  min-width: 0;
+  aspect-ratio: auto !important;
+}
+.fs-backdrop > div > div {
+  min-width: 0;
+}
+.fs-backdrop > div > div {
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+.fs-paper .fs-grid > [data-span] > .fl-card {
+  height: 100%;
+}

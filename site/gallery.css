@@ -1121,3 +1121,12 @@ html {
     font-size: 14px;
   }
 }
+
+.gallery .gl-send-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.gallery .gl-send-row button,.gallery button.gl-send {display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:8px 12px;background:var(--on);color:var(--accent);font:inherit;font-size:13px;font-weight:550;border-radius:8px;white-space:nowrap;border:0}
+.gallery .gl-send-row button.gl-send,.gallery button.gl-send {color:#fff;background:#6335d9}
+.gallery .gl-send-row button:hover,.gallery button.gl-send:hover {filter:brightness(.92)}
+.gallery .gl-send-row button:focus-visible,.gallery button.gl-send:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+
+.gallery .gl-tabs button.gl-send {height:32px;padding:0 10px!important;flex-shrink:0}
+.gallery .gl-tabs button.gl-send:hover{color:#fff}

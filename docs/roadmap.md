@@ -1,4 +1,8 @@
-# Foldlight Studio 2.0
+# Foldlight Studio 2.1
+
+Studio 统一了手动搭建和 Agent 编辑。旧版看板可迁移为独立页面。组件、动效、模板和项目共享同一画布与撤销记录。详见[资源与旧看板](agent-studio.md#资源与旧看板)。
+
+## 2.0 阶段记录
 
 [操作和接口说明](agent-studio.md)。以下为阶段提交，npm 统一使用 2.0.0。
 

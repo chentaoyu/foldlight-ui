@@ -1,6 +1,8 @@
 import { core, containers, type Layer, type CanvasDoc } from '@foldlight/ui/canvas'
 import { sections, type Entry } from '../entries'
 import { motions } from '../motions'
+import { kinds as blocks, defaults, type BlockKind } from '@foldlight/ui/studio'
+import projects from '../../projects/catalog.json'
 import { direct } from './Runtime'
 export const uid = () => 'n' + crypto.randomUUID().replaceAll('-', '')
 const content: Record<string, string> = {
@@ -31,9 +33,23 @@ export function library(items: Entry[]) {
         mode: motions.get(e.id)!.name!,
       })
   }
+  for (const [kind, label] of Object.entries(blocks))
+    map.set('block:' + kind, { label, group: '数据区块', mode: '编辑' })
+  for (const e of items) {
+    if (e.kind === 'templates' && e.id !== 'builder')
+      map.set('template:' + e.id, { label: e.title, group: '页面模板', mode: '组合示例' })
+    if (e.note === '组合用法')
+      map.set('recipe:' + e.id, { label: e.title, group: '组合用法', mode: '组合示例' })
+  }
+  for (const p of projects)
+    map.set('project:' + p.id, { label: p.name, group: '示例项目', mode: '组合示例' })
   return Object.fromEntries(map)
 }
 export function make(kind: string, label: string): Layer {
+  if (kind.startsWith('block:')) {
+    const b = defaults[kind.slice(6) as BlockKind]
+    return { id: uid(), kind, title: b.title, text: b.value, span: b.span }
+  }
   return {
     id: uid(),
     kind,

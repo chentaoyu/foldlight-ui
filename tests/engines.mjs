@@ -25,7 +25,7 @@ try {
         await page.locator('.layouts button[title="' + key + '"]').click()
         await page.waitForFunction(
           (k) =>
-            location.hash === '#' + k && document.querySelector('.starter')?.childElementCount > 0,
+            location.hash === (k==='builder'?'#preview/builder':'#'+k) && document.querySelector('.starter')?.childElementCount > 0,
           key,
         )
         assert(

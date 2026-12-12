@@ -59,7 +59,11 @@ function Surface({ page, editor }) {
                             e.preventDefault();
                     }, onDrop: (e) => editor?.drop(e, i), onClick: () => editor?.select(i), children: [editor && (_jsx("button", { className: "fl-handle", type: "button", "aria-pressed": editor.index === i, "aria-label": '编辑区块 ' + (i + 1) + ' ' + block.title, onClick: () => editor.select(i), children: i + 1 })), renderBlock(block)] }, i))) })] }));
 }
-export function PageCanvas({ page }) {
+export function PageCanvas({ page, block }) {
+    if (block !== undefined) {
+        const item = page.blocks[block];
+        return item ? renderBlock(item) : null;
+    }
     return _jsx(Surface, { page: parsePage(page) });
 }
 function downloadFile(name, body) {

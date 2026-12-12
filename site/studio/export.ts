@@ -14,6 +14,12 @@ const files = import.meta.glob<string>(
     '../../NOTICE',
     '../../THIRD_PARTY_NOTICES.md',
     '../examples/*.tsx',
+    '../recipes/*.tsx',
+    '../../starters/*.tsx',
+    '../../starters/static.html',
+    '../../starters/layout.css',
+    '../../projects/*.tsx',
+    '../../projects/project.css',
   ],
   { query: '?raw', eager: true, import: 'default' },
 )
@@ -67,12 +73,18 @@ export function exportApp(doc: CanvasDoc) {
         resolveJsonModule: true,
         skipLibCheck: true,
       },
-      include: ['studio', 'examples', 'motions.ts'],
+      include: ['studio', 'examples', 'recipes', 'projects', 'starters', 'motions.ts'],
     }),
     'studio/studio.json': json(doc),
     'studio/App.tsx': app,
-    'studio/Runtime.tsx': runtime,
-    'studio/runtime.css': style,
+    'studio/Runtime.tsx': runtime
+      .replaceAll('../../starters/', '../starters/')
+      .replaceAll('../../projects/', '../projects/')
+      .replace('../../brand/icon.svg', '../vendor/foldlight-ui/brand/icon.svg'),
+    'studio/runtime.css':
+      (Array.from(selected).some((k) => k.startsWith('template:'))
+        ? files['../../starters/layout.css'] + '\n'
+        : '') + style,
     'motions.ts': motions,
     [vendor + 'brand/icon.svg']: logo,
     [vendor + 'package.json']: json({
@@ -91,7 +103,21 @@ export function exportApp(doc: CanvasDoc) {
       '# Foldlight Studio\n\nnpm install 后执行 npm run dev。构建用 npm run build。页面数据在 studio/studio.json，可重新导入 Studio。接口按钮需要同源 /api/ 服务。示例数据请自行替换。\n',
   }
   for (const [path, source] of Object.entries(files)) {
-    if (path.startsWith('../examples/')) {
+    if (path.startsWith('../../starters/')) {
+      const id = path.endsWith('/static.html') ? 'html' : path.split('/').pop()!.slice(0, -4)
+      if (selected.has('template:' + id)) output[path.slice(6)] = source
+    } else if (path.startsWith('../../projects/')) {
+      const resource = path.split('/').pop()!
+      if (
+        selected.has('project:' + resource.slice(0, -4)) ||
+        (['project.css', 'frame.tsx'].includes(resource) &&
+          [...selected].some((k) => k.startsWith('project:')))
+      )
+        output[path.slice(6)] = source
+    } else if (path.startsWith('../recipes/')) {
+      if (selected.has('recipe:' + path.split('/').pop()!.slice(0, -4)))
+        output[path.slice(3)] = source
+    } else if (path.startsWith('../examples/')) {
       if (selected.has(path.slice('../examples/'.length, -4))) output[path.slice(3)] = source
     } else {
       const relative = path.slice(6)

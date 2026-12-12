@@ -1,4 +1,5 @@
-import {Editor} from './studio/Editor'
+import { toStudio, templateRoute } from './studio/transfer'
+import { Editor } from './studio/Editor'
 import { LicenseFooter } from './LicenseFooter'
 import { useState, useLayoutEffect } from 'react'
 import { SiteHeader, type Appearance } from './SiteHeader'
@@ -14,7 +15,7 @@ import {
   bot,
   type Glyph,
 } from '../dist/icons.js'
-import { planProject, type PageSpec } from '../dist/studio.js'
+import { planProject, starterPage, type PageSpec } from '../dist/studio.js'
 import { themes, themeId } from '../dist/index.js'
 import {
   Theme,
@@ -209,7 +210,7 @@ function Components() {
     </Stack>
   )
 }
-function Studio({
+function Showcase({
   hash,
   dark,
   toggle,
@@ -224,7 +225,7 @@ function Studio({
         : 'templates'
   const index = Math.max(
     0,
-    pages.findIndex((p) => '#' + p.key === hash),
+    pages.findIndex((p) => templateRoute(p.key) === hash),
   )
   const [drawer, open] = useState(false)
   const [scene, setScene] = useState('经营看板')
@@ -236,11 +237,11 @@ function Studio({
   useLayoutEffect(() => {
     open(false)
     setCode(false)
+    edited(undefined)
     window.scrollTo(0, 0)
   }, [hash])
   useLayoutEffect(() => {
     function reset() {
-      setSeed(undefined)
       search('')
       filter('')
       selectPart('')
@@ -258,13 +259,13 @@ function Studio({
       [p.key, p.label, p.group].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
   function choose(p: (typeof pages)[number]) {
-    const target = '#' + p.key
+    const target = templateRoute(p.key)
     if (location.hash !== target) {
       history.pushState(null, '', target)
       route(target)
     }
     open(false)
-    setSeed(undefined)
+
     setCode(false)
     window.scrollTo(0, 0)
   }
@@ -282,7 +283,7 @@ function Studio({
   const [compact, setCompact] = useState(false)
   const [code, setCode] = useState(false)
   const [notice, setNotice] = useState('')
-  const [seed, setSeed] = useState<PageSpec>()
+  const [board, edited] = useState<PageSpec>()
   const [feedback, report] = useState('')
   const { Component, key, source } = pages[index]
   const shownSource = tab === 'components' ? "'use client'\n" + snippets[demoPath] : source
@@ -304,7 +305,7 @@ function Studio({
   }
   const builder = key === 'builder' && tab === 'templates'
   const mode = dark ? 'dark' : 'light'
-  const active = builder ? 'builder' : tab === 'assets' ? 'scenes' : tab
+  const active = tab === 'assets' ? 'scenes' : tab
   return (
     <div className="gallery studio" data-dark={dark}>
       <SiteHeader
@@ -344,24 +345,21 @@ function Studio({
                             )
                             search('')
                             filter('')
+                            if (plan.page) {
+                              toStudio({ action: 'legacy', page: plan.page })
+                              return
+                            }
                             choose(pages.find((p) => p.key === plan.template)!)
                             setTheme(themeId(plan.theme))
                             toggle(plan.mode === 'dark')
                             setCompact(plan.density === 'compact')
-                            setSeed(plan.page)
-                            report(
-                              '推荐 ' +
-                                plan.template +
-                                ' · ' +
-                                plan.components.join(' / ') +
-                                (plan.page ? '。示例数据可编辑，请在搭建器中导出。' : ''),
-                            )
+                            report('推荐 ' + plan.template + ' · ' + plan.components.join(' / '))
                           } catch (e) {
                             report((e as Error).message)
                           }
                         }}
                       >
-                        <small>本地关键词匹配 · 新方案会替换当前预览，请先导出编辑内容。</small>
+                        <small>匹配模板预览，数据看板会在 Studio 新建一页。</small>
                         <parts.Textarea
                           label="页面需求"
                           rows={2}
@@ -482,6 +480,21 @@ function Studio({
                       ))}
                   </div>
                 </section>
+                <button
+                  className="gl-send"
+                  onClick={() =>
+                    toStudio({
+                      action: 'theme',
+                      look: {
+                        theme: themes[theme].slug,
+                        mode,
+                        density: compact ? 'compact' : 'regular',
+                      },
+                    })
+                  }
+                >
+                  应用主题到 Studio
+                </button>
                 <section className="toggles">
                   <Switch label="深色模式" checked={dark} onChange={() => toggle(!dark)} />
                   <Switch
@@ -513,7 +526,7 @@ function Studio({
               <div className="gl-line gl-intro">
                 <h1>
                   {builder
-                    ? '搭建器'
+                    ? 'PageBuilder 模板示例'
                     : tab === 'templates'
                       ? pages[index].label
                       : part || '组件工作台'}
@@ -527,7 +540,7 @@ function Studio({
               </div>
               <p className="studio-note">
                 {builder
-                  ? '添加区块，拖动排序，选中后编辑内容。'
+                  ? '嵌入式编辑器 · 组件示例'
                   : tab === 'templates'
                     ? pages[index].group + ' · ' + key
                     : '查看 ' + names.length + ' 个组件的交互、代码和模板用法。'}
@@ -539,6 +552,27 @@ function Studio({
                 {(tab === 'templates' || part) && (
                   <button aria-pressed={code} onClick={() => setCode(true)}>
                     源码
+                  </button>
+                )}
+                {(tab === 'templates' || part) && (
+                  <button
+                    className="gl-send"
+                    onClick={() => {
+                      const look = {
+                        theme: themes[theme].slug,
+                        mode,
+                        density: compact ? ('compact' as const) : ('regular' as const),
+                      } as const
+                      toStudio(
+                        builder
+                          ? { action: 'legacy', page: board ?? { ...starterPage, ...look } }
+                          : tab === 'templates'
+                            ? { action: 'page', kind: 'template:' + key, look }
+                            : { action: 'insert', kind: part },
+                      )
+                    }}
+                  >
+                    添加到 Studio
                   </button>
                 )}
                 <a className="gl-external" href={tab === 'templates' ? '#controls' : '#dashboard'}>
@@ -591,15 +625,15 @@ function Studio({
                 <Theme
                   hidden={code}
                   className="starter"
-                  data-preview-route={tab==='templates'?key:'controls'}
+                  data-preview-route={tab === 'templates' ? key : 'controls'}
                   theme={theme}
                   mode={dark ? 'dark' : 'light'}
                   density={compact ? 'compact' : 'regular'}
                 >
                   {tab === 'templates' ? (
-                    seed ? (
+                    builder ? (
                       <main style={{ maxWidth: 1400 }}>
-                        <parts.PageBuilder key={JSON.stringify(seed)} initial={seed} />
+                        <parts.PageBuilder draftKey="preview" onChange={edited} />
                       </main>
                     ) : (
                       <Component />
@@ -641,11 +675,12 @@ function Root() {
     sync()
     return () => window.removeEventListener('hashchange', sync)
   }, [])
-  if(hash.split('?')[0]==='#studio')return <Editor items={items}/>
+  const legacy = hash.split('?')[0] === '#builder'
+  if (legacy || hash.split('?')[0] === '#studio') return <Editor items={items} legacy={legacy} />
   return !hash || hash === '#gallery' || hash.startsWith('#gallery/') ? (
     <Gallery items={items} hash={hash} dark={dark} toggle={toggle} />
   ) : (
-    <Studio hash={hash} dark={dark} toggle={toggle} route={setHash} />
+    <Showcase hash={hash} dark={dark} toggle={toggle} route={setHash} />
   )
 }
 createRoot(document.getElementById('root')!).render(<Root />)

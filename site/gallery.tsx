@@ -1,3 +1,6 @@
+import { toStudio, templateRoute } from './studio/transfer'
+import { PageBuilder } from '@foldlight/ui/react'
+import { starterPage, type PageSpec } from '@foldlight/ui/studio'
 import { Lab } from './Lab'
 import { SiteHeader, type Appearance } from './SiteHeader'
 import { LicenseFooter } from './LicenseFooter'
@@ -244,6 +247,7 @@ function Detail({
   const [progress, seek] = useState<number>(),
     [notice, tell] = useState('')
   const { id, Demo } = item
+  const board = useRef<PageSpec | undefined>(undefined)
   const tune = usePlayground(id)
   const related = all.filter(
     (e) =>
@@ -315,8 +319,14 @@ function Detail({
       tell('请选中代码手动复制')
     }
   }
+  const look = {
+    theme: themes[theme].slug,
+    mode: dark ? 'dark' : 'light',
+    density: compact ? 'compact' : 'regular',
+  } as const
+  const kind = motion ? 'fx:' + id : item.note === '组合用法' ? 'recipe:' + id : id
   const studio =
-    item.kind === 'templates' ? '#' + id : item.kind === 'components' ? '#controls' : ''
+    item.kind === 'templates' ? templateRoute(id) : item.kind === 'components' ? '#controls' : ''
   return (
     <div className="gl-detail">
       <div className="gl-line gl-intro">
@@ -365,12 +375,38 @@ function Detail({
         ))}
         {studio && (
           <a className="gl-external" href={studio}>
-            工作台 <ExternalLink size={14} />
+            更多示例 <ExternalLink size={14} />
           </a>
         )}
       </div>
       {mode === '预览' ? (
         <>
+          <div className="gl-send-row">
+            <button
+              className="gl-send"
+              onClick={() =>
+                toStudio(
+                  item.kind === 'templates'
+                    ? id === 'builder'
+                      ? { action: 'legacy', page: board.current ?? { ...starterPage, ...look } }
+                      : { action: 'page', kind: 'template:' + id, look }
+                    : { action: 'insert', kind },
+                )
+              }
+            >
+              <Layers size={15} />
+              {item.kind === 'templates' ? '在 Studio 新建页面' : '添加到 Studio'}
+            </button>
+            {motion && (
+              <button onClick={() => toStudio({ action: 'effect', kind })}>应用到选中图层</button>
+            )}
+            {motion && (
+              <button onClick={() => toStudio({ action: 'background', kind })}>设为页面背景</button>
+            )}
+            {!motion && (
+              <button onClick={() => toStudio({ action: 'theme', look })}>应用主题到当前页</button>
+            )}
+          </div>
           <div className="gl-toolbar" data-demo={!!Demo}>
             {Demo ? (
               <>
@@ -438,6 +474,7 @@ function Detail({
               </>
             )}
             {control(Demo ? '重置示例' : '重新播放', RotateCcw, () => {
+              board.current = undefined
               tune?.reset()
               bump(reset + 1)
               if (!Demo) {
@@ -500,7 +537,9 @@ function Detail({
                 density={compact ? 'compact' : 'regular'}
                 className={'starter ' + (item.kind === 'templates' ? '' : 'gl-sample')}
               >
-                {tune?.selectProps ? (
+                {id === 'builder' ? (
+                  <PageBuilder draftKey="preview" onChange={(p) => (board.current = p)} />
+                ) : tune?.selectProps ? (
                   <SelectExample {...tune.selectProps} />
                 ) : (
                   (tune?.current ?? <Demo />)

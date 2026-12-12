@@ -38,6 +38,11 @@
       "page",
       "PageSpec",
       "必填"
+    ],
+    [
+      "block",
+      "number",
+      "可选"
     ]
   ],
   "CompareChart": [

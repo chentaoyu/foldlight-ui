@@ -81,7 +81,7 @@ try {
         await p.locator('.command code').innerText(),
         new RegExp('--template ' + key + ' '),
       )
-      assert.equal(new URL(p.url()).hash, '#' + key)
+      assert.equal(new URL(p.url()).hash, key === 'builder' ? '#preview/builder' : '#' + key)
       switch (key) {
         case 'builder': {
           const zone = scope.locator('.fl-page')
