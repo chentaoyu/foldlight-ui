@@ -51,6 +51,15 @@ try {
     page.setDefaultTimeout(7000)
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => {
+      // Chromium on hosted Linux runners reports a synchronous readback when
+      // inspecting WebGL frames. Keep this driver diagnostic in the build log.
+      if (
+        m.type() === 'warning' &&
+        /^\[\.WebGL-0x[0-9a-f]+\]GL Driver Message \(OpenGL, Performance, [^)]+\): GPU stall due to ReadPixels/i.test(m.text())
+      ) {
+        console.warn(m.text())
+        return
+      }
       if (['warning', 'error'].includes(m.type())) errors.push(m.text().slice(0, 150))
     })
     const button = (name) => page.getByRole('button', { name, exact: true })
