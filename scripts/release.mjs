@@ -14,14 +14,26 @@ export function checkTag(version, tag) {
   assert.equal(tag, 'v' + version, 'Release tag must match package.json')
 }
 
-export function verifyCli(manifest, version) {
-  assert.equal(manifest.name, '@foldlight/cli')
+function verifyPackage(manifest, version, name) {
+  assert.equal(manifest.name, name)
   assert.equal(manifest.version, version)
   assert.equal(manifest.license, 'Apache-2.0')
   assert.equal(manifest.repository.url, 'git+https://github.com/chentaoyu/foldlight-ui.git')
-  assert.deepEqual(manifest.bin, { foldlight: 'runtime/cli/foldlight.mjs' })
   assert.deepEqual(manifest.publishConfig, { access: 'public', registry: 'https://registry.npmjs.org/' })
   assert.ok(!manifest.private && !manifest.scripts)
+}
+
+export function verifyCli(manifest, version) {
+  verifyPackage(manifest, version, '@foldlight/cli')
+  assert.deepEqual(manifest.bin, { foldlight: 'runtime/cli/foldlight.mjs' })
+}
+
+export function verifyUi(manifest, version) {
+  verifyPackage(manifest, version, '@foldlight/ui')
+  assert.deepEqual(manifest.bin, { 'foldlight-mcp': 'bin/mcp.mjs' })
+  assert.equal(manifest.exports?.['./react']?.import, './dist/react.js')
+  assert.equal(manifest.exports?.['./style.css'], './dist/style.css')
+  assert.ok(!manifest.devDependencies)
 }
 
 function prepare() {
@@ -47,7 +59,10 @@ function prepare() {
   mkdirSync(out)
   const packed = run('node', 'scripts/pack-ui.mjs', out)
   assert.equal(packed, 'foldlight-ui-' + version + '.tgz')
-  renameSync(out + '/' + packed, out + '/foldlight-ui-library-' + version + '.tgz')
+  const ui = out + '/foldlight-ui-library-' + version + '.tgz'
+  renameSync(out + '/' + packed, ui)
+  verifyUi(JSON.parse(run('tar', '-xOf', ui, 'package/package.json')), version)
+  const uiDigest = createHash('sha512').update(readFileSync(ui)).digest('base64')
   for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'preview/foldlight-ui.html',
     'brand/icon.svg', 'brand/icon.png', 'brand/showcase.png', 'brand/gallery.png',
     ...readdirSync('docs').filter((s) => s.endsWith('.md')).map((s) => 'docs/' + s)]) {
@@ -58,7 +73,7 @@ function prepare() {
   const sums = readdirSync(out).sort().map((s) =>
     createHash('sha256').update(readFileSync(out + '/' + s)).digest('hex') + '  ' + s)
   writeFileSync(out + '/SHA256SUMS', sums.join('\n') + '\n')
-  const outputs = 'version=' + version + '\nintegrity=sha512-' + digest + '\n'
+  const outputs = 'version=' + version + '\nintegrity=sha512-' + digest + '\nui_integrity=sha512-' + uiDigest + '\n'
   if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, outputs, { flag: 'a' })
   console.log(outputs)
 }

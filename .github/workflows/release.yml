@@ -1,4 +1,4 @@
-name: CLI release
+name: Foldlight npm release
 on:
   release:
     types: [published]
@@ -10,7 +10,7 @@ on:
       - scripts/release.mjs
       - scripts/pack-cli.mjs
       - scripts/pack-ui.mjs
-      - scripts/publish-cli.mjs
+      - scripts/publish.mjs
 
 permissions:
   contents: read
@@ -30,6 +30,7 @@ jobs:
     outputs:
       version: ${{ steps.pack.outputs.version }}
       integrity: ${{ steps.pack.outputs.integrity }}
+      ui_integrity: ${{ steps.pack.outputs.ui_integrity }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,10 +48,11 @@ jobs:
       - name: Check installation and simulate npm publish
         env:
           EXPECTED_INTEGRITY: ${{ steps.pack.outputs.integrity }}
+          EXPECTED_UI_INTEGRITY: ${{ steps.pack.outputs.ui_integrity }}
         run: |
           FOLDLIGHT_TGZ=$(echo preview/release/*.tgz) node tests/package.mjs
           (cd preview/release && sha256sum -c SHA256SUMS)
-          node scripts/publish-cli.mjs --dry-run
+          node scripts/publish.mjs --dry-run
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: candidate
@@ -115,15 +117,16 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" |
             jq -e --arg tag "$GITHUB_REF_NAME" '.tag_name == $tag and .draft == false and .prerelease == false'
-      - name: Publish verified tarball via npm trusted publishing
+      - name: Publish verified UI and CLI packages via npm trusted publishing
         env:
           EXPECTED_INTEGRITY: ${{ needs.prepare.outputs.integrity }}
-        run: node scripts/publish-cli.mjs
+          EXPECTED_UI_INTEGRITY: ${{ needs.prepare.outputs.ui_integrity }}
+        run: node scripts/publish.mjs
 
   verify:
     needs: [prepare, publish]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -136,19 +139,26 @@ jobs:
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
           EXPECTED_INTEGRITY: ${{ needs.prepare.outputs.integrity }}
+          EXPECTED_UI_INTEGRITY: ${{ needs.prepare.outputs.ui_integrity }}
           npm_config_cache: ${{ runner.temp }}/public-cache
         run: |
           mkdir -p preview
-          for attempt in {1..18}; do
-            if [[ $(npm view @foldlight/cli@latest dist.integrity --prefer-online --fetch-retries=0) == "$EXPECTED_INTEGRITY" ]]; then
-              npm pack @foldlight/cli@latest --prefer-online --pack-destination preview --ignore-scripts
-              break
-            fi
-            sleep 5
-          done
-          file="preview/foldlight-cli-$VERSION.tgz"
-          test -s "$file"
-          test "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "$EXPECTED_INTEGRITY"
+          fetch_package() {
+            local name="$1" expected="$2" file="preview/foldlight-$1-$VERSION.tgz"
+            # npm can accept a publish minutes before latest is publicly installable.
+            for attempt in {1..90}; do
+              if [[ $(npm view "@foldlight/$name@latest" dist.integrity --prefer-online --fetch-retries=0 --fetch-timeout=10000) == "$expected" ]]; then
+                npm pack "@foldlight/$name@latest" --prefer-online --pack-destination preview --ignore-scripts
+                break
+              fi
+              sleep 5
+            done
+            test -s "$file"
+            test "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "$expected"
+          }
+          fetch_package ui "$EXPECTED_UI_INTEGRITY"
+          fetch_package cli "$EXPECTED_INTEGRITY"
+          FOLDLIGHT_TGZ="preview/foldlight-ui-$VERSION.tgz" node tests/package.mjs
           FOLDLIGHT_ONLY=dashboard,html node tests/cli.mjs
 
   assets:
