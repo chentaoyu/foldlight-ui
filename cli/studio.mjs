@@ -126,12 +126,13 @@ const tools = [
     true,
   ),
 ]
-export async function serve(html, mcp = false) {
+export async function serve(html, mcp = false, lab = null) {
   const token = randomBytes(32).toString('hex')
   let origin, peer
   const pending = new Map()
   const http = createServer((req, res) => {
-    if (req.headers.host !== new URL(origin).host || req.method !== 'GET' || req.url !== '/') {
+    const page = req.url === '/' ? html : req.url === '/projects/lab/' ? lab : null
+    if (req.headers.host !== new URL(origin).host || req.method !== 'GET' || page == null) {
       res.writeHead(404).end()
       return
     }
@@ -142,7 +143,7 @@ export async function serve(html, mcp = false) {
       'Referrer-Policy': 'no-referrer',
       'X-Content-Type-Options': 'nosniff',
     })
-    res.end(html)
+    res.end(page)
   })
   const wss = new WebSocketServer({ noServer: true, maxPayload: 2000000 })
   http.on('upgrade', (req, socket, head) => {
@@ -218,7 +219,8 @@ export async function studio(mcp, unified = false) {
     ...(design?.motionTools || []),
   ]
   const html = readFileSync(new URL('../preview/foldlight-ui.html', import.meta.url))
-  const server = await serve(html, mcp)
+  const lab = readFileSync(new URL('../preview/foldlight-lab.html', import.meta.url))
+  const server = await serve(html, mcp, lab)
   if (!mcp) {
     console.log(server.url)
     return

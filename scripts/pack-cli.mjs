@@ -35,6 +35,7 @@ try {
     'bin/library.mjs',
     'site/examples',
     'preview/foldlight-ui.html',
+    'preview/foldlight-lab.html',
     'dist',
     'starters',
     'brand/icon.svg',

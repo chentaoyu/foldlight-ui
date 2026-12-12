@@ -54,7 +54,7 @@ export function Home({ run, setRun }: Playback) {
             <br />在 Studio 里搭建。
           </h1>
           <p>找一个控件，试一段交互，或从完整项目开始。</p>
-          <a href={location.protocol === 'file:' ? './foldlight-lab.html' : './lab/'}>
+          <a href={location.protocol === 'file:' ? './foldlight-lab.html' : './projects/lab/'}>
             基础组件实验室 <ArrowRight size={17} />
           </a>
           <a href="#components">

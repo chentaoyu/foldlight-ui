@@ -30,7 +30,7 @@ target.parent.mkdir(exist_ok=True)
 target.write_text(page, encoding="utf-8")
 print(target)
 
-# Ship the lab as a standalone file so the same bytes work at /lab/ and offline.
+# Ship the lab as a standalone file so the same bytes work at /projects/lab/ and offline.
 lab = root / "component-lab/dist"
 html = (lab / "index.html").read_text()
 entry, = (lab / "assets").glob("*.js")
@@ -45,3 +45,8 @@ html = html.replace("</body>", '<script type="text/plain" id="foldlight-licenses
 target = target.with_name("foldlight-lab.html")
 target.write_text(html, encoding="utf-8")
 print(target)
+
+# Pages serves the example projects from this directory.
+project = target.parent / 'projects/lab/index.html'
+project.parent.mkdir(parents=True, exist_ok=True)
+project.write_bytes(target.read_bytes())

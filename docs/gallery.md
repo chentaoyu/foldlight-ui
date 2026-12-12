@@ -6,7 +6,7 @@
 
 | 你想做什么 | 入口 | 可以试试 |
 |---|---|---|
-| 调试基础控件 | [基础组件实验室](https://chentaoyu.github.io/foldlight-ui/lab/) | 切换交互动效，试用开关失败回退，复制当前配置。离线使用时将 foldlight-lab.html 和 foldlight-ui.html 放在一起。 |
+| 调试基础控件 | [基础组件实验室](https://chentaoyu.github.io/foldlight-ui/projects/lab/) | 切换交互动效，试用开关失败回退，复制当前配置。离线使用时将 foldlight-lab.html 和 foldlight-ui.html 放在一起。 |
 | 复用一个元素 | [组件](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#components) | 进入「表单」，打开下拉选择，切换多选并查看代码与属性 API |
 | 为界面加入动效 | [动效实验室](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#components?panel=lab) | 组件下的动画、特效、粒子共 111 项，可按名称和编号检索 |
 | 看业务流程 | [场景](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#scenes) | 在[审批流](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#scenes/approval)复核一笔模拟采购、模拟提交失败并重试，或在[服务预约](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#scenes/booking)里试地区与城市联动 |

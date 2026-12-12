@@ -4,7 +4,7 @@
 
 | 版本 | 可以验证的变化 |
 |---|---|
-| 3.3 | [基础组件实验室](https://chentaoyu.github.io/foldlight-ui/lab/) 提供 7 类、60 个基础组件和 145 个可调示例。使用 React Router 切换页面，保留搜索词、属性和滚动位置。 |
+| 3.3 | [基础组件实验室](https://chentaoyu.github.io/foldlight-ui/projects/lab/) 提供 7 类、60 个基础组件和 145 个可调示例。使用 React Router 切换页面，保留搜索词、属性和滚动位置。 |
 | 3.2 | [按目标订阅业务事件](motion-events.md)。在[模拟审批](https://chentaoyu.github.io/foldlight-ui/#scenes/approval)里提交、取消、模拟失败并重试，核对表单内容、列表状态和焦点。 |
 | 3.1 | [组件、场景与 Studio](gallery.md) 共用两级菜单。302 个详情地址，16 个组合示例归入场景。页面模板保留主题和密度，旧链接、收藏与画布草稿可继续使用。 |
 
