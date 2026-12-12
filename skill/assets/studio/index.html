@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉选择 · 阅读器交互案例</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="colors.js"></script><script defer src="catalog.js"></script><script defer src="elements.js"></script>
+<script defer src="layers.js"></script><script defer src="studio.js"></script>
+</head><body>
+<header id="mast">
+ <a class="brand" href="../offline/index.html" aria-label="视觉选择 · 进入离线资料库"><svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 16H2V2h6a8 8 0 0 1 8 8zm0 0V2h14v6a8 8 0 0 1-8 8zm0 0h14v14h-6a8 8 0 0 1-8-8zm0 0v14H2v-6a8 8 0 0 1 8-8Z"/></svg>视觉选择</a>
+ <nav><a class="atlas-link" href="flows.html">流程工作台</a><a class="atlas-link" href="atlas.html">视觉选型册</a><button id="projects">项目指南</button><button id="elements">元素清单</button><button id="colors">配色库</button><a class="library" href="../offline/index.html">离线资料库 ↗</a></nav>
+ <button id="mode" class="iconBtn" aria-label="切换到深色"></button><button id="copy" class="soft">复制方案</button>
+</header>
+<main id="workspace">
+ <aside><h2>主题组合 <small>01 — 10</small></h2>
+ <div id="presets" role="group" aria-label="主题组合"></div>
+ <label class="toggle"><input id="freeze" type="checkbox" role="switch">锁定布局</label></aside>
+ <section class="scene" aria-label="交互预览">
+  <div id="manager">
+   <button id="layout"></button><button id="motion"></button><button id="rate"></button>
+   <button id="replay">重播</button><button id="narrow" aria-pressed="false">窄屏</button>
+  </div>
+  <div id="preview"><section class="panel">
+   <header><div><small class="tag">阅读器案例　/　模拟数据</small><h1 id="name">研究简报</h1></div>
+   <button class="primary" id="settings">阅读设置</button></header>
+   <div class="tool">
+    <div id="seg" role="group" aria-label="阅读状态"><button>全部</button><button>未读</button><button>收藏</button></div>
+    <label class="field find"><span>搜索</span><input type="search" id="query" placeholder="标题或主题"></label>
+    <button id="filter" class="soft">主题</button><button id="sort" class="soft"></button><button id="more" class="soft iconBtn" aria-label="更多操作"></button>
+   </div>
+   <div class="batch"><label><input type="checkbox" id="all"> 全选结果</label><output id="count" aria-live="polite"></output>
+   <button id="batch" hidden>标为已读</button><button id="undo" hidden>撤销</button><button id="top" hidden>回顶部 ↑</button></div>
+   <div id="scroll" tabindex="0" role="region" aria-label="简报列表"><div id="list"></div></div>
+  </section></div>
+  <footer><output id="pick"></output><span id="note"></span></footer>
+ </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog aria-labelledby="dialogTitle"><div class="shade"></div>
+ <section class="box">
+  <header><h2 id="dialogTitle" tabindex="-1"></h2><button class="iconBtn" id="close" aria-label="关闭"></button></header>
+  <div class="inside" id="content"></div><footer id="actions"></footer>
+ </section>
+</dialog>
+</body></html>

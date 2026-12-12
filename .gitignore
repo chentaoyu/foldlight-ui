@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.tgz
+.env*
+/preview/
+/site/dist/
+skill/assets/offline/posts/
+skill/assets/offline/codefilm-studio/
+skill/assets/offline/source/*.tar.gz
+skill/assets/offline/source/lemo-opuscar-LICENSE.txt
+skill/assets/offline/source/gif-factory-LICENSE.txt

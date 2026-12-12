@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉选型册 · 风格、字体、材质与动效</title>
+<link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="atlas-materials.css">
+<link rel="stylesheet" href="../fonts/faces.css"><link rel="stylesheet" href="atlas-type.css">
+<script defer src="../fonts/coverage.js"></script><script defer src="atlas-type.js"></script>
+<script defer src="atlas-data.js"></script><script defer src="atlas-art.js"></script>
+<script defer src="atlas-samples.js"></script><script defer src="atlas-motion-refs.js"></script>
+<script defer src="atlas-particles.js"></script><link rel="stylesheet" href="atlas-charts.css">
+<link rel="stylesheet" href="atlas-studies.css"><script defer src="atlas-studies.js"></script>
+<script defer src="atlas-prompts.js"></script>
+<script defer src="atlas-tested.js"></script>
+<script defer src="atlas-start.js"></script>
+</head><body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter></defs></svg>
+<header><div class="wrap">
+ <a href="atlas.html" class="brand" aria-label="视觉选择 · Web 与 App 选型册"><svg viewBox="0 0 32 32" width="29" fill="currentColor" aria-hidden="true"><path d="M16 16H2V2h6a8 8 0 0 1 8 8zm0 0V2h14v6a8 8 0 0 1-8 8zm0 0h14v14h-6a8 8 0 0 1-8-8zm0 0v14H2v-6a8 8 0 0 1 8-8Z"/></svg>视觉选择</a>
+ <button id="picks">我的组合 <b id="num">0</b></button>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div class="atlasHeading"><h1>视觉选型册</h1><button id="updates" aria-haspopup="dialog">目录更新</button></div>
+<label class="search"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M12 12l5 5M13 7.5a5.5 5.5 0 1 0-11 0 5.5 5.5 0 1 0 11 0" stroke="currentColor" stroke-width="1.7" fill="none"/></svg><input type="search" id="q" aria-label="搜索全部分类" placeholder="搜全部，如 玻璃、像素、弹窗"></label></section>
+<nav id="kinds" aria-label="选型类型"></nav>
+<section id="groups" aria-label="分组"></section>
+<div class="catalogHints">
+  <p id="hint" aria-live="polite"></p>
+  <span id="proofCount" hidden title="当前结果中通过预览和复制测试的条目数。点开卡片查看测试范围。"></span>
+</div>
+<div id="typeTools" hidden><label for="typeText">对照标题</label>
+<input type="search" id="typeText" maxlength="128" placeholder="视觉设计" autocomplete="off">
+<button id="unify" aria-pressed="false">统一底色</button>
+<a href="../../references/typography.md" target="_blank" rel="noopener">字库与许可 ↗</a></div>
+<div id="vTools" hidden><div role="group" aria-label="按图形比较风格" id="vTypes"></div><a id="vCase" href="atlas.html?view=V&amp;case=market">可选案例 · 市场日报</a><a href="../../references/chart-sources.md" target="_blank" rel="noopener">图表来源 ↗</a></div>
+<div id="results"></div>
+<footer><button id="top">回顶部 ↑</button></footer>
+</main>
+<dialog aria-labelledby="title">
+<div class="head"><div><small id="code"></small><h2 id="title" tabindex="-1"></h2></div>
+  <div id="itemMove" hidden><button data-step="-1" aria-label="上一项">←</button><button data-step="1" aria-label="下一项">→</button></div>
+  <div id="fMove" hidden><button data-step="-1" aria-label="上一组字体">←</button><button data-step="1" aria-label="下一组字体">→</button></div>
+  <div id="cMove" hidden><button data-step="-1" aria-label="上一项交互">←</button><button data-step="1" aria-label="下一项交互">→</button></div>
+  <div id="vMove" hidden><button data-step="-1" aria-label="上一套图表风格">←</button><button data-step="1" aria-label="下一套图表风格">→</button></div>
+  <button aria-label="关闭" id="close">×</button></div>
+<div class="content"></div>
+<div class="extras">
+<details id="proofPanel" hidden>
+  <summary>AI 已验证 · 查看测试范围</summary>
+  <p id="proofWhen"></p><p id="proofWhat"></p><p id="proofLimits"></p>
+</details>
+<details id="promptPanel" hidden>
+  <summary>查看提示词 · 指定应用位置</summary>
+  <label for="promptScope">应用位置（选填）</label>
+  <input id="promptScope" type="text" autocomplete="off" maxlength="160" placeholder="例如，文章详情页的标题和正文">
+  <small>点击复制时读取当前参数。试写的标题和备注不会复制。</small>
+  <textarea id="promptText" aria-label="单项提示词" spellcheck="false" readonly></textarea>
+  <small id="copyHelp" role="status"></small>
+</details>
+</div>
+<div class="actions"><button id="backMaterial" hidden>返回材质</button><span role="status" id="result"></span>
+  <button hidden id="copyPrompt" title="复制当前参数和局部适配步骤，无需先加入组合"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><g><rect x="5.5" y="5.5" width="9" height="9" rx="2"/><path d="M10.5 3a2 2 0 0 0-2-1.5h-5a2 2 0 0 0-2 2v5A2 2 0 0 0 3 10.5"/></g><path class="check" d="m2.5 8 3.5 3.5 7.5-8"/></svg><span aria-live="polite">复制提示词</span></button>
+  <button hidden id="vFull" title="替换页面、字体、配色、材质和图表，保留现有动效">采用整套</button><button class="solid" id="apply"></button></div>
+</dialog>
+</body></html>

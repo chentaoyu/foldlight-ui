@@ -1,0 +1,13 @@
+.starter { min-height:100vh; padding:clamp(16px,5vw,72px) }
+.starter main { max-width:1080px; margin:auto }
+.starter .spread { justify-content:space-between }
+.starter .landing { padding-top:5vh }
+.starter .landing h1 { font-size:clamp(36px,6vw,82px); max-width:14em; line-height:1.12; margin:24px 0 }
+.starter .landing p { font-size:18px; max-width:38em; color:var(--vc-muted) }
+.starter .landing section { padding-block:clamp(20px,5vw,72px) }
+.starter .landing a { color:var(--vc-accent); text-underline-offset:5px }
+.starter .fl-header .fl-field { min-width:145px }
+.starter .fl-card h2 { margin-bottom:12px }
+.starter details { padding-block:12px }
+.starter summary { cursor:pointer }
+.starter .links { display:flex; flex-wrap:wrap; gap:18px; align-items:center }

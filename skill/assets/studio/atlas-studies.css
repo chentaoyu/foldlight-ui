@@ -1,0 +1,67 @@
+.studyTag{display:block;color:var(--soft);font-size:12px;letter-spacing:.04em;margin-bottom:6px}
+.grid.C .tile{display:flex;flex-direction:column;align-items:stretch}
+.grid.C .tile .headline{flex-wrap:wrap}
+.grid.C .tile .headline small{white-space:nowrap}
+#tryStudy{width:100%;color:var(--fg)}
+#backMaterial,#cMove button,#cCopy,#cRetry{background:var(--shade)}
+#backMaterial{font-size:14px}
+dialog.studyDialog{width:min(920px,95vw)}
+.studyDialog .head{gap:10px;padding-bottom:12px}
+.studyDialog .head>div:first-child{min-width:0;overflow-wrap:anywhere}
+.studyDialog #close,.studyDialog #cMove{flex-shrink:0}
+#cMove:not([hidden]){margin-left:auto;display:flex;gap:5px}
+#cMove button{width:40px;height:40px;padding:0;font-size:19px}
+#cStudy{min-width:0}
+.cTop,#cControls,#cMode{display:flex;align-items:center}
+.cTop{justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#cHint{font-size:14px;color:var(--soft)}
+#cMode{background:var(--shade);border-radius:14px;padding:3px}
+#cMode button,#cControls button,#cCopy{font-size:14px;font-weight:580;padding:7px 15px;border-radius:11px}
+#cMode button[aria-pressed=true]{background:#fff;color:var(--fg);box-shadow:0 2px 6px #28233014}
+#cStage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:center;justify-items:center}
+#cStage[aria-busy=true]{min-height:min(38vh,270px);background:var(--shade);border-radius:16px}
+#cStage[data-view=compare]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cPanel{width:min(100%,560px);position:relative}
+.cPanel small{color:var(--soft);display:none}
+#cStage[data-view=compare] small{display:block;font-size:13px;margin-bottom:5px}
+#cStage[data-view=compare] small:before{content:'';display:inline-block;margin:0 7px 2px 2px;width:7px;height:7px;background:currentColor;border-radius:50%}
+#cStage [data-variant=after] small{color:var(--brand)}
+.cCanvas{width:100%;aspect-ratio:8/5;overflow:hidden;border-radius:14px;background:#f6f7fa;color:#0d0d0f;user-select:none;isolation:isolate}
+.cCanvas[data-theme=dark]{background:#05060c;color:#f4f4f6}
+.cCanvas[data-interactive]{touch-action:pan-y}
+#cControls{gap:8px;margin:14px 0}
+#cControls button{background:var(--shade);flex:none;min-height:40px}
+#cControls #cPlay,#cControls [aria-pressed=true]{background:var(--fg);color:var(--paper)}
+#cTime{flex:1;min-width:40px;min-height:35px;accent-color:var(--brand);cursor:pointer}
+#cClock{white-space:nowrap;font:13px vc-mono,monospace;color:var(--soft);font-variant-numeric:tabular-nums}
+.cInfo{margin:12px 0 8px}
+#cAlternative,#cMeta{color:var(--soft);font-size:14px}
+#cNotes{font-size:14px;overflow-wrap:anywhere}
+#cNotes summary{cursor:pointer;width:fit-content;padding:6px 0;color:var(--soft)}
+#cNotes[open] summary{color:var(--fg);margin-bottom:8px}
+#cNotes pre{font:13px/1.5 vc-mono,monospace;max-width:100%;overflow:auto;background:var(--shade);padding:14px;border-radius:12px}
+#cCopy{margin-bottom:4px}
+@media(hover:hover){
+ #cMode button:hover,#cNotes summary:hover{color:var(--brand)}
+ #tryStudy:hover,#backMaterial:hover,#cMove button:hover,#cRestart:hover,#cCopy:hover,#cSlow[aria-pressed=false]:hover{background:#e1ded5}
+ #cPlay:hover,#cSlow[aria-pressed=true]:hover{filter:brightness(1.35)}
+}
+@media(max-width:739px){
+ #cStage[data-view=compare]{grid-template-columns:minmax(0,1fr);gap:10px}
+ #cStage[data-view=compare] .cPanel{width:min(100%,425px)}
+ #cMode button{padding:6px 11px}
+ #cControls{display:grid;grid-template-columns:auto auto 1fr auto;gap:5px;margin:5px 0 10px}
+ #cTime{grid-column:1/4;grid-row:1;width:98%}
+ #cClock{grid-column:4;grid-row:1;text-align:center}
+ #cSlow{grid-column:4}
+ #cMove button{width:36px;height:36px}
+ .studyDialog .head{gap:6px}
+ .studyDialog h2{font-size:19px}
+ .studyDialog #close{width:38px;height:38px}
+ .studyDialog .actions:has(#backMaterial:not([hidden])) #result:not(:empty){order:-1;flex-basis:100%}
+}
+@media(max-width:600px){
+ dialog.studyDialog{width:100%}
+ .cTop{flex-direction:column-reverse;align-items:start;gap:8px;margin-bottom:9px}
+ #cMode{width:100%}#cMode button{flex:1}
+}

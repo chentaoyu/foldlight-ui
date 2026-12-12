@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-label="Foldlight UI">
+  <rect width="96" height="96" rx="23" fill="#101E2A"/>
+  <path d="M20 18H80L64 35H36L20 51Z" fill="#79E9CE"/>
+  <path d="M20 51L36 35V66L20 82Z" fill="#38BAA5"/>
+  <path d="M36 44H68L52 61H36Z" fill="#E3FF9B"/>
+  <path d="M20 18L36 35L20 51Z" fill="#E4FFF7"/>
+</svg>

@@ -1,0 +1,317 @@
+[
+  {
+    "local": "assets/chart-sources/vega-themes/LICENSE",
+    "blob": "32c1ac4db1d75e34aca17b157cb1ff7bc7bf81bf",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/LICENSE"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/carbongen.ts.txt",
+    "blob": "06a07003bcb1249f49dcd3dad9066d9249327676",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/carbongen.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-latimes.ts.txt",
+    "blob": "b4a04dc036221723e1743cf6f9fbd1ea2ebc4fb4",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-latimes.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-quartz.ts.txt",
+    "blob": "67bdab7259071b3770f6f428070a5895a3d2fb10",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-quartz.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-urbaninstitute.ts.txt",
+    "blob": "a28e665c9a595b75d91c4e10729f4e93240ef5a4",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-urbaninstitute.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-fivethirtyeight.ts.txt",
+    "blob": "2e76fba51a4fc63cb8a6dad3d272c0b9e4582174",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-fivethirtyeight.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-ggplot2.ts.txt",
+    "blob": "85140db4ff6a326ea1d06dba3f469061baac4a04",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-ggplot2.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-excel.ts.txt",
+    "blob": "403bc5f88d77bbbe9e0c73ab0c1b645efeca1734",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-excel.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-vox.ts.txt",
+    "blob": "d2802dd6c3057cf2945300c80e955f46e575cd32",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-vox.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-carbong100.ts.txt",
+    "blob": "978d14322c629273a58ad85de9f9b450442ddea8",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-carbong100.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-themes/src/theme-carbonwhite.ts.txt",
+    "blob": "1a102298faef2934e1084b15e36b2160af05181a",
+    "original": "https://github.com/vega/vega-themes/blob/26f92525c5968449a6f2a4cf7a67c04d80da4250/src/theme-carbonwhite.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts/LICENSE",
+    "blob": "c633765305b658c2b42837d2b72071d73c0379c5",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/LICENSE"
+  },
+  {
+    "local": "assets/chart-sources/echarts/NOTICE",
+    "blob": "c6a6e5e43b0d3cf6524297b9fa0c346f96b70602",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/NOTICE"
+  },
+  {
+    "local": "assets/chart-sources/echarts/licenses/LICENSE-d3",
+    "blob": "721bd22ece6587a9408eda1b6a3949c425b5624a",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/licenses/LICENSE-d3"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/vintage.js.txt",
+    "blob": "a1bd4b6e2d22da1420fd73ea0328bff907534071",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/vintage.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/tech-blue.js.txt",
+    "blob": "db05ba63555ead340b733730ccade2a044efc68a",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/tech-blue.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/dark.js.txt",
+    "blob": "70598b5ab8029d22190f7d0887dc9d481b4c249c",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/dark.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/infographic.js.txt",
+    "blob": "be5e2565a5e75c2798822c9c98417d08d2b34a8b",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/infographic.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/forest.js.txt",
+    "blob": "995858e4648f67175722c2db60ca5d3783ab16cf",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/forest.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/macarons.js.txt",
+    "blob": "27c9f9a38fd398f16c46e6a3d8ec69785e18fb19",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/macarons.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts/theme/dark-bold.js.txt",
+    "blob": "fc2292739ae7685567951c6c05588f0eb64bb773",
+    "original": "https://github.com/apache/echarts/blob/18c505868f8e2f0785542f336d78ba0ba45f914f/theme/dark-bold.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/LICENSE",
+    "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/LICENSE"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/line-simple.ts.txt",
+    "blob": "d1a02f540a8fd8ccb1c68bb5627362d18078d703",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/line-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/area-basic.ts.txt",
+    "blob": "32c848f3a5e1c0f92c2177d5764fda19119c9086",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/area-basic.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/bar-negative.ts.txt",
+    "blob": "52b023971385a89273fb47382e800ae9e1e78339",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/bar-negative.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/bar-simple.ts.txt",
+    "blob": "85dd6a5accb3da188fab2102026a3965d3b6de20",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/bar-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/candlestick-simple.ts.txt",
+    "blob": "9d0c435973f42c9aa6c1332c5d1ad76d956368a8",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/candlestick-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/heatmap-cartesian.ts.txt",
+    "blob": "b5444dbdfbcad62ac1b1e10940da4ac8b6f83c76",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/heatmap-cartesian.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/scatter-simple.ts.txt",
+    "blob": "caad4be888f7a6077004f1ecfafdfb53d660e953",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/scatter-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/pie-doughnut.ts.txt",
+    "blob": "e377f6c4cf00a16da6f81bf34946020ba8d150d9",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/pie-doughnut.ts"
+  },
+  {
+    "local": "assets/chart-sources/vega-lite/LICENSE",
+    "blob": "850162439caa666a0761260bc6b7ecbc25a6dbf3",
+    "original": "https://github.com/vega/vega-lite/blob/2e892a15c227f72022c2d7c04135e375a1bdae04/LICENSE"
+  },
+  {
+    "local": "assets/chart-sources/vega-lite/examples/specs/layer_ranged_dot.vl.json.txt",
+    "blob": "a11f2d7b3a4b7b47ed0d2a919b92597c5cdc7510",
+    "original": "https://github.com/vega/vega-lite/blob/2e892a15c227f72022c2d7c04135e375a1bdae04/examples/specs/layer_ranged_dot.vl.json"
+  },
+  {
+    "local": "assets/chart-sources/vega-lite/examples/specs/facet_bullet.vl.json.txt",
+    "blob": "2795a95a6297ecc203f379444a213c6451f688f9",
+    "original": "https://github.com/vega/vega-lite/blob/2e892a15c227f72022c2d7c04135e375a1bdae04/examples/specs/facet_bullet.vl.json"
+  },
+  {
+    "local": "assets/chart-sources/vega-lite/examples/specs/waterfall_chart.vl.json.txt",
+    "blob": "07eb60cbae0c074e6919a008264a1b4486d77afe",
+    "original": "https://github.com/vega/vega-lite/blob/2e892a15c227f72022c2d7c04135e375a1bdae04/examples/specs/waterfall_chart.vl.json"
+  },
+  {
+    "local": "assets/chart-sources/vega-lite/examples/specs/line_slope.vl.json.txt",
+    "blob": "e9574a0101c810a065838b1e00a8ac70737dda2a",
+    "original": "https://github.com/vega/vega-lite/blob/2e892a15c227f72022c2d7c04135e375a1bdae04/examples/specs/line_slope.vl.json"
+  },
+  {
+    "local": "assets/chart-sources/vega-lite/examples/specs/bar_gantt.vl.json.txt",
+    "blob": "f17be6ae8799c098a41a24f36dc61c1f1149a8b3",
+    "original": "https://github.com/vega/vega-lite/blob/2e892a15c227f72022c2d7c04135e375a1bdae04/examples/specs/bar_gantt.vl.json"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/sankey-simple.ts.txt",
+    "blob": "3bbb08f81c99dbe2f0befb66d89bd9343c4a60d9",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/sankey-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/calendar-heatmap.ts.txt",
+    "blob": "f46daddef13353bdbb657838a3e2897eaeac7ef0",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/calendar-heatmap.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/treemap-show-parent.ts.txt",
+    "blob": "d94c553855ac814820b30086fdf857db95ca8480",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/treemap-show-parent.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/treemap-drill-down.ts.txt",
+    "blob": "48df8b62ea331037ba059bf2c86722d4a8d393b9",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/treemap-drill-down.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/boxplot-light-velocity.ts.txt",
+    "blob": "3d73509a176438132b300a098b33977649be8ae5",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/boxplot-light-velocity.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/radar.ts.txt",
+    "blob": "8e480d049b73240ced043b4d484b279988821306",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/radar.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/funnel.ts.txt",
+    "blob": "d85b4384113d372d48f97af841a321d48e49d46f",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/funnel.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/gauge-progress.ts.txt",
+    "blob": "02b87b8517165482a438e77270809be6875d885c",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/gauge-progress.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/sunburst-simple.ts.txt",
+    "blob": "8b6281b1f973d1af8ee8992bf0da4a427531b684",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/sunburst-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/parallel-simple.ts.txt",
+    "blob": "904c408f4d92a3157609422de11000d44e7af108",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/parallel-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/tree-basic.ts.txt",
+    "blob": "3843067198ec4534c302ea2b24464853b4d657c5",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/tree-basic.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/graph-simple.ts.txt",
+    "blob": "3cf60a074f2501ccecbe22b4457a04cc770dd3ad",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/graph-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/themeRiver-basic.ts.txt",
+    "blob": "b8a1af3ca3003b4e7522e25ec7f0f019da2a9d92",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/themeRiver-basic.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/pictorialBar-dotted.ts.txt",
+    "blob": "2a5a46e3d8fd502f8fa9a980cc8468cd8f843735",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/pictorialBar-dotted.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/chord-simple.ts.txt",
+    "blob": "c22dd201bedbd4495073547bbe196f8d8e1b6db0",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/chord-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/bar-histogram.ts.txt",
+    "blob": "b4536ece4b2217e7c2ee7d8e4bd2c2b5e60db16d",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/bar-histogram.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/map-iceland-pie.ts.txt",
+    "blob": "a32fc97f5b97b6d8fbdfcdc499313523e8de0728",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/map-iceland-pie.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/lines-airline.ts.txt",
+    "blob": "ff10370de7c2da0f55f9161ce3064911ecbd4289",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/lines-airline.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/effectScatter-bmap.ts.txt",
+    "blob": "160701e7013be1bbd677616b299b692bdbef84ae",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/effectScatter-bmap.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/matrix-simple.ts.txt",
+    "blob": "8ed85955d99aa454bfd96ab3bd594d897295e366",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/matrix-simple.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/bar-stack.ts.txt",
+    "blob": "226260ddfa7dfb03d46cdfa02d46acd72d294a9e",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/bar-stack.ts"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/src/data/chart-list-data.js.txt",
+    "blob": "f199ccc0f047c28666eb2fdac86b1bc3f094025c",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/src/data/chart-list-data.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/src/data/chart-list-data-gl.js.txt",
+    "blob": "c23a31a3c9228c063103fbfcac8699f8e442f5b6",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/src/data/chart-list-data-gl.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/custom-gantt-flight.js.txt",
+    "blob": "882259156c74e7e378e597d2a7508bab3ff1d03f",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/custom-gantt-flight.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/gl/bar3d-simplex-noise.js.txt",
+    "blob": "b36dd632b1e4c4efb035ebc8237b21cd419fe69a",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/gl/bar3d-simplex-noise.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/gl/globe-echarts-gl-hello-world.js.txt",
+    "blob": "3968ca453fdea1910a09efb240c7cb6b0a6ef3be",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/gl/globe-echarts-gl-hello-world.js"
+  },
+  {
+    "local": "assets/chart-sources/echarts-examples/public/examples/ts/gl/simple-surface.js.txt",
+    "blob": "3a08e0e92c141481041cf10178f2fdac2660cdbf",
+    "original": "https://github.com/apache/echarts-examples/blob/88ca004030e999073a15303e5fe32462b8fefae2/public/examples/ts/gl/simple-surface.js"
+  }
+]

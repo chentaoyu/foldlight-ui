@@ -1,0 +1,89 @@
+#typeTools:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 23px}
+#typeTools a{margin-left:auto;font-size:14px}
+#typeText{padding:9px 13px;background:white;border-radius:9px;box-shadow:inset 0 0 0 1px #999389;flex:1;min-width:0;max-width:360px;font-size:16px}
+#typeTools button,.typeNav button,#fReset{background:var(--shade);font-size:14px}
+#typeTools button[aria-pressed=true],.typeNav button[aria-pressed=true]{color:white;background:var(--fg)}
+.typeArt,.typeSheet{font-synthesis:none;--ink:#272625;--canvas:#ece4d4;--signal:#a13c20;color:var(--ink);background:var(--canvas)}
+.typeArt{container-type:inline-size;display:flex;align-items:stretch;flex-direction:column;justify-content:space-between;border-radius:5px;aspect-ratio:1.72}
+.f01{--ink:#fcecd6;--canvas:#8d3227;--signal:#ffdfb6}
+.f02{--canvas:#ede3cc}
+.f03{--canvas:#e1e5da;--ink:#253e32;--signal:#486245}
+.f04{--canvas:#e1e6fa;--ink:#233f98;--signal:#344b7a}
+.f05{--canvas:#162733;--ink:#b9f4ce;--signal:#81e0a9}
+.f06{--canvas:#e7e5e1;--signal:#48494c}
+.f07{--canvas:#164039;--ink:#ffe3be;--signal:#f4bb6f}
+.f08{--canvas:#f0dbb5;--ink:#552825}
+.f09{--canvas:#fccb64;--ink:#583415;--signal:#673311}
+.f10{--canvas:#30285b;--ink:#eae9a1;--signal:#f3ccfb}
+.typeArt.neutral{--canvas:#ebe9e3;--ink:#222;--signal:#444}
+.fFamily,.fSample{display:flex;justify-content:space-between;align-items:center;margin-inline:6%;font:500 4.35cqw/1.4 var(--t-ui);color:var(--signal)}
+.fFamily{margin-top:5%}.fSample{margin-bottom:5%;font:var(--t-weight) 6.25cqw/1.4 var(--t-title)}
+.fWeight,.fNum{font-family:var(--t-num);font-variant-numeric:tabular-nums lining-nums;letter-spacing:normal}
+.fSample .fNum{font-weight:500;font-size:5cqw}
+.fDemo{font:var(--t-weight) 15.4cqw/1.3 var(--t-title);text-align:center;letter-spacing:var(--t-track);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.long .fDemo{margin-inline:5%;font-size:9cqw;-webkit-line-clamp:2}
+dialog.typeDialog{width:min(940px,95%)}
+.typeSpread{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:25px}
+.typeLeft{min-width:0}
+.typeNav,.typeTabs{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.typeTabs{margin-right:auto;background:var(--shade);border-radius:22px}
+.typeNav button{padding:8px 12px}
+.typeSheet{--canvas:#fff;--muted:#635c54;--tint:#f2ebe3;--code:vc-mono,monospace;
+ padding:26px clamp(18px,3vw,38px);border-radius:14px;min-height:348px;margin:12px auto;
+ font:400 1rem/1.55 var(--t-ui);overflow-wrap:anywhere;line-break:strict;transition:background-color .16s}
+.typeSheet.isDark{color-scheme:dark;--canvas:#252526;--ink:#f9f6eb;--signal:#ffb48d;--muted:#c8c4b9;--tint:#393838}
+.typeSheet.narrow{max-width:360px;padding-inline:20px}
+.typeSheet.system{--t-title:system-ui!important;--t-body:system-ui!important;--t-num:monospace!important;--t-ui:system-ui!important;--code:monospace}
+.fCap,.fMeta{font-size:.875rem;color:var(--muted)}.fCap{color:var(--signal);font-weight:600}
+.fMeta:not([hidden]){display:inline-block}
+/* Keep text baselines stable while the centered preview resizes under the sliders. */
+.typeSheet #ft,.typeSheet .fMeta{transform:translateZ(0)}
+#ft{font:var(--t-weight) var(--t-size)/1.3 var(--t-title);letter-spacing:var(--t-track);margin:11px 0 12px;text-wrap:pretty}
+#fRead p{font:400 var(--t-bodySize)/var(--t-lead) var(--t-body);margin-block:1em 0}
+#fTable>div{overflow-x:auto;overscroll-behavior-x:contain}
+#fTable table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:1rem}
+#fTable th,#fTable td{text-align:right;padding:.45em .3em;font-weight:400}
+#fTable th:first-child{text-align:left}
+#fTable thead{color:var(--muted);font-size:.875rem;background:var(--tint)}
+#fTable tbody tr+tr{border-top:1px solid var(--tint)}
+#fTable code{font-family:var(--code)}
+#fUI input:not([type]),#fUI button{background:var(--tint);padding:.6em .8em;margin:.45em 0;border-radius:10px;font:inherit}
+#fUI input:not([type]){display:block;width:100%;box-shadow:inset 0 0 0 1px var(--muted)}
+#fUI input::placeholder{color:var(--muted)}#fUI label{display:block}
+#ftSettings{display:grid;grid-template-rows:1fr;transition:grid-template-rows .19s,opacity .16s}
+#ftSettings[inert]{grid-template-rows:0fr;opacity:0}
+#ftSettings>div{overflow:hidden}
+#ftSettings label{cursor:pointer;min-height:35px;padding-inline:.2em}
+#ftSettings input{accent-color:var(--signal);width:1.1em;height:1.1em;vertical-align:middle}
+#ftMore[aria-expanded=true]{color:var(--signal)}
+#fStatus{display:block;overflow-wrap:anywhere}
+#tune{font-size:14px}
+#fRoles{line-height:1.8;margin-bottom:16px}
+#fRoles small{margin-right:9px}
+#tune label{display:grid;grid-template-columns:auto 1fr;align-items:center;margin-bottom:4px}
+#tune input{grid-column:1 / -1;accent-color:var(--brand);cursor:pointer;width:98%;height:26px;margin:0}
+#tune input:disabled{cursor:default}
+#tune output{text-align:right;font-variant-numeric:tabular-nums}
+@media (hover:hover){
+  #fReset:hover,.typeNav button:hover:not([aria-pressed=true]),#typeTools button:hover:not([aria-pressed=true]){background:#e2ded5}
+  #ftMore:hover,#ftSettings label:hover{color:var(--signal)}
+}
+@media(max-width:780px){
+  .typeSpread{grid-template-columns:minmax(0,1fr);gap:15px}
+  .typeNav button{padding:7px 10px}
+  .typeSheet{min-height:275px;padding:20px 15px}
+}
+@media(max-width:600px){
+  dialog.typeDialog{width:100%}
+  #typeTools{justify-content:space-between}
+  #typeTools label{font-size:14px}
+  #typeText{flex-basis:65%;max-width:none}
+  #typeTools button{padding:7px 11px}
+}
+#fMove{margin-left:auto;margin-right:14px}
+#fMove button{padding:0;width:44px;height:44px;font-size:20px}
+#fRoles>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+#fRoles button{font-size:13px;padding:5px 9px;background:var(--shade);min-height:32px}
+#fRoles [aria-pressed=true]{background:var(--fg);color:white}
+#fMove button:hover,#fRoles button:hover:not([aria-pressed=true]){background:#e5e1d9}
+@media(max-width:430px){#fMove button{width:36px}#fMove{margin-right:5px}}
