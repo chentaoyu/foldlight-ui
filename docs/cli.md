@@ -2,7 +2,7 @@
 
 首个 npm 正式版为 `@foldlight/cli@1.1.0`。之前随 UI 库提供的测试命令已移除。
 
-> 1.1.0 的 `plan` 输出中，`command` 字段仍使用旧包名。请用 `npx @foldlight/cli create` 开头，保留后面的目录名和参数。直接运行下方创建命令即可。
+v1.1.1 的 `plan` 输出已使用 `npx @foldlight/cli create`，可直接复制执行。
 
 使用 59 个模板、11 套主题创建 React + TypeScript + Vite 工程或静态 HTML 页面。支持中文需求选型和搭建器导出的 page.json。
 
@@ -43,3 +43,10 @@ foldlight create my-site --template landing
 ```
 
 npm 包提供 foldlight 命令。组件库和可选的 MCP 服务见 [Foldlight UI 仓库](https://github.com/chentaoyu/foldlight-ui)。
+
+
+## License
+
+Copyright (c) 2026 chentaoyu · [Apache-2.0](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.1/LICENSE)
+
+CLI 和模板附带 [NOTICE](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.1/NOTICE) 与[第三方声明](https://github.com/chentaoyu/foldlight-ui/blob/v1.1.1/THIRD_PARTY_NOTICES.md)。React 项目将许可放入 `public/licenses/foldlight-ui/`，构建后保留在 `dist/licenses/foldlight-ui/`。静态页面使用 `licenses/foldlight-ui/`。这些文件仅说明随附代码和资源的许可，应用自己的代码可另选许可。

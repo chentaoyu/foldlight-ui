@@ -235,10 +235,22 @@
   font-weight: 430;
   color: var(--mute);
 }
-.gl-footer {
-  color: var(--mute);
+.license-footer {
+  color: var(--mute, var(--sub));
   font-size: 12px;
-  padding: 10px 12px;
+  padding: 12px;
+  line-height: 1.9;
+}
+.license-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.license-footer a:hover {
+  color: var(--accent, currentColor);
+}
+.studio .license-footer {
+  text-align: center;
 }
 .gl-main {
   margin-left: var(--w);

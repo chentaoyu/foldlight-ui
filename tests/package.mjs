@@ -8,6 +8,12 @@ const run = (cwd, bin, ...args) =>
   execFileSync(bin, args, { cwd, encoding: 'utf8', stdio: 'pipe', timeout: 120000 })
 const install = (cwd, ...args) =>
   run(cwd, 'npm', 'install', '--no-audit', '--no-fund', '--prefer-offline', ...args)
+function checkNotices(dir, hasManifest = false) {
+  if (hasManifest) assert.equal(JSON.parse(readFileSync(join(dir, 'package.json'))).license, 'Apache-2.0')
+  for (const name of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']) {
+    assert.deepEqual(readFileSync(join(dir, name)), readFileSync(name), join(dir, name))
+  }
+}
 try {
   const cliOnly = process.env.FOLDLIGHT_CLI_TGZ
   const pkg =
@@ -17,6 +23,7 @@ try {
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
   if (!cliOnly) {
     const ui = join(temp, 'node_modules/@chentaoyu/foldlight-ui')
+    checkNotices(ui, true)
     const manifest = JSON.parse(readFileSync(join(ui, 'package.json')))
     assert.deepEqual(Object.keys(manifest.bin), ['foldlight-mcp'])
     assert(!existsSync(cli), 'UI install must not expose the old CLI')
@@ -45,6 +52,9 @@ function checkScaffolds(temp, cli) {
     run(temp, cli, 'list', 'components').trim().split('\n').length,
     JSON.parse(readFileSync('dist/components.json', 'utf8')).length,
   )
+  const root = join(temp, 'node_modules/@foldlight/cli')
+  checkNotices(root, true)
+  checkNotices(join(root, 'runtime'), true)
   const manifest = JSON.parse(readFileSync(join(temp, 'node_modules/@foldlight/cli/package.json')))
   assert.deepEqual(Object.keys(manifest.bin), ['foldlight'])
   assert.equal(manifest.version, run(temp, cli, '--version').trim())
@@ -73,11 +83,15 @@ function checkScaffolds(temp, cli) {
     const dir = join(temp, key)
     run(temp, cli, 'create', key, '--template', key, '--dark', '--compact')
     if (key === 'html') {
+      checkNotices(join(dir, 'licenses/foldlight-ui'))
       assert(existsSync(join(dir, 'style.css')))
       assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /data-mode="dark"/)
     } else {
+      checkNotices(join(dir, 'vendor/foldlight-ui'), true)
+      checkNotices(join(dir, 'public/licenses/foldlight-ui'))
       install(dir)
       run(dir, 'npm', 'run', 'build')
+      checkNotices(join(dir, 'dist/licenses/foldlight-ui'))
       assert(existsSync(join(dir, 'dist', 'index.html')))
     }
     console.log('PASS', key)

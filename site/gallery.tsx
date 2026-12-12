@@ -1,3 +1,4 @@
+import { LicenseFooter } from './LicenseFooter'
 import { useState, useRef, useEffect, useLayoutEffect, type ReactNode } from 'react'
 import {
   Sun,
@@ -742,7 +743,7 @@ export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
             })}
           </div>
         ))}
-        <div className="gl-footer">Foldlight UI　v{meta.version}</div>
+        <LicenseFooter />
       </aside>
       <main className="gl-main">
         {selected ? (

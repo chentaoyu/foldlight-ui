@@ -17,10 +17,10 @@ if "import.meta.url" in js or icon.name in js:
 page = page.replace("./assets/" + icon.name, uri)
 page = re.sub(r'<script type="module"[^>]*></script>', '', page)
 page = re.sub(r'<link rel="stylesheet"[^>]*>', lambda _: "<style>" + style.read_text() + "</style>", page)
-licenses = [(root / "dist/continuity-license.txt").read_text()]
-for package in ("react", "react-dom", "scheduler", "lucide-react"):
-    licenses.append(package + "\n" + (root / "node_modules" / package / "LICENSE").read_text())
-page = page.replace("</body>", "<!--\n" + "\n".join(licenses) + "\n-->\n"
+notices = "\n".join((root / f).read_text() for f in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"))
+if "</script" in notices.lower():
+    raise ValueError("Unsafe closing tag in license text")
+page = page.replace("</body>", '<script type="text/plain" id="foldlight-licenses">' + notices + '</script>\n'
                     + '<script type="module">' + js.replace("</script", r"<\/script") + "</script></body>")
 target = root / "preview/foldlight-ui.html"
 target.parent.mkdir(exist_ok=True)

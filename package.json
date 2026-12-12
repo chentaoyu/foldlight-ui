@@ -1,6 +1,6 @@
 {
   "name": "@chentaoyu/foldlight-ui",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
   "private": true,
   "type": "module",
@@ -8,8 +8,11 @@
     "type": "git",
     "url": "git+https://github.com/chentaoyu/foldlight-ui.git"
   },
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "files": [
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
     "dist",
     "bin/mcp.mjs",
     "starters",
@@ -68,7 +71,7 @@
     "build": "python3 -B scripts/build.py && node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/props.mjs",
     "dev": "vite site --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
-    "pack:cli": "node scripts/pack-cli.mjs",
+    "pack:cli": "npm run --silent check:license && node scripts/pack-cli.mjs",
     "test:cli": "npm run pack:cli && node tests/cli.mjs",
     "test:package": "node tests/package.mjs",
     "test:templates": "npm run preview:offline && node tests/templates.mjs",
@@ -76,7 +79,9 @@
     "build:site": "tsc -p tsconfig.site.json && vite build site",
     "preview:offline": "npm run build:site && python3 -B scripts/preview.py",
     "test:live": "node tests/live.mjs",
-    "test:gallery": "node tests/gallery.mjs"
+    "test:gallery": "node tests/gallery.mjs",
+    "check:license": "node scripts/check-license.mjs",
+    "prepack": "npm run --silent check:license"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"

@@ -1,3 +1,4 @@
+import { LicenseFooter } from './LicenseFooter'
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from '../dist/react.js'
@@ -625,6 +626,7 @@ function Studio() {
           <div role="status" className="notice">
             {notice}
           </div>
+          <LicenseFooter />
         </div>
       </div>
     </div>

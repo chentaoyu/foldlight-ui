@@ -14,15 +14,17 @@ const manifest = (dir, data) =>
   writeFileSync(join(dir, 'package.json'), JSON.stringify(data, null, 2) + '\n')
 
 try {
+  const notices = ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']
+  for (const file of notices) cpSync(join(root, file), join(stage, file))
   const runtime = join(stage, 'runtime')
   mkdirSync(out, { recursive: true })
-  for (const file of ['cli/foldlight.mjs', 'dist', 'starters', 'brand/icon.svg']) {
+  for (const file of ['cli/foldlight.mjs', 'dist', 'starters', 'brand/icon.svg', ...notices]) {
     cpSync(join(root, file), join(runtime, file), { recursive: true })
   }
   const { name, exports, types, main, peerDependencies, sideEffects } = library
   const tools = ['react', 'react-dom', '@types/react', '@types/react-dom', 'typescript', 'vite']
   manifest(runtime, {
-    name, version, private: true, type: 'module', exports, types, main, peerDependencies, sideEffects,
+    name, version, license, private: true, type: 'module', exports, types, main, peerDependencies, sideEffects,
     devDependencies: Object.fromEntries(tools.map((key) => [key, library.devDependencies[key]])),
   })
   manifest(stage, {
@@ -31,7 +33,7 @@ try {
     description: 'Foldlight UI · 折光 CLI · Scaffold React and HTML projects with templates and themes',
     type: 'module',
     bin: { foldlight: 'runtime/cli/foldlight.mjs' },
-    files: ['runtime'],
+    files: ['runtime', ...notices],
     keywords: ['foldlight', 'cli', 'react', 'vite', 'scaffold', 'ui'],
     homepage: 'https://chentaoyu.github.io/foldlight-ui/',
     repository,

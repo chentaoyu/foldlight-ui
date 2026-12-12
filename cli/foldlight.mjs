@@ -40,6 +40,14 @@ function createProject(target, template, options, page) {
   try {
     const id = themeId(options.theme)
     copy('brand/icon.svg', 'icon.svg')
+    // Keep upstream notices with the distributed assets, separate from the user's app license.
+    for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']) {
+      if (template === 'html') copy(file, 'licenses/foldlight-ui/' + file)
+      else {
+        copy(file, 'vendor/foldlight-ui/' + file)
+        copy(file, 'public/licenses/foldlight-ui/' + file)
+      }
+    }
     if (template === 'html') {
       const html = readFileSync(join(root, 'starters/static.html'), 'utf8')
       write(
@@ -66,6 +74,7 @@ function createProject(target, template, options, page) {
         'vendor/foldlight-ui/package.json',
         json({
           name: pkg.name,
+          license: pkg.license,
           version,
           exports,
           types,
