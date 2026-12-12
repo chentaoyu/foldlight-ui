@@ -236,16 +236,25 @@
   margin: 24px 0 18px;
   flex-wrap: wrap;
 }
-.ia .ia-head h2,
-.ia .ia-head h1:not(.fl *) {
+.ia .ia-head h2 {
   font-weight: 675;
   font-size: 26px;
   margin: 0;
   line-height: 1.4;
   letter-spacing: -0.7px;
 }
-.ia .ia-head h1:not(.fl *) {
-  font-size: 32px;
+.ia .ia-bc + .ia-head {
+  margin-top: 0;
+  align-items: flex-start;
+}
+/* Keep the catalog and detail headings on the same line beside their tools. */
+.ia .ia-head h1:not(.fl *),
+.ia .gl-intro h1:not(.fl *) {
+  margin: 0;
+  font-size: clamp(22px, 6.2vw, 32px);
+  font-weight: 675;
+  letter-spacing: -0.7px;
+  line-height: 42px;
 }
 .ia-head p,
 .ia-pad p {
@@ -262,6 +271,7 @@
   color: var(--mute);
 }
 .ia-head sup {
+  line-height: 0;
   color: var(--accent);
   font-size: 14px;
   font-weight: 600;
@@ -719,9 +729,6 @@
   .ia-start .ia-art {
     height: 125px;
   }
-  .ia .ia-head h1:not(.fl *) {
-    font-size: 24px;
-  }
   .ia .ia-copy a {
     padding: 10px 13px;
   }
@@ -736,6 +743,12 @@
 @media (max-width: 490px) {
   .ia-brand span {
     display: none;
+  }
+}
+@media (max-width: 600px) {
+  /* Reserve a second line for the template capability note above the tabs. */
+  .ia .gl-detail > .gl-intro + p {
+    min-height: 44px;
   }
 }
 @media (max-width: 365px) {
