@@ -117,7 +117,7 @@ export function createParticles({ art, dust, dlg, enabled, mode }) {
   }
   function particles(rect, enter) {
     stopDust()
-    if (!enabled() || mode() !== 0) return
+    if (!enabled()) return
     if (enter) dlg.append(dust)
     dust.hidden = false
     let pad = 155,

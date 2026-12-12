@@ -1,0 +1,260 @@
+import { library } from './icons.js'
+
+// Only the active theme supplies the menu and the inherited value for each component.
+export const themes = {
+  aurora: {
+    label: '极光 Aurora',
+    tokens: { teal: '#08675e', mint: '#dcfaf1', fill: '#f1f3f5', danger: '#ad263f', time: '180ms' },
+    effects: {
+      b: {
+        default: 'ripple',
+        options: { ripple: '水波纹', press: '按压回弹', shine: '扫光', particles: '星屑迸发' },
+      },
+      i: { default: 'line', options: { line: '底线展开', glow: '柔光聚焦', tint: '底色过渡' } },
+      s: { default: 'slide', options: { slide: '滑入', fade: '淡入', zoom: '轻盈缩放' } },
+      t: { default: 'flash', options: { flash: '单元格高亮', pulse: '数字弹动', sweep: '行扫光' } },
+      d: {
+        default: 'particles',
+        options: { particles: '粒子聚散', zoom: '轻盈缩放', fade: '淡入', slide: '上移' },
+      },
+    },
+  },
+}
+export const motion = matchMedia('(prefers-reduced-motion: reduce)')
+export function resolved(theme, key, choice = 'theme') {
+  const spec = theme.effects[key]
+  return Object.hasOwn(spec.options, choice) || choice === 'none' ? choice : spec.default
+}
+export function activeEffect(theme, key, choice) {
+  return motion.matches ? 'none' : resolved(theme, key, choice)
+}
+const text = (title, value, help) => ({ title, value, help })
+const choice = (title, value, options, help) => ({ title, value, options, help })
+const size = choice('尺寸', 'md', { sm: '小', md: '中', lg: '大' }, '调整控件高度和字体。')
+const state = choice(
+  '可用状态',
+  'normal',
+  { normal: '可用', disabled: '禁用' },
+  '禁用时不响应操作。',
+)
+const toggle = (title, value, help) => choice(title, value, { true: '是', false: '否' }, help)
+const glyphs = Object.fromEntries(library.map((g) => [g.name, g.label + ' · ' + g.name]))
+const glyph = choice(
+  '图标',
+  'none',
+  { none: '无图标', ...glyphs },
+  '按名称或英文标识搜索图标。选择 none 隐藏图标。',
+)
+const colorOptions = {
+  green: '松石绿',
+  blue: '海洋蓝',
+  rose: '霞光粉',
+  violet: '紫藤色',
+  gold: '琥珀黄',
+}
+export const colors = { ...colorOptions, gray: '雾灰色' }
+export const catalog = {
+  b: {
+    title: '按钮',
+    name: 'Button',
+    usage: '用于触发操作。一个区域只突出一个主要操作，危险操作先请求确认。',
+    props: {
+      label: text('按钮文字', '新建', '显示文字。纯图标按钮使用此值作为无障碍名称。'),
+      variant: choice(
+        '类型',
+        'primary',
+        {
+          primary: '主要',
+          soft: '次要',
+          neutral: '普通',
+          danger: '危险',
+          text: '文字',
+          icon: '纯图标',
+        },
+        '控制操作的强调程度。纯图标无指定图标时使用星形。',
+      ),
+      size,
+      icon: glyph,
+      shape: choice(
+        '形状',
+        'rounded',
+        { rounded: '圆角', pill: '胶囊', square: '直角' },
+        '胶囊形在纯图标模式下呈圆形。',
+      ),
+      state: choice(
+        '可用状态',
+        'normal',
+        { normal: '可用', disabled: '禁用', loading: '加载中', retry: '模拟失败重试' },
+        '加载中和禁用时防止重复触发。重试模式第一次点击模拟失败。',
+      ),
+    },
+    samples: [
+      ['主要按钮', { icon: 'plus' }],
+      ['次要按钮', { variant: 'soft', label: '保存', icon: 'save' }],
+      ['普通按钮', { variant: 'neutral', label: '取消' }],
+      ['危险按钮', { variant: 'danger', label: '删除', icon: 'trash-2' }],
+      ['文字按钮', { variant: 'text', label: '查看详情', icon: 'external-link' }],
+      ['图标按钮', { variant: 'icon', icon: 'star', label: '收藏', shape: 'pill' }],
+      ['加载按钮', { state: 'loading', label: '提交中' }],
+      ['禁用按钮', { state: 'disabled', variant: 'neutral', label: '禁用' }],
+    ],
+  },
+  i: {
+    title: '输入框',
+    name: 'Input',
+    usage: '用于编辑单行文字。标签始终可读，中文选字结束后再校验。',
+    props: {
+      label: text('标签', '项目名称', '显示在输入框上方。'),
+      value: text('当前值', '', '可在预览中直接输入，超限时保留原文。'),
+      placeholder: text('占位文字', '请输入项目名称', '仅在字段为空时显示。'),
+      icon: glyph,
+      size,
+      limit: choice(
+        '字数限制',
+        '12',
+        { 0: '不限制', 12: '12 字', 24: '24 字', 50: '50 字' },
+        '按可见字符计数，0 表示不限制。',
+      ),
+      state: choice(
+        '可用状态',
+        'normal',
+        { normal: '可编辑', readonly: '只读', disabled: '禁用' },
+        '只读允许选择和复制，禁用不可聚焦。',
+      ),
+      clearable: toggle('允许清空', true, '有值且可编辑时显示清空按钮。'),
+    },
+    samples: [
+      ['基础输入', { icon: 'pencil' }],
+      ['搜索输入', { icon: 'search', label: '关键词', placeholder: '搜索组件', limit: '0' }],
+      ['超限提示', { value: '这一段文字已经超过十二个字了' }],
+      ['只读输入', { state: 'readonly', value: 'Foldlight' }],
+      ['禁用输入', { state: 'disabled', value: '不可编辑' }],
+    ],
+  },
+  s: {
+    title: '选择器',
+    name: 'Select',
+    usage: '从示例色板选择标签。方向键浏览，回车确认，Esc 收起。多选可再次选择来移除。',
+    props: {
+      label: text('标签', '标签颜色', '标明选择内容。'),
+      placeholder: text('占位文字', '选择颜色', '未选中任何项时显示。'),
+      multiple: toggle('允许多选', false, '切回单选时仅保留首项。'),
+      value: {
+        ...choice(
+          '已选项',
+          ['green'],
+          colorOptions,
+          '当前选择的颜色标识数组。编辑器中可取消选中，雾灰色为禁用示例。',
+        ),
+        multi: true,
+      },
+      searchable: toggle('允许搜索', true, '按名称或英文标识过滤选项。'),
+      size,
+      state,
+    },
+    samples: [
+      ['单选', {}],
+      ['多选', { multiple: true, value: ['green', 'blue'] }],
+      ['仅浏览选项', { searchable: false, value: [] }],
+      ['禁用选择', { state: 'disabled', value: ['violet'] }],
+    ],
+  },
+  t: {
+    title: '表格',
+    name: 'Table',
+    usage: '用于对照结构化数据。点击更新数据观察反馈，点击使用次数排序。这里使用三行本地示例。',
+    props: {
+      state: choice(
+        '数据状态',
+        'ready',
+        { ready: '有数据', empty: '空数据', loading: '加载中', error: '加载失败' },
+        '非正常状态保留表头，占位区可在失败时重试。',
+      ),
+      density: choice(
+        '行间距',
+        'regular',
+        { compact: '紧凑', regular: '常规', relaxed: '宽松' },
+        '控制每行高度。',
+      ),
+      order: choice(
+        '排序',
+        'original',
+        { original: '原始顺序', asc: '次数升序', desc: '次数降序' },
+        '按使用次数排序，更新数值后再次排序。',
+      ),
+      striped: toggle('斑马纹', false, '交替显示行底色。'),
+      showHex: toggle('显示色值', true, '隐藏或显示 HEX 颜色列。'),
+    },
+    samples: [
+      ['基础表格', {}],
+      ['紧凑表格', { striped: true, density: 'compact', order: 'desc' }],
+      ['空数据', { state: 'empty' }],
+      ['加载状态', { state: 'loading' }],
+      ['错误重试', { state: 'error' }],
+    ],
+  },
+  d: {
+    title: '对话框',
+    name: 'Dialog',
+    usage: '需要用户做出决定时打开。左侧展示内容缩略图，点击打开对话框体验进出效果和还焦。',
+    props: {
+      title: text('标题', '保存修改？', '说明需要确认的操作。'),
+      description: text('说明', '修改仅在当前预览中生效。', '解释操作的影响。'),
+      confirm: text('确认文字', '保存', '使用明确的动作名称。'),
+      variant: choice(
+        '类型',
+        'confirm',
+        { confirm: '确认', info: '提示', danger: '危险' },
+        '提示型隐藏取消键，危险操作使用警示色。',
+      ),
+      width: choice(
+        '宽度',
+        'md',
+        { sm: '小', md: '中', lg: '大' },
+        '最大宽度为 20、25 或 32 rem。小屏保留页边距。',
+      ),
+      maskClose: toggle('点击遮罩关闭', true, '仅控制背景点击。关闭键和 Esc 始终可用。'),
+    },
+    samples: [
+      ['确认对话框', {}],
+      [
+        '提示对话框',
+        {
+          variant: 'info',
+          title: '保存成功',
+          description: '可以关闭窗口继续预览。',
+          confirm: '知道了',
+          width: 'sm',
+        },
+      ],
+      [
+        '危险操作',
+        {
+          variant: 'danger',
+          title: '删除项目？',
+          description: '这是模拟操作，不会删除文件。',
+          confirm: '删除',
+          maskClose: false,
+        },
+      ],
+    ],
+  },
+}
+export function properties(key, theme) {
+  const { options, default: base } = theme.effects[key]
+  return {
+    ...catalog[key].props,
+    effect: choice(
+      '增强效果',
+      'theme',
+      { theme: '跟随主题 · ' + options[base], ...options, none: '无效果' },
+      {
+        b: '按下时播放。切换效果只演示外观，不执行操作。',
+        i: '聚焦输入框时生效。',
+        s: '打开选项列表时生效。',
+        t: '点击更新数据时生效。',
+        d: '打开时生效，粒子模式在关闭时消散。',
+      }[key] + ' 系统减少动态效果优先。',
+    ),
+  }
+}

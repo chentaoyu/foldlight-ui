@@ -45,7 +45,7 @@ try {
     await click('#pick')
     await page.keyboard.press('ArrowDown')
     await page.keyboard.press('Enter')
-    assert.equal(await find('#value').innerText(), '海洋蓝')
+    assert.equal(await find('#pick span').innerText(), '海洋蓝')
     await click('#update')
     await find('td .jump').waitFor()
     await click('#sort')
@@ -56,19 +56,125 @@ try {
     await page.keyboard.press('Escape')
     await find('dialog').waitFor({ state: 'hidden' })
     assert.equal(await page.evaluate(() => document.activeElement.id), 'launch')
-    await click('#fx')
+    const choose = async (selector, value) => {
+      await click(selector)
+      await click('#choices [data-value="' + value + '"]')
+    }
+    assert.equal(await find('#fx').count(), 0)
+    await click('#launch')
+    await click('#yes')
+    assert.equal(await find('#pick span').innerText(), '松石绿')
+    const visit = async (key, total) => {
+      await click('aside a[href="#' + key + '"]')
+      await find('#example-' + key + '-0').waitFor()
+      assert.equal(await find('.sample').count(), total)
+      assert.equal(await find('.sample [data-prop=effect]').count(), total)
+      assert(
+        await page.evaluate(() => {
+          const props = Array.from(
+            document.querySelectorAll('.api tbody th code'),
+            (el) => el.textContent,
+          )
+          return (
+            document.body.scrollWidth <= innerWidth &&
+            Array.from(document.querySelectorAll('.sample')).every((section) => {
+              const fields = Array.from(
+                section.querySelectorAll('[data-prop]'),
+                (el) => el.dataset.prop,
+              )
+              return fields.join('|') === props.join('|')
+            })
+          )
+        }),
+      )
+    }
+    await visit('b', 8)
+    await find('#b-0-label').fill('添加任务')
+    assert.equal(await find('#example-b-0 .sample-button').innerText(), '添加任务')
+    assert.equal(await find('#example-b-1 .sample-button').innerText(), '保存')
+    await choose('#b-0-size', 'lg')
+    await choose('#b-0-effect', 'particles')
+    await click('#b-0-icon')
+    await find('.choice-search').fill('ui-grid')
+    await page.keyboard.press('Enter')
+    await click('#example-b-0 .sample-button')
+    assert.equal(await find('#example-b-0 .stage').getAttribute('data-effect'), 'particles')
+    assert.equal(await find('#example-b-1 .stage').getAttribute('data-effect'), 'ripple')
+    await click('#example-b-0 .sample-head button:last-child')
+    const config = JSON.parse(await find('#example-b-0 pre').textContent())
+    assert.deepEqual(
+      [config.props.icon, config.props.effect, config.props.size],
+      ['ui-grid', 'particles', 'lg'],
+    )
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: { writeText: async (text) => (window.copied = text) },
+        configurable: true,
+      })
+    })
+    await click('#example-b-0 .code-box button')
+    assert.deepEqual(await page.evaluate(() => JSON.parse(window.copied)), config)
+    await visit('i', 5)
+    await find('#example-i-0 .stage input').fill('正在编辑')
+    assert.equal(await find('#i-0-value').inputValue(), '正在编辑')
+    await find('#i-0-value').fill('01234567890123456')
+    await find('#example-i-0 .err').waitFor()
+    await choose('#i-0-limit', '24')
+    assert.equal(await find('#example-i-0 .err').isVisible(), false)
+    await visit('s', 4)
+    await click('#example-s-1-pick')
+    await click('#choices [data-value=rose]')
+    await page.keyboard.press('Escape')
+    assert.match(await find('#s-1-value').innerText(), /松石绿、海洋蓝、霞光粉/)
+    await choose('#s-1-multiple', 'false')
+    assert.equal(await find('#example-s-1-pick span').innerText(), '松石绿')
+    await choose('#example-s-1-pick', 'blue')
+    assert.equal(await find('#s-1-value span').innerText(), '海洋蓝')
+    await visit('t', 5)
+    await click('#example-t-0 .compact-btn')
+    await find('#example-t-0 .jump').waitFor()
+    await click('#example-t-4 tbody button')
+    assert.equal(await find('#t-4-state').innerText(), '有数据')
+    await visit('d', 3)
+    await find('#d-0-title').fill('测试窗口')
+    await choose('#d-0-effect', 'none')
+    await click('#example-d-0 .stage button')
+    assert.equal(await find('#dlgTitle').innerText(), '测试窗口')
+    assert.equal(await find('#dust').isVisible(), false)
+    await page.keyboard.press('Escape')
+    await find('dialog').waitFor({ state: 'hidden' })
+    await click('#example-d-1 .stage button')
+    await find('dialog #dust').waitFor()
+    await click('#yes')
+    await visit('b', 8)
+    assert.equal(await find('#b-0-label').inputValue(), '添加任务')
+    await click('#example-b-0 .sample-head button:first-of-type')
+    assert.equal(await find('#b-0-label').inputValue(), '新建')
+    await click('aside a[href="#icons"]')
+    await find('.glyph').first().waitFor()
+    assert.equal(await find('.glyph').count(), 316)
+    assert.equal(
+      await page.evaluate(
+        () =>
+          new Set(Array.from(document.querySelectorAll('.glyph small'), (el) => el.textContent))
+            .size,
+      ),
+      316,
+    )
+    await find('.icon-search input').fill('ui-button')
+    assert.equal(await find('.glyph').count(), 2)
+    await click('.glyph-grid .glyph:first-child')
+    assert(await page.evaluate(() => window.copied.startsWith('<svg')))
+    await find('.icon-search input').fill('search')
+    await find('.glyph').first().click()
+    assert(await page.evaluate(() => window.copied.includes('ISC License')))
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await visit('b', 8)
+    assert.equal(await find('#example-b-0 .stage').getAttribute('data-effect'), 'none')
+    await click('#top')
+    await find('#launch').waitFor()
     await click('#launch')
     assert.equal(await find('#dust').isVisible(), false)
-    await click('#yes')
-    assert.equal(await find('#value').innerText(), '松石绿')
-    await click('#s .go')
-    await click('#options button:nth-child(2)')
-    await click('#pick')
-    await click('#opt2')
-    await page.keyboard.press('Escape')
-    await click('#top')
-    await find('#b').waitFor()
-    assert.match(await find('#value').innerText(), /松石绿、霞光粉/)
     assert.deepEqual(errors, [])
     await page.close()
     console.log(engine, width, 'px — five components OK')

@@ -28,19 +28,9 @@
         <a href="#all" id="top">基础组件</a><a href="#spec" id="spec">设计规范</a>
       </nav>
       <div class="end inline">
-        <span class="inline"><i class="dot"></i>极光 Aurora</span><span class="divider"></span
+        <span id="theme" class="inline"></span><span class="divider"></span
         ><button class="icon" id="reset" title="恢复默认设置" aria-label="恢复默认设置">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-            fill="none"
-          >
-            <path d="M20 8a9 9 0 1 0 1 7M20 3v5h-5" />
-          </svg>
+          <i data-glyph="rotate-ccw"></i>
         </button>
       </div>
     </header>
@@ -48,140 +38,45 @@
     <main>
       <div class="title">
         <h1>基础组件</h1>
-        <button class="toggle" role="switch" aria-checked="true" id="fx">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-            fill="none"
-          >
-            <path
-              d="M3 19 14 8l2 2L5 21zM6 2v5M3.5 4.5h5M19 14v6M16 17h6M20 2v4M18 4h4M11 11l2 2"
-            />
-          </svg>
-          增强效果<i></i>
-        </button>
+        <div id="title-links"></div>
       </div>
       <div class="grid">
         <section class="panel" id="b">
           <div class="actions">
             <button class="btn primary" id="new">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="none"
-              >
-                <path d="M12 3v18M3 12h18" />
-              </svg>
+              <i data-glyph="plus"></i>
               新建</button
             ><button class="btn soft" id="save">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="none"
-              >
-                <path d="M3 3h14l4 4v14H3zM8 3v7h8V3" />
-              </svg>
+              <i data-glyph="save"></i>
               保存</button
             ><button class="btn" id="cancel">取消</button
             ><button class="btn danger" id="del">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="none"
-              >
-                <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
-              </svg>
+              <i data-glyph="trash-2"></i>
               删除</button
             ><button class="btn" disabled>禁用</button
             ><button id="star" class="btn" aria-pressed="false" aria-label="收藏" title="收藏">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="none"
-              >
-                <path d="M12 2l3.1 6.4L22 9.5l-5 5 .95 7L12 18l-6.1 3.5 1-7-5-5L9 8.4z" />
-              </svg>
+              <i data-glyph="star"></i>
             </button>
           </div>
         </section>
         <section class="panel" id="i">
           <label class="label" for="name">项目名称</label>
           <div class="field" id="textField">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              stroke-width="1.65"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              fill="none"
-            >
-              <path d="M3 21l1-6L16 3q1-1 2 0l3 3q1 1 0 2L9 20zM14 5l5 5" /></svg
+            <i data-glyph="pencil"></i
             ><input
               id="name"
               placeholder="请输入项目名称"
               autocomplete="off"
               aria-describedby="counter error"
             /><button hidden class="icon" id="clear" aria-label="清空">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="none"
-              >
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg></button
+              <i data-glyph="x"></i></button
             ><span id="counter" class="count">0/12</span>
           </div>
           <div id="error" class="err" aria-live="polite" hidden></div>
         </section>
         <section class="panel" id="s">
-          <label class="label" id="sl" for="pick">标签颜色</label
-          ><button
-            id="pick"
-            class="field"
-            aria-controls="list"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-labelledby="sl value"
-          >
-            <i class="dot"></i><span id="value">松石绿</span
-            ><span class="caret inline"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.65"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-                fill="none"
-              >
-                <path d="M5 9l7 7 7-7" /></svg
-            ></span>
-          </button>
+          <label class="label" id="sl" for="pick">标签颜色</label>
+          <div id="color-holder"></div>
         </section>
         <section class="panel" id="t">
           <div class="scroller" role="region" aria-label="示例颜色数据" tabindex="0">
@@ -208,13 +103,10 @@
           <button class="btn primary" id="launch">打开对话框</button>
         </section>
       </div>
-      <section class="panel" id="options" hidden>
-        <div class="actions"></div>
-        <p></p>
-      </section>
+      <div id="detail" hidden></div>
       <div id="guide" hidden>
         <section class="panel">
-          <h2>极光 <small>Aurora</small></h2>
+          <h2 id="current-theme">极光 Aurora</h2>
           <div id="swatches"></div>
           <p>控件用底色区分层级，键盘聚焦时显示轮廓。错误同时提供文字说明。</p>
         </section>
@@ -236,54 +128,17 @@
           <h2>键盘与减少动态效果</h2>
           <p>
             Tab 切换焦点，方向键浏览选项，Enter 确认，Esc
-            退出。跟随系统减少动态效果的设置，也可以手动关闭增强。表格与按钮仅在本页模拟数据和操作。
+            退出。跟随系统减少动态效果的设置，也可以在每个示例里选择「无效果」。表格与按钮仅在本页模拟数据和操作。
           </p>
         </section>
       </div>
     </main>
-    <div id="popup" hidden>
-      <div class="field search">
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="1.65"
-          stroke-linejoin="round"
-          stroke-linecap="round"
-          fill="none"
-        >
-          <path d="M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6" /></svg
-        ><input
-          id="query"
-          type="text"
-          role="combobox"
-          aria-label="搜索标签颜色"
-          aria-autocomplete="list"
-          aria-controls="list"
-          aria-expanded="true"
-          placeholder="搜索颜色"
-          autocomplete="off"
-        />
-      </div>
-      <div id="list" role="listbox" aria-labelledby="sl"></div>
-      <p id="none" hidden role="status">没有匹配的颜色</p>
-    </div>
     <div id="notice" role="status"></div>
     <dialog aria-labelledby="dlgTitle" aria-describedby="dlgDesc">
       <div class="row">
         <h2 id="dlgTitle">恢复默认设置？</h2>
         <button class="icon" id="close" aria-label="关闭">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="1.65"
-            stroke-linejoin="round"
-            stroke-linecap="round"
-            fill="none"
-          >
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
+          <i data-glyph="x"></i>
         </button>
       </div>
       <p id="dlgDesc"></p>
