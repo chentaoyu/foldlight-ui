@@ -9,10 +9,11 @@ const run = (cwd, bin, ...args) =>
 const install = (cwd, ...args) =>
   run(cwd, 'npm', 'install', '--no-audit', '--no-fund', '--prefer-offline', ...args)
 try {
+  const cliOnly = process.env.FOLDLIGHT_CLI_TGZ
   const pkg =
-    process.env.FOLDLIGHT_TGZ ||
+    cliOnly || process.env.FOLDLIGHT_TGZ ||
     run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
-  install(temp, process.env.FOLDLIGHT_TGZ ? resolve(pkg) : join(temp, pkg))
+  install(temp, cliOnly || process.env.FOLDLIGHT_TGZ ? resolve(pkg) : join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
   assert.equal(
     run(temp, cli, '--version').trim(),
@@ -22,12 +23,21 @@ try {
     run(temp, cli, 'list', 'components').trim().split('\n').length,
     JSON.parse(readFileSync('dist/components.json', 'utf8')).length,
   )
-  const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
-    cwd: temp,
-    input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
-    encoding: 'utf8',
-  })
-  assert.equal(JSON.parse(tools).result.tools.length, 7)
+  if (cliOnly) {
+    const manifest = JSON.parse(readFileSync(join(temp, 'node_modules/@foldlight/cli/package.json')))
+    assert.deepEqual(Object.keys(manifest.bin), ['foldlight'])
+    assert.equal(manifest.version, run(temp, cli, '--version').trim())
+    assert.equal(run(temp, cli, 'list', 'themes').trim().split('\n').length, 11)
+    assert.ok(JSON.parse(run(temp, cli, 'plan', '深色数据中台')).template)
+    assert.ok(JSON.parse(run(temp, cli, 'search', '面积')).length)
+  } else {
+    const tools = execFileSync(join(temp, 'node_modules', '.bin', 'foldlight-mcp'), [], {
+      cwd: temp,
+      input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
+      encoding: 'utf8',
+    })
+    assert.equal(JSON.parse(tools).result.tools.length, 7)
+  }
   const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
   const list = run(temp, cli, 'list', 'templates')
     .trim()

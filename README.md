@@ -16,6 +16,19 @@
 
 [分版计划与验收标准](docs/roadmap.md) · [从 v1.0.0 升级](docs/upgrade.md)
 
+## 使用 npm 创建项目
+
+[折光 CLI](https://www.npmjs.com/package/@foldlight/cli) · [命令说明](docs/cli.md)
+
+```sh
+npx @foldlight/cli@latest create my-app --template dashboard
+cd my-app
+npm install
+npm run dev
+```
+
+CLI 会把组件库复制到项目的 vendor 目录，现有组件导入路径保持不变。只需创建静态网页时使用 `--template html`。
+
 从页面模板分类进入工作台，在模板侧栏展开「用一句话选型」，输入「深色数据中台」试用。已安装本库后，也可在终端执行以下命令。
 
 ```sh
@@ -147,6 +160,7 @@ node tests/fields.mjs
 # 安装相应 Playwright 浏览器后，可分别选 chromium、firefox、webkit
 ENGINE=firefox node tests/engines.mjs
 npm run test:package
+npm run pack:cli
 npm pack
 # GitHub Pages 发布完成后执行
 npm run test:live

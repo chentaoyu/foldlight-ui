@@ -1,0 +1,48 @@
+// Keep the CLI's npm identity separate from the import path in existing templates.
+import { execFileSync } from 'node:child_process'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const out = resolve(process.argv[2] || 'preview')
+const library = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+const { version, repository, engines, license } = library
+const stage = mkdtempSync(join(tmpdir(), 'foldlight-cli-'))
+const manifest = (dir, data) =>
+  writeFileSync(join(dir, 'package.json'), JSON.stringify(data, null, 2) + '\n')
+
+try {
+  const runtime = join(stage, 'runtime')
+  mkdirSync(out, { recursive: true })
+  for (const file of ['bin/foldlight.mjs', 'dist', 'starters', 'brand/icon.svg']) {
+    cpSync(join(root, file), join(runtime, file), { recursive: true })
+  }
+  const { name, exports, types, main, peerDependencies, sideEffects } = library
+  const tools = ['react', 'react-dom', '@types/react', '@types/react-dom', 'typescript', 'vite']
+  manifest(runtime, {
+    name, version, private: true, type: 'module', exports, types, main, peerDependencies, sideEffects,
+    devDependencies: Object.fromEntries(tools.map((key) => [key, library.devDependencies[key]])),
+  })
+  manifest(stage, {
+    name: '@foldlight/cli',
+    version,
+    description: 'Foldlight UI · 折光 CLI · Scaffold React and HTML projects with templates and themes',
+    type: 'module',
+    bin: { foldlight: 'runtime/bin/foldlight.mjs' },
+    files: ['runtime'],
+    keywords: ['foldlight', 'cli', 'react', 'vite', 'scaffold', 'ui'],
+    homepage: 'https://chentaoyu.github.io/foldlight-ui/',
+    repository,
+    license,
+    engines,
+    publishConfig: { access: 'public', registry: 'https://registry.npmjs.org/' },
+  })
+  cpSync(join(root, 'docs/cli.md'), join(stage, 'README.md'))
+  execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm',
+    ['pack', '--ignore-scripts', '--silent', '--pack-destination', out],
+    { cwd: stage, stdio: 'inherit' })
+} finally {
+  rmSync(stage, { recursive: true, force: true })
+}
