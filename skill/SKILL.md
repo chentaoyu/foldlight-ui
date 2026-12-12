@@ -13,7 +13,7 @@ description: 通用 Web 与 App 设计和改版。两轮交互预览，默认先
 
 ## 使用 Foldlight UI（折光）
 
-用户要用折光、复用本地 Web 库或从模板起步时，先看[组件与脚手架](references/foldlight.md)。已有项目先核对包版本、CSS 和现有设计系统。折光 v1.0.0 提供 72 个 React 组件、52 个 React 模板和 1 个静态 HTML 模板，先用 list templates 和 list components 核对安装版本的目录。用户指定直接搭建时使用脚手架，要求选型时沿用两轮流程。模板里的数据只供演示。
+用户要用折光、复用本地 Web 库或从模板起步时，先看[组件与脚手架](references/foldlight.md)。已有项目先核对包版本、CSS 和现有设计系统。折光 v1.0.1 提供 78 个 React 组件、58 个 React 模板和 1 个静态 HTML 模板，先用 list templates 和 list components 核对安装版本的目录。用户指定直接搭建时使用脚手架，要求选型时沿用两轮流程。模板里的数据只供演示。
 
 ## 业务界面从任务开始
 

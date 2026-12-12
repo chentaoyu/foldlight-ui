@@ -1,15 +1,15 @@
-# Foldlight UI v1.0.0 · 对照与使用索引
+# Foldlight UI v1.0.1 · 对照与使用索引
 
 对照日期为 2026-12-12。参考 [Ingot UI 组件与页面分类](https://ingotui.com/categories/page-templates)、[公开模板](https://ingotui.com/templates)及[官网](https://ingotui.com/)。这里只比较可见的任务类型，折光独立编写代码、交互、示例数据和图形。
 
 | 口径 | Ingot UI 公开页面 | 折光 |
 |---|---|---|
-| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 72 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
-| 页面 | 分类显示 188 条，另列 17 个免费示例 | 53 个可用 CLI 创建的模板，共 52 个 React 与 1 个 HTML |
+| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 78 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
+| 页面 | 分类显示 188 条，另列 17 个免费示例 | 59 个可用 CLI 创建的模板，共 58 个 React 与 1 个 HTML |
 | 视觉 | 11 套设计系统 | 11 套主题，含排版、间距、导航、阴影与控件形状 |
 | 图表 | 499 个目录条目 | 趋势、柱形、环图、排名、漏斗、热力图、仪表盘、K 线、双轴、桑基、矩形树图与关系图 |
 
-两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库和 Figma 图层。已支持 128 个图标与[本地只读 MCP](workspace.md)。多级流量布局、大规模图自动排版、实时任务调度、服务端分页、富文本排版和支付服务仍需专门实现。详见[进阶使用说明](advanced.md)。
+两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库和 Figma 图层。已支持 256 个图标与[本地只读 MCP](workspace.md)。多级流量布局、大规模图自动排版、实时任务调度、服务端分页、复杂富文本排版和支付服务仍需专门实现。详见[进阶使用说明](advanced.md)。
 
 ## 17 个公开示例的场景映射
 
@@ -33,6 +33,7 @@
 |---|---|
 | 搭建器 | PageBuilder、PageCanvas |
 | 工作台与图标 | AppShell、SplitPane、Icon |
+| 企业控件 | SmartTable、ConditionalForm、TreeView、RichTextEditor、FileManager、PermissionMatrix |
 | 文档与筛选 | FileDropzone、PdfViewer、DateRange、FilterBuilder |
 | 智能体协作 | ChatComposer、MessageList、AgentTimeline |
 | 身份与支付 | AuthForm、PasswordInput、PaymentCard、InvoiceSummary |
@@ -55,9 +56,20 @@
 
 ## 按任务创建页面
 
-在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，切换模板会重置，搭建器可导出草稿。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
+在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，切换模板会重置，搭建器可主动保存本机草稿或导出 JSON。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
 
-### v1.0 新增
+### 六个行业起点
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [组合压力测试](../starters/portfolio.tsx) | `portfolio` | 设置资产权重，检查输入约束，切换压力情景。 |
+| [知识库问答](../starters/copilot.tsx) | `copilot` | 输入制度问题，按关键词查找条款并回到出处。 |
+| [数据中台](../starters/warehouse.tsx) | `warehouse` | 按树选表，定位缺失字段，搜索和隐藏列。 |
+| [租户开通](../starters/tenant.tsx) | `tenant` | 填写租户资料，设置角色权限，模拟开通。 |
+| [内容发布台](../starters/publisher.tsx) | `publisher` | 编辑轻量 Markdown，管理附件，模拟发布与恢复。 |
+| [工作室官网](../starters/agency.tsx) | `agency` | 筛选案例，生成本机咨询草稿。 |
+
+### v1.0.0 新增
 
 | 模板源码 | CLI 名称 | 可试操作 |
 |---|---|---|
@@ -74,7 +86,7 @@
 | [多标签工作台](../starters/workspace.tsx) | `workspace` | 展开侧栏，切换研报批注与收藏夹，拖动分隔条。 |
 | [PDF 阅读器](../starters/documents.tsx) | `documents` | 预览示例或拖入本机 PDF，浏览器本地读取。 |
 | [组合筛选](../starters/filters.tsx) | `filters` | 选择日期范围，叠加项目、金额和地区条件。 |
-| [图标中心](../starters/icons.tsx) | `icons` | 中英文搜索 128 个图标，复制 SVG 或 JSX。 |
+| [图标中心](../starters/icons.tsx) | `icons` | 中英文搜索 256 个图标，复制 SVG 或 JSX。 |
 | [智能体协作](../starters/assistant.tsx) | `assistant` | 发送消息，分步查看模拟的资料检索、统计与审核记录。 |
 
 ### 经营

@@ -1,4 +1,4 @@
-# 折光 v1.0.0 · 从一个工作台开始
+# 折光 v1.0.1 · 从一个工作台开始
 
 在已经安装折光的项目内运行以下命令，生成可移动的 React 工程。需要 Node.js 20.19+，具体版本同时满足本地 Vite 要求。
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-也可以[直接试用工作台](https://chentaoyu.github.io/foldlight-ui/?v=1.0.0#workspace)。先打开「研报批注」，写下一句话，再切到「收藏夹」并关闭收藏夹标签。批注会保留在页面内存中，刷新或切换模板会清空。
+也可以[直接试用工作台](https://chentaoyu.github.io/foldlight-ui/?v=1.0.1#workspace)。先打开「研报批注」，写下一句话，再切到「收藏夹」并关闭收藏夹标签。批注会保留在页面内存中，刷新或切换模板会清空。
 
 ## v0.4 的十个工作区组件
 
@@ -18,7 +18,7 @@ npm run dev
 | [workspace](../starters/workspace.tsx) | AppShell 用 groups 组织分组和页面，actions 放顶栏操作。SplitPane 的 initial 是左侧宽度百分比 | 页面 id 全局唯一。切换标签保留挂载，关闭会卸载。分隔条支持拖动、左右键、Home 和 End。容器宽度 ≤ 520px 时上下排列 |
 | [documents](../starters/documents.tsx) | FileDropzone 的 onFile 提供本地 File。PdfViewer 的 file 接受 Blob 或 null | 默认上限 20 MiB。模板只检查后缀、大小和 PDF 文件头。浏览器负责显示，文档切换时会释放临时 URL。未实现上传、OCR、表格抽取或文件安全扫描 |
 | [filters](../starters/filters.tsx) | DateRange 返回 start / end。FilterBuilder 返回 mode 和 rules | 日期含两端，日期范围与条件组同时生效。组内可选全部或任一满足。模板忽略空条件，比较数值和文本。服务端需另行校验字段与操作符 |
-| [icons](../starters/icons.tsx) | Icon 接收 glyph、size、stroke 和可选的无障碍 label | 仅传入可信图形数据。装饰图标默认对读屏隐藏。128 个图标取自 Lucide 0.550.0，再分发需保留[许可](../dist/LUCIDE-LICENSE) |
+| [icons](../starters/icons.tsx) | Icon 接收 glyph、size、stroke 和可选的无障碍 label | 仅传入可信图形数据。装饰图标默认对读屏隐藏。256 个图标取自 Lucide 0.550.0，再分发需保留[许可](../dist/LUCIDE-LICENSE) |
 | [assistant](../starters/assistant.tsx) | ChatComposer 收集消息，MessageList 显示对话，AgentTimeline 展示任务状态和记录 | 本地手动推进固定样例。接入实际系统时，传入可公开的任务摘要与脱敏后的工具结果。消息可用 Ctrl / ⌘ + Enter 发送 |
 
 ### 单独使用一个图标
@@ -54,6 +54,7 @@ export const DocumentIcon = () => <Icon glyph={fileText} size={20} label="文档
 
 | 工具 | 参数示例 | 结果 |
 |---|---|---|
+| plan_project | `{"prompt":"深色数据中台"}` | 推荐组件、主题、脚手架命令、App.tsx 和 layout.css。自定义看板附 page.json |
 | compose_page | 传入 [page 对象](studio.md) | 生成可导入的页面配置、TSX 和 CSS |
 | search_library | `{"query":"PDF"}` | 返回分类、名称与 id。可按 kind 过滤。空关键词可列目录，每页最多 30 项，offset 从 0 开始 |
 | get_template | `{"id":"workspace"}` | 模板源码和脚手架命令，需由调用者决定是否执行 |

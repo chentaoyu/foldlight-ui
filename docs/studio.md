@@ -1,6 +1,6 @@
 # Foldlight UI 1.0 · 从画布到项目
 
-[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.0.0#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.0.0)
+[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.0.1#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.0.1)
 
 ## 一次完整操作
 
@@ -10,7 +10,7 @@
 4. 点击「预览成品」核对页面。下载 JSON 后可重新导入继续编辑。切换模板、切换到其他栏目或刷新前请先导出，页面没有云端保存。导入时仅接收通过校验的配置，失败保留草稿。
 5. 下载 TSX，把文件放进已安装折光的 React 项目。导出的 App.tsx 依赖库的 PageCanvas。另可下载品牌 CSS，在加载折光样式后，给主题容器加上 foldlight-brand 类。
 
-已安装 1.0.0 的项目也可用 CLI 直接创建一个新目录。第二条命令中的 page.json 是搭建器导出的文件。
+已安装 1.0.1 的项目也可用 CLI 直接创建一个新目录。第二条命令中的 page.json 是搭建器导出的文件。
 
 ```sh
 npx foldlight --version
@@ -21,6 +21,22 @@ npm run dev
 ```
 
 要从编辑器本身起步，请用 `npx foldlight create my-editor --template builder`。--spec 自带主题，不与 --template、--theme、--dark 或 --compact 合用。CLI 拒绝覆盖已有目录。
+
+### 草稿与窄屏预览
+
+点击「手机画布」预览窄布局。「保存草稿」主动写入浏览器本地存储，同一个 draftKey 只保留一份。用「恢复草稿」读取或「清除草稿」删除。未提供 draftKey 时仅支持文件导入导出。浏览器可能限制本地文件的存储，重要内容请下载 JSON。
+
+### 用一句话选型
+
+展开模板侧栏的选型框，或从 studio 导入 planProject。输入 1–1000 个字符，指定一套主题、明暗和密度。离线规则识别压力测试、知识库、数据中台、租户、内容管理、官网、PDF 复核、投研、万行、搭建器和看板等关键词。优先选专用模板。没有专用场景时，可用指标、趋势、柱状、环形、排名、进度、摘要、明细表按出现顺序各生成一个区块，中文引号内可指定看板标题。多场景或风格冲突时请拆分。示例数值只用于预览。
+
+```sh
+npx foldlight plan '深色投研'
+npx foldlight create desk --prompt '石墨紧凑数据中台'
+npx foldlight create report --prompt '「销售月报」看板，趋势、指标、排名'
+```
+
+plan 只返回建议。create --prompt 自动生成工程，不能同时指定主题、模板或配置。plan_project 返回含 page 的方案时，请将 page 对象单独保存为 page.json，再运行返回的 --spec 命令。网页会在搭建器内打开这些区块，可下载 JSON 和成品 TSX。复杂语义和多次重复区块可用 compose_page。
 
 ## 稳定入口
 
@@ -73,8 +89,8 @@ export function Editor() {
 
 ## 两个业务模板
 
-- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.0.0#evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
-- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.0.0#research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
+- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.0.1#evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
+- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.0.1#research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
 
 ## 升级与验证
 
