@@ -1,3 +1,4 @@
+import { fillMotion, playPart } from '../motion.js'
 import {
   T,
   C,
@@ -36,7 +37,7 @@ export const pickers = {
       disabled,
     },
     { 选择日期: {}, 跨月区间: { range: true, value: '2026-12-29,2027-01-05', weekdays: true } },
-    ({ p, update }) => {
+    ({ p, update, fx }) => {
       const grid = box('fl-calendar'),
         title = n('strong', { 'aria-live': 'polite' }),
         status = note('')
@@ -68,6 +69,8 @@ export const pickers = {
         d.setUTCMonth(d.getUTCMonth() + step)
         month = iso(d).slice(0, 7)
         paint()
+        playPart(title, fx, 'month')
+        playPart(grid, fx, 'month', 0, step * 20, 0)
       }
       function paint(focus) {
         title.textContent = month.replace('-', ' 年 ') + ' 月'
@@ -95,7 +98,10 @@ export const pickers = {
             },
           )
           grid.append(day)
-          if (s === focus) day.focus({ preventScroll: true })
+          if (s === focus) {
+            day.focus({ preventScroll: true })
+            playPart(day, fx, 'mark')
+          }
         }
         const available = Array.from(grid.querySelectorAll('button:not(:disabled)'))
         const cursor =
@@ -208,7 +214,7 @@ export const pickers = {
   Upload: def(
     { label: T('操作文字', '选择文件'), fail: B('首次模拟失败', false), disabled },
     { 拖放或选择: {}, 失败重试: { fail: true } },
-    ({ p, cleanup }) => {
+    ({ p, cleanup, fx }) => {
       const field = n('input', { type: 'file', hidden: true, disabled: p.disabled })
       const trigger = btn([g('upload'), p.label], () => field.click(), { disabled: p.disabled })
       const msg = n('div', { role: 'status' }, '也可拖放单个文件'),
@@ -223,7 +229,10 @@ export const pickers = {
         let percent = 0
         const show = (text) => {
           msg.textContent = file.name + ' · ' + text
+          const old = parseFloat(bar.firstChild.style.width) || 0
           bar.firstChild.style.width = percent + '%'
+          if (!bar.hidden && percent > 0) fillMotion(bar.firstChild, fx, old, 140)
+          if (!text.endsWith('%')) playPart(msg, fx, 'status')
         }
         bar.hidden = false
         show('0%')

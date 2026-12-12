@@ -65,6 +65,7 @@ try {
     assert.equal(await find('#fx').count(), 0)
     await click('#launch')
     await click('#yes')
+    await find('dialog').waitFor({ state: 'hidden' })
     assert.equal(await find('#pick span').innerText(), '松石绿')
     const visit = async (key, total) => {
       await click('aside a[href="#' + key + '"]')
@@ -142,12 +143,22 @@ try {
     await click('#example-d-0 .effect-tools button:last-child')
     await click('#example-d-0 .stage button')
     assert.equal(await find('#dlgTitle').innerText(), '测试窗口')
-    assert.equal(await find('#dust').isVisible(), false)
+    assert.equal(
+      await find('dialog').evaluate((el) =>
+        el.getAnimations({ subtree: true }).some((a) => a.id.startsWith('foldlight:')),
+      ),
+      false,
+    )
     await page.keyboard.press('Escape')
     await find('dialog').waitFor({ state: 'hidden' })
     await click('#example-d-1 .stage button')
-    await find('dialog #dust').waitFor()
+    assert(
+      await find('dialog').evaluate((el) =>
+        el.getAnimations({ subtree: true }).some((a) => a.id.endsWith(':enter')),
+      ),
+    )
     await click('#yes')
+    await find('dialog').waitFor({ state: 'hidden' })
     await visit('b', 8)
     assert.equal(await find('#b-0-label').inputValue(), '添加任务')
     await click('#example-b-0 .sample-head button:first-of-type')
@@ -176,7 +187,12 @@ try {
     await click('#top')
     await find('#launch').waitFor()
     await click('#launch')
-    assert.equal(await find('#dust').isVisible(), false)
+    assert.equal(
+      await find('dialog').evaluate((el) =>
+        el.getAnimations({ subtree: true }).some((a) => a.id.startsWith('foldlight:')),
+      ),
+      false,
+    )
     assert.deepEqual(errors, [])
     await page.close()
     const full = await browser.newPage({

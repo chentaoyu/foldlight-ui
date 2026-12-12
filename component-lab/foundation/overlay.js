@@ -17,7 +17,7 @@ import {
   message,
 } from './kit.js'
 
-import { animate } from '../motion.js'
+import { animate, cancelExit, exit } from '../motion.js'
 const label = T('按钮文字', '查看说明')
 const title = T('标题', '设置已保存')
 const text = T('说明', '刷新后可查看最新内容。')
@@ -53,7 +53,10 @@ function floating({ p, cleanup, fx, host }, tip) {
       Math.max(8, Math.min(innerHeight - h - 8, above ? r.top - h - 8 : r.bottom + 8)) + 'px'
   }
   function open() {
-    if (!panel.hidden) return
+    if (!panel.hidden) {
+      cancelExit(panel)
+      return
+    }
     panel.hidden = false
     place()
     animate(panel, fx)
@@ -63,7 +66,10 @@ function floating({ p, cleanup, fx, host }, tip) {
     }
   }
   function close(restore = false) {
-    panel.hidden = true
+    if (panel.hidden) return
+    exit(panel, fx, () => {
+      panel.hidden = true
+    })
     if (!tip) trigger.setAttribute('aria-expanded', false)
     if (restore) trigger.focus({ preventScroll: true })
   }
@@ -91,6 +97,7 @@ function floating({ p, cleanup, fx, host }, tip) {
   ]
   for (const [name, fn] of listeners) window.addEventListener(name, fn, true)
   cleanup(() => {
+    cancelExit(panel)
     panel.remove()
     for (const [name, fn] of listeners) window.removeEventListener(name, fn, true)
   })
@@ -111,7 +118,8 @@ export const overlay = {
         p.modal ? dialog.showModal() : dialog.show()
         animate(dialog, fx)
       })
-      const close = ib('x', '关闭抽屉', () => dialog.close())
+      const dismiss = () => exit(dialog, fx, () => dialog.close())
+      const close = ib('x', '关闭抽屉', dismiss)
       const field = input('关键词', extra.value || '', (e) => (extra.value = e.target.value), {
         placeholder: '输入关键词',
       })
@@ -127,21 +135,26 @@ export const overlay = {
           field,
           btn('应用筛选', () => {
             tell('已模拟筛选 ' + field.value)
-            dialog.close()
+            dismiss()
           }),
         ),
       )
+      dialog.oncancel = (e) => {
+        e.preventDefault()
+        dismiss()
+      }
       dialog.onclose = () => {
         if (dialog.isConnected && !dialog.open) trigger.focus({ preventScroll: true })
       }
       dialog.onclick = (e) => {
         if (e.target === dialog && p.modal) {
           const r = dialog.getBoundingClientRect()
-          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top) dialog.close()
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top) dismiss()
         }
       }
       document.body.append(dialog)
       cleanup(() => {
+        cancelExit(dialog)
         dialog.onclose = null
         dialog.close()
         dialog.remove()
@@ -199,7 +212,9 @@ export const overlay = {
       function hide() {
         clearTimeout(timer)
         if (toast.contains(document.activeElement)) trigger.focus()
-        toast.hidden = true
+        exit(toast, fx, () => {
+          toast.hidden = true
+        })
       }
       function pause() {
         if (timer) {
@@ -219,6 +234,7 @@ export const overlay = {
       document.body.append(toast)
       cleanup(() => {
         clearTimeout(timer)
+        cancelExit(toast)
         toast.remove()
       })
       return col(trigger, note('悬停可暂停，重复触发只显示一次。'))

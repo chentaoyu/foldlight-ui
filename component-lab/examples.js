@@ -1,5 +1,5 @@
 import { box } from './foundation/kit.js'
-import { stopEffect } from './motion.js'
+import { stopEffect, replay, snapshot, playPart } from './motion.js'
 import { icon, escape as esc } from './icons.js'
 import { activeEffect, colors, catalog } from './catalog.js'
 import { el, selectControl } from './controls.js'
@@ -40,7 +40,7 @@ function button({ host, p, extra, tell, openDialog }) {
   if (only) btn.setAttribute('aria-pressed', !!extra.selected)
   host.append(btn)
 }
-function input({ host, p, update }) {
+function input({ host, p, update, fx }) {
   const group = el('div', 'demo-field')
   const field = el('div', 'field', icon(p.icon))
   const label = el('label', 'demo-label', esc(p.label))
@@ -57,7 +57,8 @@ function input({ host, p, update }) {
   error.id = host.closest('section').id + '-error'
   error.setAttribute('role', 'status')
   editor.setAttribute('aria-describedby', error.id)
-  function check() {
+  function check(interactive = false) {
+    const wasInvalid = field.classList.contains('invalid')
     const n = count(editor.value),
       bad = p.limit !== '0' && n > Number(p.limit)
     editor.setAttribute('aria-invalid', bad)
@@ -65,16 +66,20 @@ function input({ host, p, update }) {
     error.textContent = bad ? '请缩短至 ' + p.limit + ' 个字以内' : ''
     field.classList.toggle('invalid', bad)
     counter.textContent = p.limit === '0' ? '' : n + '/' + p.limit
+    if (interactive) {
+      if (bad && !wasInvalid) playPart(error, fx, 'error')
+      else if (!bad && counter.textContent) playPart(counter, fx, 'value')
+    }
     clear.hidden = !p.clearable || !n || p.state !== 'normal'
   }
   editor.oninput = (e) => {
     if (!e.isComposing) {
-      check()
+      check(true)
       update('value', editor.value)
     }
   }
   editor.oncompositionend = () => {
-    check()
+    check(true)
     update('value', editor.value)
   }
   clear.onclick = () => {
@@ -116,7 +121,7 @@ const rows = [
   ['海洋', '#93C5FD'],
   ['霞光', '#FECACA'],
 ]
-function table({ host, p, extra, update, tell }) {
+function table({ host, p, extra, update, tell, fx }) {
   const wrap = el('div', 'demo-table ' + p.density + (p.striped ? ' striped' : ''))
   const refresh = el('button', 'compact-btn', icon('refresh-cw') + '更新数据')
   const scroll = el('div', 'table-scroll')
@@ -164,12 +169,14 @@ function table({ host, p, extra, update, tell }) {
     sort.onclick = () => {
       update('order', { original: 'asc', asc: 'desc', desc: 'original' }[p.order])
       paint()
+      scroll.querySelectorAll('tbody tr').forEach((row, i) => playPart(row, fx, 'row', i))
       scroll.querySelector('th button').focus({ preventScroll: true })
     }
     if (p.state === 'error')
       scroll.querySelector('td button').onclick = () => {
         update('state', 'ready')
         paint()
+        replay(host)
         refresh.focus({ preventScroll: true })
       }
   }
@@ -177,6 +184,8 @@ function table({ host, p, extra, update, tell }) {
     let i = extra.next++ % 3
     extra.values[i] += 16
     paint(i)
+    playPart(scroll.querySelector('.jump').previousElementSibling, fx, 'value')
+    playPart(scroll.querySelector('.jump'), fx, 'value', 1)
     tell(rows[i][0] + '使用次数增加了 16')
   }
   wrap.append(refresh, scroll)
@@ -223,9 +232,11 @@ export function preview(ctx) {
   cleanups.set(host, () => tasks.forEach((clean) => clean()))
   const focusable = () => Array.from(host.querySelectorAll('button,input,textarea,[tabindex],a'))
   function refresh() {
+    const before = snapshot(host)
     const i = focusable().indexOf(document.activeElement)
     preview(ctx)
     if (i >= 0) focusable()[i]?.focus({ preventScroll: true })
+    replay(host, false, before)
   }
   const set = (k, v) => {
     ctx.update(k, v)

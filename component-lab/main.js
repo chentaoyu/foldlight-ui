@@ -4,7 +4,7 @@ import { icon as ico, library } from './icons.js'
 import { catalog, themes, activeEffect, colors, motion } from './catalog.js'
 import { details, resetExamples } from './details.js'
 import { selectControl, dismiss } from './controls.js'
-import { animate, stopEffect } from './motion.js'
+import { animate, stopEffect, cancelExit, exit } from './motion.js'
 import { count } from './examples.js'
 import './details.css'
 import './foundation/base.css'
@@ -21,10 +21,8 @@ let theme = themes[themeKeys[0]],
   noticeTimer,
   saveTimer,
   dialogFx = 'none'
-const { drawArt, stopDust, particles } = createParticles({
+const { drawArt } = createParticles({
   art: $('#art'),
-  dust: $('#dust'),
-  dlg,
   enabled: () => !motion.matches,
   mode: () => (activeEffect(theme, 'd') === 'particles' ? 0 : 1),
 })
@@ -89,8 +87,7 @@ function route() {
   dismiss()
   dispose?.()
   dispose = null
-  if (dlg.open) finish(false)
-  stopDust()
+  if (dlg.open) finish(false, true)
   const key = location.hash.slice(1)
   page = Object.hasOwn(menu, key) || key === 'spec' ? key : 'all'
   const spec = page === 'spec',
@@ -204,8 +201,9 @@ function paintTable() {
         name +
         '</span></td><td>' +
         hex +
-        '</td><td>' +
+        '</td><td><span>' +
         counts[i].toLocaleString('en-US') +
+        '</span>' +
         (i === last ? '<span class="jump">+' + delta + '</span>' : '') +
         '</td></tr>'
       )
@@ -221,7 +219,7 @@ $('#update').onclick = () => {
   delta = [16, 8, 23, 11, 5][step++ % 5]
   counts[last] += delta
   paintTable()
-  animate($('#t'), activeEffect(theme, 't'), $('#t tbody .jump')?.closest('tr') || $('#t'))
+  animate($('#t tbody .jump').closest('tr'), activeEffect(theme, 't'))
   let a = $('#update')
   a.classList.remove('busy')
   void a.offsetWidth
@@ -232,7 +230,6 @@ let origin, removeDemo, demo
 function openBox(del = false, opener = document.activeElement, props = null) {
   if (dlg.open) return
   dismiss()
-  stopDust()
   origin = opener
   removeDemo = del
   demo = props
@@ -255,20 +252,14 @@ function openBox(del = false, opener = document.activeElement, props = null) {
   dlg.style.animation = 'none'
   dlg.showModal()
   $(props?.variant === 'info' ? '#yes' : '#no').focus()
-  const rect = dlg.getBoundingClientRect()
-  if (dialogFx === 'particles') {
-    dlg.style.animation = 'fadeIn .21s ease-out'
-    particles(rect, true)
-  } else animate(dlg, dialogFx)
+  animate(dlg, dialogFx)
 }
-function finish(ok) {
+function finish(ok, immediate = false) {
   if (!dlg.open) return
-  const rect = dlg.getBoundingClientRect()
-  stopEffect(dlg)
+  if (!immediate) return exit(dlg, dialogFx, () => finish(ok, true))
+  cancelExit(dlg)
   dlg.close()
-  stopDust()
   origin?.focus?.({ preventScroll: true })
-  if (dialogFx === 'particles') particles(rect, false)
   if (!ok) return
   if (demo) return tell('已确认演示操作')
   if (removeDemo) return tell('已模拟删除')
@@ -313,10 +304,7 @@ color.btn.id = 'pick'
 $('#color-holder').append(color.btn)
 function applyMotion() {
   document.body.classList.toggle('off', motion.matches)
-  if (motion.matches) {
-    stopDust()
-    $$('.aurora-fx').forEach((n) => stopEffect(n.parentElement))
-  }
+  if (motion.matches) stopEffect(document.body)
   setTheme(themeKeys.find((k) => themes[k] === theme))
   route()
 }

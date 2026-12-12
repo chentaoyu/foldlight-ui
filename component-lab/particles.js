@@ -1,4 +1,4 @@
-export function createParticles({ art, dust, dlg, enabled, mode }) {
+export function createParticles({ art, enabled, mode }) {
   const ratio = () => Math.min(2.5, devicePixelRatio || 1)
   let seedValue = 2147
   function rand() {
@@ -109,73 +109,5 @@ export function createParticles({ art, dust, dlg, enabled, mode }) {
   }
   new ResizeObserver(() => drawArt()).observe(art)
   document.addEventListener('visibilitychange', () => drawArt())
-  let burstId = 0
-  function stopDust() {
-    cancelAnimationFrame(burstId)
-    dust.hidden = true
-    document.body.append(dust)
-  }
-  function particles(rect, enter) {
-    stopDust()
-    if (!enabled()) return
-    if (enter) dlg.append(dust)
-    dust.hidden = false
-    let pad = 155,
-      w = rect.width + 2 * pad,
-      h = rect.height + 2 * pad,
-      scale = ratio()
-    dust.style.cssText =
-      'width:' +
-      w +
-      'px;height:' +
-      h +
-      'px;left:' +
-      (rect.left - pad) +
-      'px;top:' +
-      (rect.top - pad) +
-      'px'
-    dust.width = w * scale
-    dust.height = h * scale
-    let c = dust.getContext('2d')
-    c.scale(scale, scale)
-    let p = Array.from({ length: 850 }, () => {
-      let a = rand(),
-        side = rand() < 0.5 ? -1 : 1,
-        b = rand() < rect.width / (rect.width + rect.height),
-        x = b ? (a - 0.5) * (rect.width - 20) : (side * rect.width) / 2,
-        y = b ? (side * rect.height) / 2 : (a - 0.5) * (rect.height - 20),
-        angle = Math.atan2(y, x) + (rand() - 0.5) * 2,
-        dist = 25 + rand() * 122
-      return [
-        x,
-        y,
-        Math.cos(angle) * dist,
-        Math.sin(angle) * dist,
-        rand() * 1.9 + 0.55,
-        rand() * 0.24,
-        rand() > 0.5 ? '#4ce7bb' : enter ? '#e3fff9' : '#00ab95',
-      ]
-    })
-    let start = performance.now()
-    function frame(now) {
-      let t = (now - start) / 720
-      c.clearRect(0, 0, w, h)
-      if (t > 1) {
-        stopDust()
-        return
-      }
-      for (let [x, y, dx, dy, r, delay, col] of p) {
-        let k = Math.min(1, Math.max(0, (t - delay) / 0.76)),
-          q = enter ? (1 - k) ** 2 : k * (2 - k)
-        c.fillStyle = col
-        c.globalAlpha = Math.sin(k * Math.PI) ** 0.6
-        c.beginPath()
-        c.arc(w / 2 + x + dx * q + Math.sin(k * 6.28) * 8, h / 2 + y + dy * q, r, 0, Math.PI * 2)
-        c.fill()
-      }
-      burstId = requestAnimationFrame(frame)
-    }
-    burstId = requestAnimationFrame(frame)
-  }
-  return { drawArt, stopDust, particles }
+  return { drawArt }
 }

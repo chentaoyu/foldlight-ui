@@ -603,16 +603,14 @@ input:indeterminate + .fl-mark:before {
   width: 2.6rem;
   flex: none;
 }
-.fl-track:after {
+.fl-thumb {
   display: block;
-  content: '';
   width: 1.08rem;
   height: 1.08rem;
   background: white;
   border-radius: 50%;
-  transition: transform var(--time);
 }
-.fl-switch[aria-checked='true'] .fl-track:after {
+.fl-switch[aria-checked='true'] .fl-thumb {
   transform: translateX(1.12rem);
 }
 .fl-slider {
@@ -899,4 +897,11 @@ body:has(.fl-drawer[open]:not(:modal)):not(:has(dialog:modal)) {
 .fl-loading.busy .fl-col span {
   white-space: nowrap;
   overflow: hidden;
+}
+
+.fl-fold {
+  overflow: clip;
+}
+.fl-fold > span {
+  display: block;
 }

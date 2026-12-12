@@ -1,7 +1,7 @@
 import { icon, escape as esc, originals, library, notice } from './icons.js'
 import { catalog, properties, motion, resolved, activeEffect } from './catalog.js'
 import { el, selectControl, copyText, dismiss } from './controls.js'
-import { replay } from './motion.js'
+import { replay, bindInteraction, snapshot } from './motion.js'
 import { preview, unmount } from './examples.js'
 
 const records = new Map()
@@ -67,20 +67,8 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
     })
     config()
   }
-  // Playback is independent from render. Switching effects must not reset forms or uploads.
-  for (const type of ['click', 'change', 'focusin', 'drop', 'keydown']) {
-    host.addEventListener(type, (e) => {
-      if (type === 'focusin' && !e.target.matches('input,textarea')) return
-      if (type === 'keydown' && e.target.matches('input:not([type="range"]),textarea')) return
-      if (
-        type === 'keydown' &&
-        !['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'Enter', 'Home', 'End'].includes(e.key)
-      )
-        return
-      if (e.target.closest(':disabled,[aria-disabled="true"]')) return
-      replay(host)
-    })
-  }
+  host.dataset.component = catalog[key].name
+  bindInteraction(host)
   function change(k, v) {
     if (k === 'effect') {
       record.p.effect = v === theme.effects[key].default ? 'theme' : v
@@ -91,6 +79,7 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
       replay(host, true)
       return
     }
+    const before = snapshot(host)
     unmount(host)
     record.p[k] = v
     if (key === 's' && k === 'multiple' && !v) {
@@ -100,6 +89,7 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
     if (k === 'variant' || k === 'state') record.extra = {}
     if (k === 'value' && key === 's' && !record.p.multiple) record.p.value = v.slice(-1)
     draw()
+    replay(host, false, before)
   }
   function mount() {
     controls.replaceChildren()

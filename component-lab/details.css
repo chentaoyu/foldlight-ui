@@ -745,49 +745,6 @@ dialog .btn {
 .stage {
   isolation: isolate;
 }
-.aurora-fx {
-  display: block;
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-  contain: strict;
-}
-.aurora-fx i {
-  display: block;
-  position: absolute;
-  pointer-events: none;
-}
-.fx-beam {
-  border-radius: 12px;
-  background: linear-gradient(
-      110deg,
-      transparent 32%,
-      #14c3904d 41%,
-      #87fceaa6 46%,
-      #fff9 49%,
-      #47b9ff80 52%,
-      #956bfa52 57%,
-      transparent 67%
-    )
-    97% 0/310% 100%;
-}
-.fx-wave {
-  background: radial-gradient(
-    circle closest-side,
-    #16d9a830 0%,
-    #11bfa539 48%,
-    #11ccb676 70%,
-    #58ddd500 100%
-  );
-  border-radius: 50%;
-}
-.fx-mote {
-  width: 8px;
-  height: 8px;
-}
 .effect-label,
 .effect-tools {
   display: flex;
@@ -811,5 +768,45 @@ dialog .btn {
 @media (max-width: 610px) {
   .effect-tools button {
     min-height: 1.5rem;
+  }
+}
+
+.stage:not([data-effect='none']) .sample-button:active:not(:disabled, [aria-disabled='true']) {
+  transform: scale(0.91) !important;
+  transition: transform 80ms;
+}
+.stage .demo-label,
+.demo-table td > span,
+#t td:last-child span,
+.stage .count,
+.fl-demo small,
+.stage .fl-type,
+.fl-figure {
+  transform-origin: left center;
+}
+.demo-table td > span,
+#t td:last-child span,
+.fl-demo small,
+.stage .count,
+.stage .fl-affix,
+.mini-dialog b {
+  display: inline-block;
+}
+.fl-demo [role='tab'][aria-selected='true'],
+.fl-group .fl-button[aria-checked='true'],
+.fl-group .fl-button[aria-pressed='true'] {
+  position: relative;
+  z-index: 1;
+}
+.stage .fl-line.row {
+  transform-origin: left center;
+}
+.fl-control,
+.prop-effect .choice-button {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .sample-button:active:not(:disabled, [aria-disabled='true']) {
+    transform: none !important;
   }
 }

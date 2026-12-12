@@ -1,3 +1,4 @@
+import { playPart } from '../motion.js'
 import {
   T,
   C,
@@ -32,7 +33,7 @@ const entry = (v) =>
     label,
     id: label + '-' + all.slice(0, i).filter((x) => x === label).length,
   }))
-function collection({ p, update }, list) {
+function collection({ p, update, fx }, list) {
   const container = list ? n('ul', { class: 'fl-col' }) : row()
   const entries = entry(p.items)
   function paint(focus) {
@@ -63,10 +64,11 @@ function collection({ p, update }, list) {
     })
     container.replaceChildren(...children)
     if (!entries.length) container.append(n(list ? 'li' : 'span', { tabindex: -1 }, '暂无内容'))
-    if (focus != null)
-      (
-        container.children[Math.max(0, focus)].querySelector('button') || container.firstChild
-      ).focus()
+    if (focus != null) {
+      const next = container.children[Math.max(0, focus)]
+      ;(next.querySelector('button') || next).focus()
+      playPart(next, fx, 'selection')
+    }
   }
   paint()
   return container
@@ -255,7 +257,7 @@ export const display = {
               ),
             { 'aria-expanded': expanded, 'aria-controls': id },
           ),
-          n('div', { hidden: !expanded, id }, p.description),
+          n('div', { hidden: !expanded, id, class: 'fl-fold' }, n('span', {}, p.description)),
         )
       })
       return keys(root, 'button', false)

@@ -1,3 +1,4 @@
+import { switchMotion, playPart } from '../motion.js'
 import {
   T,
   C,
@@ -62,6 +63,7 @@ export const fields = {
         msg,
       )
       form.onsubmit = (e) => {
+        playPart(msg, form.closest('.stage')?.dataset.effect, 'status')
         e.preventDefault()
         const first = Array.from(user.value.trim()).length < +p.min,
           bad = p.email && (!mail.value || !mail.validity.valid)
@@ -144,6 +146,7 @@ export const fields = {
           min,
           max,
         )
+        if (dir) playPart(field, field.closest('.stage')?.dataset.effect, 'value', 0, 0, dir * 9)
         field.value = String(v)
         field.setAttribute('aria-valuenow', v)
         update('value', String(v))
@@ -231,6 +234,11 @@ export const fields = {
                 }),
               ),
             )
+            Array.from(list.children)
+              .slice(0, 10)
+              .forEach((node, i) =>
+                playPart(node, field.closest('.stage')?.dataset.effect, 'option', i),
+              )
           },
           p.slow ? 350 : 0,
         )
@@ -407,22 +415,31 @@ export const fields = {
   Switch: def(
     { label: T('标签', '自动保存'), checked: B('开启'), fail: B('模拟失败', false), disabled },
     { 基础开关: {}, 失败回退: { fail: true, checked: false } },
-    ({ p, update, cleanup }) => {
+    ({ p, update, cleanup, fx }) => {
       let timer
       const msg = note('')
+      const thumb = n('span', { class: 'fl-thumb' })
+      function toggle() {
+        const from = {
+          transform: getComputedStyle(thumb).transform,
+          backgroundColor: getComputedStyle(thumb.parentElement).backgroundColor,
+        }
+        update('checked', !p.checked)
+        trigger.setAttribute('aria-checked', p.checked)
+        switchMotion(trigger, fx, false, from)
+      }
       const trigger = btn(
-        [box('fl-track'), p.label],
+        [box('fl-track', thumb), p.label],
         () => {
           if (trigger.hasAttribute('aria-busy')) return
-          update('checked', !p.checked)
-          trigger.setAttribute('aria-checked', p.checked)
+          toggle()
           if (!p.fail) return
           trigger.setAttribute('aria-busy', true)
           msg.textContent = '正在保存…'
           timer = setTimeout(() => {
-            update('checked', !p.checked)
-            trigger.setAttribute('aria-checked', p.checked)
+            toggle()
             msg.textContent = '保存失败，已恢复原状态'
+            playPart(msg, fx, 'error')
             trigger.removeAttribute('aria-busy')
           }, 650)
         },
@@ -510,6 +527,11 @@ export const fields = {
                 update('value', items.join(','))
                 paint()
                 ;(tags.children[i] || field).focus()
+                playPart(
+                  tags.children[i] || tags.lastElementChild,
+                  field.closest('.stage')?.dataset.effect,
+                  'mark',
+                )
               },
               { 'aria-label': '删除 ' + v, disabled: p.disabled },
             ),
@@ -526,6 +548,7 @@ export const fields = {
         }
         update('value', items.join(','))
         paint()
+        playPart(tags.lastElementChild, field.closest('.stage')?.dataset.effect, 'mark')
         field.value = ''
         msg.textContent = ''
       }

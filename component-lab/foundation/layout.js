@@ -1,3 +1,4 @@
+import { playPart } from '../motion.js'
 import {
   T,
   C,
@@ -258,7 +259,7 @@ export const layout = {
       disabled,
     },
     { 左右拖动: {}, 等分锁定: { ratio: '50', disabled: true } },
-    ({ p, update }) => {
+    ({ p, update, fx }) => {
       const root = box('fl-split')
       const handle = n(
         'div',
@@ -299,6 +300,13 @@ export const layout = {
             size(next)
           }
         }
+        const settle = () => {
+          playPart(handle.querySelector('svg'), fx, 'mark')
+          playPart(left, fx, 'value')
+          playPart(right, fx, 'value', 1)
+        }
+        handle.onlostpointercapture = settle
+        handle.onkeyup = settle
         handle.onpointerdown = (e) => handle.setPointerCapture(e.pointerId)
         handle.onpointermove = (e) => {
           if (handle.hasPointerCapture(e.pointerId)) {

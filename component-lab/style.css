@@ -555,13 +555,6 @@ dialog p {
 dialog .row:last-of-type {
   justify-content: flex-end;
 }
-#dust {
-  pointer-events: none;
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-}
 #notice {
   position: fixed;
   z-index: 55;

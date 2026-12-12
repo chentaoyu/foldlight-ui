@@ -1,5 +1,5 @@
 import { icon, escape as esc } from './icons.js'
-import { animate, stopEffect, motion } from './motion.js'
+import { animate, stopEffect, motion, playPart } from './motion.js'
 export const el = (tag, cls, content = '') => {
   const n = document.createElement(tag)
   n.className = cls
@@ -45,7 +45,7 @@ export function selectControl(
   {
     preview = false,
     search = key === 'icon',
-    effect = 'fade',
+    effect,
     disabled = false,
     placeholder = '选择颜色',
   } = {},
@@ -100,7 +100,7 @@ export function selectControl(
       ? 'none'
       : typeof effect === 'function'
         ? effect()
-        : effect
+        : (effect ?? btn.closest('.stage')?.dataset.effect ?? 'none')
     function outside(e) {
       if (!popup.contains(e.target) && !btn.contains(e.target)) close()
     }
@@ -194,6 +194,10 @@ export function selectControl(
         close(true)
         change(typeof read() === 'boolean' ? v === 'true' : v)
         sync()
+      }
+      if (btn.isConnected && (preview || btn.closest('.stage'))) {
+        playPart(btn.querySelector('span'), popup.dataset.effect, 'selection')
+        playPart(btn.querySelector('.chip'), popup.dataset.effect, 'mark')
       }
     }
     input.oninput = render

@@ -16,7 +16,23 @@ export const themes = {
     effects: {},
   },
 }
-const auroraOptions = { ripple: '水波扩散', sweep: '极光扫过', particles: '粒子迸发' }
+const labels = {
+  Button: ['按压回弹', '图文滑入', '图文聚合'],
+  Input: ['聚焦回弹', '文字滑入', '字距收拢'],
+  Switch: ['滑块回弹', '滑块伸展', '滑块收放'],
+  Tabs: ['标签回弹', '面板滑移', '标签聚合'],
+  Segmented: ['选项回弹', '横向滑移', '选项聚合'],
+  Progress: ['进度回弹', '连续推进', '分段推进'],
+  Table: ['数字回弹', '数字滚入', '数字聚合'],
+  Dialog: ['弹性展开', '上滑进入', '内容聚合'],
+  Drawer: ['侧滑回弹', '顺滑进出', '内容分步进入'],
+  Rating: ['星标回弹', '星标滑入', '依次点亮'],
+  Select: ['选项回弹', '选项滑入', '选项聚合'],
+}
+function auroraOptions(name) {
+  const [ripple, sweep, particles] = labels[name] || ['弹性回弹', '顺滑移入', '分步聚合']
+  return { ripple, sweep, particles }
+}
 const rippleDefaults = new Set([
   'Button',
   'ButtonGroup',
@@ -277,7 +293,7 @@ for (const [, rows] of groups)
       : particleDefaults.has(name)
         ? 'particles'
         : 'sweep'
-    themes.aurora.effects[key] = { default: preferred, options: auroraOptions }
+    themes.aurora.effects[key] = { default: preferred, options: auroraOptions(name) }
     if (Object.hasOwn(catalog, key)) continue
     const spec = definitions[name]
     if (!spec) throw new Error('Missing component ' + name)
@@ -288,7 +304,7 @@ export function properties(key, theme) {
   return {
     ...catalog[key].props,
     effect: choice(
-      '增强效果',
+      '交互动效',
       'theme',
       Object.fromEntries(
         Object.entries(options).map(([id, text]) => [id, text + (id === base ? ' · 默认' : '')]),

@@ -53,11 +53,109 @@ export async function interactionChecks(page, url, width) {
   await input.fill('保留输入内容')
   await page.locator('#i-0-effect').click()
   await page.locator('#choices [data-value=particles]').click()
-  const fx = page.locator('#example-i-0 .aurora-fx')
-  await fx.waitFor()
+  const targets = async (selector) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((root) =>
+        root
+          .getAnimations({ subtree: true })
+          .filter((a) => a.id.startsWith('foldlight:'))
+          .map((a) => [
+            a.id,
+            a.effect.target.tagName,
+            a.effect.target.className?.baseVal ?? a.effect.target.className,
+          ]),
+      )
+  const expectPart = async (selector, id) => {
+    const results = await targets(selector)
+    assert(
+      results.some(([key]) => key.endsWith(':' + id)),
+      selector + ' ' + id + ' ' + JSON.stringify(results),
+    )
+  }
+  await expectPart('#example-i-0 .stage input', 'focus')
   await page.locator('#example-i-0 .effect-tools button').first().click()
   assert.equal(await input.inputValue(), '保留输入内容')
-  await fx.waitFor({ state: 'detached' })
+  const visit = async (key) => {
+    await page.goto(url + '#' + key)
+    await page.locator('#example-' + key + '-0').waitFor()
+  }
+  await visit('switch')
+  await page.locator('[role=switch]').first().click()
+  await expectPart('.fl-thumb', 'thumb')
+  const toggle = page.locator('[role=switch]').first()
+  await toggle.evaluate((el) => {
+    el.click()
+    el.click()
+  })
+  assert.equal((await targets('.fl-thumb')).filter(([id]) => id.endsWith(':thumb')).length, 1)
+  assert.equal(await toggle.getAttribute('aria-checked'), 'false')
+  await toggle.press('Space')
+  await expectPart('.fl-thumb', 'thumb')
+  assert.equal(await toggle.getAttribute('aria-checked'), 'true')
+  await page.locator('[role=switch]').nth(1).click()
+  await page.locator('#example-switch-1 small').filter({ hasText: '已恢复' }).waitFor()
+  await expectPart('#example-switch-1 .fl-thumb', 'thumb')
+  if (width === 1440) {
+    // Check the rendered thumb shape at mid-travel, not just animation names.
+    const ratios = await page.locator('#example-switch-0').evaluate((section) => {
+      const thumb = section.querySelector('.fl-thumb')
+      return ['ripple', 'sweep', 'particles'].map((id) => {
+        section.querySelector('[data-prop=effect]').click()
+        document.querySelector('#choices [data-value=' + id + ']').click()
+        thumb.getAnimations().forEach((a) => a.finish())
+        section.querySelector('[role=switch]').click()
+        const animation = thumb.getAnimations().find((a) => a.id.endsWith(':thumb'))
+        animation.pause()
+        animation.currentTime = animation.effect.getTiming().duration / 2
+        const ratio =
+          thumb.getBoundingClientRect().width / parseFloat(getComputedStyle(thumb).width)
+        animation.finish()
+        return ratio
+      })
+    })
+    assert(
+      ratios[0] > 0.75 && ratios[0] < 1 && ratios[1] > 1.4 && ratios[2] < 0.6,
+      JSON.stringify(ratios),
+    )
+  }
+  await visit('tabs')
+  await page.locator('#example-tabs-0 [role=tab]').nth(1).click()
+  await expectPart('#example-tabs-0 [aria-selected=true]', 'selection')
+  await expectPart('#example-tabs-0 [role=tabpanel]:visible', 'tab')
+  await visit('b')
+  await page.locator('#example-b-0 .sample-button').click()
+  await expectPart('#example-b-0 .sample-button', 'press')
+  await visit('s')
+  await page.locator('#example-s-0 .stage button').click()
+  await expectPart('#choices [role=option]', 'item')
+  await page.locator('#choices [data-value=blue]').click()
+  await expectPart('#example-s-0 .stage .choice-button span', 'selection')
+  await visit('progress')
+  await page.locator('#example-progress-0 .stage button').click()
+  await expectPart('[role=progressbar] span', 'fill')
+  assert.equal(await page.locator('[role=progressbar]').first().getAttribute('aria-valuenow'), '55')
+  await visit('t')
+  await page.locator('#example-t-0 .compact-btn').click()
+  await expectPart('#example-t-0 tr:has(.jump) td:last-child span', 'value')
+  assert.equal((await targets('#example-t-0 tbody tr:not(:has(.jump))')).length, 0)
+  await visit('list')
+  await page.locator('#example-list-0 .stage li').nth(1).locator('button').first().click()
+  await expectPart('#example-list-0 li:has([aria-pressed=true])', 'selection')
+  await visit('auto-complete')
+  await page.locator('#example-auto-complete-0 .stage input').fill('上')
+  await page.locator('#example-auto-complete-0 [role=option]').waitFor()
+  await expectPart('#example-auto-complete-0 [role=option]', 'option')
+  await visit('accordion')
+  await page.locator('#example-accordion-0 .stage button[aria-expanded=false]').first().click()
+  await expectPart('#example-accordion-0 .fl-fold:visible', 'expand')
+  await visit('drawer')
+  await page.locator('#example-drawer-0 .stage button').click()
+  await expectPart('dialog[open]', 'enter')
+  await page.keyboard.press('Escape')
+  await expectPart('dialog[open]', 'exit')
+  await page.locator('dialog[open]').waitFor({ state: 'hidden' })
   if (width === 1440) {
     const result = await page.evaluate(
       async (keys) => {
@@ -74,27 +172,29 @@ export async function interactionChecks(page, url, width) {
             const repeat = section.querySelector('.effect-tools button')
             const before = JSON.parse(section.querySelector('pre').textContent).props
             delete before.effect
-            for (const [name, cls, count] of [
-              ['ripple', 'fx-wave', 2],
-              ['sweep', 'fx-beam', 1],
-              ['particles', 'fx-mote', 32],
-            ]) {
+            const effects = () =>
+              stage.getAnimations({ subtree: true }).filter((a) => a.id.startsWith('foldlight:'))
+            for (const name of ['ripple', 'sweep', 'particles']) {
               select.scrollIntoView({ block: 'center' })
               select.click()
               const options = document.querySelectorAll('#choices [role=option]')
               if (options.length !== 3) issues.push(section.id + ' effect count ' + options.length)
               document.querySelector('#choices [data-value="' + name + '"]')?.click()
-              const layer = stage.querySelector('.aurora-fx')
+              const active = effects()
               if (
-                layer?.dataset.fx !== name ||
-                !layer.offsetWidth ||
-                !layer.offsetHeight ||
-                layer.querySelectorAll('.' + cls).length !== count ||
-                layer.getAnimations({ subtree: true }).length !== count + 1
+                !active.length ||
+                active.some(
+                  (a) =>
+                    !a.id.startsWith('foldlight:' + name + ':') ||
+                    a.effect.target.matches('.stage,.fl-demo,.aurora-fx') ||
+                    !a.effect.target.getClientRects().length,
+                )
               )
-                issues.push(section.id + ' missing ' + name)
+                issues.push(section.id + ' missing actual part ' + name)
+              if (stage.querySelector('.aurora-fx,.fx-mote,.fx-wave,.fx-beam'))
+                issues.push(section.id + ' external overlay')
               repeat.click()
-              if (!stage.querySelector('.aurora-fx') || layer?.isConnected)
+              if (!effects().length || effects().some((a) => active.includes(a)))
                 issues.push(section.id + ' replay')
               const after = JSON.parse(section.querySelector('pre').textContent).props
               delete after.effect
@@ -103,14 +203,14 @@ export async function interactionChecks(page, url, width) {
               checked++
             }
             section.querySelector('.effect-tools button:last-child').click()
-            if (stage.querySelector('.aurora-fx')) issues.push(section.id + ' cleanup')
+            if (effects().length) issues.push(section.id + ' cleanup')
           }
         }
         return { issues, checked }
       },
       groups.flatMap(([, rows]) => rows.map(([name]) => routeFor(name))),
     )
-    assert.deepEqual(result.issues, [])
+    assert.deepEqual(result.issues.slice(0, 12), [], result.issues.length + ' interaction failures')
     assert(result.checked >= 435)
     console.log(result.checked, 'effect combinations and replays OK')
   }
