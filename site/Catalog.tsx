@@ -21,6 +21,7 @@ import { planProject, type ProjectPlan } from '../dist/studio.js'
 import { toStudio } from './studio/transfer'
 import { AgentStart } from './AgentStart'
 import { Movie, Thumbnail } from './gallery'
+import { CopyButton } from './DetailCode'
 import { Lab } from './Lab'
 import { LiveLab } from './LiveLab'
 import { Projects } from './Projects'
@@ -139,7 +140,13 @@ export function Home({ run, setRun }: Playback) {
   )
 }
 
-function Planner({ pages, dark }: { pages: Destination[]; dark: boolean }) {
+type PlannerProps = {
+  pages: Destination[]
+  dark: boolean
+  openPlan: (plan: ProjectPlan) => void
+}
+
+function Planner({ pages, dark, openPlan }: PlannerProps) {
   const [plan, show] = useState<ProjectPlan>()
   const [error, report] = useState('')
   const page = pages.find((d) => d.entry?.id === plan?.template)
@@ -174,7 +181,15 @@ function Planner({ pages, dark }: { pages: Destination[]; dark: boolean }) {
       {plan && page && Preview && (
         <>
           <div className="ia-head">
-            <a href={page.href}>{page.title} · 查看详情 ↗</a>
+            <a
+              href={page.href}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                openPlan(plan)
+              }}
+            >
+              {page.title} · 查看详情 ↗
+            </a>
             <button
               className="ia-go"
               onClick={() =>
@@ -192,6 +207,12 @@ function Planner({ pages, dark }: { pages: Destination[]; dark: boolean }) {
               添加到 Studio
             </button>
           </div>
+          {!plan.page && (
+            <div className="gl-install">
+              <code>{plan.command}</code>
+              <CopyButton key={plan.command} text={plan.command} label="复制命令" />
+            </div>
+          )}
           <Theme
             key={plan.template}
             theme={plan.theme}
@@ -208,6 +229,7 @@ function Planner({ pages, dark }: { pages: Destination[]; dark: boolean }) {
 }
 
 type CatalogProps = Playback & {
+  openPlan: PlannerProps['openPlan']
   items: Entry[]
   root: RootName
   cat: string
@@ -224,6 +246,7 @@ type CatalogProps = Playback & {
 }
 
 export function Catalog({
+  openPlan,
   items,
   root,
   cat,
@@ -346,7 +369,7 @@ export function Catalog({
           <Projects route="coverage" items={items} dark={dark} />
         </section>
       )}
-      {cat === 'pages' && <Planner pages={base} dark={dark} />}
+      {cat === 'pages' && <Planner pages={base} dark={dark} openPlan={openPlan} />}
       {inLab && !q && !group && (
         <>
           <LiveLab dark={dark} />

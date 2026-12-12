@@ -126,7 +126,7 @@ try {
     await page.getByText(/主题或布局有冲突/).waitFor()
     await prompt.fill('深色紧凑石墨数据中台')
     await click('生成预览')
-    await page.getByText('执行质量检查').waitFor()
+    await planner.getByRole('button', { name: '执行质量检查', exact: true }).waitFor()
     const planned = planner.locator('.starter')
     assert.equal(await planned.getAttribute('data-theme'), '04')
     assert.equal(await planned.getAttribute('data-mode'), 'dark')

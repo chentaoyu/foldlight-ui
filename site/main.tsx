@@ -1,6 +1,7 @@
 import { useState, useLayoutEffect, useRef, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Star } from 'lucide-react'
+import { themeId } from '../dist/index.js'
 import '../dist/style.css'
 import '../starters/layout.css'
 import './site.css'
@@ -125,6 +126,8 @@ function Root() {
   const { hash, path, root, cat, q, group, panel, detail, legacy, pair } = route
   const [finder, show] = useState<SearchState>()
   const [dark, toggle] = useState(false)
+  // A shared look for page templates in this tab, independent of components and Studio drafts.
+  const [templateLook, setTemplateLook] = useState({ theme: '11', compact: false })
   const [list, layout] = useState(false)
   const [saved, save] = useState(loadSaved)
   const [run, setRun] = useState(!reduce.matches)
@@ -322,6 +325,10 @@ function Root() {
           <Home run={run} setRun={setRun} />
         ) : !detail ? (
           <Catalog
+            openPlan={({ theme, density, mode }) => {
+              setTemplateLook({ theme: themeId(theme), compact: density === 'compact' })
+              toggle(mode === 'dark')
+            }}
             {...{
               root,
               cat,
@@ -344,6 +351,9 @@ function Root() {
           <Detail
             key={path}
             item={detail.entry}
+            templateLook={
+              detail.entry.kind === 'templates' ? [templateLook, setTemplateLook] : undefined
+            }
             section={detail.entry.section}
             others={others}
             all={items}
