@@ -1,3 +1,5 @@
+import { animate, box } from './foundation/kit.js'
+import { catalog } from './catalog.js'
 import { icon, escape as esc } from './icons.js'
 import { activeEffect, colors } from './catalog.js'
 import { el, selectControl } from './controls.js'
@@ -127,7 +129,10 @@ function input({ host, p, update }) {
     editor.oninput({})
     editor.focus()
   }
-  field.append(editor, clear, counter)
+  if (p.prefix) field.append(el('span', 'fl-affix', esc(p.prefix)))
+  field.append(editor, clear)
+  if (p.suffix) field.append(el('span', 'fl-affix', esc(p.suffix)))
+  field.append(counter)
   label.htmlFor = editor.id = error.id + '-value'
   group.append(label, field, error)
   host.append(group)
@@ -250,11 +255,40 @@ function dialog({ host, p, openDialog }) {
   host.append(mini, btn)
 }
 const examples = { b: button, i: input, s: select, t: table, d: dialog }
+
+const cleanups = new WeakMap()
+export function unmount(host) {
+  cleanups.get(host)?.()
+  cleanups.delete(host)
+}
 export function preview(ctx) {
+  unmount(ctx.host)
   const { host, key, p, theme } = ctx
   host.replaceChildren()
   const fx = activeEffect(theme, key, p.effect)
   host.dataset.effect = fx
   host.dataset.size = p.size || 'md'
-  examples[key]({ ...ctx, fx })
+  if (examples[key]) return examples[key]({ ...ctx, fx })
+  const tasks = []
+  cleanups.set(host, () => tasks.forEach((clean) => clean()))
+  const focusable = () => Array.from(host.querySelectorAll('button,input,textarea,[tabindex],a'))
+  function refresh() {
+    const i = focusable().indexOf(document.activeElement)
+    preview(ctx)
+    if (i >= 0) focusable()[i]?.focus({ preventScroll: true })
+  }
+  const set = (k, v) => {
+    ctx.update(k, v)
+    refresh()
+  }
+  const content = catalog[key].render({ ...ctx, fx, cleanup: (fn) => tasks.push(fn), set, refresh })
+  const wrap = box('fl-demo', content)
+  host.append(wrap)
+  animate(wrap, fx)
+  wrap.addEventListener('change', () => {
+    if (wrap.isConnected) animate(wrap, fx)
+  })
+  wrap.addEventListener('click', (e) => {
+    if (e.target.closest('button') && wrap.isConnected) animate(wrap, fx)
+  })
 }

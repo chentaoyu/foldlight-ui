@@ -1,10 +1,12 @@
+import { directory } from './foundation/directory.js'
 import { createParticles } from './particles.js'
 import { icon as ico, library } from './icons.js'
 import { catalog, themes, activeEffect, colors, motion } from './catalog.js'
-import { details, iconPage, resetExamples } from './details.js'
+import { details, resetExamples } from './details.js'
 import { selectControl, dismiss } from './controls.js'
 import { burst, count } from './examples.js'
 import './details.css'
+import './foundation/base.css'
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)]
 const dlg = $('dialog'),
@@ -58,21 +60,10 @@ document.addEventListener('click', (e) => {
   const btn = e.target.closest('.btn:not(.sample-button)')
   if (btn && btn.ariaDisabled !== 'true') burst(btn, e, activeEffect(theme, 'b'))
 })
-const menu = { ...catalog, icons: { title: '图标', name: 'Icon' } }
-$('aside').insertAdjacentHTML('beforeend', '<a href="#all">' + ico('ui-grid') + '全部组件</a>')
-for (const [key, { title, name }] of Object.entries(menu)) {
-  $('aside').insertAdjacentHTML(
-    'beforeend',
-    '<a href="#' +
-      key +
-      '">' +
-      ico('ui-' + name.toLowerCase()) +
-      title +
-      '<small>' +
-      name +
-      '</small></a>',
-  )
-  if (key === 'icons') continue
+const menu = catalog
+const index = directory($('aside'), $('.grid'))
+for (const key of ['b', 'i', 's', 't', 'd']) {
+  const { title, name } = menu[key]
   $('#' + key).insertAdjacentHTML(
     'afterbegin',
     '<div class="row"><h2>' +
@@ -124,10 +115,19 @@ function route() {
     : spec
       ? ''
       : '<a href="#all">' + ico('arrow-left') + '全部组件</a>'
-  if (page === 'icons') iconPage(root, tell)
-  else if (!root.hidden) dispose = details({ root, key: page, theme, tell, openDialog: openBox })
-  if (innerWidth < 986) $('aside .on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  window.scrollTo(0, 0)
+  if (all) $('#title-links').prepend(index.action)
+  index.show(all)
+  if (!root.hidden) dispose = details({ root, key: page, theme, tell, openDialog: openBox })
+  if (innerWidth < 986) {
+    const active = $('aside .on')
+    if (active) {
+      const prev = active.previousElementSibling
+      const first = prev?.tagName === 'A' ? prev : active
+      $('aside').scrollLeft = all ? 0 : first.offsetLeft - 50
+    }
+  }
+  if (key === 'directory') index.jump(false)
+  else window.scrollTo(0, 0)
   drawArt()
 }
 function clearSave() {

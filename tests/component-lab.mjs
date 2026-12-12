@@ -1,3 +1,4 @@
+import { foundation } from './component-foundation.mjs'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
@@ -177,6 +178,12 @@ try {
     assert.equal(await find('#dust').isVisible(), false)
     assert.deepEqual(errors, [])
     await page.close()
+    const full = await browser.newPage({
+      viewport: { width, height: 900 },
+      reducedMotion: 'reduce',
+    })
+    await foundation(full, url, width)
+    await full.close()
     console.log(engine, width, 'px — five components OK')
   }
 } finally {

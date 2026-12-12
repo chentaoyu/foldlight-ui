@@ -1,7 +1,7 @@
 import { icon, escape as esc, originals, library, notice } from './icons.js'
 import { catalog, properties, motion } from './catalog.js'
 import { el, selectControl, copyText, dismiss } from './controls.js'
-import { preview, burst } from './examples.js'
+import { preview, burst, unmount } from './examples.js'
 
 const records = new Map()
 export function resetExamples() {
@@ -67,8 +67,9 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
     config()
   }
   function change(k, v) {
+    unmount(host)
     record.p[k] = v
-    if (k === 'multiple' && !v) {
+    if (key === 's' && k === 'multiple' && !v) {
       record.p.value = record.p.value.slice(0, 1)
       fields.get('value').sync()
     }
@@ -101,10 +102,16 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
         input.autocomplete = 'off'
         input.placeholder = '空'
         sync = () => {
-          input.value = read()
+          if (document.activeElement !== input) input.value = read()
         }
         sync()
-        input.oninput = () => change(k, input.value)
+        input.oninput = (e) => {
+          if (!e.isComposing) change(k, input.value)
+        }
+        input.oncompositionend = () => change(k, input.value)
+        input.onblur = () => {
+          input.value = read()
+        }
       }
       input.dataset.prop = k
       caption.htmlFor = input.id = id + '-' + k
@@ -116,6 +123,7 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
   }
   reset.onclick = () => {
     dismiss()
+    unmount(host)
     Object.assign(record, make())
     mount()
     tell('已重置「' + heading + '」')
@@ -130,7 +138,8 @@ function docs(key, theme, schema) {
     .map(([key, s]) => {
       const values =
         key === 'icon'
-          ? 'none 或<a class=icon-ref href=#icons>图标库</a>中的标识'
+          ? (Object.hasOwn(s.options, 'none') ? 'none 或' : '') +
+            '<a class=icon-ref href=#icons>图标库</a>中的标识'
           : s.options
             ? Object.entries(s.options)
                 .map(([v, label]) => '<span><code>' + v + '</code> ' + esc(label) + '</span>')
@@ -169,6 +178,12 @@ export function details({ root, key, theme, tell, openDialog }) {
   const sections = catalog[key].samples.map((_, i) =>
     buildSection(key, theme, schema, i, tell, openDialog),
   )
+  if (key === 'icons') {
+    const gallery = el('section', 'fl-gallery')
+    gallery.setAttribute('aria-label', '图标库')
+    iconPage(gallery, tell)
+    sections.unshift(gallery)
+  }
   sections.push(docs(key, theme, schema))
   for (const section of sections) {
     const link = el('button', '', section.getAttribute('aria-label') || '属性文档')
@@ -206,7 +221,10 @@ export function details({ root, key, theme, tell, openDialog }) {
   }
   update()
   window.addEventListener('scroll', update)
-  return () => window.removeEventListener('scroll', update)
+  return () => {
+    window.removeEventListener('scroll', update)
+    root.querySelectorAll('.stage').forEach(unmount)
+  }
 }
 
 export function iconPage(root, tell) {

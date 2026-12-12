@@ -1,5 +1,5 @@
 import { icon, escape as esc } from './icons.js'
-import { motion } from './catalog.js'
+import { motion } from './motion.js'
 export const el = (tag, cls, content = '') => {
   const n = document.createElement(tag)
   n.className = cls
@@ -32,7 +32,7 @@ window.addEventListener('scroll', () => place(), true)
 window.addEventListener('resize', () => place())
 window.visualViewport?.addEventListener('resize', () => place())
 function labelFor(key, spec, value) {
-  const item = (v) => spec.options[v] ?? String(v)
+  const item = (v) => (Object.hasOwn(spec.options, v) ? spec.options[v] : String(v))
   if (spec.multi) return value.length ? value.map(item).join('、') : '未选择'
   return item(value)
 }
@@ -133,7 +133,7 @@ export function selectControl(
     function highlight(value) {
       list.querySelector('.over')?.classList.remove('over')
       active = value
-      let row = list.querySelector('[data-value="' + value + '"]')
+      let row = list.querySelector('[data-value="' + CSS.escape(String(value)) + '"]')
       if (!row) {
         target.removeAttribute('aria-activedescendant')
         return
@@ -158,7 +158,7 @@ export function selectControl(
               '<div id="choice-' +
               i +
               '" role="option" data-value="' +
-              v +
+              esc(v) +
               '" aria-disabled="' +
               (v === 'gray') +
               '" aria-selected="' +

@@ -1,0 +1,319 @@
+import {
+  T,
+  C,
+  B,
+  def,
+  n,
+  box,
+  col,
+  note,
+  g,
+  btn,
+  ib,
+  input,
+  number,
+  value,
+  tone,
+  message,
+  animate,
+} from './kit.js'
+
+const label = T('按钮文字', '查看说明')
+const title = T('标题', '设置已保存')
+const text = T('说明', '刷新后可查看最新内容。')
+const side = C('优先位置', 'top', { top: '上方', bottom: '下方' })
+const warn = { tone: 'danger', title: '保存失败', text: '请检查网络连接后重试。' }
+function floating({ p, cleanup, fx, host }, tip) {
+  const trigger = btn([g('info'), p.label], () =>
+    tip ? open() : panel.hidden ? open() : close(true),
+  )
+  const id = host.closest('section').id + '-floating'
+  const panel = n(
+    'div',
+    {
+      id,
+      class: 'fl-float ' + (tip ? 'fl-tip' : ''),
+      hidden: true,
+      role: tip ? 'tooltip' : 'dialog',
+      'aria-label': tip ? null : p.label,
+    },
+    p.text,
+    !tip && btn('知道了', () => close(true)),
+  )
+  document.body.append(panel)
+  function place() {
+    if (panel.hidden) return
+    const r = trigger.getBoundingClientRect(),
+      w = panel.offsetWidth,
+      h = panel.offsetHeight
+    const above =
+      p.side === 'top' ? r.top > h + 10 : r.bottom + h + 10 > innerHeight && r.top > h + 10
+    panel.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + (r.width - w) / 2)) + 'px'
+    panel.style.top =
+      Math.max(8, Math.min(innerHeight - h - 8, above ? r.top - h - 8 : r.bottom + 8)) + 'px'
+  }
+  function open() {
+    if (!panel.hidden) return
+    panel.hidden = false
+    place()
+    animate(panel, fx)
+    if (!tip) {
+      trigger.setAttribute('aria-expanded', true)
+      panel.lastChild.focus({ preventScroll: true })
+    }
+  }
+  function close(restore = false) {
+    panel.hidden = true
+    if (!tip) trigger.setAttribute('aria-expanded', false)
+    if (restore) trigger.focus({ preventScroll: true })
+  }
+  function outside(e) {
+    if (!panel.contains(e.target) && !trigger.contains(e.target)) close()
+  }
+  function key(e) {
+    if (e.key === 'Escape' && !panel.hidden) close(!tip)
+  }
+  if (tip) {
+    trigger.onfocus = trigger.onmouseenter = open
+    trigger.onblur = trigger.onmouseleave = () => close()
+    trigger.setAttribute('aria-describedby', id)
+  } else {
+    trigger.setAttribute('aria-controls', id)
+    trigger.setAttribute('aria-expanded', false)
+    trigger.setAttribute('aria-haspopup', 'dialog')
+  }
+  const listeners = [
+    ['scroll', place],
+    ['resize', place],
+    ['pointerdown', outside],
+    ['focusin', outside],
+    ['keydown', key],
+  ]
+  for (const [name, fn] of listeners) window.addEventListener(name, fn, true)
+  cleanup(() => {
+    panel.remove()
+    for (const [name, fn] of listeners) window.removeEventListener(name, fn, true)
+  })
+  return trigger
+}
+export const overlay = {
+  Drawer: def(
+    {
+      title: T('标题', '筛选条件'),
+      side: C('弹出方向', 'right', { right: '右侧', left: '左侧', bottom: '底部' }),
+      width: C('宽度', '360', ['280', '360', '480'], '底部抽屉占满宽度。'),
+      modal: B('锁定背景'),
+    },
+    { 侧边抽屉: {}, 非模态抽屉: { modal: false, side: 'left' }, 底部抽屉: { side: 'bottom' } },
+    ({ p, cleanup, extra, tell, fx }) => {
+      const trigger = btn('打开抽屉', () => {
+        if (dialog.open) return
+        p.modal ? dialog.showModal() : dialog.show()
+        animate(dialog, fx)
+      })
+      const close = ib('x', '关闭抽屉', () => dialog.close())
+      const field = input('关键词', extra.value || '', (e) => (extra.value = e.target.value), {
+        placeholder: '输入关键词',
+      })
+      const dialog = n(
+        'dialog',
+        {
+          class: 'fl-drawer ' + p.side,
+          'aria-label': p.title || '筛选',
+          style: { width: p.side === 'bottom' ? '100%' : p.width + 'px' },
+        },
+        col(
+          box('fl-between', n('strong', {}, p.title), close),
+          field,
+          btn('应用筛选', () => {
+            tell('已模拟筛选 ' + field.value)
+            dialog.close()
+          }),
+        ),
+      )
+      dialog.onclose = () => {
+        if (dialog.isConnected && !dialog.open) trigger.focus({ preventScroll: true })
+      }
+      dialog.onclick = (e) => {
+        if (e.target === dialog && p.modal) {
+          const r = dialog.getBoundingClientRect()
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top) dialog.close()
+        }
+      }
+      document.body.append(dialog)
+      cleanup(() => {
+        dialog.onclose = null
+        dialog.close()
+        dialog.remove()
+      })
+      return col(trigger, note(p.modal ? '打开后锁定背景' : '打开后可继续操作背景'))
+    },
+    'lift',
+  ),
+  Popover: def(
+    { label, text, side },
+    { 上方气泡: {}, 下方气泡: { side: 'bottom' } },
+    (ctx) => floating(ctx, false),
+    'pop',
+  ),
+  Tooltip: def(
+    { label, text: T('提示文字', '进入详情后可以调节参数。'), side },
+    { 悬停提示: {}, 键盘聚焦提示: { side: 'bottom', label: '按 Tab 聚焦' } },
+    (ctx) => floating(ctx, true),
+  ),
+  Alert: def(
+    { tone, title, text, closable: B('可关闭') },
+    { 成功提醒: {}, 风险提醒: { ...warn, closable: false } },
+    ({ p, extra, refresh }) => {
+      const toggle = () => {
+        extra.closed = !extra.closed
+        refresh()
+      }
+      return extra.closed
+        ? btn('恢复提醒', toggle)
+        : n(
+            'div',
+            { role: p.tone === 'danger' ? 'alert' : 'status', class: 'fl-alert ' + p.tone },
+            message(p.tone),
+            col(n('b', {}, p.title), p.text),
+            p.closable && ib('x', '关闭提醒', toggle),
+          )
+    },
+  ),
+  Toast: def(
+    { title, tone, seconds: C('停留秒数', '3', ['2', '3', '5', '8']) },
+    { 短消息: {}, 错误消息: { tone: 'danger', title: '未能保存' } },
+    ({ p, cleanup, fx }) => {
+      const toast = n(
+        'div',
+        { role: 'status', class: 'fl-toast fl-alert ' + p.tone, hidden: true },
+        message(p.tone),
+        p.title,
+        ib('x', '关闭消息', hide),
+      )
+      let start, timer, left
+      const trigger = btn('显示消息', () => {
+        if (!toast.hidden) return
+        document.querySelectorAll('.fl-toast:not([hidden])').forEach((t) => (t.hidden = true))
+        toast.hidden = false
+        left = p.seconds * 1000
+        animate(toast, fx)
+        resume()
+      })
+      function hide() {
+        clearTimeout(timer)
+        if (toast.contains(document.activeElement)) trigger.focus()
+        toast.hidden = true
+      }
+      function pause() {
+        if (timer) {
+          clearTimeout(timer)
+          timer = null
+          left -= performance.now() - start
+        }
+      }
+      function resume() {
+        if (toast.hidden || toast.matches(':hover,:focus-within')) return
+        clearTimeout(timer)
+        start = performance.now()
+        timer = setTimeout(hide, left)
+      }
+      toast.onmouseenter = toast.onfocusin = pause
+      toast.onmouseleave = toast.onfocusout = () => queueMicrotask(resume)
+      document.body.append(toast)
+      cleanup(() => {
+        clearTimeout(timer)
+        toast.remove()
+      })
+      return col(trigger, note('悬停可暂停，重复触发只显示一次。'))
+    },
+    'lift',
+  ),
+  Spinner: def(
+    {
+      busy: B('正在加载'),
+      label: T('加载提示', '正在同步'),
+      size: C('尺寸', '20', ['16', '20', '32']),
+    },
+    { 区域加载: {}, 加载结束: { busy: false } },
+    ({ p, set }) =>
+      col(
+        n(
+          'div',
+          { class: 'fl-block', 'aria-busy': p.busy },
+          p.busy &&
+            n('span', {
+              class: 'fl-spinner',
+              style: { width: p.size + 'px', height: p.size + 'px' },
+            }),
+          p.busy ? p.label : '同步完成',
+        ),
+        btn(p.busy ? '结束加载' : '开始加载', () => set('busy', !p.busy)),
+      ),
+  ),
+  Progress: def(
+    { value: value('45'), unknown: B('未知进度', false), done: B('任务已完成', false) },
+    { 已知进度: {}, 等待结果: { value: '100' }, 未知进度: { unknown: true } },
+    ({ p, update, set }) => {
+      const v = p.done ? 100 : Math.round(number(p.value, 0, 100)),
+        wait = p.unknown && !p.done
+      const track = n(
+        'div',
+        {
+          class: 'fl-bar' + (wait ? ' waiting' : ''),
+          role: 'progressbar',
+          'aria-label': '处理进度',
+          'aria-valuenow': wait ? null : v,
+        },
+        n('span', { style: { width: wait ? '35%' : v + '%' } }),
+      )
+      return col(
+        track,
+        note(p.done ? '任务成功' : wait ? '处理中…' : v + '%' + (v === 100 ? ' · 等待确认' : '')),
+        btn(p.done ? '重新开始' : wait || v === 100 ? '确认完成' : '推进 10%', () => {
+          if (p.done) update('value', '0')
+          if (p.done || wait || v === 100) set('done', !p.done)
+          else set('value', String(Math.min(100, v + 10)))
+        }),
+      )
+    },
+    'flash',
+  ),
+  Skeleton: def(
+    { busy: B('加载占位'), lines: C('文字行数', '2', ['1', '2', '3']), avatar: B('头像占位') },
+    { 图文骨架: {}, 文本骨架: { avatar: false, lines: '3' } },
+    ({ p, set }) =>
+      col(
+        n(
+          'div',
+          { class: 'fl-loading' + (p.busy ? ' busy' : ''), 'aria-busy': p.busy },
+          p.avatar && box('fl-block', g('ui-avatar')),
+          col(
+            ['折光设计系统', '12 月 13 日更新', '简洁、清晰、易用']
+              .slice(0, +p.lines)
+              .map((t) => n('span', { 'aria-hidden': p.busy }, t)),
+          ),
+        ),
+        btn(p.busy ? '显示内容' : '模拟加载', () => set('busy', !p.busy)),
+      ),
+  ),
+  Result: def(
+    { tone, title, text, action: T('操作文字', '继续') },
+    { 成功结果: {}, 失败恢复: { ...warn, action: '重试' } },
+    ({ p, update, set, tell }) =>
+      box(
+        'fl-center ' + p.tone,
+        message(p.tone),
+        n('strong', {}, p.title),
+        note(p.text),
+        btn(p.action, () => {
+          if (p.tone !== 'danger') return tell('已确认')
+          update('title', '保存成功')
+          update('text', '重试已完成。')
+          update('action', '继续')
+          set('tone', 'success')
+        }),
+      ),
+    'pop',
+  ),
+}

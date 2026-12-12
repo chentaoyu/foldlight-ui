@@ -1,3 +1,11 @@
+import { groups, routeFor } from './foundation/plan.js'
+import { effectsFor } from './foundation/kit.js'
+import { layout } from './foundation/layout.js'
+import { navigation } from './foundation/navigation.js'
+import { fields } from './foundation/fields.js'
+import { pickers } from './foundation/pickers.js'
+import { display } from './foundation/display.js'
+import { overlay } from './foundation/overlay.js'
 import { library } from './icons.js'
 
 // Only the active theme supplies the menu and the inherited value for each component.
@@ -20,7 +28,8 @@ export const themes = {
     },
   },
 }
-export const motion = matchMedia('(prefers-reduced-motion: reduce)')
+import { motion } from './motion.js'
+export { motion }
 export function resolved(theme, key, choice = 'theme') {
   const spec = theme.effects[key]
   return Object.hasOwn(spec.options, choice) || choice === 'none' ? choice : spec.default
@@ -109,6 +118,8 @@ export const catalog = {
       placeholder: text('占位文字', '请输入项目名称', '仅在字段为空时显示。'),
       icon: glyph,
       size,
+      prefix: text('前缀', '', '在输入内容前显示，不计入字数。'),
+      suffix: text('后缀', '', '在输入内容后显示，不计入字数。'),
       limit: choice(
         '字数限制',
         '12',
@@ -127,7 +138,7 @@ export const catalog = {
       ['基础输入', { icon: 'pencil' }],
       ['搜索输入', { icon: 'search', label: '关键词', placeholder: '搜索组件', limit: '0' }],
       ['超限提示', { value: '这一段文字已经超过十二个字了' }],
-      ['只读输入', { state: 'readonly', value: 'Foldlight' }],
+      ['只读输入', { state: 'readonly', value: 'Foldlight', prefix: '@', suffix: '.ui' }],
       ['禁用输入', { state: 'disabled', value: '不可编辑' }],
     ],
   },
@@ -240,6 +251,17 @@ export const catalog = {
     ],
   },
 }
+
+const definitions = { ...layout, ...navigation, ...fields, ...pickers, ...display, ...overlay }
+for (const [, rows] of groups)
+  for (const [name, title, usage] of rows) {
+    const key = routeFor(name)
+    if (Object.hasOwn(catalog, key)) continue
+    const spec = definitions[name]
+    if (!spec) throw new Error('Missing component ' + name)
+    catalog[key] = { name, title, usage, ...spec }
+    themes.aurora.effects[key] = effectsFor(spec)
+  }
 export function properties(key, theme) {
   const { options, default: base } = theme.effects[key]
   return {
@@ -248,13 +270,13 @@ export function properties(key, theme) {
       '增强效果',
       'theme',
       { theme: '跟随主题 · ' + options[base], ...options, none: '无效果' },
-      {
+      ({
         b: '按下时播放。切换效果只演示外观，不执行操作。',
         i: '聚焦输入框时生效。',
         s: '打开选项列表时生效。',
         t: '点击更新数据时生效。',
         d: '打开时生效，粒子模式在关闭时消散。',
-      }[key] + ' 系统减少动态效果优先。',
+      }[key] ?? '预览变化或触发组件时播放。') + ' 系统减少动态效果优先。',
     ),
   }
 }
