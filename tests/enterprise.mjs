@@ -1,4 +1,5 @@
-import { choose, rail } from './choose.mjs'
+import { choose } from './choose.mjs'
+import { openPreview } from './field-preview.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
@@ -11,20 +12,20 @@ try {
     })
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
+    p.on('console', (m) => {
+      if (['warning', 'error'].includes(m.type())) errors.push(m.text())
+    })
     await p.goto(
-      (process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard',
+      (process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) +
+        '#studio/page-dashboard',
       {
         timeout: 65000,
       },
     )
-    p.setDefaultTimeout(4000)
-    await p.getByRole('link', { name: '组件工作台', exact: true }).click()
-    const scope = p.locator('.starter')
-    const go = async (name) => {
-      await rail(p)
-      await choose(p.getByLabel('查看组件用法'), name)
-      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name)
-    }
+    p.setDefaultTimeout(process.env.FOLDLIGHT_URL ? 12000 : 4000)
+    await p.locator('[data-preview-route="dashboard"]').waitFor()
+    const scope = p.locator('[data-entry] [data-preview-route="controls"]')
+    const go = (name) => openPreview(p, name)
     const click = (name) => scope.getByRole('button', { name, exact: true }).first().click()
     const field = (name) => scope.getByLabel(name, { exact: true })
     await go('TreeView')
@@ -37,11 +38,21 @@ try {
     await go('ConditionalForm')
     await click('提交')
     assert.equal(await scope.getByRole('alert').count(), 2)
+    assert(await field('账户类型').evaluate((el) => el === document.activeElement))
     await choose(field('账户类型'), '企业')
+    await click('提交')
+    assert(await field('企业名称').evaluate((el) => el === document.activeElement))
     await field('企业名称').fill('示例公司')
     await choose(field('账户类型'), '个人')
+    assert.equal(await field('企业名称').count(), 0)
+    await field('邮箱').fill('demo@')
+    await click('提交')
+    await scope.getByText('请检查邮箱地址').waitFor()
+    assert(await field('邮箱').evaluate((el) => el === document.activeElement))
+    assert.equal(await scope.locator('output').textContent(), '')
     await field('邮箱').fill('demo@example.com')
     await click('提交')
+    assert.equal(await scope.getByRole('alert').count(), 0)
     assert.deepEqual(JSON.parse(await scope.locator('output').innerText()), {
       kind: '个人',
       email: 'demo@example.com',
