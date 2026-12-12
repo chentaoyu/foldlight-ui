@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const b = await chromium.launch({ channel: 'chrome' })
 try {
   const page = await b.newPage({ offline: true, reducedMotion: 'reduce' })
-  await page.goto(pathToFileURL('preview/foldlight-ui.html').href)
+  await page.goto((pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard')
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(() => document.activeElement.textContent), '跳到预览')
   await page.keyboard.press('Enter')

@@ -1,6 +1,6 @@
 # Foldlight UI 1.0 · 从画布到项目
 
-[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.0.2#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.0.2)
+[打开搭建器](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#builder) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/tag/v1.1.0)
 
 ## 一次完整操作
 
@@ -10,7 +10,7 @@
 4. 点击「预览成品」核对页面。下载 JSON 后可重新导入继续编辑。切换模板、切换到其他栏目或刷新前请先导出，页面没有云端保存。导入时仅接收通过校验的配置，失败保留草稿。
 5. 下载 TSX，把文件放进已安装折光的 React 项目。导出的 App.tsx 依赖库的 PageCanvas。另可下载品牌 CSS，在加载折光样式后，给主题容器加上 foldlight-brand 类。
 
-已安装 1.0.2 的项目也可用 CLI 直接创建一个新目录。第二条命令中的 page.json 是搭建器导出的文件。
+已安装 1.1.0 的项目也可用 CLI 直接创建一个新目录。第二条命令中的 page.json 是搭建器导出的文件。
 
 ```sh
 npx foldlight --version
@@ -89,8 +89,8 @@ export function Editor() {
 
 ## 两个业务模板
 
-- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.0.2#evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
-- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.0.2#research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
+- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
+- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
 
 ## 升级与验证
 

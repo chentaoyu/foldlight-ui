@@ -17,7 +17,7 @@ if "import.meta.url" in js or icon.name in js:
 page = page.replace("./assets/" + icon.name, uri)
 page = re.sub(r'<script type="module"[^>]*></script>', '', page)
 page = re.sub(r'<link rel="stylesheet"[^>]*>', lambda _: "<style>" + style.read_text() + "</style>", page)
-licenses = []
+licenses = [(root / "dist/continuity-license.txt").read_text()]
 for package in ("react", "react-dom", "scheduler", "lucide-react"):
     licenses.append(package + "\n" + (root / "node_modules" / package / "LICENSE").read_text())
 page = page.replace("</body>", "<!--\n" + "\n".join(licenses) + "\n-->\n"

@@ -32,7 +32,7 @@ try {
         ),
         width + ' overflow',
       )
-    const url = live || server.resolvedUrls.local[0]
+    const url = (live || server.resolvedUrls.local[0]) + '#dashboard'
     await page.goto(url, { timeout: 45000 })
     assert.equal(page.url(), url)
     assert.match(await page.title(), /Foldlight/)

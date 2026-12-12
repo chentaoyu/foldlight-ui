@@ -14,7 +14,7 @@ try {
     page.setDefaultTimeout(6500)
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
-    await page.goto(live || pathToFileURL('preview/foldlight-ui.html').href, {
+    await page.goto((live || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard', {
       waitUntil: 'domcontentloaded',
       timeout: 45000,
     })

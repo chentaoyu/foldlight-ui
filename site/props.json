@@ -1,0 +1,1913 @@
+{
+  "WorkflowCanvas": [
+    [
+      "onChange",
+      "(flow: Workflow) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "Workflow",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ]
+  ],
+  "PageBuilder": [
+    [
+      "draftKey",
+      "string",
+      "可选"
+    ],
+    [
+      "initial",
+      "PageSpec",
+      "可选"
+    ],
+    [
+      "onChange",
+      "((value: PageSpec) => void)",
+      "可选"
+    ]
+  ],
+  "PageCanvas": [
+    [
+      "page",
+      "PageSpec",
+      "必填"
+    ]
+  ],
+  "CompareChart": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "labels",
+      "readonly string[]",
+      "必填"
+    ],
+    [
+      "series",
+      "readonly ComparisonSeries[]",
+      "必填"
+    ],
+    [
+      "format",
+      "((value: number) => string)",
+      "可选"
+    ]
+  ],
+  "Theme": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "density",
+      "Density",
+      "可选"
+    ],
+    [
+      "mode",
+      "Mode",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLDivElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLDivElement>",
+      "可选"
+    ],
+    [
+      "theme",
+      "string",
+      "可选"
+    ]
+  ],
+  "Stack": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLDivElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLDivElement>",
+      "可选"
+    ]
+  ],
+  "Row": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLDivElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLDivElement>",
+      "可选"
+    ]
+  ],
+  "Grid": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "minWidth",
+      "number",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLDivElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLDivElement>",
+      "可选"
+    ]
+  ],
+  "Card": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLDivElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLDivElement>",
+      "可选"
+    ]
+  ],
+  "PageHeader": [
+    [
+      "title",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "actions",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "description",
+      "ReactNode",
+      "可选"
+    ]
+  ],
+  "Badge": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLSpanElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLSpanElement>",
+      "可选"
+    ],
+    [
+      "tone",
+      "Tone",
+      "可选"
+    ]
+  ],
+  "Alert": [
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLDivElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLDivElement>",
+      "可选"
+    ],
+    [
+      "tone",
+      "Tone",
+      "可选"
+    ]
+  ],
+  "Stat": [
+    [
+      "label",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "value",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "note",
+      "ReactNode",
+      "可选"
+    ]
+  ],
+  "Switch": [
+    [
+      "label",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "checked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "multiple",
+      "boolean",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "placeholder",
+      "string",
+      "可选"
+    ],
+    [
+      "required",
+      "boolean",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ]
+  ],
+  "Segmented": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(value: string) => void",
+      "必填"
+    ],
+    [
+      "options",
+      "readonly { value: string; label: ReactNode; }[]",
+      "必填"
+    ],
+    [
+      "value",
+      "string",
+      "必填"
+    ]
+  ],
+  "EmptyState": [
+    [
+      "title",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "action",
+      "ReactNode",
+      "可选"
+    ]
+  ],
+  "DataTable": [
+    [
+      "columns",
+      "readonly Column<T>[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "rowKey",
+      "(row: T) => Key",
+      "必填"
+    ],
+    [
+      "rows",
+      "readonly T[]",
+      "必填"
+    ],
+    [
+      "empty",
+      "ReactNode",
+      "可选"
+    ]
+  ],
+  "Dialog": [
+    [
+      "children",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "onClose",
+      "() => void",
+      "必填"
+    ],
+    [
+      "open",
+      "boolean",
+      "必填"
+    ],
+    [
+      "title",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "closeLabel",
+      "string",
+      "可选"
+    ],
+    [
+      "placement",
+      "\"center\" | \"end\"",
+      "可选"
+    ]
+  ],
+  "Trend": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "values",
+      "readonly number[]",
+      "必填"
+    ]
+  ],
+  "Button": [
+    [
+      "busy",
+      "boolean",
+      "可选"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLButtonElement, Element>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLButtonElement>",
+      "可选"
+    ],
+    [
+      "type",
+      "\"button\" | \"submit\" | \"reset\"",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "variant",
+      "\"danger\" | \"primary\" | \"outline\" | \"quiet\"",
+      "可选"
+    ]
+  ],
+  "Input": [
+    [
+      "label",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "checked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "error",
+      "string",
+      "可选"
+    ],
+    [
+      "multiple",
+      "boolean",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "placeholder",
+      "string",
+      "可选"
+    ],
+    [
+      "required",
+      "boolean",
+      "可选"
+    ],
+    [
+      "type",
+      "HTMLInputTypeAttribute",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ]
+  ],
+  "Select": [
+    [
+      "label",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "error",
+      "string",
+      "可选"
+    ],
+    [
+      "multiple",
+      "boolean",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLSelectElement, HTMLSelectElement>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLSelectElement>",
+      "可选"
+    ],
+    [
+      "required",
+      "boolean",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ]
+  ],
+  "Checkbox": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "checked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "multiple",
+      "boolean",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "placeholder",
+      "string",
+      "可选"
+    ],
+    [
+      "required",
+      "boolean",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ]
+  ],
+  "Textarea": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "error",
+      "string",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLTextAreaElement, HTMLTextAreaElement>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLTextAreaElement>",
+      "可选"
+    ],
+    [
+      "placeholder",
+      "string",
+      "可选"
+    ],
+    [
+      "required",
+      "boolean",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ]
+  ],
+  "PasswordInput": [
+    [
+      "label",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "checked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "children",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "className",
+      "string",
+      "可选"
+    ],
+    [
+      "defaultChecked",
+      "boolean",
+      "可选"
+    ],
+    [
+      "defaultValue",
+      "string | number | readonly string[]",
+      "可选"
+    ],
+    [
+      "disabled",
+      "boolean",
+      "可选"
+    ],
+    [
+      "error",
+      "string",
+      "可选"
+    ],
+    [
+      "multiple",
+      "boolean",
+      "可选"
+    ],
+    [
+      "name",
+      "string",
+      "可选"
+    ],
+    [
+      "onChange",
+      "ChangeEventHandler<HTMLInputElement, HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "onClick",
+      "MouseEventHandler<HTMLInputElement>",
+      "可选"
+    ],
+    [
+      "placeholder",
+      "string",
+      "可选"
+    ],
+    [
+      "required",
+      "boolean",
+      "可选"
+    ],
+    [
+      "value",
+      "string | number | readonly string[]",
+      "可选"
+    ]
+  ],
+  "RadioGroup": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(v: string) => void",
+      "必填"
+    ],
+    [
+      "options",
+      "readonly Choice[]",
+      "必填"
+    ],
+    [
+      "value",
+      "string",
+      "必填"
+    ]
+  ],
+  "SearchField": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(v: string) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "string",
+      "必填"
+    ],
+    [
+      "placeholder",
+      "string",
+      "可选"
+    ]
+  ],
+  "RangeField": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(n: number) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "number",
+      "必填"
+    ],
+    [
+      "max",
+      "number",
+      "可选"
+    ],
+    [
+      "min",
+      "number",
+      "可选"
+    ],
+    [
+      "step",
+      "number",
+      "可选"
+    ],
+    [
+      "unit",
+      "string",
+      "可选"
+    ]
+  ],
+  "TagEditor": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(tags: string[]) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "readonly string[]",
+      "必填"
+    ]
+  ],
+  "Drawer": [
+    [
+      "children",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "onClose",
+      "() => void",
+      "必填"
+    ],
+    [
+      "open",
+      "boolean",
+      "必填"
+    ],
+    [
+      "title",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "closeLabel",
+      "string",
+      "可选"
+    ]
+  ],
+  "ConfirmDialog": [
+    [
+      "children",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "onClose",
+      "() => void",
+      "必填"
+    ],
+    [
+      "onConfirm",
+      "() => void",
+      "必填"
+    ],
+    [
+      "open",
+      "boolean",
+      "必填"
+    ],
+    [
+      "title",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "closeLabel",
+      "string",
+      "可选"
+    ],
+    [
+      "confirm",
+      "string",
+      "可选"
+    ],
+    [
+      "danger",
+      "boolean",
+      "可选"
+    ]
+  ],
+  "Popover": [
+    [
+      "children",
+      "ReactNode | ((close: () => void) => ReactNode)",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ]
+  ],
+  "ActionMenu": [
+    [
+      "items",
+      "readonly { label: string; action: () => void; disabled?: boolean; }[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ]
+  ],
+  "Breadcrumbs": [
+    [
+      "items",
+      "readonly { label: string; href?: string; }[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ]
+  ],
+  "Pagination": [
+    [
+      "onChange",
+      "(page: number) => void",
+      "必填"
+    ],
+    [
+      "page",
+      "number",
+      "必填"
+    ],
+    [
+      "total",
+      "number",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ]
+  ],
+  "Tabs": [
+    [
+      "items",
+      "readonly { label: string; content: ReactNode; }[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ]
+  ],
+  "Accordion": [
+    [
+      "items",
+      "readonly { label: string; content: ReactNode; }[]",
+      "必填"
+    ]
+  ],
+  "Steps": [
+    [
+      "current",
+      "number",
+      "必填"
+    ],
+    [
+      "steps",
+      "readonly string[]",
+      "必填"
+    ]
+  ],
+  "Toast": [
+    [
+      "children",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "onDismiss",
+      "() => void",
+      "必填"
+    ]
+  ],
+  "Skeleton": [
+    [
+      "label",
+      "string",
+      "可选"
+    ],
+    [
+      "lines",
+      "number",
+      "可选"
+    ]
+  ],
+  "Progress": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "value",
+      "number",
+      "必填"
+    ],
+    [
+      "display",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "max",
+      "number",
+      "可选"
+    ]
+  ],
+  "BarChart": [
+    [
+      "data",
+      "readonly Datum[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "format",
+      "((value: number) => string)",
+      "可选"
+    ]
+  ],
+  "DonutChart": [
+    [
+      "data",
+      "readonly Datum[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "center",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "format",
+      "((value: number) => string)",
+      "可选"
+    ]
+  ],
+  "Ranking": [
+    [
+      "data",
+      "readonly Datum[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "format",
+      "((value: number) => string)",
+      "可选"
+    ]
+  ],
+  "Funnel": [
+    [
+      "data",
+      "readonly Datum[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "format",
+      "((value: number) => string)",
+      "可选"
+    ]
+  ],
+  "Heatmap": [
+    [
+      "columns",
+      "readonly string[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "rows",
+      "readonly { label: string; values: readonly (number | null)[]; }[]",
+      "必填"
+    ]
+  ],
+  "SparkStat": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "values",
+      "readonly number[]",
+      "必填"
+    ],
+    [
+      "change",
+      "number",
+      "可选"
+    ],
+    [
+      "display",
+      "ReactNode",
+      "可选"
+    ]
+  ],
+  "Gauge": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "value",
+      "number",
+      "必填"
+    ],
+    [
+      "max",
+      "number",
+      "可选"
+    ]
+  ],
+  "Avatar": [
+    [
+      "name",
+      "string",
+      "必填"
+    ],
+    [
+      "src",
+      "string",
+      "可选"
+    ]
+  ],
+  "ActivityList": [
+    [
+      "items",
+      "readonly { title: ReactNode; detail?: ReactNode; time?: string; }[]",
+      "必填"
+    ]
+  ],
+  "KeyValues": [
+    [
+      "entries",
+      "readonly [string, ReactNode][]",
+      "必填"
+    ]
+  ],
+  "PaymentCard": [
+    [
+      "holder",
+      "string",
+      "必填"
+    ],
+    [
+      "issuer",
+      "string",
+      "必填"
+    ],
+    [
+      "last4",
+      "string",
+      "必填"
+    ],
+    [
+      "frozen",
+      "boolean",
+      "可选"
+    ]
+  ],
+  "BudgetCard": [
+    [
+      "limit",
+      "number",
+      "必填"
+    ],
+    [
+      "name",
+      "string",
+      "必填"
+    ],
+    [
+      "spent",
+      "number",
+      "必填"
+    ],
+    [
+      "actions",
+      "ReactNode",
+      "可选"
+    ]
+  ],
+  "InvoiceSummary": [
+    [
+      "items",
+      "readonly { name: string; amount: number; }[]",
+      "必填"
+    ],
+    [
+      "currency",
+      "string",
+      "可选"
+    ]
+  ],
+  "AuthForm": [
+    [
+      "mode",
+      "Mode",
+      "必填"
+    ],
+    [
+      "onSubmit",
+      "(fields: { email: string; password?: string; }) => void",
+      "必填"
+    ],
+    [
+      "busy",
+      "boolean",
+      "可选"
+    ],
+    [
+      "error",
+      "string",
+      "可选"
+    ]
+  ],
+  "NoteEditor": [
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(s: string) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "string",
+      "必填"
+    ]
+  ],
+  "DataGrid": [
+    [
+      "columns",
+      "readonly GridColumn<T>[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "rowKey",
+      "(row: T) => Key",
+      "必填"
+    ],
+    [
+      "rows",
+      "readonly T[]",
+      "必填"
+    ],
+    [
+      "frozen",
+      "number",
+      "可选"
+    ],
+    [
+      "height",
+      "number",
+      "可选"
+    ],
+    [
+      "onEdit",
+      "((edit: GridEdit<T>) => void)",
+      "可选"
+    ]
+  ],
+  "CandleChart": [
+    [
+      "data",
+      "readonly Candle[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ]
+  ],
+  "DualAxisChart": [
+    [
+      "data",
+      "readonly DualPoint[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "leftLabel",
+      "string",
+      "必填"
+    ],
+    [
+      "rightLabel",
+      "string",
+      "必填"
+    ]
+  ],
+  "SankeyChart": [
+    [
+      "data",
+      "readonly FlowValue[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ]
+  ],
+  "TreeMap": [
+    [
+      "data",
+      "readonly Leaf[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ]
+  ],
+  "NetworkGraph": [
+    [
+      "edges",
+      "readonly Edge[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "nodes",
+      "readonly GraphNode[]",
+      "必填"
+    ]
+  ],
+  "Icon": [
+    [
+      "glyph",
+      "Glyph",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ],
+    [
+      "size",
+      "number",
+      "可选"
+    ],
+    [
+      "stroke",
+      "number",
+      "可选"
+    ]
+  ],
+  "AppShell": [
+    [
+      "brand",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "groups",
+      "{ title: string; pages: WorkspacePage[]; }[]",
+      "必填"
+    ],
+    [
+      "actions",
+      "ReactNode",
+      "可选"
+    ],
+    [
+      "initial",
+      "string",
+      "可选"
+    ]
+  ],
+  "SplitPane": [
+    [
+      "left",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "right",
+      "ReactNode",
+      "必填"
+    ],
+    [
+      "initial",
+      "number",
+      "可选"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ]
+  ],
+  "FileDropzone": [
+    [
+      "onFile",
+      "(file: File) => void",
+      "必填"
+    ],
+    [
+      "accept",
+      "string",
+      "可选"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ],
+    [
+      "maxBytes",
+      "number",
+      "可选"
+    ]
+  ],
+  "PdfViewer": [
+    [
+      "file",
+      "Blob | null",
+      "必填"
+    ],
+    [
+      "height",
+      "number",
+      "可选"
+    ],
+    [
+      "page",
+      "number",
+      "可选"
+    ],
+    [
+      "title",
+      "string",
+      "可选"
+    ]
+  ],
+  "DateRange": [
+    [
+      "onChange",
+      "(next: DateInterval) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "DateInterval",
+      "必填"
+    ]
+  ],
+  "FilterBuilder": [
+    [
+      "fields",
+      "{ id: string; label: string; numeric?: boolean; }[]",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(next: FilterGroup) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "FilterGroup",
+      "必填"
+    ]
+  ],
+  "ChatComposer": [
+    [
+      "onSend",
+      "(message: string) => void",
+      "必填"
+    ],
+    [
+      "busy",
+      "boolean",
+      "可选"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ]
+  ],
+  "MessageList": [
+    [
+      "messages",
+      "ChatMessage[]",
+      "必填"
+    ]
+  ],
+  "AgentTimeline": [
+    [
+      "events",
+      "AgentEvent[]",
+      "必填"
+    ]
+  ],
+  "TreeView": [
+    [
+      "items",
+      "readonly TreeEntry[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(id: string) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "string",
+      "必填"
+    ]
+  ],
+  "ConditionalForm": [
+    [
+      "fields",
+      "readonly FormField[]",
+      "必填"
+    ],
+    [
+      "onSubmit",
+      "(values: Record<string, string>) => void",
+      "必填"
+    ],
+    [
+      "submitLabel",
+      "string",
+      "可选"
+    ]
+  ],
+  "PermissionMatrix": [
+    [
+      "onChange",
+      "(next: Record<string, string[]>) => void",
+      "必填"
+    ],
+    [
+      "permissions",
+      "readonly string[]",
+      "必填"
+    ],
+    [
+      "roles",
+      "readonly string[]",
+      "必填"
+    ],
+    [
+      "value",
+      "Record<string, string[]>",
+      "必填"
+    ],
+    [
+      "locked",
+      "readonly string[]",
+      "可选"
+    ]
+  ],
+  "SmartTable": [
+    [
+      "columns",
+      "readonly GridColumn<T>[]",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "必填"
+    ],
+    [
+      "rowKey",
+      "(row: T) => Key",
+      "必填"
+    ],
+    [
+      "rows",
+      "readonly T[]",
+      "必填"
+    ]
+  ],
+  "RichTextEditor": [
+    [
+      "onChange",
+      "(next: string) => void",
+      "必填"
+    ],
+    [
+      "value",
+      "string",
+      "必填"
+    ],
+    [
+      "label",
+      "string",
+      "可选"
+    ]
+  ],
+  "FileManager": [
+    [
+      "files",
+      "readonly File[]",
+      "必填"
+    ],
+    [
+      "onChange",
+      "(files: File[]) => void",
+      "必填"
+    ],
+    [
+      "maxBytes",
+      "number",
+      "可选"
+    ]
+  ]
+}

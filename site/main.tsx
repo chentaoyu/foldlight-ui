@@ -33,6 +33,8 @@ import meta from '../package.json'
 import registry from '../starters/templates.json'
 import * as parts from '../dist/react.js'
 import type { ComponentType } from 'react'
+import { Gallery } from './gallery'
+import { entries } from './entries'
 import staticSource from '../starters/static.html?raw'
 
 const apps = import.meta.glob<ComponentType>('../starters/*.tsx', { eager: true, import: 'default' })
@@ -247,6 +249,11 @@ function Studio() {
   const [index, setIndex] = useState(hashIndex)
   useEffect(() => {
     function navigate() {
+      if (location.hash === '#scenes') {
+        setTab('assets')
+        setCode(false)
+        return
+      }
       if (location.hash === '#controls') {
         selectPart('')
         setCode(false)
@@ -290,7 +297,9 @@ function Studio() {
   const Demo = demos[demoPath]
   const snippet = 'import { ' + part + " } from '@chentaoyu/foldlight-ui/react'"
 
-  const [tab, setTab] = useState(location.hash === '#controls' ? 'components' : 'templates')
+  const [tab, setTab] = useState(
+    location.hash === '#scenes' ? 'assets' : location.hash === '#controls' ? 'components' : 'templates',
+  )
   const [theme, setTheme] = useState('11')
   const [dark, setDark] = useState(true)
   const [compact, setCompact] = useState(false)
@@ -334,6 +343,7 @@ function Studio() {
           Foldlight UI <small className="version">v{meta.version}</small>
         </div>
         <nav>
+          <a href="#gallery">示例库</a>
           {[
             ['templates', '页面模板'],
             ['components', '组件'],
@@ -345,7 +355,9 @@ function Studio() {
               onClick={() => {
                 if (id === 'components' && location.hash !== '#controls')
                   history.pushState(null, '', '#controls')
-                else if (id !== 'components' && location.hash === '#controls')
+                else if (id === 'assets' && location.hash !== '#scenes')
+                  history.pushState(null, '', '#scenes')
+                else if (id === 'templates' && ['#controls', '#scenes'].includes(location.hash))
                   history.pushState(null, '', '#' + key)
                 setTab(id)
                 setCode(false)
@@ -618,4 +630,19 @@ function Studio() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<Studio />)
+const items = entries(pages, demos, snippets)
+function Root() {
+  const [hash, setHash] = useState(location.hash)
+  useEffect(() => {
+    const sync = () => setHash(location.hash)
+    window.addEventListener('hashchange', sync)
+    sync()
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  return !hash || hash === '#gallery' || hash.startsWith('#gallery/') ? (
+    <Gallery items={items} hash={hash} />
+  ) : (
+    <Studio />
+  )
+}
+createRoot(document.getElementById('root')!).render(<Root />)

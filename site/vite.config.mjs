@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 const source = (path) => fileURLToPath(new URL('../' + path, import.meta.url))
 export default defineConfig({
   base: './',
+  optimizeDeps: { include: ['lucide-react'] },
   esbuild: { jsx: 'automatic' },
   server: { fs: { allow: [source('')] } },
   resolve: {

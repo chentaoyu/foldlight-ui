@@ -11,7 +11,7 @@ try {
     })
     const errors = []
     p.on('pageerror', (e) => errors.push(e.message))
-    await p.goto(process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href, {
+    await p.goto((process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard', {
       timeout: 65000,
     })
     p.setDefaultTimeout(4000)

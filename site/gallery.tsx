@@ -1,0 +1,811 @@
+import { useState, useRef, useEffect, useLayoutEffect, type ReactNode } from 'react'
+import {
+  Sun,
+  Moon,
+  Github,
+  Search,
+  Layers,
+  Star,
+  Box,
+  PanelsTopLeft,
+  TextCursorInput,
+  CircleCheck,
+  LayoutGrid,
+  Database,
+  ChartColumn,
+  Building,
+  Play,
+  Pause,
+  Sparkles,
+  Orbit,
+  List,
+  ChevronLeft,
+  ChevronRight,
+  ArrowLeft,
+  RotateCcw,
+  Copy,
+  Monitor,
+  Smartphone,
+  Menu,
+  X,
+  ExternalLink,
+  Code2,
+  type LucideIcon,
+} from 'lucide-react'
+import { Theme, Input, Select, RangeField, Switch } from '../dist/react.js'
+import { themes } from '../dist/index.js'
+import { mountMotion } from '../dist/motion.js'
+import { sections, type Entry } from './entries'
+import logo from '../brand/icon.svg'
+import meta from '../package.json'
+import { usePlayground } from './playground'
+import SelectExample from './examples/Select'
+import api from './props.json'
+import './gallery.css'
+const repo = 'https://github.com/chentaoyu/foldlight-ui'
+const icons: Record<string, LucideIcon> = {
+  all: Layers,
+  favorites: Star,
+  base: Box,
+  form: TextCursorInput,
+  feedback: CircleCheck,
+  navigation: LayoutGrid,
+  data: Database,
+  charts: ChartColumn,
+  enterprise: Building,
+  motion: Play,
+  effects: Sparkles,
+  particles: Orbit,
+  templates: PanelsTopLeft,
+}
+const groups = [
+  ['all', 'favorites'],
+  ['base', 'form', 'feedback', 'navigation', 'data', 'charts', 'enterprise'],
+  ['motion', 'effects', 'particles'],
+]
+const routes = ['all', 'components', 'templates', 'motion', 'effects', 'particles']
+const link = (s: string, id?: string) => '#gallery/' + s + (id ? '/' + id : '')
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)')
+const storage = 'foldlight.saved.v1'
+function loadSaved(): string[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storage) || '[]')
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
+function control(label: string, Icon: LucideIcon, action: () => void, active?: boolean) {
+  return (
+    <button
+      className="gl-icon"
+      type="button"
+      title={label}
+      aria-label={label}
+      aria-pressed={active}
+      onClick={action}
+    >
+      <Icon size={18} />
+    </button>
+  )
+}
+function useVisible() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [visible, set] = useState(false)
+  useEffect(() => {
+    const o = new IntersectionObserver(([e]) => set(e.isIntersecting), { rootMargin: '100px' })
+    o.observe(ref.current!)
+    return () => o.disconnect()
+  }, [])
+  return { ref, visible }
+}
+function Movie({
+  id,
+  run,
+  thumb = false,
+  speed = 1,
+  low = false,
+  before = false,
+  onProgress,
+  progress,
+}: {
+  id: string
+  run: boolean
+  thumb?: boolean
+  speed?: number
+  low?: boolean
+  before?: boolean
+  onProgress?: (p: number) => void
+  progress?: number
+}) {
+  const ref = useRef<HTMLDivElement>(null)
+  const player = useRef<ReturnType<typeof mountMotion> | null>(null)
+  useEffect(() => {
+    const p = mountMotion(ref.current!, id, {
+      running: run,
+      low: thumb || low,
+      speed,
+      before,
+      onProgress,
+      progress,
+    })
+    player.current = p
+    return () => {
+      p.destroy()
+      player.current = null
+    }
+  }, [id, thumb, speed, low, before])
+  useEffect(() => player.current?.play(run), [run])
+  useEffect(() => {
+    if (!run && progress != null) player.current?.seek(progress)
+  }, [progress, run])
+  return <div className="gl-film" ref={ref} />
+}
+function Thumbnail({ item, run }: { item: Entry; run: boolean }) {
+  const { ref, visible } = useVisible()
+  const Demo = item.Demo
+  const big =
+    item.kind === 'templates' ||
+    [
+      'PageBuilder',
+      'AppShell',
+      'PageCanvas',
+      'DataGrid',
+      'SmartTable',
+      'WorkflowCanvas',
+      'PdfViewer',
+      'FileManager',
+      'PermissionMatrix',
+    ].includes(item.id)
+  const width = big
+    ? 1040
+    : item.id === 'Overview'
+      ? 630
+      : ['Area', 'Views'].includes(item.id)
+        ? 400
+        : 470
+  const node = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!visible || !Demo) return
+    const el = node.current!,
+      stage = ref.current!
+    const size = () => {
+      el.style.transform =
+        'scale(' +
+        Math.min(
+          stage.clientWidth / width,
+          big ? Infinity : stage.clientHeight / Math.max(1, el.offsetHeight),
+        ) +
+        ')'
+    }
+    const o = new ResizeObserver(size)
+    o.observe(stage)
+    o.observe(el)
+    size()
+    return () => o.disconnect()
+  }, [visible, Demo, width, big])
+  return (
+    <div className="gl-thumb" ref={ref} aria-hidden="true" inert data-id={item.id}>
+      {visible &&
+        (Demo ? (
+          <div ref={node} className={'gl-scale' + (big ? ' gl-big' : '')} style={{ width }}>
+            <Theme theme="11" className={'gl-mini' + (big ? ' starter' : '')}>
+              <Demo />
+            </Theme>
+          </div>
+        ) : (
+          <Movie id={item.id} run={run} thumb />
+        ))}
+      {!Demo && <span className="gl-play">{run ? <Play size={14} /> : <Pause size={14} />}</span>}
+    </div>
+  )
+}
+function Tiles({
+  items,
+  section,
+  run,
+  star,
+  save,
+}: {
+  items: Entry[]
+  section: string
+  run: boolean
+  star: (item: Entry) => ReactNode
+  save: () => void
+}) {
+  return (
+    <div className="gl-grid">
+      {items.map((item) => (
+        <article key={item.id} className="gl-tile">
+          <Thumbnail item={item} run={run} />
+          <div className="gl-caption">
+            <a href={link(section, item.id)} onClick={save}>
+              <strong>{item.title}</strong>
+              <span>{item.subtitle}</span>
+            </a>
+            {star(item)}
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+function Detail({
+  item,
+  others,
+  run,
+  setRun,
+  section,
+  star,
+  dark,
+  all,
+}: {
+  item: Entry
+  others: Entry[]
+  run: boolean
+  setRun: (v: boolean) => void
+  section: string
+  star: ReactNode
+  dark: boolean
+  all: Entry[]
+}) {
+  const [mode, show] = useState('预览'),
+    [compact, dense] = useState(false),
+    [mobile, narrow] = useState(false),
+    [theme, choose] = useState('11')
+  const [speed, rate] = useState(1),
+    [low, thin] = useState(false),
+    [before, compare] = useState(false),
+    [reset, bump] = useState(0)
+  const [progress, seek] = useState<number>(),
+    [notice, tell] = useState('')
+  const { id, Demo } = item
+  const tune = usePlayground(id)
+  const related = all.filter(
+    (e) =>
+      e.id !== id &&
+      (item.kind === 'components' && Object.hasOwn(api, id)
+        ? new RegExp('<' + id + '[ />\\n]').test(e.source)
+        : e.kind === item.kind && e.group === item.group),
+  )
+  const list = others.includes(item) ? others : all.filter((e) => e.section === item.section)
+  const i = list.indexOf(item)
+  useEffect(() => {
+    function move(e: KeyboardEvent) {
+      if (
+        e.ctrlKey ||
+        e.metaKey ||
+        e.altKey ||
+        e.shiftKey ||
+        !['ArrowLeft', 'ArrowRight'].includes(e.key)
+      )
+        return
+      if (e.target !== document.body && !(e.target as HTMLElement).closest('.gl-back,.gl-row')) return
+      e.preventDefault()
+      location.hash = link(
+        section,
+        list[(i + (e.key === 'ArrowLeft' ? -1 : 1) + list.length) % list.length].id,
+      )
+    }
+    window.addEventListener('keydown', move)
+    return () => window.removeEventListener('keydown', move)
+  }, [list, i, section])
+  const props = Object.hasOwn(api, id) ? (api as Record<string, string[][]>)[id] : undefined
+  const motionOptions = JSON.stringify({ speed, low, before }, null, 2)
+  const code = Demo
+    ? id === 'html'
+      ? item.source
+      : "'use client'\nimport '@chentaoyu/foldlight-ui/style.css'\n" +
+        (tune?.source(item.source) ?? item.source)
+    : `'use client'
+import { useEffect, useRef } from 'react'
+import { mountMotion } from '@chentaoyu/foldlight-ui/motion'
+
+export default function Example() {
+  const host = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const player = mountMotion(host.current!, '${id}', ${motionOptions.replaceAll('\n', '\n    ')})
+    return () => player.destroy()
+  }, [])
+  return <div ref={host} />
+}`
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text)
+      tell('已复制')
+    } catch {
+      tell('请选中代码手动复制')
+    }
+  }
+  const studio = item.kind === 'templates' ? '#' + id : item.kind === 'components' ? '#controls' : ''
+  return (
+    <div className="gl-detail">
+      <div className="gl-line">
+        <a className="gl-back" href={link(section)}>
+          <ArrowLeft size={16} />
+          返回{sections[section]}
+        </a>
+        <div className="gl-row">
+          <small>
+            {i + 1} / {list.length}
+          </small>
+          {[-1, 1].map((n) => (
+            <a
+              key={n}
+              className="gl-icon"
+              aria-label={n === 1 ? '下一个示例' : '上一个示例'}
+              href={link(section, list[(i + n + list.length) % list.length].id)}
+            >
+              {n === 1 ? <ChevronRight /> : <ChevronLeft />}
+            </a>
+          ))}
+        </div>
+      </div>
+      <div className="gl-line">
+        <h1>{item.title}</h1>
+        {star}
+      </div>
+      <p>
+        {item.subtitle}　·　{item.note}
+      </p>
+      <div className="gl-tabs">
+        {['预览', '代码', ...(props ? ['属性 API'] : [])].map((x) => (
+          <button
+            key={x}
+            aria-pressed={x === mode}
+            onClick={() => {
+              show(x)
+              tell('')
+            }}
+          >
+            {x}
+          </button>
+        ))}
+        {studio && (
+          <a className="gl-external" href={studio}>
+            工作台 <ExternalLink size={14} />
+          </a>
+        )}
+      </div>
+      {mode === '预览' ? (
+        <>
+          <div className="gl-toolbar">
+            {Demo ? (
+              <>
+                <div className="gl-pill">
+                  {control('桌面宽度', Monitor, () => narrow(false), !mobile)}
+                  {control('手机宽度', Smartphone, () => narrow(true), mobile)}
+                </div>
+                <Theme className="gl-controls" theme="11" mode={dark ? 'dark' : 'light'}>
+                  <Select label="主题" value={theme} onChange={(e) => choose(e.target.value)}>
+                    {Object.entries(themes).map(([k, t]) => (
+                      <option key={k} value={k}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </Select>
+                  {tune?.controls}
+                  <Switch label="紧凑" checked={compact} onChange={() => dense(!compact)} />
+                </Theme>
+              </>
+            ) : (
+              <>
+                {control(run ? '暂停' : '播放', run ? Pause : Play, () => setRun(!run))}
+                <Theme className="gl-controls" theme="11" mode={dark ? 'dark' : 'light'}>
+                  <RangeField
+                    label="进度"
+                    unit="%"
+                    value={Math.round((progress ?? 0.3) * 100)}
+                    onChange={(p) => {
+                      setRun(false)
+                      seek(p / 100)
+                    }}
+                  />
+                  <Select
+                    label="速度"
+                    value={String(speed)}
+                    onChange={(e) => rate(Number(e.target.value))}
+                  >
+                    {[0.25, 0.5, 1, 1.5, 2].map((v) => (
+                      <option value={v} key={v}>
+                        {v}×
+                      </option>
+                    ))}
+                  </Select>
+                  {id.startsWith('C') ? (
+                    <Switch label="基础版对照" checked={before} onChange={() => compare(!before)} />
+                  ) : (
+                    !id.startsWith('A') && (
+                      <Switch label="轻量绘制" checked={low} onChange={() => thin(!low)} />
+                    )
+                  )}
+                </Theme>
+              </>
+            )}
+            {control(Demo ? '重置示例' : '重新播放', RotateCcw, () => {
+              tune?.reset()
+              bump(reset + 1)
+              if (!Demo) {
+                seek(0)
+                setRun(true)
+              }
+            })}
+          </div>
+          <div className={'gl-preview' + (mobile ? ' gl-mobile' : '')} key={reset}>
+            {Demo ? (
+              <Theme
+                theme={theme}
+                mode={dark ? 'dark' : 'light'}
+                density={compact ? 'compact' : 'regular'}
+                className={'starter ' + (item.kind === 'templates' ? '' : 'gl-sample')}
+              >
+                {tune?.selectProps ? (
+                  <SelectExample {...tune.selectProps} />
+                ) : (
+                  (tune?.current ?? <Demo />)
+                )}
+              </Theme>
+            ) : (
+              <Movie
+                id={id}
+                run={run}
+                speed={speed}
+                low={low}
+                before={before}
+                progress={progress}
+                onProgress={seek}
+              />
+            )}
+          </div>
+          {!Demo && (
+            <small className="gl-note">
+              可拖动进度条定格画面，点击重新播放从头查看。
+              {id.startsWith('C') ? '交互研究来自 Continuity Craft · MIT。' : ''}
+            </small>
+          )}
+        </>
+      ) : mode === '代码' ? (
+        <>
+          <div className="gl-line gl-copy">
+            <span>
+              <Code2 size={16} /> {id === 'html' ? 'HTML' : 'React · TSX'}
+            </span>
+            <span role="status">{notice}</span>
+            <button className="gl-small" onClick={() => copy(code)}>
+              <Copy size={15} />
+              复制代码
+            </button>
+          </div>
+          <pre tabIndex={0}>
+            <code>{code}</code>
+          </pre>
+          {item.kind === 'templates' ? (
+            <pre>
+              npx foldlight create my-app --template {id} --theme {themes[theme].slug}
+              {dark ? ' --dark' : ''}
+              {compact ? ' --compact' : ''}
+            </pre>
+          ) : (
+            Demo && (
+              <p>
+                请在外层使用 Theme，当前主题为 {themes[theme].slug}。示例代码可放到已创建的 Foldlight
+                项目中。
+              </p>
+            )
+          )}
+          <a className="gl-back" href={repo + '/releases/tag/v' + meta.version}>
+            获取 v{meta.version} 安装包 <ExternalLink size={14} />
+          </a>
+        </>
+      ) : (
+        <table>
+          <caption>常用属性 · {id}</caption>
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>类型</th>
+              <th>要求</th>
+            </tr>
+          </thead>
+          <tbody>
+            {props?.map(([name, type, required]) => (
+              <tr key={name}>
+                <td>{name}</td>
+                <td>
+                  <code>{type}</code>
+                </td>
+                <td>{required}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {related.length > 0 && (
+        <>
+          <h2>
+            相关示例 <small>{related.length}</small>
+          </h2>
+          <div className="gl-related">
+            {related.map((r) => (
+              <a key={r.id} href={link(r.section, r.id)}>
+                {r.title}
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
+  const [, path, id] = hash.split('/')
+  const section = Object.hasOwn(sections, path) ? path : 'all'
+  const selected = items.find((x) => x.id === id)
+  const [q, search] = useState(''),
+    [group, filter] = useState(''),
+    [dark, toggle] = useState(false),
+    [list, layout] = useState(false),
+    [drawer, open] = useState(false)
+  const [run, setRun] = useState(() => !reduce().matches),
+    [saved, save] = useState(loadSaved)
+  const input = useRef<HTMLInputElement>(null),
+    scroll = useRef(0),
+    was = useRef('')
+  const match = (s: string, x: Entry) =>
+    s === 'all' || s === x.kind || s === x.section || (s === 'favorites' && saved.includes(x.id))
+  const base = items.filter((e) => match(section, e))
+  const facets = [...new Set(base.map((x) => x.group))]
+  const visible = base.filter(
+    (e) =>
+      (!group || e.group === group) &&
+      [e.title, e.id, e.subtitle, e.group, e.note, sections[e.section]]
+        .join(' ')
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()),
+  )
+  useLayoutEffect(() => {
+    const same = was.current === section
+    if (!same) {
+      filter('')
+      search('')
+    }
+    was.current = section
+    open(false)
+    window.scrollTo(0, !id && same ? scroll.current : 0)
+    if (!id) scroll.current = 0
+  }, [hash])
+  useEffect(() => {
+    function keys(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        open(false)
+        if (document.activeElement === input.current) search('')
+      }
+      if (
+        (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) ||
+        ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')
+      ) {
+        if ((e.target as HTMLElement).isContentEditable) return
+        e.preventDefault()
+        if (matchMedia('(max-width:900px)').matches) open(true)
+        requestAnimationFrame(() => input.current?.focus())
+      }
+    }
+    const monitor = reduce(),
+      changed = () => setRun(!monitor.matches)
+    monitor.addEventListener('change', changed)
+    window.addEventListener('keydown', keys)
+    return () => {
+      monitor.removeEventListener('change', changed)
+      window.removeEventListener('keydown', keys)
+    }
+  }, [])
+  function star(item: Entry) {
+    const has = saved.includes(item.id)
+    return control(
+      (has ? '取消收藏' : '收藏') + item.title,
+      Star,
+      () => {
+        const value = has ? saved.filter((s) => s !== item.id) : [...saved, item.id]
+        save(value)
+        try {
+          localStorage.setItem(storage, JSON.stringify(value))
+        } catch {}
+      },
+      has,
+    )
+  }
+  function clear() {
+    search('')
+    filter('')
+    open(false)
+    window.scrollTo(0, 0)
+  }
+  return (
+    <div className="gallery" data-dark={dark} data-list={list} data-paused={!run}>
+      <header className="gl-header">
+        <div className="gl-trigger">
+          {control(drawer ? '关闭分类' : '打开分类', drawer ? X : Menu, () => open(!drawer))}
+        </div>
+        <a className="gl-logo" href="#gallery" onClick={clear}>
+          <img width="36" height="36" src={logo} alt="" />
+          Foldlight UI
+        </a>
+        <nav aria-label="站点导航">
+          <a
+            href="#gallery"
+            aria-current={section !== 'templates' && section !== 'components' ? 'page' : undefined}
+            onClick={clear}
+          >
+            示例库
+          </a>
+          <a
+            href="#gallery/templates"
+            aria-current={section === 'templates' ? 'page' : undefined}
+            onClick={clear}
+          >
+            页面模板
+          </a>
+          <a
+            href="#gallery/components"
+            aria-current={section === 'components' ? 'page' : undefined}
+            onClick={clear}
+          >
+            组件
+          </a>
+          <a href="#scenes">场景与视觉</a>
+          <a href="#builder">搭建器</a>
+        </nav>
+        <a href={repo} className="gl-git" aria-label="GitHub">
+          <Github size={19} />
+          <span>GitHub</span>
+        </a>
+        {control(dark ? '切换浅色' : '切换深色', dark ? Moon : Sun, () => toggle(!dark))}
+      </header>
+      {drawer && <div className="gl-shade" onClick={() => open(false)} />}
+      <aside className="gl-rail" data-open={drawer}>
+        <Theme className="gl-search" theme="11" mode={dark ? 'dark' : 'light'}>
+          <Search size={17} />
+          <Input
+            label={null}
+            aria-label="搜索示例"
+            placeholder="搜索示例、组件或效果"
+            ref={input}
+            value={q}
+            onChange={(e) => {
+              search(e.target.value)
+              filter('')
+              if (selected) {
+                scroll.current = 0
+                location.hash = link(section)
+              }
+              window.scrollTo(0, 0)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                open(false)
+                if (visible.length === 1) location.hash = link(section, visible[0].id)
+              }
+            }}
+          />
+          {q ? control('清空搜索', X, () => search('')) : <kbd>⌘ K</kbd>}
+        </Theme>
+        {q && (
+          <button className="gl-results" onClick={() => open(false)}>
+            查看 {visible.length} 个结果
+          </button>
+        )}
+        {groups.map((g, i) => (
+          <div className="gl-group" key={i}>
+            {i > 0 && <h2>{i === 1 ? '设计组件' : '动态创意'}</h2>}
+            {g.map((s) => {
+              const Icon = icons[s]
+              return (
+                <a
+                  key={s}
+                  href={link(s)}
+                  aria-current={section === s ? 'page' : undefined}
+                  onClick={clear}
+                >
+                  <Icon size={18} />
+                  {sections[s]}
+                  <small>{items.filter((x) => match(s, x)).length}</small>
+                </a>
+              )
+            })}
+          </div>
+        ))}
+        <div className="gl-footer">Foldlight UI　v{meta.version}</div>
+      </aside>
+      <main className="gl-main">
+        {selected ? (
+          <Detail
+            key={selected.id}
+            item={selected}
+            section={section}
+            others={visible}
+            run={run}
+            setRun={setRun}
+            star={star(selected)}
+            dark={dark}
+            all={items}
+          />
+        ) : (
+          <>
+            <div className="gl-line gl-intro">
+              <h1>{section === 'all' ? '示例库' : sections[section]}</h1>
+              <div className="gl-actions">
+                <div className="gl-pill">
+                  {control('网格视图', LayoutGrid, () => layout(false), !list)}
+                  {control('列表视图', List, () => layout(true), list)}
+                </div>
+                <div className="gl-pill">
+                  {control('播放动效', Play, () => setRun(true), run)}
+                  {control('暂停动效', Pause, () => setRun(false), !run)}
+                </div>
+              </div>
+            </div>
+            <p>
+              {q
+                ? '“' + q + '” 的搜索结果'
+                : section === 'all'
+                  ? '浏览组件、页面模板和创意动效，打开示例即可交互、调参和复制代码。'
+                  : section === 'favorites'
+                    ? '收藏保存在当前浏览器中。'
+                    : '打开示例查看用法，使用左右箭头切换当前分类中的示例。'}{' '}
+              <span>共 {visible.length} 项</span>
+              {(section === 'templates' || section === 'components') && (
+                <a className="gl-work" href={section === 'templates' ? '#dashboard' : '#controls'}>
+                  打开{sections[section]}工作台 ↗
+                </a>
+              )}
+            </p>
+            <nav className="gl-tabs" aria-label="示例类型">
+              {routes.map((s) => (
+                <a
+                  href={link(s)}
+                  key={s}
+                  onClick={clear}
+                  aria-current={
+                    section === s || (s === 'components' && groups[1].includes(section))
+                      ? 'page'
+                      : undefined
+                  }
+                >
+                  {s === 'all' ? '精选' : sections[s]}
+                </a>
+              ))}
+            </nav>
+            {section !== 'all' && facets.length > 1 && (
+              <div className="gl-related gl-facets">
+                {['', ...facets].map((g) => (
+                  <button key={g} aria-pressed={group === g} onClick={() => filter(g)}>
+                    {g || '全部'}
+                  </button>
+                ))}
+              </div>
+            )}
+            {visible.length ? (
+              <Tiles
+                section={section}
+                items={visible}
+                run={run}
+                star={star}
+                save={() => {
+                  scroll.current = scrollY
+                }}
+              />
+            ) : (
+              <div className="gl-empty">
+                <h2>{section === 'favorites' && !q ? '点击星标收藏示例' : '没有找到匹配的示例'}</h2>
+                <a className="gl-back" href={link('all')} onClick={clear}>
+                  查看全部示例
+                </a>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+    </div>
+  )
+}

@@ -1,8 +1,19 @@
 import { Select, Grid } from '@chentaoyu/foldlight-ui/react'
-export default function Example() {
+export default function Example({
+  multiple = false,
+  disabled = false,
+  error,
+}: { multiple?: boolean; disabled?: boolean; error?: string } = {}) {
   return (
     <Grid>
-      <Select label="区域" defaultValue="华南">
+      <Select
+        key={String(multiple)}
+        label="区域"
+        multiple={multiple}
+        defaultValue={multiple ? ['华南'] : '华南'}
+        disabled={disabled}
+        error={error}
+      >
         <optgroup label="国内">
           <option>华东</option>
           <option>华南</option>

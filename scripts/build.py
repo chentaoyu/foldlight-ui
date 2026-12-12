@@ -62,3 +62,21 @@ OUTPUT.write_text(build(), encoding="utf-8")
 # Keep the standalone CLI usable without its optional React peer.
 components = sorted(p.stem for p in (root / "site/examples").glob("*.tsx"))
 (root / "dist/components.json").write_text(json.dumps(components, indent=2) + "\n")
+# Share the offline atlas drawings without its standalone navigation or dialog.
+atlas = root / "skill/assets/studio"
+def study(file):
+    return (atlas / (file + ".js")).read_text()
+
+engine = study("study-engine")
+license_text = engine.split("*/")[0].split("\n", 1)[1]
+(root / "dist/continuity-license.txt").write_text(license_text)
+pieces = [
+    engine,
+    study("atlas-art").split("function styleArt")[0],
+    study("atlas-motion-refs"),
+    "const clamp=" + study("atlas-samples").split("const clamp=")[1],
+    study("atlas-particles").split(" function card(id)")[0],
+    "return {paint,durations,sample}})()",
+    "export {motionArt, motionReferenceFrames, particleDemo, studyEngine}",
+]
+(root / "dist/atlas.js").write_text("\n".join(pieces).rstrip() + "\n")

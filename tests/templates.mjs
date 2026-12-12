@@ -19,7 +19,7 @@ try {
     p.on('console', (m) => {
       if (['warning', 'error'].includes(m.type())) issues.push(m.text())
     })
-    const response = await p.goto(live || pathToFileURL('preview/foldlight-ui.html').href, {
+    const response = await p.goto((live || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard', {
       timeout: 45000,
     })
     if (live) assert.equal(response.status(), 200)
