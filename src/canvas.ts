@@ -21,6 +21,10 @@ export type ToolOp =
   | { action: 'update'; id: string; patch: Partial<Layer> }
   | { action: 'move'; id: string; parent: string; index: number }
   | { action: 'remove'; id: string }
+  | {action:'page_add';id:string;name:string}
+  | {action:'page_open';id:string}
+  | {action:'page_rename';name:string}
+  | {action:'page_remove'}
   | { action: 'lock'; id: string; locked: boolean }
 export type Batch = { baseRevision: number; operations: ToolOp[] }
 export type View = Selection & { doc: CanvasDoc }
@@ -158,7 +162,7 @@ export function transaction(
     '每批 1–80 步',
   )
   const next = { ...view(s), doc: structuredClone(s.doc) }
-  const page = pageOf(next)
+  let page = pageOf(next)
   function lookup(id: string, unlock = false) {
     const hit = locate(page.children, id)
     if (!hit) throw Error('找不到节点 ' + id)
@@ -166,7 +170,19 @@ export function transaction(
     return hit
   }
   for (const op of structuredClone(b.operations)) {
-    if (op.action === 'insert' || op.action === 'move') {
+    if(op.action==='page_add'||op.action==='page_open'){
+       fields(op,op.action==='page_add'?'action id name':'action id')
+       if(op.action==='page_add')next.doc.pages.push({id:op.id,name:op.name,children:[]})
+       next.page=op.id;page=pageOf(next);next.id=''
+    }else if(op.action==='page_rename'){
+       fields(op,'action name')
+       page.name=op.name
+    }else if(op.action==='page_remove'){
+       fields(op,'action')
+       probe(next.doc.pages.length>1&&!flatten(page.children).some(n=>n.locked),'不可删除唯一页面或包含锁定图层的页面')
+       next.doc.pages.splice(next.doc.pages.indexOf(page),1)
+       page=next.doc.pages[0];next.page=page.id;next.id=''
+    }else if (op.action === 'insert' || op.action === 'move') {
       fields(op, op.action === 'insert' ? 'action parent node index' : 'action parent id index')
       let node: Layer
       if (op.action === 'move') {

@@ -44,6 +44,18 @@ export type ToolOp = {
     action: 'remove';
     id: string;
 } | {
+    action: 'page_add';
+    id: string;
+    name: string;
+} | {
+    action: 'page_open';
+    id: string;
+} | {
+    action: 'page_rename';
+    name: string;
+} | {
+    action: 'page_remove';
+} | {
     action: 'lock';
     id: string;
     locked: boolean;

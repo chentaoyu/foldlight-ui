@@ -116,7 +116,7 @@ export function transaction(s, b, kinds = core, agent = false) {
     probe(s.revision === b.baseRevision, '版本过期，请重新读取画布');
     probe(Array.isArray(b.operations) && b.operations.length > 0 && b.operations.length <= 80, '每批 1–80 步');
     const next = { ...view(s), doc: structuredClone(s.doc) };
-    const page = pageOf(next);
+    let page = pageOf(next);
     function lookup(id, unlock = false) {
         const hit = locate(page.children, id);
         if (!hit)
@@ -125,7 +125,27 @@ export function transaction(s, b, kinds = core, agent = false) {
         return hit;
     }
     for (const op of structuredClone(b.operations)) {
-        if (op.action === 'insert' || op.action === 'move') {
+        if (op.action === 'page_add' || op.action === 'page_open') {
+            fields(op, op.action === 'page_add' ? 'action id name' : 'action id');
+            if (op.action === 'page_add')
+                next.doc.pages.push({ id: op.id, name: op.name, children: [] });
+            next.page = op.id;
+            page = pageOf(next);
+            next.id = '';
+        }
+        else if (op.action === 'page_rename') {
+            fields(op, 'action name');
+            page.name = op.name;
+        }
+        else if (op.action === 'page_remove') {
+            fields(op, 'action');
+            probe(next.doc.pages.length > 1 && !flatten(page.children).some(n => n.locked), '不可删除唯一页面或包含锁定图层的页面');
+            next.doc.pages.splice(next.doc.pages.indexOf(page), 1);
+            page = next.doc.pages[0];
+            next.page = page.id;
+            next.id = '';
+        }
+        else if (op.action === 'insert' || op.action === 'move') {
             fields(op, op.action === 'insert' ? 'action parent node index' : 'action parent id index');
             let node;
             if (op.action === 'move') {

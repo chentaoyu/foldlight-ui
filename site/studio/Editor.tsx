@@ -6,7 +6,8 @@ import {inspect} from './inspect'
 import {localOptions,previewOptions,type Plan} from './plans'
 import {useBridge} from './connect'
 import {Canvas,direct} from './Runtime'
-import {make,seed,library,copy} from './model'
+import {exportApp} from './export'
+import {make,seed,library,copy,uid} from './model'
 import type {Entry} from '../entries'
 import logo from '../../brand/icon.svg'
 import './editor.css'
@@ -19,6 +20,7 @@ export function Editor({items}:{items:Entry[]}){
  const catalog=useMemo(()=>library(items),[items])
  const kinds=useMemo(()=>Object.keys(catalog),[catalog])
  const [s,set]=useState<StudioState>(()=>{try{const old=localStorage.getItem(key);if(old)return start(JSON.parse(old),kinds)}catch{}return {...start(seed,kinds),id:'feed'}})
+ const [downloads,menu]=useState(false)
  const [side,panel]=useState(location.hash.includes('?pair=')?'Agent':'属性'),[left,tab]=useState('图层'),[mobile,resize]=useState(false),[preview,show]=useState(false),[drawer,open]=useState(''),[query,search]=useState(''),[group,filter]=useState('全部'),[notice,tell]=useState('')
  const file=useRef<HTMLInputElement>(null)
  const page=pageOf(s),hit=locate(page.children,s.id),node=hit?.node,locked=hit?.blocked||node?.locked
@@ -40,7 +42,7 @@ export function Editor({items}:{items:Entry[]}){
  try{propose(s.revision,localOptions(s,prompt,partial));open('')}catch(e){tell(String(e))}}
  const bridge=useBridge(current,commit,catalog,tell,propose)
  function commit(next:StudioState){current.current=next;set(next);choose([]);tell('')}
- useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(s.doc))}catch{tell('本机保存失败，请导出 JSON')}},[s.doc])
+ useEffect(()=>{if(!current.current.revision)return;try{localStorage.setItem(key,JSON.stringify(s.doc))}catch{tell('本机保存失败，请导出 JSON')}},[s.doc])
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>tell(''),4500);return()=>clearTimeout(t)},[notice])
  function select(id:string){commit({...s,id,revision:s.revision+1});panel('属性')}
  function run(...operations:ToolOp[]){
@@ -67,12 +69,13 @@ export function Editor({items}:{items:Entry[]}){
  <div>{bridge.active&&tool('断开 Agent',()=>bridge.allow(false),'断开')} {!preview&&<>{tool('撤销',()=>commit(travel(s)),<Undo2/>,!s.past.length)}{tool('重做',()=>commit(travel(s,true)),<Redo2/>,!s.future.length)}<i/></>}
  {tool('桌面画布',()=>resize(false),<Monitor/>,false,!mobile)}{tool('手机画布',()=>resize(true),<Smartphone/>,false,mobile)}</div>
  <div>{tool(preview?'返回编辑':'预览',()=>{show(!preview);open('')},<>{preview?<X/>:<Play/>}<span>{preview?'返回编辑':'预览'}</span></>)}
- <div className="fs-export">{tool('导出项目',()=>save('studio.json',new Blob([JSON.stringify(s.doc,null,2)],{type:'application/json'})),<><Upload/><span>导出项目</span></>)}</div></div></header>
+ <div className="fs-export">{tool('导出项目',()=>menu(!downloads),<><Upload/><span>导出项目</span></>)}
+ {downloads&&<div className="fs-download">{tool('React 工程 ZIP',()=>{menu(false);save('foldlight-app.zip',exportApp(s.doc))},'React 工程 ZIP')}{tool('画布 JSON',()=>{menu(false);save('studio.json',new Blob([JSON.stringify(s.doc,null,2)],{type:'application/json'}))},'画布 JSON')}{tool('关闭菜单',()=>menu(false),'关闭')}</div>}</div></div></header>
  {!preview&&<div className="fs-small">{tool('图层与组件',()=>open(drawer==='left'?'':'left'),<><Menu/>图层与组件</>)}{tool('编辑面板',()=>open(drawer==='right'?'':'right'),<><SlidersHorizontal/>编辑面板</>)}</div>}
  {!preview&&<aside className="fs-left">
- <div className="fs-pages"><div><b>页面</b>{tool('导入 JSON',()=>file.current?.click(),<Upload/>)}
+ <div className="fs-pages"><div><b style={{flex:1}}>页面</b>{tool('添加页面',()=>{if(run({action:'page_add',id:uid(),name:'页面 '+(s.doc.pages.length+1)})){panel('属性');tab('组件')}},<Plus/>)}{tool('导入 JSON',()=>file.current?.click(),<Upload/>)}
  <input hidden type="file" ref={file} accept=".json" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{if(f.size>1200000)throw Error('文件过大');load(JSON.parse(await f.text()))}catch(e){tell(String(e))}}}/></div>
- {s.doc.pages.map(p=><button key={p.id} data-active={s.page===p.id} className="fs-layer" onClick={()=>commit({...s,page:p.id,id:'',revision:s.revision+1})}><File/>{p.name}</button>)}</div>
+ {s.doc.pages.map(p=><button key={p.id} data-active={s.page===p.id} className="fs-layer" onClick={()=>{commit({...s,page:p.id,id:'',revision:s.revision+1});panel('属性');open('')}}><File/>{p.name}</button>)}</div>
  {tabs(['图层','组件'],left,tab)}
  {left==='图层'?<div className="fs-tree"><button className="fs-layer" onClick={()=>select('')}><ChevronDown/><Layers/>{page.name}（画布）</button>{tree(page.children,page.id,1)}</div>:
  <div className="fs-lib"><Input label={'搜索 · '+matches.length} value={query} placeholder="组件或动效" onChange={e=>search(e.target.value)}/><Select label="分类" value={group} onChange={e=>filter(e.target.value)}>{['全部',...new Set(Object.values(catalog).map(c=>c.group))].map(g=><option key={g}>{g}</option>)}</Select>
@@ -81,7 +84,7 @@ export function Editor({items}:{items:Entry[]}){
  </aside>}
  <main id="display" className="fs-stage" onClick={e=>{if(e.target===e.currentTarget){open('');select('')}}}>
  {candidate&&<div className="fs-compare">{plans.map((plan,i)=><button key={i} data-active={option===i} className="fs-tool" onClick={()=>compare(i)}>{plan.label}</button>)}{tool('采用方案',()=>commit(candidate.state),'采用方案')}{tool('放弃',()=>choose([]),'放弃')}</div>}
- <div className="fs-frame" data-mobile={mobile}><Canvas key={page.id+String(preview)} page={candidate?pageOf(candidate.state):page} selected={preview||candidate?undefined:s.id} select={preview||candidate?undefined:select}/></div>
+ <div className="fs-frame" data-mobile={mobile}>{preview&&s.doc.pages.length>1&&<nav className="fs-tabs">{s.doc.pages.map(p=><button key={p.id} aria-pressed={s.page===p.id} onClick={()=>commit({...s,page:p.id,id:'',revision:s.revision+1})}>{p.name}</button>)}</nav>}<Canvas navigate={preview?id=>commit({...s,page:id,id:'',revision:s.revision+1}):undefined} key={page.id+String(preview)} page={candidate?pageOf(candidate.state):page} selected={preview||candidate?undefined:s.id} select={preview||candidate?undefined:select}/></div>
  </main>
  {!preview&&<aside className="fs-right">{tabs(['属性','Agent','检查'],side,panel)}
  <div className="fs-panel">
@@ -109,7 +112,7 @@ export function Editor({items}:{items:Entry[]}){
  {tool('复制',()=>run({action:'insert',parent:page.id,node:copy(node)}),<><Copy/>复制</>)}
  {tool('删除',()=>run({action:'remove',id:s.id}),<><Trash2/>删除</>,!!locked)}
  {tool('上移',()=>move(-1),<ChevronUp/>,!!locked||hit.list[0]===node)}
- {tool('下移',()=>move(1),<ChevronDown/>,!!locked||hit.list.at(-1)===node)}</div></>:<p>选择图层编辑，或从组件库添加内容。</p>}
+ {tool('下移',()=>move(1),<ChevronDown/>,!!locked||hit.list.at(-1)===node)}</div></>:<><Input label="页面名称" defaultValue={page.name} key={page.id+page.name} onBlur={e=>{if(e.target.value!==page.name)run({action:'page_rename',name:e.target.value})}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.blur()}}/><p>选择图层编辑，或从组件库添加内容。</p>{tool('删除页面',()=>run({action:'page_remove'}),'删除页面',s.doc.pages.length===1)}</>}
  </div></aside>}
  {notice&&<div role="status" className="fs-toast">{notice}</div>}
  </Theme>
