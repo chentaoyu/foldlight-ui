@@ -1,5 +1,5 @@
-import { catalog } from "./catalog-data.js";
-import type { ThemeOptions } from "./types.js";
+import { catalog } from './catalog-data.js';
+import type { ThemeOptions } from './types.js';
 export { catalog };
 export declare function searchVisuals(query: string): {
     group: string;

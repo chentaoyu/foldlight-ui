@@ -1,0 +1,17 @@
+# Foldlight UI · 折光
+
+[私有仓库](https://github.com/chentaoyu/foldlight-ui) 的 `skill/` 保存技能源码。项目根目录含库、交互站点和脚手架。开发工作区若只有已安装的技能，先在目标项目检查 `@chentaoyu/foldlight-ui`，也可在有访问权时以 Git 标签安装。只需要视觉选型时可直接使用离线选型册。
+
+## 已有项目
+
+在已有项目中复用 `@chentaoyu/foldlight-ui/react` 的具名组件，入口导入一次 `@chentaoyu/foldlight-ui/style.css`，用 `Theme` 限定应用区域。已有业务组件优先通过语义变量接入。无需 React 的项目以 `.fl` 作为作用域，在容器设置 `data-theme="aurora"`、`data-mode="dark"`、`data-density="compact"`。默认极光为库主题 11，保留技能原有 01–10 的配色编号。
+
+- 包根入口提供 `themes`、`themeId`、`getTokens`、`themeCSS`、`applyTheme`。
+- `@chentaoyu/foldlight-ui/catalog` 提供 `catalog`、`getBrief`、`searchVisuals`。用 `getBrief("市场日报", {theme:"cobalt", visuals:["V09"]})` 取任务、恢复路径和视觉参考。
+- 主要页面组件有 PageHeader、Grid、Stack、Row、Card、Stat、DataTable、Trend。交互组件有 Button、Input、Select、Switch、Segmented、Dialog、Badge、Alert、EmptyState。对话框受控，表格传稳定行键，趋势图提供文字说明和等价数据。
+
+## 新目录
+
+在能运行库 CLI 的目录执行 `npx foldlight create my-app --template dashboard --theme aurora --dark`。也可以在源码仓库把 `npx foldlight` 换成 `node bin/foldlight.mjs`。可选 dashboard、customers、settings、landing、html。前四个模板在生成目录运行 `npm install` 和 `npm run dev`，最后一个直接打开 index.html。脚手架要求新的目标目录。对已有业务项目只引用需要的组件，保留现有路由、状态和构建工具。
+
+示例项目带有可移动的本地运行库快照。要追踪团队更新，在新项目用经确认的仓库版本替换 `file:vendor/foldlight-ui` 依赖。

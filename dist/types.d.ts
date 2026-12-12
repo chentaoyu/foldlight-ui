@@ -1,5 +1,5 @@
-export type Mode = "light" | "dark";
-export type Density = "regular" | "compact";
+export type Mode = 'light' | 'dark';
+export type Density = 'regular' | 'compact';
 export type Variant = `${Mode}-${Density}`;
 export type Tokens = Record<string, string>;
 export type ThemeMap = Record<string, {

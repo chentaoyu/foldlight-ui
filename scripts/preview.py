@@ -1,0 +1,28 @@
+"""Inline the single Vite entry for a portable, offline preview."""
+from pathlib import Path
+import base64
+import re
+
+root = Path(__file__).resolve().parents[1]
+build = root / "site/dist"
+page = (build / "index.html").read_text()
+assets = build / "assets"
+script, = assets.glob("*.js")
+style, = assets.glob("*.css")
+icon, = assets.glob("*.svg")
+uri = "data:image/svg+xml;base64," + base64.b64encode(icon.read_bytes()).decode()
+js = script.read_text().replace(f'new URL("{icon.name}",import.meta.url).href', f'"{uri}"')
+if "import.meta.url" in js or icon.name in js:
+    raise ValueError("Check relative asset references before packaging")
+page = page.replace("./assets/" + icon.name, uri)
+page = re.sub(r'<script type="module"[^>]*></script>', '', page)
+page = re.sub(r'<link rel="stylesheet"[^>]*>', lambda _: "<style>" + style.read_text() + "</style>", page)
+licenses = []
+for package in ("react", "react-dom", "scheduler"):
+    licenses.append(package + "\n" + (root / "node_modules" / package / "LICENSE").read_text())
+page = page.replace("</body>", "<!--\n" + "\n".join(licenses) + "\n-->\n"
+                    + '<script type="module">' + js.replace("</script", r"<\/script") + "</script></body>")
+target = root / "preview/foldlight-ui.html"
+target.parent.mkdir(exist_ok=True)
+target.write_text(page, encoding="utf-8")
+print(target)

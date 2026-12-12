@@ -1,0 +1,102 @@
+<img src="brand/icon.svg" alt="Foldlight" width="72">
+
+# Foldlight UI · 折光
+
+一套可离线使用的 Web 组件库和项目脚手架。默认主题「极光 Aurora」以深海蓝为底，薄荷色折带构成字母 F。11 套主题各有亮暗、常规和紧凑模式。浏览器预览、React 组件和静态网页使用同一组语义变量。
+
+[私有版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.1.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
+
+![模板、颜色与源码切换](brand/showcase.png)
+
+## 现有项目安装
+
+使用有仓库访问权的 GitHub CLI 下载版本包，在目标项目根目录执行。包内带编译后的 ESM、声明、CSS、图标、CLI 和起步模板。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
+
+```sh
+gh release download v0.1.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
+npm install ./vendor/chentaoyu-foldlight-ui-0.1.0.tgz
+```
+
+也可用有访问权的 Git 客户端安装固定标签。
+
+```sh
+npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v0.1.0'
+```
+
+React 18 或 19 项目在应用入口引入一次 CSS。Next.js App Router 可以在根布局引入 CSS，交互式组件的回调放在客户端组件内。
+
+```tsx
+import '@chentaoyu/foldlight-ui/style.css'
+import { Theme, Grid, Stat, Card, Trend } from '@chentaoyu/foldlight-ui/react'
+
+export function Overview() {
+  return (
+    <Theme theme="aurora" mode="dark" density="regular">
+      <Grid>
+        <Stat label="本周订单" value="1,280" />
+        <Card><Trend label="近四天订单 240、310、280、450" values={[240,310,280,450]} /></Card>
+      </Grid>
+    </Theme>
+  )
+}
+```
+
+## 创建独立项目
+
+已安装库的项目可以运行 `npx foldlight`。已克隆仓库可以直接用 `node bin/foldlight.mjs` 代替。目标路径须为新目录。请使用 Node 20.19+ 或 22.12+ 和 npm。
+
+```sh
+npx foldlight create my-app --template dashboard --theme aurora --dark
+cd my-app
+npm install
+npm run dev
+```
+
+| 模板 | 内容 |
+|---|---|
+| `dashboard` | 销售指标、时段切换、趋势和每日明细 |
+| `customers` | 搜索、勾选、批量分派与撤销 |
+| `settings` | 继承权限、修改草稿、确认范围与取消 |
+| `landing` | 产品介绍、章节跳转、简报对话框 |
+| `html` | 纯 HTML、独立 CSS 和折光图标，直接打开 index.html |
+
+前四个是 React + TypeScript + Vite 示例，带可编辑的 App.tsx 和本地 `vendor/foldlight-ui` 运行库快照，新项目能独立移动。接入后端时用项目真实数据替换示例，并按实际权限及错误路径验收。升级快照时用新版本包替换本地文件依赖。预览页上的命令适用于已安装 CLI 的目录。
+
+## 按需引用
+
+| 入口 | 能力 |
+|---|---|
+| `@chentaoyu/foldlight-ui` | 无框架依赖的 themes、themeId、getTokens、themeCSS、applyTheme |
+| `@chentaoyu/foldlight-ui/react` | Theme、Stack、Row、Grid、Card、PageHeader、Button、Badge、Alert、Stat、Input、Select、Switch、Segmented、EmptyState、DataTable、Dialog、Trend |
+| `@chentaoyu/foldlight-ui/catalog` | catalog、getBrief、searchVisuals。48 个任务、77 项元素检查、16 个分类、221 个视觉参考 |
+| `@chentaoyu/foldlight-ui/style.css` | 限定在 .fl 内的语义变量和组件样式 |
+| `@chentaoyu/foldlight-ui/icon.svg` | 品牌图标，可作为站点图标 |
+
+在 Vue、原生网页或其他框架中，加载 CSS 后即可写 `<section class="fl" data-theme="aurora" data-mode="dark"><div class="fl-card">内容</div></section>`。也可调用 `applyTheme(element, { theme: 'cobalt', density: 'compact' })`。主题支持编号、中英文名。覆盖颜色时同时检查文字、背景、焦点与状态的对比度。
+
+```sh
+npx foldlight list themes
+npx foldlight list cases
+npx foldlight brief 市场日报 --visual V09 --theme cobalt --dark
+npx foldlight search 面积
+npx foldlight css --theme aurora --dark
+```
+
+## 维护和验证
+
+```sh
+npm ci
+npm run build
+npm test
+npm run test:browser
+npm run dev
+npm run preview:offline
+npm pack
+```
+
+源码构建需要 Python 3.9+，浏览器回归使用本机 Chrome 和 Playwright。开发预览使用 Vite，离线版本输出到 `preview/foldlight-ui.html`。测试覆盖 React 服务端渲染、场景与 Python 原版逐项核对、创建目录保护，以及 1440、390、320 像素的交互回归。
+
+- [skill/](skill/) 是 visual-choice 的项目源，含原选型册、阅读器、工作台、目录、脚本和对应测试。页面预览可直接打开 [flows.html](skill/assets/studio/flows.html) 或 [atlas.html](skill/assets/studio/atlas.html)。原本机的帖子快照、视频与上游压缩档是可选个人资料，只在本机保存。涉及这些资料的旧离线链接需要本机收藏。
+- [scripts/build.py](scripts/build.py) 从原技能的场景、元素和视觉目录生成类型化数据与 CSS，合并品牌主题。更新时从 `skill/`、[主题英文名](brand/themes.json)、[组件](src/react.tsx) 和 [样式](src/style.css) 修改，再构建并提交生成物。技能原有的 01–10 和库的 11 极光独立编号。
+- [starters/](starters/) 同时用于交互站和脚手架。[site/](site/) 用实际包入口呈现模板、源码、组件和目录。业务模拟数据保存在页面内存中。
+- 源码和运行包仅供获授权的仓库使用者使用。第三方内容保留原始许可，详见[原技能的素材清单](skill/references/offline-inventory.md)。

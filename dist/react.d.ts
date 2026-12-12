@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef, Key, ReactNode } from "react";
-import type { ThemeOptions } from "./types.js";
-type Box = ComponentPropsWithoutRef<"div">;
-type Tone = "neutral" | "positive" | "danger";
+import type { ComponentPropsWithoutRef, Key, ReactNode } from 'react';
+import type { ThemeOptions } from './types.js';
+type Box = ComponentPropsWithoutRef<'div'>;
+type Tone = 'neutral' | 'positive' | 'danger';
 export declare function Theme({ theme, mode, density, className, ...props }: Box & ThemeOptions): import("react").JSX.Element;
 export declare function Stack({ className, ...props }: Box): import("react").JSX.Element;
 export declare function Row({ className, ...props }: Box): import("react").JSX.Element;
@@ -9,7 +9,7 @@ export declare function Grid({ minWidth, style, className, ...props }: Box & {
     minWidth?: number;
 }): import("react").JSX.Element;
 export declare function Card({ className, ...props }: Box): import("react").JSX.Element;
-export declare function PageHeader({ title, description, actions }: {
+export declare function PageHeader({ title, description, actions, }: {
     title: ReactNode;
     description?: ReactNode;
     actions?: ReactNode;
@@ -18,7 +18,7 @@ export declare const Button: import("react").ForwardRefExoticComponent<Omit<impo
     variant?: "primary" | "outline" | "quiet" | "danger";
     busy?: boolean;
 } & import("react").RefAttributes<HTMLButtonElement>>;
-export declare function Badge({ tone, className, ...props }: ComponentPropsWithoutRef<"span"> & {
+export declare function Badge({ tone, className, ...props }: ComponentPropsWithoutRef<'span'> & {
     tone?: Tone;
 }): import("react").JSX.Element;
 export declare function Alert({ tone, className, ...props }: Box & {
@@ -37,10 +37,10 @@ export declare const Input: import("react").ForwardRefExoticComponent<Omit<impor
 export declare const Select: import("react").ForwardRefExoticComponent<Omit<import("react").DetailedHTMLProps<import("react").SelectHTMLAttributes<HTMLSelectElement>, HTMLSelectElement>, "ref"> & {
     label: ReactNode;
 } & import("react").RefAttributes<HTMLSelectElement>>;
-export declare function Switch({ label, ...props }: Omit<ComponentPropsWithoutRef<"input">, "type" | "role"> & {
+export declare function Switch({ label, ...props }: Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'role'> & {
     label: ReactNode;
 }): import("react").JSX.Element;
-export declare function Segmented({ label, options, value, onChange }: {
+export declare function Segmented({ label, options, value, onChange, }: {
     label: string;
     options: ReadonlyArray<{
         value: string;
@@ -57,16 +57,16 @@ export type Column<T> = {
     id: string;
     header: ReactNode;
     cell: (row: T) => ReactNode;
-    align?: "left" | "right" | "center";
+    align?: 'left' | 'right' | 'center';
 };
-export declare function DataTable<T>({ label, columns, rows, rowKey, empty }: {
+export declare function DataTable<T>({ label, columns, rows, rowKey, empty, }: {
     label: string;
     columns: ReadonlyArray<Column<T>>;
     rows: readonly T[];
     rowKey: (row: T) => Key;
     empty?: ReactNode;
 }): import("react").JSX.Element;
-export declare function Dialog({ open, title, onClose, children, closeLabel }: {
+export declare function Dialog({ open, title, onClose, children, closeLabel, }: {
     open: boolean;
     title: ReactNode;
     onClose: () => void;
