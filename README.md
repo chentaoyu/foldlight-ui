@@ -4,22 +4,24 @@
 
 一套可离线使用的 Web 组件库和项目脚手架。默认主题「极光 Aurora」以深海蓝为底，薄荷色折带构成字母 F。11 套主题各有亮暗、常规和紧凑模式。浏览器预览、React 组件和静态网页使用同一组语义变量。
 
-[私有版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.2.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
+[在线体验 Foldlight UI](https://chentaoyu.github.io/foldlight-ui/) · [版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.2.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
 
 **52 个 React 组件 · 40 个起步模板**　[按任务查模板与对照结果](docs/coverage.md) · [单组件用例](site/examples/)
 
 ![模板、颜色与源码切换](brand/showcase.png)
 
+在线预览使用 v0.2.0 的模拟数据。GitHub Pages 从 `gh-pages` 分支根目录提供 `index.html`，更新主分支不会自动替换线上预览。
+
 ## 现有项目安装
 
-使用有仓库访问权的 GitHub CLI 下载版本包，在目标项目根目录执行。包内带编译后的 ESM、声明、CSS、图标、CLI 和起步模板。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
+使用 GitHub CLI 下载版本包，在目标项目根目录执行。包内带编译后的 ESM、声明、CSS、图标、CLI 和起步模板。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
 
 ```sh
 gh release download v0.2.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
 npm install ./vendor/chentaoyu-foldlight-ui-0.2.0.tgz
 ```
 
-也可用有访问权的 Git 客户端安装固定标签。
+也可用 Git 客户端安装固定标签。
 
 ```sh
 npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v0.2.0'

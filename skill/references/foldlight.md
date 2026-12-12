@@ -1,6 +1,6 @@
 # Foldlight UI · 折光
 
-[私有仓库](https://github.com/chentaoyu/foldlight-ui) 的 `skill/` 保存技能源码。项目根目录含库、交互站点和脚手架。开发工作区若只有已安装的技能，先在目标项目检查 `@chentaoyu/foldlight-ui`，也可在有访问权时以 Git 标签安装。只需要视觉选型时可直接使用离线选型册。
+[在线预览](https://chentaoyu.github.io/foldlight-ui/) · [GitHub 仓库](https://github.com/chentaoyu/foldlight-ui) 的 `skill/` 保存技能源码。项目根目录含库、交互站点和脚手架。开发工作区若只有已安装的技能，先在目标项目检查 `@chentaoyu/foldlight-ui`，也可用 Git 标签安装。只需要视觉选型时可直接使用离线选型册。
 
 ## 已有项目
 
