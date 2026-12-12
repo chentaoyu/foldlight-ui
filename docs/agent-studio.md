@@ -1,6 +1,6 @@
-# Foldlight Studio 3.1
+# Foldlight Studio 3.2
 
-[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#studio/canvas) · [旧版看板](studio.md)
+[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#studio/canvas) · [旧版看板](studio.md)
 
 ## 从设计到运行
 
@@ -29,14 +29,14 @@
 
 Foldlight MCP 内置 [visual-choice](../skill/SKILL.md) 的设计指南。可通过 `design_brief({"guide":"foldlight://design/strategy"})` 读取，无需单独安装 Skill。若客户端无法自动配置，请按其要求合并下方示例。保留其他服务，按需重新加载客户端。看到 `design_brief` 和 `open_studio` 表示工具可用，连接成功还需要在本机授权后用 `get_canvas` 读到画布。
 
-本地手动编辑可运行 `npx @foldlight/cli@3.1.0 studio`。需要 Agent 共同编辑时，把以下配置加入支持 stdio 的客户端。
+本地手动编辑可运行 `npx @foldlight/cli@3.2.0 studio`。需要 Agent 共同编辑时，把以下配置加入支持 stdio 的客户端。
 
 ```json
 {
   "mcpServers": {
     "foldlight-studio": {
       "command": "npx",
-      "args": ["-y", "@foldlight/cli@3.1.0", "mcp"]
+      "args": ["-y", "@foldlight/cli@3.2.0", "mcp"]
     }
   }
 }

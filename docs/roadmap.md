@@ -1,4 +1,13 @@
-# Foldlight Studio 3.0
+# Foldlight 版本记录
+
+## 3.x 组件、场景与 Studio
+
+| 版本 | 可以验证的变化 |
+|---|---|
+| 3.2 | [按目标订阅业务事件](motion-events.md)。在[模拟审批](https://chentaoyu.github.io/foldlight-ui/#scenes/approval)里提交、取消、模拟失败并重试，核对表单内容、列表状态和焦点。 |
+| 3.1 | [组件、场景与 Studio](gallery.md) 共用两级菜单。302 个详情地址，16 个组合示例归入场景。页面模板保留主题和密度，旧链接、收藏与画布草稿可继续使用。 |
+
+## Foldlight Studio 3.0
 
 Studio 统一了手动搭建和 Agent 编辑。旧版看板可迁移为独立页面。组件、动效、模板和项目共享同一画布与撤销记录。详见[资源与旧看板](agent-studio.md#资源与旧看板)。
 

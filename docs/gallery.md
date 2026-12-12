@@ -1,22 +1,22 @@
 # 组件、场景与 Studio
 
-[官网首页](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#home) · [离线下载](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+[官网首页](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#home) · [离线下载](https://github.com/chentaoyu/foldlight-ui/releases/latest)
 
 ## 从任务开始
 
 | 你想做什么 | 入口 | 可以试试 |
 |---|---|---|
-| 复用一个元素 | [组件](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#components) | 进入「表单」，打开下拉选择，切换多选并查看代码与属性 API |
-| 为界面加入动效 | [动效实验室](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#components?panel=lab) | 组件下的动画、特效、粒子共 111 项，可按名称和编号检索 |
-| 看业务流程 | [场景](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#scenes) | 在「企业工作台」复核一笔模拟采购，或在[服务预约](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#scenes/booking)里试地区与城市联动 |
-| 从已有模板开始 | [Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#studio) | 预览项目或页面模板，添加到画布后可撤销 |
+| 复用一个元素 | [组件](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#components) | 进入「表单」，打开下拉选择，切换多选并查看代码与属性 API |
+| 为界面加入动效 | [动效实验室](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#components?panel=lab) | 组件下的动画、特效、粒子共 111 项，可按名称和编号检索 |
+| 看业务流程 | [场景](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#scenes) | 在[审批流](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#scenes/approval)复核一笔模拟采购、模拟提交失败并重试，或在[服务预约](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#scenes/booking)里试地区与城市联动 |
+| 从已有模板开始 | [Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#studio) | 预览项目或页面模板，添加到画布后可撤销 |
 | 与 Agent 搭建 | [接入指南](agent-studio.md) | 回到首页点击「复制给 Agent」，按提示在本机允许连接 |
 
-组件包含 78 个 UI 组件及 111 个动效。48 个场景按 12 类业务任务组织，其中嵌入 16 个组合示例。场景标注了指南或局部交互，演示数据为模拟数据。Studio 有 6 个项目模板和 59 个页面模板。合计 302 个详情页，组合示例沿用对应场景地址。业务项目实际使用的动效在[覆盖清单](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#studio?cat=projects&panel=coverage)中单列。
+组件包含 78 个 UI 组件及 111 个动效。48 个场景按 12 类业务任务组织，其中嵌入 16 个组合示例。场景标注了指南或局部交互，演示数据为模拟数据。Studio 有 6 个项目模板和 59 个页面模板。合计 302 个详情页，组合示例沿用对应场景地址。业务项目实际使用的动效在[覆盖清单](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#studio?cat=projects&panel=coverage)中单列。
 
 ## 在目录和详情之间切换
 
-点击 Foldlight 标志回到首页。选择栏目后，子菜单只显示这个栏目的分类。分类、筛选词和详情面板会保留在地址中。例如 [Select 的属性](https://chentaoyu.github.io/foldlight-ui/?v=3.1.0#components/Select?view=api) 可以直接分享。按 / 或 ⌘/Ctrl + K 搜索全站，按 Esc 关闭。星标保存在当前浏览器，旧收藏会按资源标识迁移。通过浏览器返回上一个列表时会恢复筛选和浏览位置。
+点击 Foldlight 标志回到首页。选择栏目后，子菜单只显示这个栏目的分类。分类、筛选词和详情面板会保留在地址中。例如 [Select 的属性](https://chentaoyu.github.io/foldlight-ui/?v=3.2.0#components/Select?view=api) 可以直接分享。按 / 或 ⌘/Ctrl + K 搜索全站，按 Esc 关闭。星标保存在当前浏览器，旧收藏会按资源标识迁移。通过浏览器返回上一个列表时会恢复筛选和浏览位置。
 
 旧组件、示例和项目链接会自动跳转。原财务项目 `#scenes/ledger` 归入 `#studio/project-ledger`，记账场景使用 `#scenes/bookkeeping`。旧搭建器 `#builder` 进入画布，开发示例 `#preview/builder` 进入页面模板详情。
 
