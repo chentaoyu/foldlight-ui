@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { FadeIn } from '@foldlight/ui/animation'
+import { CircleReveal } from '@foldlight/ui/effects'
+import { Fireflies } from '@foldlight/ui/particles'
 import { bookOpen } from '@foldlight/ui/icons'
 import { Frame, type Options } from './frame'
 import {
@@ -99,7 +102,10 @@ export default function Folio({ dark }: Options) {
       {compact ? (
         <Card>
           <Stack>
-            <h2>本期素材</h2>
+            <Fireflies className="sample-banner" density={85}>
+              <h2>本期素材</h2>
+              <span>岛屿月刊 · 六月号</span>
+            </Fireflies>
             <p>仅在本地整理，支持改名、移除和撤销。</p>
             <FileManager files={files} onChange={manage} />
           </Stack>
@@ -140,7 +146,11 @@ export default function Folio({ dark }: Options) {
               </Button>
             </Row>
           </div>
-          {doc.sent && <Alert tone="positive">稿件已进入复核队列，修改内容会退回草稿。</Alert>}
+          {doc.sent && (
+            <CircleReveal>
+              <Alert tone="positive">稿件已进入复核队列，修改内容会退回草稿。</Alert>
+            </CircleReveal>
+          )}
           <SplitPane
             label="稿件目录宽度"
             initial={26}
@@ -150,7 +160,9 @@ export default function Folio({ dark }: Options) {
                 <Card>
                   <Stack>
                     <Row>
-                      <h2>{doc.name}</h2>
+                      <FadeIn key={idx}>
+                        <h2>{doc.name}</h2>
+                      </FadeIn>
                       <Badge>{doc.text.length} 字符</Badge>
                     </Row>
                     <RichTextEditor label="稿件正文" value={doc.text} onChange={edit} />

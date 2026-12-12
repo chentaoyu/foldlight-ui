@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { PressBounce } from '@foldlight/ui/animation'
+import { CircleReveal } from '@foldlight/ui/effects'
+import { GravityLinks } from '@foldlight/ui/particles'
 import { users, shield } from '@foldlight/ui/icons'
 import { Frame, type Options } from './frame'
 import {
@@ -90,14 +93,16 @@ export default function Orbit({ dark }: Options) {
             title="团队成员"
             description="折光设计团队 · 工作空间"
             actions={
-              <Button
-                onClick={() => {
-                  warn('')
-                  open(true)
-                }}
-              >
-                ＋ 邀请成员
-              </Button>
+              <PressBounce duration={250}>
+                <Button
+                  onClick={() => {
+                    warn('')
+                    open(true)
+                  }}
+                >
+                  ＋ 邀请成员
+                </Button>
+              </PressBounce>
             }
           />
           <Grid minWidth={145}>
@@ -200,7 +205,12 @@ export default function Orbit({ dark }: Options) {
         </Stack>
       ) : tab === '角色权限' ? (
         <Stack>
-          <PageHeader title="角色权限" description="修改即应用到本页模拟成员。管理员为锁定角色。" />
+          <GravityLinks className="sample-banner" opacity={0.2}>
+            <PageHeader
+              title="角色权限"
+              description="修改即应用到本页模拟成员。管理员为锁定角色。"
+            />
+          </GravityLinks>
           <Card>
             <PermissionMatrix
               roles={roles}
@@ -231,7 +241,9 @@ export default function Orbit({ dark }: Options) {
           <Stack>
             <Row>
               <Icon glyph={shield} />
-              <h2>账户安全</h2>
+              <CircleReveal>
+                <h2>账户安全</h2>
+              </CircleReveal>
             </Row>
             <p>仅作交互演示。请用虚构的邮箱和密码，数据不会发送到服务器。</p>
             <Tabs

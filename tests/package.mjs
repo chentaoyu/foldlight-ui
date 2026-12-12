@@ -36,7 +36,7 @@ try {
       import assert from 'node:assert/strict'
       import { pageSource, starterPage } from '@foldlight/ui/studio'
       import { existsSync } from 'node:fs'
-      for (const entry of ['', '/catalog', '/icons', '/motion', '/react', '/style.css', '/icon.svg']) {
+      for (const entry of ['', '/catalog', '/icons', '/motion', '/animation', '/effects', '/particles', '/react', '/style.css', '/icon.svg']) {
         assert.ok(existsSync(new URL(import.meta.resolve('@foldlight/ui' + entry))), entry)
       }
       assert.ok(pageSource(starterPage).includes('@foldlight/ui/react'))

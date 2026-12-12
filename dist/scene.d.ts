@@ -1,6 +1,8 @@
 import { type ThemeOptions } from './index.js';
 export declare function blend(a: string, b: string, t: number): string;
-export declare function sceneColors(options?: ThemeOptions): {
+export declare function sceneColors(options?: ThemeOptions & {
+    color?: string;
+}): {
     accent: string;
     ink: string;
     canvas: string;

@@ -2924,7 +2924,7 @@ const particleDemo = (() => {
   const sample = [0, 0.12, 0.18, 0.26, 0.33, 0.3, 0.26, 0.32, 0.42, 0.8, 0.35]
   let seed = 813
   const rand = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296
-  const seeds = Array.from({ length: 1800 }, () => [rand(), rand(), rand(), rand(), rand()])
+  const seeds = Array.from({ length: 2700 }, () => [rand(), rand(), rand(), rand(), rand()])
   const norm = (x) => max(0, min(1, x)),
     smooth = (x) => norm(x) ** 2 * (3 - 2 * norm(x))
   function pixels(n) {
@@ -2976,7 +2976,7 @@ const particleDemo = (() => {
     return (marks[n] = arr)
   }
   const flight = (q) => [235 + 151 * sin(q * TAU), 121 - 64 * sin(2 * q * TAU + 0.3)]
-  function paint(canvas, n, t, low = false, cursor = null, track = [], palette = sceneColors()) {
+  function paint(canvas, n, t, low = false, cursor = null, track = [], palette = sceneColors(), amount = 1) {
     const g = canvas.getContext('2d')
     if (!g) return
     const a = t * TAU,
@@ -3015,7 +3015,7 @@ const particleDemo = (() => {
       dot(x, y, r * 0.26, '#fff', alpha)
     }
     const each = (N, fn) => {
-      for (let i = 0; i < N; i += inc) fn(...seeds[i], i)
+      for (let i = 0; i < Math.min(seeds.length, Math.ceil(N * amount)); i += inc) fn(...seeds[i], i)
     }
     const { ink: white, sun: gold, accent: mint, sky, haze, surface, muted } = palette
     g.save()
@@ -3065,7 +3065,7 @@ const particleDemo = (() => {
       case 3: {
         mist(352, 129, 215, mint, 0.57)
         for (let z = 0; z <= 28; z += inc)
-          for (let i = -42; i <= 42; i++) {
+          for (let i = -42; i <= 42; i += 1 / amount) {
             const X = 240 + i * (6 + 0.25 * z)
             if (X < 0 || X > W) continue
             const Y =
@@ -3199,18 +3199,18 @@ const particleDemo = (() => {
           const [u, v, h, j] = seeds[i % seeds.length]
           if (n === 9) {
             const free = 1 - smooth(t * 1.8 - (x - 115) / 360 - h * 0.12)
-            if (low && i % 2 && free > 0.05) return
+            if ((low && i % 2 && free > 0.05) || (amount < 1 && u > amount)) return
             dot(
               x + free * (u - 0.35) * 336,
               y + free * (v - 0.5) * 227,
-              1.48 - 0.55 * free,
+              (1.48 - 0.55 * free) * Math.max(1, amount),
               j > 0.75 ? gold : j > 0.65 ? sky : white,
               0.99 - 0.44 * free,
             )
           } else {
             const free = smooth(2 * t - (x - 140) / 270 - h * 0.14)
-            if (low && i % 2 && free > 0.05) return
-            const size = 5.3 - 3.9 * free
+            if ((low && i % 2 && free > 0.05) || (amount < 1 && u > amount)) return
+            const size = (5.3 - 3.9 * free) * Math.max(1, amount)
             box(
               x - free * (38 + 130 * u),
               y + free * (v - 0.5) * 150,

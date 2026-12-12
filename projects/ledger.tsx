@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { DialogLift } from '@foldlight/ui/animation'
+import { Shimmer } from '@foldlight/ui/effects'
+import { Fireworks } from '@foldlight/ui/particles'
 import { wallet } from '@foldlight/ui/icons'
 import { Frame, choices, money, type Options } from './frame'
 import {
@@ -135,19 +138,19 @@ export default function Ledger({ dark }: Options) {
                 <Stack>
                   <h2>最近申请</h2>
                   <ActivityList
-                    items={bills
-                      .slice(0, 4)
-                      .map((r) => ({
-                        title: r.title,
-                        detail: r.kind + ' · ' + money(r.amount),
-                        time: r.date.slice(5),
-                      }))}
+                    items={bills.slice(0, 4).map((r) => ({
+                      title: r.title,
+                      detail: r.kind + ' · ' + money(r.amount),
+                      time: r.date.slice(5),
+                    }))}
                   />
                 </Stack>
               </Card>
             </Stack>
             <Stack>
-              <PaymentCard issuer="工作室报销卡" holder="QIMU STUDIO" last4="0326" />
+              <Shimmer key={total} duration={1250} style={{ borderRadius: 16 }}>
+                <PaymentCard issuer="工作室报销卡" holder="QIMU STUDIO" last4="0326" />
+              </Shimmer>
               <Card>
                 <Stack>
                   <h2>已分配额度</h2>
@@ -261,7 +264,14 @@ export default function Ledger({ dark }: Options) {
             actions={<Button onClick={() => change('申请报销')}>继续报销</Button>}
           />
           {bills.length > initial.length && (
-            <Alert tone="positive">已提交「{bills[0].title}」</Alert>
+            <DialogLift>
+              <Alert tone="positive">
+                <Row>
+                  <Fireworks loop={false} style={{ width: 90 }} />
+                  已提交「{bills[0].title}」
+                </Row>
+              </Alert>
+            </DialogLift>
           )}
           <Card>
             <DataTable

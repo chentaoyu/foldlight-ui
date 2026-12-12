@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { SlideForward } from '@foldlight/ui/animation'
+import { Aurora } from '@foldlight/ui/effects'
+import { ParticleSphere } from '@foldlight/ui/particles'
 import { Frame, type Options } from './frame'
 import { layers, panelTop, activity, send } from '@foldlight/ui/icons'
 import {
@@ -52,12 +55,16 @@ export default function Stage({ dark }: Options) {
   const live = record === version
   const preview = (
     <Stack>
-      <PageHeader
-        title="展会发布台"
-        description="在页面编辑中修改展板，核对后模拟发布。"
-        actions={<Badge tone={live ? 'positive' : 'neutral'}>{live ? '已发布' : '草稿'}</Badge>}
-      />
-      <PageCanvas page={page} />
+      <Aurora className="sample-banner" opacity={0.25}>
+        <PageHeader
+          title="展会发布台"
+          description="在页面编辑中修改展板，核对后模拟发布。"
+          actions={<Badge tone={live ? 'positive' : 'neutral'}>{live ? '已发布' : '草稿'}</Badge>}
+        />
+      </Aurora>
+      <SlideForward>
+        <PageCanvas page={page} />
+      </SlideForward>
     </Stack>
   )
   const review = (
@@ -80,7 +87,14 @@ export default function Stage({ dark }: Options) {
           </Stack>
         </Card>
       </Grid>
-      {live && <Alert tone="positive">展板已发布 · {page.title}</Alert>}
+      {live && (
+        <Alert tone="positive">
+          <Row>
+            <ParticleSphere style={{ width: 100 }} density={75} />
+            展板已发布 · {page.title}
+          </Row>
+        </Alert>
+      )}
     </Stack>
   )
   return (

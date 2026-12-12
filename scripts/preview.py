@@ -12,6 +12,9 @@ style, = assets.glob("*.css")
 icon, = assets.glob("*.svg")
 uri = "data:image/svg+xml;base64," + base64.b64encode(icon.read_bytes()).decode()
 js = script.read_text().replace(f'new URL("{icon.name}",import.meta.url).href', f'"{uri}"')
+# The lazy scene module is also statically used by the gallery, so Vite emits
+# an inline promise with no dependency list and an unused preload base URL.
+js = js.replace(",void 0,import.meta.url).then(", ",void 0,document.baseURI).then(")
 if "import.meta.url" in js or icon.name in js:
     raise ValueError("Check relative asset references before packaging")
 page = page.replace("./assets/" + icon.name, uri)

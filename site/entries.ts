@@ -24,6 +24,7 @@ export const sections: Record<string, string> = {
   data: '数据展示',
   charts: '图表',
   enterprise: '企业组件',
+  lab:'动效实验室',
   motion: '动画',
   effects: '特效',
   particles: '粒子',

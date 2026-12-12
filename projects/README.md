@@ -35,4 +35,6 @@ python3 -B scripts/projects.py
 
 新增组件后将它加入适用的业务流程，在 `tests/projects.mjs` 补相应操作，再运行 `node tests/projects.mjs --update` 并核对 `coverage.json`。有公开组件未覆盖时更新会失败。CI 对比完整清单，确保路径和组件没有悄悄变化。
 
-此指标不衡量每个属性、状态组合或代码分支。配方、模板、动效资源和图标素材不单独计入组件总数。
+另以 projects/motions.json 记录业务页面实际可见的动效，使用 `npm run test:motion` 检查三个动效入口和实验室全部场景。业务项目与实验室分别统计，合并按标识去重。
+
+此指标不衡量每个属性、状态组合或代码分支。配方、模板和图标素材不单独计入组件总数。

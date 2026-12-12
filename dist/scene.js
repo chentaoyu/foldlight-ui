@@ -10,7 +10,8 @@ export function blend(a, b, t) {
 }
 export function sceneColors(options = {}) {
     const v = getTokens(options), dark = options.mode === 'dark';
-    const { accent, ink, canvas, surface, muted } = v;
+    const { ink, canvas, surface, muted } = v;
+    const accent = options.color && /^#[0-9a-f]{6}$/i.test(options.color) ? options.color : v.accent;
     return {
         accent,
         ink,

@@ -1,3 +1,4 @@
+import { Lab } from './Lab'
 import { SiteHeader, type Appearance } from './SiteHeader'
 import { LicenseFooter } from './LicenseFooter'
 import { useState, useRef, useEffect, useLayoutEffect, type ReactNode } from 'react'
@@ -32,7 +33,7 @@ import {
 } from 'lucide-react'
 import { Theme, Input, Select, RangeField, Switch } from '../dist/react.js'
 import { themes } from '../dist/index.js'
-import { mountMotion } from '../dist/motion.js'
+import { motions, attributes, snippet, type MotionProps } from './motions'
 import { sections, type Entry } from './entries'
 import meta from '../package.json'
 import { usePlayground } from './playground'
@@ -50,6 +51,7 @@ const icons: Record<string, LucideIcon> = {
   data: Database,
   charts: ChartColumn,
   enterprise: Building,
+  lab: Sparkles,
   motion: Play,
   effects: Sparkles,
   particles: Orbit,
@@ -58,9 +60,9 @@ const icons: Record<string, LucideIcon> = {
 const groups = [
   ['all', 'favorites'],
   ['base', 'form', 'feedback', 'navigation', 'data', 'charts', 'enterprise'],
-  ['motion', 'effects', 'particles'],
+  ['lab', 'motion', 'effects', 'particles'],
 ]
-const routes = ['all', 'components', 'templates', 'motion', 'effects', 'particles']
+const routes = ['all', 'components', 'templates', 'lab', 'motion', 'effects', 'particles']
 const link = (s: string, id?: string) => '#gallery/' + s + (id ? '/' + id : '')
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)')
 const storage = 'foldlight.saved.v1'
@@ -101,48 +103,21 @@ export function Movie({
   run,
   dark,
   theme = '11',
-  thumb = false,
-  speed = 1,
-  low = false,
-  before = false,
-  onProgress,
-  progress,
-}: {
-  id: string
-  run: boolean
-  dark: boolean
-  theme?: string
-  thumb?: boolean
-  speed?: number
-  low?: boolean
-  before?: boolean
-  onProgress?: (p: number) => void
-  progress?: number
-}) {
-  const ref = useRef<HTMLDivElement>(null)
-  const player = useRef<ReturnType<typeof mountMotion> | null>(null)
-  useEffect(() => {
-    const p = mountMotion(ref.current!, id, {
-      theme,
-      mode: dark ? 'dark' : 'light',
-      running: run,
-      low: thumb || low,
-      speed,
-      before,
-      onProgress,
-      progress,
-    })
-    player.current = p
-    return () => {
-      p.destroy()
-      player.current = null
-    }
-  }, [id, thumb, speed, low, before, theme, dark])
-  useEffect(() => player.current?.play(run), [run])
-  useEffect(() => {
-    if (!run && progress != null) player.current?.seek(progress)
-  }, [progress, run])
-  return <div className="gl-film" ref={ref} />
+  thumb,
+  low,
+  ...options
+}: MotionProps & { id: string; run?: boolean; dark: boolean; thumb?: boolean }) {
+  const { Component } = motions.get(id)!
+  return (
+    <Component
+      {...options}
+      className="gl-film"
+      running={run}
+      theme={theme}
+      mode={dark ? 'dark' : 'light'}
+      low={thumb || low}
+    />
+  )
 }
 function Thumbnail({ item, run, dark }: { item: Entry; run: boolean; dark: boolean }) {
   const { ref, visible } = useVisible()
@@ -300,29 +275,38 @@ function Detail({
     window.addEventListener('keydown', move)
     return () => window.removeEventListener('keydown', move)
   }, [list, i, section])
-  const props = Object.hasOwn(api, id) ? (api as Record<string, string[][]>)[id] : undefined
-  const motionOptions = JSON.stringify(
-    { theme: themes[theme].slug, mode: dark ? 'dark' : 'light', speed, low, before },
-    null,
-    2,
-  )
+  const motion = motions.get(id)
+  const [direction, reverse] = useState<'normal' | 'reverse'>('normal')
+  const [color, tint] = useState('')
+  const [density, amount] = useState(100)
+  const [trigger, fire] = useState<MotionProps['trigger']>('auto')
+  const options: MotionProps = {
+    theme: themes[theme].slug,
+    mode: dark ? 'dark' : 'light',
+    speed,
+    low,
+    before: id.startsWith('C') ? before : undefined,
+    color: color || undefined,
+    direction,
+    density: motion?.pkg === 'particles' ? density : undefined,
+    trigger,
+  }
+  const props = Object.hasOwn(api, id)
+    ? (api as Record<string, string[][]>)[id]
+    : motion
+      ? attributes(id)
+      : undefined
   const code = Demo
     ? id === 'html'
       ? item.source
       : "'use client'\nimport '@foldlight/ui/style.css'\n" +
         (tune?.source(item.source) ?? item.source)
-    : `'use client'
-import { useEffect, useRef } from 'react'
-import { mountMotion } from '@foldlight/ui/motion'
-
-export default function Example() {
-  const host = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const player = mountMotion(host.current!, '${id}', ${motionOptions.replaceAll('\n', '\n    ')})
-    return () => player.destroy()
-  }, [])
-  return <div ref={host} />
-}`
+    : snippet(id, {
+        ...options,
+        ...(!run && trigger === 'auto'
+          ? { running: false, progress: Number((progress ?? 0).toFixed(3)) }
+          : {}),
+      })
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text)
@@ -364,7 +348,7 @@ export default function Example() {
         </div>
       </div>
       <p>
-        {item.subtitle}　·　{item.note}
+        {motion ? motion.name + ' · ' + id : item.subtitle}　·　{item.note}
       </p>
       <div className="gl-tabs">
         {['预览', '代码', ...(props ? ['属性 API'] : [])].map((x) => (
@@ -410,7 +394,10 @@ export default function Example() {
               </>
             ) : (
               <>
-                {control(run ? '暂停' : '播放', run ? Pause : Play, () => setRun(!run))}
+                {control(run ? '暂停' : '播放', run ? Pause : Play, () => {
+                  fire('auto')
+                  setRun(!run)
+                })}
                 <Theme className="gl-controls" theme="11" mode={dark ? 'dark' : 'light'}>
                   <Select label="主题" value={theme} onChange={(e) => choose(e.target.value)}>
                     {Object.entries(themes).map(([k, t]) => (
@@ -425,6 +412,7 @@ export default function Example() {
                     value={Math.round((progress ?? 0.3) * 100)}
                     onChange={(p) => {
                       setRun(false)
+                      fire('auto')
                       seek(p / 100)
                     }}
                   />
@@ -453,11 +441,57 @@ export default function Example() {
               tune?.reset()
               bump(reset + 1)
               if (!Demo) {
-                seek(0)
+                fire('auto')
+                seek(direction === 'reverse' ? 1 : 0)
                 setRun(true)
               }
             })}
           </div>
+          {motion && (
+            <Theme theme="11" mode={dark ? 'dark' : 'light'} className="lab-settings">
+              <div className="lab-palette" role="group" aria-label="动效主色">
+                {['', '#00866c', '#5371ef', '#b346b6', '#e77231'].map((v, i) => (
+                  <button
+                    key={v}
+                    aria-label={['主题色', '青绿', '靛蓝', '兰紫', '橙色'][i]}
+                    aria-pressed={color === v}
+                    onClick={() => tint(v)}
+                    style={{ background: v || 'var(--vc-accent)' }}
+                  >
+                    {color === v ? '✓' : ''}
+                  </button>
+                ))}
+              </div>
+              <Select
+                label="触发"
+                value={trigger}
+                onChange={(e) => {
+                  fire(e.target.value as MotionProps['trigger'])
+                  setRun(e.target.value === 'auto')
+                }}
+              >
+                <option value="auto">自动</option>
+                <option value="hover">悬停</option>
+                <option value="click">点击</option>
+              </Select>
+              <Switch
+                label="反向"
+                checked={direction === 'reverse'}
+                onChange={() => reverse(direction === 'normal' ? 'reverse' : 'normal')}
+              />
+              {motion.pkg === 'particles' && (
+                <RangeField
+                  label="粒子密度"
+                  min={10}
+                  max={150}
+                  step={10}
+                  unit="%"
+                  value={density}
+                  onChange={amount}
+                />
+              )}
+            </Theme>
+          )}
           <div className={'gl-preview' + (mobile ? ' gl-mobile' : '')} key={reset}>
             {Demo ? (
               <Theme
@@ -475,20 +509,22 @@ export default function Example() {
             ) : (
               <Movie
                 id={id}
-                theme={theme}
+                {...options}
                 dark={dark}
-                run={run}
-                speed={speed}
-                low={low}
-                before={before}
-                progress={progress}
+                run={trigger === 'auto' ? run : undefined}
+                progress={trigger === 'auto' ? progress : undefined}
                 onProgress={seek}
               />
             )}
           </div>
           {!Demo && (
             <small className="gl-note">
-              可拖动进度条定格画面，点击重新播放从头查看。
+              {motion?.name} ·{' '}
+              {trigger === 'auto'
+                ? '拖动进度条定格画面。'
+                : trigger === 'hover'
+                  ? '移入画面或聚焦开始播放。'
+                  : '点击画面从头播放。'}
               {id.startsWith('C') ? '交互研究来自 Continuity Craft · MIT。' : ''}
             </small>
           )}
@@ -517,7 +553,8 @@ export default function Example() {
           ) : (
             Demo && (
               <p>
-                请在外层使用 Theme，当前主题为 {themes[theme].slug}。旧版脚手架项目请先安装 @foldlight/ui。
+                请在外层使用 Theme，当前主题为 {themes[theme].slug}。旧版脚手架项目请先安装
+                @foldlight/ui。
               </p>
             )
           )}
@@ -592,13 +629,17 @@ export function Gallery({
     scroll = useRef(0),
     was = useRef('')
   const match = (s: string, x: Entry) =>
-    s === 'all' || s === x.kind || s === x.section || (s === 'favorites' && saved.includes(x.id))
+    s === 'all' ||
+    (s === 'lab' && motions.has(x.id)) ||
+    s === x.kind ||
+    s === x.section ||
+    (s === 'favorites' && saved.includes(x.id))
   const base = items.filter((e) => match(section, e))
   const facets = [...new Set(base.map((x) => x.group))]
   const visible = base.filter(
     (e) =>
       (!group || e.group === group) &&
-      [e.title, e.id, e.subtitle, e.group, e.note, sections[e.section]]
+      [e.title, e.id, e.subtitle, e.group, e.note, sections[e.section], motions.get(e.id)?.name]
         .join(' ')
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
@@ -759,15 +800,17 @@ export function Gallery({
               </div>
             </div>
             <p>
-              {q
-                ? '“' + q + '” 的搜索结果'
-                : section === 'all'
-                  ? '浏览组件、页面模板和创意动效，打开示例即可交互、调参和复制代码。'
-                  : section === 'components' || section === 'templates'
-                    ? null
-                    : section === 'favorites'
-                      ? '收藏保存在当前浏览器中。'
-                      : '打开示例查看用法，使用左右箭头切换当前分类中的示例。'}{' '}
+              {section === 'lab' && !q
+                ? '按名称搜索或选择分类，打开画面即可调参、查看属性和复制 React 代码。'
+                : q
+                  ? '“' + q + '” 的搜索结果'
+                  : section === 'all'
+                    ? '浏览组件、页面模板和创意动效，打开示例即可交互、调参和复制代码。'
+                    : section === 'components' || section === 'templates'
+                      ? null
+                      : section === 'favorites'
+                        ? '收藏保存在当前浏览器中。'
+                        : '打开示例查看用法，使用左右箭头切换当前分类中的示例。'}{' '}
               <span>共 {visible.length} 项</span>
               {(section === 'templates' || section === 'components') && (
                 <a className="gl-work" href={section === 'templates' ? '#dashboard' : '#controls'}>
@@ -775,7 +818,7 @@ export function Gallery({
                 </a>
               )}
             </p>
-            <nav className="gl-tabs" aria-label="示例类型">
+            <nav className="gl-tabs gl-sections" aria-label="示例类型">
               {routes.map((s) => (
                 <a
                   href={link(s)}
@@ -791,6 +834,7 @@ export function Gallery({
                 </a>
               ))}
             </nav>
+            {section === 'lab' && !group && !q && <Lab dark={dark} run={run} />}
             {section !== 'all' && facets.length > 1 && (
               <div className="gl-related gl-facets">
                 {['', ...facets].map((g) => (

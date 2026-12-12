@@ -1,22 +1,24 @@
 # 示例库与动效 Playground
 
-[在线浏览](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2) · [离线下载](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+[在线浏览](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0) · [离线下载](https://github.com/chentaoyu/foldlight-ui/releases/latest)
 
 ## 从任务开始
 
 | 想做什么 | 从这里打开 | 试一个动作 |
 |---|---|---|
-| 选基础控件 | [94 个组件用例](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#gallery/components) | 选择表单，打开下拉选择。切换多选，查看代码与属性 API |
-| 搭业务页 | [59 个页面模板](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#gallery/templates) | 按场景筛选，打开模板后切换主题、宽度和密度 |
-| 看交互过程 | [52 个动画](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#gallery/motion) | 打开共享元素转场，切换基础版对照，再拖动进度条 |
-| 找材质与光影 | [45 个特效](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#gallery/effects) | 在液态玻璃透镜上移动指针，试试 0.5 倍速 |
-| 做动态背景 | [14 个粒子示例](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#gallery/particles) | 打开点云球体，移动光标，切换轻量绘制并复制接入代码 |
+| 选基础控件 | [94 个组件用例](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/components) | 选择表单，打开下拉选择。切换多选，查看代码与属性 API |
+| 搭业务页 | [59 个页面模板](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/templates) | 按场景筛选，打开模板后切换主题、宽度和密度 |
+| 看交互过程 | [52 个动画](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/motion) | 打开共享元素转场，切换基础版对照，再拖动进度条 |
+| 找材质与光影 | [45 个特效](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/effects) | 在液态玻璃透镜上移动指针，试试 0.5 倍速 |
+| 做动态背景 | [14 个粒子示例](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#gallery/particles) | 打开点云球体，移动光标，切换轻量绘制并复制接入代码 |
 
 精选页把 264 项铺开，推荐项排在前面。按 / 或 ⌘/Ctrl + K 搜索当前分类的名称、编号、关键词。点星标保存在当前浏览器。手机从左上角打开分类。详情页可点上一项和下一项，焦点在页面空白处时也可以用左右方向键。用返回链接回到同一分类和浏览位置。收藏与搜索内容均在本机处理。
 
 组件用例包括 78 个具名 React 导出各自的独立用法与 16 个组合示例。常用属性从发布的类型声明生成。Button、Select、Input、Textarea、Checkbox、Switch、Badge、Alert 和 Progress 提供专属参数，代码随面板调整。主题与密度由外层 Theme 负责。手机宽度按钮限制预览容器宽度，视口媒体查询仍由当前浏览器决定。
 
 ## 在项目里用动效
+
+React 18.2+ 项目可直接使用 [111 个具名动效组件](motion.md)。下方为底层接口。
 
 从 v1.1.1 开始，安装包与在线示例均支持主题联动。浏览器挂载示例时传入空容器。React 中在 useEffect 里挂载并在清理函数中调用 destroy。每个动效的代码页都提供可复制的 TSX。
 

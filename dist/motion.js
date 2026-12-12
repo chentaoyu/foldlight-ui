@@ -16,13 +16,19 @@ export function mountMotion(host, id, options = {}) {
     const pane = document.createElement('div'), media = matchMedia('(prefers-reduced-motion: reduce)');
     const study = id.startsWith('C'), svg = id.startsWith('A'), particle = id.startsWith('P');
     const key = id.slice(1), n = Number(key), mode = options.before ? 'before' : 'after';
-    const duration = study
+    const baseDuration = study
         ? studyEngine.duration
         : particle
             ? particleDemo.durations[n]
             : svg
                 ? 2.4
                 : 12;
+    const duration = options.duration && options.duration > 0 ? options.duration / 1000 : baseDuration;
+    const reverse = options.direction === 'reverse';
+    const amount = Number.isFinite(options.amount)
+        ? Math.min(1.5, Math.max(0.1, options.amount / 100))
+        : 1;
+    const speed = Number.isFinite(options.speed) ? Math.max(0, options.speed) : 1;
     const limit = (v) => Math.max(0, Math.min(1, v));
     let t = limit(options.progress ??
         (particle ? particleDemo.sample[n] : (motionReferenceFrames[id] ?? (study ? 0.3 : 0.42))));
@@ -70,7 +76,7 @@ export function mountMotion(host, id, options = {}) {
                     }
                 };
             }
-        draw = () => tick(engine.time(key, t * duration, mode), mode);
+        draw = () => tick(engine.time(key, t * baseDuration, mode), mode);
         cleanup = () => {
             observer.disconnect();
             if (typeof result !== 'function')
@@ -90,14 +96,14 @@ export function mountMotion(host, id, options = {}) {
         pane.append(canvas);
         draw = () => {
             if (!particle)
-                return drawLight(canvas, id, t, !!options.low, point, colors);
+                return drawLight(canvas, id, t, !!options.low, point, colors, amount);
             const cursor = point && [480 * point[0], 256 * point[1]];
             if (id === 'P06' && cursor) {
                 trail.push(cursor);
                 if (trail.length > 38)
                     trail.shift();
             }
-            particleDemo.paint(canvas, n, t, !!options.low, cursor, trail, colors);
+            particleDemo.paint(canvas, n, t, !!options.low, cursor, trail, colors, amount);
         };
     }
     const update = () => {
@@ -105,7 +111,7 @@ export function mountMotion(host, id, options = {}) {
         options.onProgress?.(t);
     };
     const schedule = () => {
-        if (!frame && run && visible && !document.hidden)
+        if (!frame && run && speed > 0 && visible && !document.hidden)
             frame = requestAnimationFrame(loop);
     };
     function loop(now) {
@@ -113,7 +119,15 @@ export function mountMotion(host, id, options = {}) {
         if (last === 0)
             last = now;
         if (now - last >= (options.low ? 48 : 30)) {
-            t = (t + (Math.min(100, now - last) * (options.speed ?? 1)) / 1000 / duration) % 1;
+            const next = t + ((reverse ? -1 : 1) * Math.min(100, now - last) * speed) / 1000 / duration;
+            if (options.loop === false && (reverse ? next <= 0 : next >= 1)) {
+                run = false;
+                t = reverse ? 0 : 1;
+                update();
+                options.onFinish?.();
+                return;
+            }
+            t = ((next % 1) + 1) % 1;
             last = now;
             update();
         }
@@ -131,7 +145,12 @@ export function mountMotion(host, id, options = {}) {
         run = value;
         sync();
     };
-    const reduced = () => play(!media.matches && options.running !== false);
+    const reduced = () => {
+        if (media.matches)
+            play(false);
+        else if (options.running === undefined)
+            play(true);
+    };
     const seek = (progress) => {
         t = limit(progress);
         last = 0;

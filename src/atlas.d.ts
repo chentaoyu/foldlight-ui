@@ -11,6 +11,7 @@ export const particleDemo: {
     point?: Point,
     trail?: Point[],
     palette?: SceneColors,
+    amount?: number,
   ): void
   durations: number[]
   sample: number[]

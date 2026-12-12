@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { Crossfade } from '@foldlight/ui/animation'
+import { SilkWaves } from '@foldlight/ui/effects'
+import { DotWave } from '@foldlight/ui/particles'
 import { chartCandlestick } from '@foldlight/ui/icons'
 import { Frame, type Options, series } from './frame'
 import {
@@ -121,12 +124,14 @@ export default function Prism({ dark }: Options) {
                   </Stack>
                 </Card>
                 <Stack>
-                  <div className="lead">
+                  <SilkWaves className="lead" opacity={0.22} speed={0.4}>
                     <small>最新收盘</small>
-                    <strong className="amount">{last.close.toFixed(2)}</strong>
+                    <Crossfade key={asset}>
+                      <strong className="amount">{last.close.toFixed(2)}</strong>
+                    </Crossfade>
                     <span>区间变化 {((last.close / data[0].open - 1) * 100).toFixed(2)}%</span>
                     <Trend label="收盘变化" values={data.map((p) => p.close)} />
-                  </div>
+                  </SilkWaves>
                   <Card>
                     <Stack>
                       <div className="sample-between">
@@ -177,7 +182,10 @@ export default function Prism({ dark }: Options) {
             </Card>
             <Card>
               <Stack>
-                <h2>月度活跃度</h2>
+                <Row>
+                  <DotWave style={{ width: 80 }} density={65} />
+                  <h2>月度活跃度</h2>
+                </Row>
                 <Heatmap
                   label="各行业换手率 · %"
                   columns={['一月', '二月', '三月', '四月']}

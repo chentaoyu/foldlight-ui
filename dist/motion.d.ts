@@ -1,6 +1,12 @@
 import type { ThemeOptions } from './index.js';
 export declare const motionIds: readonly string[];
 export type MotionOptions = ThemeOptions & {
+    color?: string;
+    amount?: number;
+    duration?: number;
+    direction?: 'normal' | 'reverse';
+    loop?: boolean;
+    onFinish?: () => void;
     running?: boolean;
     speed?: number;
     low?: boolean;

@@ -1,3 +1,6 @@
+import { projectMotionIds } from './Lab'
+import { motions } from './motions'
+import usage from '../projects/motions.json'
 import { useState, type ComponentType } from 'react'
 import {
   ArrowUpRight,
@@ -29,16 +32,31 @@ const shots = import.meta.glob<string>('./shots/*.jpg', {
   query: '?inline',
 })
 const components: Record<string, Record<string, string[]>> = coverage
-const names = Object.keys(ui).sort()
+const uiNames = Object.keys(ui).sort()
+const reference = (key: string) =>
+  motions.has(key) ? '#gallery/lab/' + key : '#gallery/components/' + key
+const names = [...uiNames, ...motions.keys()]
 const projects = catalog.map((p, i) => ({
   ...p,
   Icon: [Store, ChartCandlestick, Wallet, BookOpen, Users, Layers][i],
   App: apps['../projects/' + p.id + '.tsx'],
-  steps: Object.entries(components[p.id]),
-  keys: Object.values(components[p.id]).flat(),
+  steps: [
+    ...Object.entries(components[p.id]),
+    ...Object.entries(usage[p.id as keyof typeof usage]).map(([path, ids]): [string, string[]] => [
+      '动效 · ' + path,
+      ids,
+    ]),
+  ],
+  keys: [
+    ...Object.values(components[p.id]).flat(),
+    ...Object.values(usage[p.id as keyof typeof usage]).flat(),
+  ],
 }))
 const summary =
-  names.filter((k) => projects.some((p) => p.keys.includes(k))).length + ' / ' + names.length
+  uiNames.filter((k) => projects.some((p) => p.keys.includes(k))).length +
+  ' UI · ' +
+  projectMotionIds.size +
+  ' 动效'
 const link = (id: string) => '#scenes/' + id
 
 export function ProjectsRail({ route }: { route: string }) {
@@ -77,9 +95,13 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
   const [search, filter] = useState('')
   const project = projects.find((p) => p.id === route)
   const matrix = route === 'coverage'
-  const titles = new Map(items.filter((x) => x.kind === 'components').map((x) => [x.id, x.title]))
+  const titles = new Map(
+    items.filter((x) => x.kind === 'components' || motions.has(x.id)).map((x) => [x.id, x.title]),
+  )
   const matches = names.filter((k) =>
-    (k + ' ' + titles.get(k)).toLowerCase().includes(search.trim().toLowerCase()),
+    (k + ' ' + titles.get(k) + ' ' + (motions.get(k)?.name ?? ''))
+      .toLowerCase()
+      .includes(search.trim().toLowerCase()),
   )
   return (
     <>
@@ -91,7 +113,7 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
           </a>
         ) : (
           <a className="gl-back" href={link('coverage')}>
-            {summary} 组件
+            {summary}
           </a>
         )}
       </div>
@@ -99,7 +121,7 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
         {project
           ? project.description
           : matrix
-            ? '按每个组件首次出现的位置记录。点组件看用法，点路径进入项目。'
+            ? '业务项目按组件首次出现的位置记录。动效实验室单独列出，重复使用只计一次。'
             : '从六个可运行的项目开始，体验完整操作，下载源码。'}
       </p>
       {project ? (
@@ -112,8 +134,8 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
                   <b>{path}</b>
                   <div className="project-links">
                     {keys.map((k) => (
-                      <a key={k} href={'#gallery/components/' + k}>
-                        {k} · {titles.get(k)}
+                      <a key={k} href={reference(k)}>
+                        {motions.get(k)?.name ?? k} · {titles.get(k)}
                       </a>
                     ))}
                   </div>
@@ -143,6 +165,7 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
             <a href={link('coverage')} aria-current={matrix ? 'page' : undefined}>
               组件覆盖
             </a>
+            <a href="#gallery/lab">动效实验室</a>
             <a href={link('guide')}>场景指南</a>
           </nav>
           {matrix ? (
@@ -159,16 +182,17 @@ export function Projects({ route, items, dark }: { route: string; items: Entry[]
                 <span role="status">
                   {search
                     ? '匹配 ' + matches.length + ' 个组件'
-                    : '已覆盖 ' + summary + ' 个公开 React 组件'}
+                    : '六项目 · ' + summary + '　实验室 · ' + motions.size + ' 动效'}
                 </span>
               </div>
               <div className="project-index">
                 {matches.map((k) => (
                   <article key={k}>
-                    <a className="project-key" href={'#gallery/components/' + k}>
-                      <b>{titles.get(k)}</b> {k}
+                    <a className="project-key" href={reference(k)}>
+                      <b>{titles.get(k)}</b> {motions.get(k)?.name ?? k}
                     </a>
                     <div className="project-links">
+                      {motions.has(k) && <a href={reference(k)}>动效实验室 ↗</a>}
                       {projects
                         .filter((p) => p.keys.includes(k))
                         .map((p) => (

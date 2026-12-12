@@ -1,6 +1,6 @@
 # 基础控件与下拉菜单
 
-[在线试用](https://chentaoyu.github.io/foldlight-ui/?v=1.1.2#controls) · [Select 示例](../site/examples/Select.tsx) · [操作菜单](../site/examples/ActionMenu.tsx)
+[在线试用](https://chentaoyu.github.io/foldlight-ui/?v=1.2.0#controls) · [Select 示例](../site/examples/Select.tsx) · [操作菜单](../site/examples/ActionMenu.tsx)
 
 ## 控件的视觉状态
 

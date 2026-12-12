@@ -41,6 +41,7 @@ const server = await createServer({
 })
 await server.listen()
 const browser = await chromium.launch({ channel: 'chrome' })
+const usage = {}
 const mapping = {},
   errors = []
 try {
@@ -72,10 +73,20 @@ try {
         id + ' overflows ' + p.viewportSize().width,
       )
     try {
+      const motionSteps = {},
+        observed = new Set()
       const steps = {},
         seen = new Set()
       // Tabs keeps inactive panels mounted. Count their content only after revealing it.
       const checkpoint = async (path, hidden = []) => {
+        const ids = await p
+          .locator('[data-fl-motion]')
+          .evaluateAll((nodes) =>
+            nodes.filter((n) => n.getClientRects().length).map((n) => n.dataset.flMotion),
+          )
+        const fresh = [...new Set(ids.filter((key) => !observed.has(key)))].sort()
+        if (fresh.length) motionSteps[path] = fresh
+        fresh.forEach((key) => observed.add(key))
         const added = (await p.evaluate(() => [...window.seen].sort())).filter(
           (k) => !seen.has(k) && !hidden.includes(k),
         )
@@ -198,6 +209,8 @@ try {
         await p.getByText(/展板已发布/).waitFor()
         await checkpoint('发布检查 → 复核并模拟发布')
       }
+      assert.ok(observed.size >= 3, id + ' must exercise at least three motions')
+      usage[id] = motionSteps
       mapping[id] = steps
       console.log(id, seen.size)
       await p.setViewportSize({ width: 320, height: 790 })
@@ -218,6 +231,14 @@ try {
   assert.equal(errors.length, 0)
   const used = [...new Set(Object.values(mapping).flatMap((s) => Object.values(s).flat()))].sort()
   assert.deepEqual(used, keys)
+  const motionPath = 'projects/motions.json'
+  if (process.argv.includes('--update'))
+    writeFileSync(motionPath, JSON.stringify(usage, null, 2) + '\n')
+  assert.deepEqual(usage, JSON.parse(readFileSync(motionPath)))
+  console.log(
+    'Business motions',
+    new Set(Object.values(usage).flatMap((s) => Object.values(s).flat())).size,
+  )
   const path = 'projects/coverage.json'
   if (process.argv.includes('--update'))
     writeFileSync(path, JSON.stringify(mapping, null, 2) + '\n')

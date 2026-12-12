@@ -203,3 +203,18 @@
     padding: 8px;
   }
 }
+
+.sample-app .sample-banner {
+  padding: 21px 24px;
+  border-radius: var(--vc-radius);
+  background: var(--vc-surface);
+}
+.sample-app .sample-banner h2 {
+  margin-bottom: 6px;
+}
+.sample-app .sample-banner > span {
+  color: var(--vc-muted);
+}
+.sample-app .fl-toast [data-fl-motion] {
+  flex: none;
+}

@@ -26,6 +26,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build && npm run check:license && npm test
       - run: npm run preview:offline
+      - run: npm run test:motion
       - run: node tests/a11y.mjs
       - name: Build and test the UI download shown beside the examples
         run: |

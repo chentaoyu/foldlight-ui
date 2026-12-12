@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { CountUp } from '@foldlight/ui/animation'
+import { Shimmer } from '@foldlight/ui/effects'
+import { StarBurst } from '@foldlight/ui/particles'
 import { store } from '@foldlight/ui/icons'
 import { Frame, choices, money, series, type Options } from './frame'
 import {
@@ -95,7 +98,7 @@ export default function Harbor({ dark }: Options) {
           <Grid minWidth={165}>
             <Stat
               label="销售额"
-              value={money(total)}
+              value={<CountUp value={total} format={(n) => money(Math.round(n))} />}
               note={<Badge tone="positive">{shop}</Badge>}
             />
             <SparkStat
@@ -148,7 +151,9 @@ export default function Harbor({ dark }: Options) {
             </Card>
           </div>
           <Card>
-            <h2>热销商品</h2>
+            <Shimmer trigger="hover" color="#63c5a0">
+              <h2>热销商品</h2>
+            </Shimmer>
             <Ranking
               label="成交件数"
               data={series(
@@ -234,7 +239,18 @@ export default function Harbor({ dark }: Options) {
           )}
         </Stack>
       )}
-      {saved && <Toast onDismiss={() => note('')}>{saved}</Toast>}
+      {saved && (
+        <Toast onDismiss={() => note('')}>
+          <Row>
+            <StarBurst
+              key={saved}
+              loop={false}
+              style={{ width: 56, borderRadius: 10, overflow: 'hidden' }}
+            />
+            {saved}
+          </Row>
+        </Toast>
+      )}
     </Frame>
   )
 }

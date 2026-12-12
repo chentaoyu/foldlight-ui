@@ -1,4 +1,4 @@
-# Foldlight UI v1.1.2 · 对照与使用索引
+# Foldlight UI v1.2.0 · 对照与使用索引
 
 [264 个示例和动效接入](gallery.md) · [基础控件与下拉菜单](controls.md)
 

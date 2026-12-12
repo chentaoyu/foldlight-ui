@@ -18,4 +18,4 @@ export declare function drawLight(canvas: HTMLCanvasElement, id: string, t: numb
     mint: string;
     deep: string;
     haze: string;
-}): void;
+}, amount?: number): void;

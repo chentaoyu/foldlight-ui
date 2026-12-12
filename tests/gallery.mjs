@@ -3,6 +3,14 @@ import { chromium, webkit, firefox } from 'playwright'
 import { pathToFileURL } from 'node:url'
 import { choose } from './choose.mjs'
 import { motionIds } from '../dist/motion.js'
+import * as animations from '../dist/animation.js'
+import * as effects from '../dist/effects.js'
+import * as particles from '../dist/particles.js'
+const motionEntries = new Map(
+  Object.entries({ animation: animations, effects, particles }).flatMap(([pkg, group]) =>
+    Object.values(group).map((component) => [component.motionId, pkg]),
+  ),
+)
 const live = process.env.FOLDLIGHT_URL
 const engine = process.env.ENGINE || 'chromium'
 const b = await { chromium, webkit, firefox }[engine].launch(
@@ -75,12 +83,12 @@ try {
     await page.waitForTimeout(90)
     assert.equal((await data()) === still, true)
     await choose(page.getByRole('combobox', { name: '速度' }), '2')
-    await page.getByRole('slider').press('Home')
-    assert.equal(await page.getByRole('slider').inputValue(), '0')
+    await page.getByRole('slider', { name: /进度/ }).press('Home')
+    assert.equal(await page.getByRole('slider', { name: /进度/ }).inputValue(), '0')
     await button('代码').click()
-    assert.match(await page.locator('pre').innerText(), /mountMotion[\s\S]*"speed": 2/)
-    assert.match(await page.locator('pre').innerText(), /"theme": "cinnabar"/)
-    assert.match(await page.locator('pre').innerText(), /"mode": "dark"/)
+    assert.match(await page.locator('pre').innerText(), /ParticleSphere[\s\S]*speed=\{2\}/)
+    assert.match(await page.locator('pre').innerText(), /theme="cinnabar"/)
+    assert.match(await page.locator('pre').innerText(), /mode="dark"/)
     await button('切换浅色').click()
     await page.locator('.gl-logo').click()
     await tiles.first().waitFor()
@@ -159,7 +167,7 @@ try {
           })
         if (motionIds.includes(key)) {
           await page.locator('.gl-preview .gl-film>div').waitFor()
-          await page.getByRole('slider').press('End')
+          await page.getByRole('slider').first().press('End')
         } else {
           const sample = page.locator('.gl-preview>.starter')
           await sample.waitFor()
@@ -189,7 +197,7 @@ try {
         const source = await page.locator('.gl-detail pre code').innerText()
         if (key !== 'html') {
           // Hand-drawn SVG recipes only use the stylesheet.
-          const entry = motionIds.includes(key) ? 'motion' : 'style.css'
+          const entry = motionEntries.get(key) ?? 'style.css'
           assert.ok(source.includes('@foldlight/ui/' + entry), key + ' import')
           for (const [, specifier] of source.matchAll(/(?:from|import)\s+['"](@[^'"]+)['"]/g)) {
             assert.ok(specifier.startsWith('@foldlight/ui/'), key + ' imports ' + specifier)

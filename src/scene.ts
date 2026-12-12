@@ -13,10 +13,11 @@ export function blend(a: string, b: string, t: number) {
       .join('')
   )
 }
-export function sceneColors(options: ThemeOptions = {}) {
+export function sceneColors(options: ThemeOptions & { color?: string } = {}) {
   const v = getTokens(options),
     dark = options.mode === 'dark'
-  const { accent, ink, canvas, surface, muted } = v
+  const { ink, canvas, surface, muted } = v
+  const accent = options.color && /^#[0-9a-f]{6}$/i.test(options.color) ? options.color : v.accent
   return {
     accent,
     ink,

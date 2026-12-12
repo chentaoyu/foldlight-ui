@@ -9,6 +9,7 @@ export function drawLight(
   low: boolean,
   cursor?: [number, number],
   colors = sceneColors(),
+  amount = 1,
 ) {
   const c = canvas.getContext('2d')!
   const a = t * tau
@@ -101,8 +102,8 @@ export function drawLight(
         c.rotate(0.26 + j * 1.04 + 0.1 * sin(a))
         const w = [218, 158, 202][j],
           h = 66
-        for (let i = 0; i < 180; i++) {
-          const u = (i / 180) * tau + a + j,
+        for (let i = 0; i < 180 * amount; i++) {
+          const u = (i / (180 * amount)) * tau + a + j,
             color = [colors.accent, colors.sky, colors.sun][j]
           const x = w * cos(u),
             y = h * sin(u)
@@ -116,9 +117,9 @@ export function drawLight(
         c.restore()
       }
     } else if (tunnel) {
-      for (let i = 0; i < 1400; i++) {
+      for (let i = 0; i < 1400 * amount; i++) {
         const u = i * 2.399 + a,
-          r = 15 + 390 * ((i / 1400 + t) % 1) ** 3
+          r = 15 + 390 * ((i / (1400 * amount) + t) % 1) ** 3
         pixel(
           r * cos(u) * 1.5,
           r * sin(u),
@@ -129,7 +130,7 @@ export function drawLight(
       }
     } else if (ocean) {
       for (let i = -30; i < 31; i += low ? 2 : 1)
-        for (let j = -80; j <= 80; j++) {
+        for (let j = -80; j <= 80; j += 1 / amount) {
           const x = j * 5,
             y = i * 3.5 + 46 * sin(x * 0.018 + a + i * 0.045) + 28 * cos(i * 0.14 - x * 0.01 + a)
           pixel(x, y, 2.2, tint, 0.6 + 0.35 * cos(i * 0.12 + a))
@@ -138,8 +139,8 @@ export function drawLight(
       c.rotate(-0.37)
       for (let i = -32; i <= 32; i += low ? 2 : 1) {
         const lat = i * 0.047
-        for (let j = 0; j < 132; j++) {
-          const u = (j * tau) / 132 + a + i * 0.013
+        for (let j = 0; j < 132 * amount; j++) {
+          const u = (j * tau) / (132 * amount) + a + i * 0.013
           const v = lat + 0.15 * cos(u * 3 + a) * cos(lat)
           const x = cos(v) * sin(u),
             y = sin(v),
@@ -149,7 +150,7 @@ export function drawLight(
           pixel(x * s, y * s, (edge ? 2.1 : 1.25) + 0.72 * z, tint, z < 0 ? 0.27 : 0.87)
         }
       }
-      for (let i = 0; i < 1900; i += low ? 2 : 1) {
+      for (let i = 0; i < 1900 * amount; i += low ? 2 : 1) {
         const u = i * 0.017 + a,
           v = 0.25 * sin(u * 3 + a) + 0.082 * sin(i * 63.4)
         const x = 162 * sin(u) * cos(v),
