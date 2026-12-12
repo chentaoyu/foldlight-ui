@@ -2,6 +2,7 @@ import {useMemo,useRef,useState,useEffect,type ReactNode} from 'react'
 import {Theme,Input,Textarea,Select} from '@foldlight/ui/react'
 import {ChevronUp,ChevronDown,Copy,Trash2,Undo2,Redo2,Monitor,Smartphone,Play,Upload,Lock,Unlock,Plus,List,File,Type,PanelsTopLeft,ChartLine,Grid2X2,Layers,Menu,SlidersHorizontal,X} from 'lucide-react'
 import {containers,start,locate,pageOf,transaction,travel,type ToolOp,type Layer,type StudioState,type CanvasDoc} from '@foldlight/ui/canvas'
+import {localOptions,previewOptions,type Plan} from './plans'
 import {useBridge} from './connect'
 import {Canvas,direct} from './Runtime'
 import {make,seed,library,copy} from './model'
@@ -21,8 +22,16 @@ export function Editor({items}:{items:Entry[]}){
  const file=useRef<HTMLInputElement>(null)
  const page=pageOf(s),hit=locate(page.children,s.id),node=hit?.node,locked=hit?.blocked||node?.locked
  const current=useRef(s)
- const bridge=useBridge(current,commit,catalog,tell)
- function commit(next:StudioState){current.current=next;set(next);tell('')}
+ const [plans,choose]=useState<ReturnType<typeof previewOptions>>([]),[option,compare]=useState(0),[prompt,describe]=useState('生成「迅研」投研工作台')
+ const candidate=plans[option]
+ function propose(rev:number,batch:Plan[]){
+ const options=previewOptions(current.current,rev,batch,kinds)
+ choose(options);compare(0);panel('Agent');show(false)
+ }
+ function generate(partial:boolean){
+ try{propose(s.revision,localOptions(s,prompt,partial));open('')}catch(e){tell(String(e))}}
+ const bridge=useBridge(current,commit,catalog,tell,propose)
+ function commit(next:StudioState){current.current=next;set(next);choose([]);tell('')}
  useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(s.doc))}catch{tell('本机保存失败，请导出 JSON')}},[s.doc])
  useEffect(()=>{if(!notice)return;const t=setTimeout(()=>tell(''),4500);return()=>clearTimeout(t)},[notice])
  function select(id:string){commit({...s,id,revision:s.revision+1});panel('属性')}
@@ -63,11 +72,14 @@ export function Editor({items}:{items:Entry[]}){
  {matches.map(([k,c])=><button className="fs-layer" data-kind-key={k} key={k} title={k+' · '+c.mode} onClick={()=>insert(make(k,c.label))}><Plus/>{c.label}</button>)}</div>}
  </aside>}
  <main id="display" className="fs-stage" onClick={e=>{if(e.target===e.currentTarget){open('');select('')}}}>
- <div className="fs-frame" data-mobile={mobile}><Canvas key={page.id+String(preview)} page={page} selected={preview?undefined:s.id} select={preview?undefined:select}/></div>
+ {candidate&&<div className="fs-compare">{plans.map((plan,i)=><button key={i} data-active={option===i} className="fs-tool" onClick={()=>compare(i)}>{plan.label}</button>)}{tool('采用方案',()=>commit(candidate.state),'采用方案')}{tool('放弃',()=>choose([]),'放弃')}</div>}
+ <div className="fs-frame" data-mobile={mobile}><Canvas key={page.id+String(preview)} page={candidate?pageOf(candidate.state):page} selected={preview||candidate?undefined:s.id} select={preview||candidate?undefined:select}/></div>
  </main>
  {!preview&&<aside className="fs-right">{tabs(['属性','Agent'],side,panel)}
  <div className="fs-panel">
  {side==='Agent'?<>
+ <b>方案预览</b><Textarea label="描述需求" rows={3} value={prompt} onChange={e=>describe(e.target.value)}/>
+ <small>离线规则支持投研、电商和项目管理。选区支持改名「标题」、400px、淡入。完整语义由外部 Agent 处理。</small><div className="fs-actions">{tool('生成三案',()=>generate(false),'生成三案')}{tool('只改选区',()=>generate(true),'只改选区',!node)}</div>
  <b>本机 Agent · {bridge.status}</b>
  {bridge.token?<><p>连接后，当前 MCP 会话可以读取和修改本页，锁定图层受保护。仅连接你启动的本机服务。</p>{tool(bridge.active?'断开':'允许连接',()=>bridge.allow(!bridge.active),bridge.active?'断开':'允许连接')}</>:<><p>在支持 MCP 的客户端添加以下 stdio 命令，调用 open_studio 打开专属配对链接。</p><code>npx @foldlight/cli studio --mcp</code><small>需要 CLI 2.0 或以上。在线草稿可导出 JSON 后导入本机。</small></>}
  </>:node&&hit?<><div className="fs-title">{icon(node.kind)}<div><b>{node.title||catalog[node.kind].label}</b><small>{node.kind} · {catalog[node.kind].mode}</small></div></div>

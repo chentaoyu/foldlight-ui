@@ -45,3 +45,4 @@
 .fs-editor[data-drawer=left] .fs-left{display:block;left:0}
 .fs-editor[data-drawer=right] .fs-right{display:block;right:0}}
 @media(max-width:660px){.fs-bar{padding:0 7px;gap:0}.fs-bar>div{gap:0}.fs-bar b,.fs-bar span,.fs-bar i{display:none}.fs-bar .fs-tool,.fs-editor .fs-export .fs-tool{padding:8px;margin:0}.fs-stage{padding:12px}}
+.fs-compare{display:flex;flex-wrap:wrap;position:sticky;top:0;background:#fff;box-shadow:0 2px 12px #16113812;padding:6px;z-index:6;margin:0 auto 14px;max-width:1180px;border-radius:10px}.fs-compare .fs-tool:nth-last-child(2){color:white;background:#6234dd;margin-left:auto}

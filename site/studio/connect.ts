@@ -6,12 +6,12 @@ const pairing=()=>{
  const pair=new URLSearchParams(location.hash.split('?')[1]).get('pair')
  return pair&&/^[a-f0-9]{64}$/.test(pair)?pair:''
 }
-export function useBridge(current:{current:StudioState},commit:(s:StudioState)=>void,catalog:ReturnType<typeof library>,tell:(m:string)=>void){
+export function useBridge(current:{current:StudioState},commit:(s:StudioState)=>void,catalog:ReturnType<typeof library>,tell:(m:string)=>void,propose:(rev:number,plans:import('./plans').Plan[])=>void){
  const [token]=useState(pairing)
  const [active,allow]=useState(false)
  const [status,set]=useState('未连接')
- const actions=useRef({commit,tell})
- actions.current={commit,tell}
+ const actions=useRef({commit,tell,propose})
+ actions.current={commit,tell,propose}
  useEffect(()=>{if(token)history.replaceState(null,'','#studio')},[token])
  useEffect(()=>{
   if(!active||!token)return
@@ -25,6 +25,7 @@ export function useBridge(current:{current:StudioState},commit:(s:StudioState)=>
     const state=current.current
     let value:unknown
     if(name==='get_canvas')value={revision:state.revision,selection:state.id,page:pageOf(state),pages:state.doc.pages.map(({name,id})=>({name,id})),catalog,help:'只编辑当前页面。容器 Grid Row Stack Card；Grid columns 为 1–6。Timeline 每行 时间|事件，Metric 数值|单位，Chart 逗号分隔数列，motion 取 fade/rise/none。复杂组件使用组合示例。'}
+    else if(name==='propose_plans'){actions.current.propose(args.baseRevision,args.plans);value={pendingReview:true}}
     else if(name==='apply_batch'){
      const next=transaction(state,args as Batch,Object.keys(catalog),true)
      actions.current.commit(next)
