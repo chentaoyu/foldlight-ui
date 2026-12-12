@@ -86,7 +86,9 @@ export default function Customers() {
                         checked={selection.includes(r.id)}
                         onChange={(e) =>
                           setSelection(
-                            e.target.checked ? [...selection, r.id] : selection.filter((i) => i !== r.id),
+                            e.target.checked
+                              ? [...selection, r.id]
+                              : selection.filter((i) => i !== r.id),
                           )
                         }
                       />{' '}

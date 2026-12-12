@@ -4,7 +4,9 @@
 
 一套可离线使用的 Web 组件库和项目脚手架。默认主题「极光 Aurora」以深海蓝为底，薄荷色折带构成字母 F。11 套主题各有亮暗、常规和紧凑模式。浏览器预览、React 组件和静态网页使用同一组语义变量。
 
-[私有版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.1.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
+[私有版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.2.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
+
+**52 个 React 组件 · 40 个起步模板**　[按任务查模板与对照结果](docs/coverage.md) · [单组件用例](site/examples/)
 
 ![模板、颜色与源码切换](brand/showcase.png)
 
@@ -13,14 +15,14 @@
 使用有仓库访问权的 GitHub CLI 下载版本包，在目标项目根目录执行。包内带编译后的 ESM、声明、CSS、图标、CLI 和起步模板。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
 
 ```sh
-gh release download v0.1.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
-npm install ./vendor/chentaoyu-foldlight-ui-0.1.0.tgz
+gh release download v0.2.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
+npm install ./vendor/chentaoyu-foldlight-ui-0.2.0.tgz
 ```
 
 也可用有访问权的 Git 客户端安装固定标签。
 
 ```sh
-npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v0.1.0'
+npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v0.2.0'
 ```
 
 React 18 或 19 项目在应用入口引入一次 CSS。Next.js App Router 可以在根布局引入 CSS，交互式组件的回调放在客户端组件内。
@@ -52,22 +54,24 @@ npm install
 npm run dev
 ```
 
-| 模板 | 内容 |
-|---|---|
-| `dashboard` | 销售指标、时段切换、趋势和每日明细 |
-| `customers` | 搜索、勾选、批量分派与撤销 |
-| `settings` | 继承权限、修改草稿、确认范围与取消 |
-| `landing` | 产品介绍、章节跳转、简报对话框 |
-| `html` | 纯 HTML、独立 CSS 和折光图标，直接打开 index.html |
+运行 `npx foldlight list templates` 查看完整目录，运行 `npx foldlight list components` 查看可导入的 React 组件。
 
-前四个是 React + TypeScript + Vite 示例，带可编辑的 App.tsx 和本地 `vendor/foldlight-ui` 运行库快照，新项目能独立移动。接入后端时用项目真实数据替换示例，并按实际权限及错误路径验收。升级快照时用新版本包替换本地文件依赖。预览页上的命令适用于已安装 CLI 的目录。
+- 经营　dashboard、customers、analytics、performance、reports、board
+- 系统　settings、auth、integrations、notifications
+- 网站　landing、html、help
+- 安全　secrets、security、video、audit、policies
+- 营销　mail、campaigns、content、segments
+- 智能体　agents、pipeline、evaluation、workflow、review、comparison、runs、datasets
+- 财务　finance、spending、team-spend、subscriptions、approvals、transactions、cards、invoices、goals、forecast
+
+[全部模板及具体操作](docs/coverage.md)中，html 直接打开 index.html，其余 39 个为 React + TypeScript + Vite 示例，带可编辑的 App.tsx 和本地 `vendor/foldlight-ui` 运行库快照，新项目能独立移动。接入后端时用项目真实数据替换示例，并按实际权限及错误路径验收。升级快照时用新版本包替换本地文件依赖。预览页上的命令适用于已安装 CLI 的目录。
 
 ## 按需引用
 
 | 入口 | 能力 |
 |---|---|
 | `@chentaoyu/foldlight-ui` | 无框架依赖的 themes、themeId、getTokens、themeCSS、applyTheme |
-| `@chentaoyu/foldlight-ui/react` | Theme、Stack、Row、Grid、Card、PageHeader、Button、Badge、Alert、Stat、Input、Select、Switch、Segmented、EmptyState、DataTable、Dialog、Trend |
+| `@chentaoyu/foldlight-ui/react` | [52 个具名组件](docs/coverage.md)，包括表单、布局、图表、反馈、导航、编辑与财务模块 |
 | `@chentaoyu/foldlight-ui/catalog` | catalog、getBrief、searchVisuals。48 个任务、77 项元素检查、16 个分类、221 个视觉参考 |
 | `@chentaoyu/foldlight-ui/style.css` | 限定在 .fl 内的语义变量和组件样式 |
 | `@chentaoyu/foldlight-ui/icon.svg` | 品牌图标，可作为站点图标 |
@@ -90,11 +94,12 @@ npm run build
 npm test
 npm run test:browser
 npm run dev
-npm run preview:offline
+npm run test:templates
+npm run test:package
 npm pack
 ```
 
-源码构建需要 Python 3.9+，浏览器回归使用本机 Chrome 和 Playwright。开发预览使用 Vite，离线版本输出到 `preview/foldlight-ui.html`。测试覆盖 React 服务端渲染、场景与 Python 原版逐项核对、创建目录保护，以及 1440、390、320 像素的交互回归。
+源码构建需要 Python 3.9+，浏览器回归使用本机 Chrome 和 Playwright。开发预览使用 Vite，离线版本输出到 `preview/foldlight-ui.html`。test:templates 重新构建离线页，test:package 从压缩包在临时目录逐个安装与构建。测试覆盖 React 服务端渲染、场景与 Python 原版逐项核对、创建目录保护，以及 1440、390、320 像素的交互回归。
 
 - [skill/](skill/) 是 visual-choice 的项目源，含原选型册、阅读器、工作台、目录、脚本和对应测试。页面预览可直接打开 [flows.html](skill/assets/studio/flows.html) 或 [atlas.html](skill/assets/studio/atlas.html)。原本机的帖子快照、视频与上游压缩档是可选个人资料，只在本机保存。涉及这些资料的旧离线链接需要本机收藏。
 - [scripts/build.py](scripts/build.py) 从原技能的场景、元素和视觉目录生成类型化数据与 CSS，合并品牌主题。更新时从 `skill/`、[主题英文名](brand/themes.json)、[组件](src/react.tsx) 和 [样式](src/style.css) 修改，再构建并提交生成物。技能原有的 01–10 和库的 11 极光独立编号。

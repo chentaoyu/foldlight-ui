@@ -15,8 +15,8 @@ import {
 } from '@chentaoyu/foldlight-ui/react'
 
 const daily = [
-  7, 6, 10, 8, 14, 10, 16, 21, 13, 18, 17, 12, 19, 20, 17, 23, 19, 15, 22, 18, 24, 20, 26, 18, 24, 21, 25,
-  33, 29, 37,
+  7, 6, 10, 8, 14, 10, 16, 21, 13, 18, 17, 12, 19, 20, 17, 23, 19, 15, 22, 18, 24, 20, 26, 18, 24, 21,
+  25, 33, 29, 37,
 ]
 const money = (n: number) => '¥' + n.toLocaleString('zh-CN')
 export default function Dashboard() {

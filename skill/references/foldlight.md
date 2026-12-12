@@ -12,6 +12,18 @@
 
 ## 新目录
 
-在能运行库 CLI 的目录执行 `npx foldlight create my-app --template dashboard --theme aurora --dark`。也可以在源码仓库把 `npx foldlight` 换成 `node bin/foldlight.mjs`。可选 dashboard、customers、settings、landing、html。前四个模板在生成目录运行 `npm install` 和 `npm run dev`，最后一个直接打开 index.html。脚手架要求新的目标目录。对已有业务项目只引用需要的组件，保留现有路由、状态和构建工具。
+在能运行库 CLI 的目录执行 `npx foldlight create my-app --template dashboard --theme aurora --dark`。也可以在源码仓库把 `npx foldlight` 换成 `node bin/foldlight.mjs`。使用 `npx foldlight list templates` 查看当前版本模板，`npx foldlight list components` 列出具名导出。v0.2.0 共 52 个 React 组件，40 个起步模板。html 直接打开 index.html，其余 39 个模板在生成目录运行 `npm install` 和 `npm run dev`。
+
+- 经营　dashboard、customers、analytics、performance、reports、board
+- 系统　settings、auth、integrations、notifications
+- 网站　landing、html、help
+- 安全　secrets、security、video、audit、policies
+- 营销　mail、campaigns、content、segments
+- 智能体　agents、pipeline、evaluation、workflow、review、comparison、runs、datasets
+- 财务　finance、spending、team-spend、subscriptions、approvals、transactions、cards、invoices、goals、forecast
+
+预览站的组件下拉框提供可复制用例和使用该组件的模板入口。可对照[模板索引](https://github.com/chentaoyu/foldlight-ui/blob/v0.2.0/docs/coverage.md)。演示只在当前页面内存中操作，生产接入另行处理数据、权限及错误恢复。
+
+脚手架要求新的目标目录。对已有业务项目只引用需要的组件，保留现有路由、状态和构建工具。
 
 示例项目带有可移动的本地运行库快照。要追踪团队更新，在新项目用经确认的仓库版本替换 `file:vendor/foldlight-ui` 依赖。

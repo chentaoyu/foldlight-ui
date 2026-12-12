@@ -26,23 +26,34 @@ import '../dist/style.css'
 import '../starters/layout.css'
 import './site.css'
 import logo from '../brand/icon.svg'
-import Dashboard from '../starters/dashboard'
-import Customers from '../starters/customers'
-import Settings from '../starters/settings'
-import Landing from '../starters/landing'
-import dashboardSource from '../starters/dashboard.tsx?raw'
-import customersSource from '../starters/customers.tsx?raw'
-import settingsSource from '../starters/settings.tsx?raw'
-import landingSource from '../starters/landing.tsx?raw'
+import registry from '../starters/templates.json'
+import * as parts from '../dist/react.js'
+import type { ComponentType } from 'react'
 import staticSource from '../starters/static.html?raw'
 
-const pages = [
-  { key: 'dashboard', label: '经营看板', Component: Dashboard, source: dashboardSource },
-  { key: 'customers', label: '客户管理', Component: Customers, source: customersSource },
-  { key: 'settings', label: '权限管理', Component: Settings, source: settingsSource },
-  { key: 'landing', label: '产品首页', Component: Landing, source: landingSource },
-  { key: 'html', label: '静态网页', Component: StaticPage, source: staticSource },
-]
+const apps = import.meta.glob<ComponentType>('../starters/*.tsx', { eager: true, import: 'default' })
+const sources = import.meta.glob<string>('../starters/*.tsx', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+const pages = Object.entries(registry).map(([key, [label, group]]) => {
+  const path = '../starters/' + key + '.tsx'
+  return {
+    key,
+    label,
+    group,
+    Component: key === 'html' ? StaticPage : apps[path],
+    source: key === 'html' ? staticSource : sources[path],
+  }
+})
+const names = Object.keys(parts).sort()
+const demos = import.meta.glob<ComponentType>('./examples/*.tsx', { eager: true, import: 'default' })
+const snippets = import.meta.glob<string>('./examples/*.tsx', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
 function StaticPage() {
   return (
     <div
@@ -115,7 +126,10 @@ function Components() {
   const [name, setName] = useState('')
   return (
     <Stack>
-      <PageHeader title="组件示例" actions={<Button onClick={() => setOpen(true)}>打开对话框</Button>} />
+      <PageHeader
+        title="组件示例"
+        actions={<Button onClick={() => setOpen(true)}>打开对话框</Button>}
+      />
       <Grid>
         <Stat label="Stat · 统计" value="13,840" note={<Badge tone="positive">已更新</Badge>} />
         <Card>
@@ -185,6 +199,29 @@ function Components() {
 }
 function Studio() {
   const [index, setIndex] = useState(0)
+  const [query, search] = useState('')
+  const [group, filter] = useState('')
+  const [part, selectPart] = useState('')
+  const matches = pages.filter(
+    (p) =>
+      (!group || group === p.group) &&
+      [p.key, p.label, p.group].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+  )
+  function choose(p: (typeof pages)[number]) {
+    setIndex(pages.indexOf(p))
+    setTab('templates')
+    setCode(false)
+  }
+  const examples = pages.filter(
+    (p) =>
+      p.source.includes('<' + part + ' ') ||
+      p.source.includes('<' + part + '>') ||
+      p.source.includes('<' + part + '\n'),
+  )
+  const demoPath = './examples/' + part + '.tsx'
+  const Demo = demos[demoPath]
+  const snippet = 'import { ' + part + " } from '@chentaoyu/foldlight-ui/react'"
+
   const [tab, setTab] = useState('templates')
   const [theme, setTheme] = useState('11')
   const [dark, setDark] = useState(true)
@@ -192,6 +229,7 @@ function Studio() {
   const [code, setCode] = useState(false)
   const [notice, setNotice] = useState('')
   const { Component, key, source } = pages[index]
+  const shownSource = tab === 'components' ? "'use client'\n" + snippets[demoPath] : source
   const command =
     'npx foldlight create my-app --template ' +
     key +
@@ -239,15 +277,67 @@ function Studio() {
         <aside className="tools">
           {tab === 'templates' && (
             <section>
-              <h2>起步模板</h2>
+              <h2>
+                起步模板 · {matches.length} / {pages.length}
+              </h2>
+              <div className="catalog-filter">
+                <input
+                  aria-label="搜索模板"
+                  type="search"
+                  placeholder="搜索模板或英文名"
+                  value={query}
+                  onChange={(e) => search(e.target.value)}
+                />
+                <select aria-label="模板类别" value={group} onChange={(e) => filter(e.target.value)}>
+                  <option value="">全部分类</option>
+                  {Array.from(new Set(pages.map((p) => p.group))).map((g) => (
+                    <option key={g}>{g}</option>
+                  ))}
+                </select>
+              </div>
+              {!matches.length && (
+                <button
+                  onClick={() => {
+                    search('')
+                    filter('')
+                  }}
+                >
+                  没有匹配 · 重置
+                </button>
+              )}
               <div className="layouts">
-                {pages.map((p, i) => (
-                  <button key={p.key} aria-pressed={index === i} onClick={() => setIndex(i)}>
+                {matches.map((p) => (
+                  <button
+                    key={p.key}
+                    title={p.key}
+                    aria-pressed={key === p.key}
+                    onClick={() => choose(p)}
+                  >
                     <i className={'wire ' + p.key} aria-hidden="true" />
                     {p.label}
+                    <small aria-hidden="true">{p.group}</small>
                   </button>
                 ))}
               </div>
+            </section>
+          )}
+          {tab === 'components' && (
+            <section>
+              <h2>可导入组件 · {names.length}</h2>
+              <select
+                className="part-picker"
+                aria-label="查看组件用法"
+                value={part}
+                onChange={(e) => {
+                  selectPart(e.target.value)
+                  setCode(false)
+                }}
+              >
+                <option value="">常用组件总览</option>
+                {names.map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </select>
             </section>
           )}
           <section>
@@ -256,8 +346,15 @@ function Studio() {
               {Object.entries(themes)
                 .sort(([a], [b]) => Number(b === '11') - Number(a === '11') || a.localeCompare(b))
                 .map(([id, t]) => (
-                  <button key={id} title={t.slug} aria-pressed={id === theme} onClick={() => setTheme(id)}>
-                    <i style={{ background: t.variants[dark ? 'dark-regular' : 'light-regular'].accent }} />
+                  <button
+                    key={id}
+                    title={t.slug}
+                    aria-pressed={id === theme}
+                    onClick={() => setTheme(id)}
+                  >
+                    <i
+                      style={{ background: t.variants[dark ? 'dark-regular' : 'light-regular'].accent }}
+                    />
                     {t.name}
                   </button>
                 ))}
@@ -277,9 +374,13 @@ function Studio() {
         <div className="display">
           <div className="display-head">
             <h1>
-              {tab === 'templates' ? pages[index].label : tab === 'assets' ? '场景与视觉' : '基础组件'}
+              {tab === 'templates'
+                ? pages[index].label
+                : tab === 'assets'
+                  ? '场景与视觉'
+                  : '组件 · ' + names.length}
             </h1>
-            {tab === 'templates' && (
+            {(tab === 'templates' || (tab === 'components' && part)) && (
               <div className="view">
                 <button aria-pressed={!code} onClick={() => setCode(false)}>
                   预览
@@ -290,10 +391,46 @@ function Studio() {
               </div>
             )}
           </div>
+          {tab === 'components' && part && (
+            <section className="examples">
+              <div className="command">
+                <code>{snippet}</code>
+                <button onClick={() => copy(snippet)}>复制导入</button>
+              </div>
+              <p>使用前在入口导入 @chentaoyu/foldlight-ui/style.css，并用 Theme 包裹应用。</p>
+              {examples.length ? (
+                <>
+                  <b>在模板中查看 {part}</b>
+                  <div>
+                    {examples.map((p) => (
+                      <button
+                        key={p.key}
+                        onClick={() => {
+                          search('')
+                          filter('')
+                          choose(p)
+                        }}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p>
+                  {part === 'Theme'
+                    ? '所有 React 模板在 main.tsx 中使用 Theme。'
+                    : part === 'PasswordInput'
+                      ? '可在账号入口的 AuthForm 中使用。'
+                      : '单独示例'}
+                </p>
+              )}
+            </section>
+          )}
           {code ? (
             <div className="code">
-              <button onClick={() => copy(source)}>复制源码</button>
-              <pre>{source}</pre>
+              <button onClick={() => copy(shownSource)}>复制源码</button>
+              <pre>{shownSource}</pre>
             </div>
           ) : (
             <Theme
@@ -302,7 +439,18 @@ function Studio() {
               mode={dark ? 'dark' : 'light'}
               density={compact ? 'compact' : 'regular'}
             >
-              {tab === 'templates' ? <Component /> : tab === 'assets' ? <Assets /> : <Components />}
+              {tab === 'templates' ? (
+                <Component />
+              ) : tab === 'assets' ? (
+                <Assets />
+              ) : Demo ? (
+                <Stack>
+                  <h2>{part}</h2>
+                  <Demo />
+                </Stack>
+              ) : (
+                <Components />
+              )}
             </Theme>
           )}
           {tab === 'templates' && (

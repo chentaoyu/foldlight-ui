@@ -58,3 +58,7 @@ for key, theme in themes.items():
 (root / "dist").mkdir(exist_ok=True)
 (root / "dist/style.css").write_text("\n".join(css) + "\n" + (root / "src/style.css").read_text())
 OUTPUT.write_text(build(), encoding="utf-8")
+
+# Keep the standalone CLI usable without its optional React peer.
+components = sorted(p.stem for p in (root / "site/examples").glob("*.tsx"))
+(root / "dist/components.json").write_text(json.dumps(components, indent=2) + "\n")

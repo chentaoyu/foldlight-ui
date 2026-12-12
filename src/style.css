@@ -283,3 +283,350 @@
     appearance: auto;
   }
 }
+
+.fl .fl-dialog[data-placement='end'] {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  border-radius: var(--vc-radius) 0 0 var(--vc-radius);
+}
+.fl textarea {
+  font: inherit;
+  color: inherit;
+  resize: vertical;
+  max-width: 100%;
+}
+.fl .fl-check,
+.fl .fl-steps,
+.fl .fl-tabs,
+.fl .fl-toast,
+.fl .fl-steps li,
+.fl .fl-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.fl .fl-check {
+  cursor: pointer;
+  min-height: var(--vc-control);
+}
+.fl .fl-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.fl .fl-radios {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.fl .fl-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+}
+.fl .fl-pop {
+  position: relative;
+  width: fit-content;
+}
+.fl .fl-pop-panel {
+  position: absolute;
+  top: calc(100% + 5px);
+  z-index: 5;
+  min-width: min(180px, 88vw);
+  width: max-content;
+  max-width: min(320px, 90vw);
+  padding: 12px;
+  border: var(--fl-border);
+  background: var(--vc-surface);
+  border-radius: var(--vc-radius);
+  box-shadow: 0 8px 32px #05142526;
+}
+.fl .fl-menu {
+  display: grid;
+}
+.fl .fl-menu button {
+  justify-content: start;
+}
+.fl .fl-tabs {
+  border-bottom: var(--fl-border);
+}
+.fl .fl-tabs button {
+  border: none;
+  background: transparent;
+  padding: 10px 8px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: var(--vc-muted);
+}
+.fl .fl-tabs button[aria-selected='true'] {
+  border-color: currentColor;
+  color: var(--vc-accent);
+  font-weight: 600;
+}
+.fl .fl-crumbs,
+.fl .fl-steps {
+  color: var(--vc-muted);
+  font-size: 14px;
+}
+.fl .fl-crumbs a {
+  color: var(--vc-accent);
+}
+.fl .fl-accordion details {
+  padding: 12px 0;
+  border-bottom: var(--fl-border);
+}
+.fl .fl-accordion summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.fl .fl-accordion details[open] summary {
+  margin-bottom: 10px;
+}
+.fl .fl-steps,
+.fl .fl-events,
+.fl .fl-funnel,
+.fl .fl-donut ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fl .fl-steps li {
+  margin-inline-end: 12px;
+}
+.fl .fl-steps b,
+.fl .fl-avatar {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  background: var(--fl-soft);
+  font-size: 13px;
+  object-fit: cover;
+}
+.fl .fl-steps [aria-current] b,
+.fl .fl-toast {
+  background: var(--vc-accent);
+  color: var(--vc-on-accent);
+}
+.fl .fl-steps li[data-done='true'],
+.fl .fl-avatar {
+  color: var(--vc-accent);
+}
+.fl .fl-toast {
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: var(--vc-radius);
+}
+.fl .fl-toast .fl-button {
+  color: inherit;
+}
+.fl .fl-skeleton i {
+  display: block;
+  margin: 12px 0;
+  height: 16px;
+  background: var(--fl-soft);
+  border-radius: 6px;
+}
+.fl .fl-skeleton i:last-child {
+  width: 62%;
+}
+.fl .fl-kv {
+  margin: 0;
+}
+.fl .fl-kv > div,
+.fl .fl-meter > div,
+.fl .fl-funnel div,
+.fl .fl-events li,
+.fl .fl-spark .fl-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.fl .fl-kv > div,
+.fl .fl-events li {
+  padding: 12px 0;
+  border-bottom: var(--fl-border);
+}
+.fl .fl-kv dt,
+.fl .fl-events small,
+.fl .fl-bars small {
+  color: var(--vc-muted);
+}
+.fl .fl-kv dd {
+  margin: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+.fl .fl-events li {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.fl .fl-events li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: var(--vc-accent);
+  position: absolute;
+  top: 19px;
+  left: 0;
+}
+.fl .fl-bank {
+  display: grid;
+  gap: 30px;
+  background:
+    repeating-radial-gradient(ellipse at 110% -60%, transparent 0 11px, #ffffff19 12px 13px),
+    linear-gradient(125deg, #162a39, #155f61);
+  color: white;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 18px;
+}
+.fl .fl-bank[data-frozen='true'] {
+  filter: grayscale(1);
+}
+.fl .fl-bank strong {
+  font: 600 clamp(14px, 1.45vw, 21px) monospace;
+}
+.fl .fl-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px;
+  background: var(--fl-soft);
+  border-radius: var(--vc-radius);
+}
+.fl .fl-meter progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  appearance: none;
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--fl-soft);
+  margin-top: 8px;
+}
+.fl .fl-meter progress::-webkit-progress-bar {
+  background: var(--fl-soft);
+}
+.fl .fl-meter progress::-webkit-progress-value {
+  background: var(--vc-accent);
+  border-radius: 10px;
+}
+.fl .fl-meter progress::-moz-progress-bar {
+  background: var(--vc-accent);
+}
+.fl .fl-bars {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 0;
+}
+.fl .fl-bars > div {
+  flex: 1;
+  text-align: center;
+  min-width: max-content;
+}
+.fl .fl-bars > div > div {
+  display: flex;
+  align-items: end;
+  background: var(--fl-soft);
+  height: 145px;
+  max-width: 52px;
+  margin: 6px auto;
+  border-radius: 6px;
+}
+.fl .fl-bars i,
+.fl .fl-funnel i {
+  display: block;
+  background: var(--vc-accent);
+  width: 100%;
+  border-radius: 6px;
+}
+.fl .fl-funnel i {
+  height: 14px;
+  margin: 6px auto 14px;
+}
+.fl .fl-donut {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.fl .fl-donut > div {
+  flex: 1 1 135px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  max-width: 190px;
+}
+.fl .fl-donut svg,
+.fl .fl-donut b {
+  grid-area: 1/1;
+  width: 100%;
+}
+.fl .fl-donut b {
+  width: 64%;
+  text-align: center;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.fl .fl-donut ul {
+  flex: 1 1 145px;
+}
+.fl .fl-donut li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  padding: 6px 0;
+}
+.fl .fl-donut li i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.fl .fl-donut strong {
+  margin-left: auto;
+}
+.fl .fl-heat table {
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+.fl .fl-heat :is(td, th) {
+  text-align: center;
+  border: 0;
+  border-radius: 6px;
+}
+.fl .fl-spark strong {
+  display: block;
+  font-size: 28px;
+  margin: 8px 0;
+}
+.fl .fl-spark svg {
+  height: 60px;
+}
+.fl .fl-gauge {
+  text-align: center;
+  margin: 12px auto;
+  max-width: 220px;
+}
+.fl .fl-gauge svg {
+  width: 100%;
+  display: block;
+}
+.fl .fl-gauge strong {
+  display: block;
+  margin-top: -24%;
+  font-size: clamp(20px, 3vw, 30px);
+  line-height: 1.3;
+}

@@ -306,3 +306,73 @@
     padding: 12px;
   }
 }
+
+.catalog-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 9px;
+}
+.catalog-filter input,
+.catalog-filter select,
+.part-picker {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px;
+  background: #fff;
+  color: inherit;
+  border: 1px solid #b6c8c9;
+  border-radius: 8px;
+}
+.layouts small {
+  color: var(--sub);
+  margin-left: auto;
+  font-size: 11px;
+}
+.layouts {
+  max-height: min(39vh, 385px);
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.layouts button {
+  gap: 7px;
+}
+.examples {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.examples .command {
+  margin-bottom: 12px;
+}
+.examples button {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: #155f58;
+  margin: 5px 6px 0 0;
+  padding: 6px 10px;
+}
+.examples button:hover {
+  background: var(--soft);
+}
+.examples > div {
+  max-height: 140px;
+  overflow: auto;
+}
+@media (max-width: 850px) {
+  .catalog-filter {
+    flex-wrap: nowrap;
+  }
+  .catalog-filter select {
+    width: 110px;
+  }
+  .layouts small {
+    display: none;
+  }
+  .layouts {
+    max-height: none;
+  }
+}

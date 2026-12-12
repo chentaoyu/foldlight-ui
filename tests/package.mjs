@@ -1,0 +1,38 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import assert from 'node:assert/strict'
+const temp = mkdtempSync(join(tmpdir(), 'foldlight-pack-'))
+const run = (cwd, bin, ...args) =>
+  execFileSync(bin, args, { cwd, encoding: 'utf8', stdio: 'pipe', timeout: 120000 })
+const install = (cwd, ...args) =>
+  run(cwd, 'npm', 'install', '--no-audit', '--no-fund', '--prefer-offline', ...args)
+try {
+  const pkg = run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
+  install(temp, join(temp, pkg))
+  const cli = join(temp, 'node_modules', '.bin', 'foldlight')
+  assert.equal(run(temp, cli, 'list', 'components').trim().split('\n').length, 52)
+  const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
+  const list = run(temp, cli, 'list', 'templates')
+    .trim()
+    .split('\n')
+    .map((s) => s.split(' ')[0])
+  assert.deepEqual(list, Object.keys(registry))
+  for (const key of list) {
+    const dir = join(temp, key)
+    run(temp, cli, 'create', key, '--template', key, '--dark', '--compact')
+    if (key === 'html') {
+      assert(existsSync(join(dir, 'style.css')))
+      assert.match(readFileSync(join(dir, 'index.html'), 'utf8'), /data-mode="dark"/)
+    } else {
+      install(dir)
+      run(dir, 'npm', 'run', 'build')
+      assert(existsSync(join(dir, 'dist', 'index.html')))
+    }
+    console.log('PASS', key)
+    rmSync(dir, { recursive: true, force: true })
+  }
+} finally {
+  rmSync(temp, { recursive: true, force: true })
+}

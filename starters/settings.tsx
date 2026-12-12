@@ -1,5 +1,14 @@
 import { useState } from 'react'
-import { Alert, Button, Card, Dialog, PageHeader, Row, Stack, Switch } from '@chentaoyu/foldlight-ui/react'
+import {
+  Alert,
+  Button,
+  Card,
+  Dialog,
+  PageHeader,
+  Row,
+  Stack,
+  Switch,
+} from '@chentaoyu/foldlight-ui/react'
 
 const labels = ['导出数据', '编辑预算', '管理成员']
 export default function Settings() {

@@ -15,16 +15,10 @@ import {
 import { themes, themeId, themeCSS } from '../dist/index.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const templates = {
-  dashboard: '经营看板',
-  customers: '客户管理',
-  settings: '权限管理',
-  landing: '产品发布',
-  html: '静态首页',
-}
+const templates = JSON.parse(readFileSync(join(root, 'starters/templates.json'), 'utf8'))
 const usage = `Foldlight UI · 折光
-  foldlight create <目录> [--template dashboard|customers|settings|landing|html] [--theme aurora] [--dark] [--compact]
-  foldlight list [templates|themes|cases]
+  foldlight create <目录> [--template <名称，见 list templates>] [--theme aurora] [--dark] [--compact]
+  foldlight list [templates|themes|cases|components]
   foldlight brief <场景名> [--visual V09] [--theme 09] [--dark] [--compact]
   foldlight search <视觉关键词>
   foldlight css [--theme celadon] [--dark] [--compact]`
@@ -117,7 +111,7 @@ function createProject(target, template, options) {
       copy('starters/layout.css', 'layout.css')
       write(
         'index.html',
-        `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="./icon.svg"><title>${templates[template]} · 折光</title></head><body style="margin:0"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>\n`,
+        `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="./icon.svg"><title>${templates[template][0]} · 折光</title></head><body style="margin:0"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>\n`,
       )
       write(
         'main.tsx',
@@ -172,9 +166,11 @@ async function main() {
   if (cmd === 'list' && (!arg || arg === 'templates'))
     return console.log(
       Object.entries(templates)
-        .map((pair) => pair.join('  '))
+        .map(([key, [name, group]]) => [key, name, group].join('  '))
         .join('\n'),
     )
+  if (cmd === 'list' && arg === 'components')
+    return console.log(JSON.parse(readFileSync(join(root, 'dist/components.json'), 'utf8')).join('\n'))
   if (cmd === 'list' && arg === 'themes')
     return console.log(
       Object.entries(themes)

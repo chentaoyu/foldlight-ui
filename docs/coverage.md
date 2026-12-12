@@ -1,0 +1,129 @@
+# Foldlight UI v0.2.0 · 对照与使用索引
+
+对照日期为 2026-12-12。参考 [Ingot UI 组件与页面分类](https://ingotui.com/categories/page-templates)、[公开模板](https://ingotui.com/templates)及[官网](https://ingotui.com/)。这里只比较可见的任务类型，折光独立编写代码、交互、示例数据和图形。
+
+| 口径 | Ingot UI 公开页面 | 折光 |
+|---|---|---|
+| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 52 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
+| 页面 | 分类显示 188 条，另列 17 个免费示例 | 40 个可用 CLI 创建的模板，共 39 个 React 与 1 个 HTML |
+| 视觉 | 11 套设计系统 | 11 组主题配色，复用同一组控件 |
+| 图表 | 499 个目录条目 | 趋势、柱形、环图、排名、漏斗、热力图、仪表盘等基础类型 |
+
+两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库、Figma 图层和 MCP 服务。依赖关系图、复杂画布编排、实时视频流、企业级可编辑数据表、完整富文本排版和支付服务仍需专门实现。
+
+## 17 个公开示例的场景映射
+
+| 对方产品 | 业务场景 | 折光模板 |
+|---|---|---|
+| Loopo | 电商分析、概览 | analytics、dashboard |
+| Veriq | 密钥、团队权限 | secrets、settings |
+| MailPulse | 邮件指标、营销活动 | mail、campaigns |
+| Auton | 智能体管理 | agents |
+| Axon | 处理管线指标 | pipeline |
+| Vantage | 业绩、客户 | performance、customers |
+| Montra | 财务概览、支出分析 | finance、spending |
+| Spendix | 团队费用、订阅 | team-spend、subscriptions |
+| Abotix | AI 风险概览 | security |
+| Vigil | 视频巡检概览 | video |
+| Hue | 智能体评测概览 | evaluation |
+
+## 按组件类别查找
+
+| 分类 | 折光导出 |
+|---|---|
+| 身份与支付 | AuthForm、PasswordInput、PaymentCard、InvoiceSummary |
+| 指标 | Stat、SparkStat、Progress |
+| 列表与表格 | DataTable、ActivityList、KeyValues、Pagination |
+| 卡片与布局 | Theme、Grid、Row、Stack、Card、BudgetCard、Avatar |
+| 模态框 | Dialog、ConfirmDialog |
+| 抽屉 | Drawer |
+| 表单 | Input、Select、Checkbox、Switch、RadioGroup、RangeField、SearchField、Textarea |
+| 导航 | Tabs、Breadcrumbs、Steps、Segmented |
+| 页头 | PageHeader |
+| 菜单 | ActionMenu |
+| 浮层 | Popover |
+| 编辑 | TagEditor、NoteEditor |
+| 反馈 | Skeleton、EmptyState、Alert、Toast |
+| 操作与标记 | Button、Badge、Accordion |
+| 图表 | Trend、BarChart、DonutChart、Funnel、Heatmap、Ranking、Gauge |
+
+在预览的「组件」里选择名称，可看实时用例、复制源码、跳到使用此组件的模板。引入 `@chentaoyu/foldlight-ui/style.css` 并把选中的用例放在 `Theme` 内。图表使用传入的数值，柱形、环图和排名面向非负值。漏斗按从大到小的步骤展示。热力图用 null 表示空单元格。弹窗和抽屉由调用方控制开关。菜单以按钮组方式支持 Tab 与 Esc。
+
+## 按任务创建页面
+
+在已经安装折光的目录运行 `npx foldlight create my-app --template review --theme celadon`。模板目录与 CLI 共用[清单](../starters/templates.json)。页面自带模拟数据，编辑结果留在内存，换页或切到源码会重置。账号、卡片和密钥均为演示，请勿填入真实凭证。字段复核演示使用结构化摘录，未解析 PDF。正式接入请替换数据层，补上鉴权、校验、审计、持久化及业务回归。
+
+### 经营
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [经营看板](../starters/dashboard.tsx) | `dashboard` | 切换时段，打开每日明细 |
+| [客户管理](../starters/customers.tsx) | `customers` | 批量分派、撤销 |
+| [电商分析](../starters/analytics.tsx) | `analytics` | 切换渠道，联动订单、漏斗和留存 |
+| [团队业绩](../starters/performance.tsx) | `performance` | 调整目标，更新差额 |
+| [报告中心](../starters/reports.tsx) | `reports` | 切换报告周期和下载 CSV |
+| [任务看板](../starters/board.tsx) | `board` | 移动任务，联动完成率 |
+
+### 系统
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [权限管理](../starters/settings.tsx) | `settings` | 检查角色开关变更并提交 |
+| [账号入口](../starters/auth.tsx) | `auth` | 登录、注册与重置表单 |
+| [应用集成](../starters/integrations.tsx) | `integrations` | 模拟连接、断开与过滤 |
+| [通知偏好](../starters/notifications.tsx) | `notifications` | 选择订阅事件、时段与确认 |
+
+### 网站
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [产品首页](../starters/landing.tsx) | `landing` | 章节导航与示例对话框 |
+| [静态网页](../starters/static.html) | `html` | 浏览静态资源索引 |
+| [帮助中心](../starters/help.tsx) | `help` | 搜索、展开与空状态恢复 |
+
+### 安全
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [密钥管理](../starters/secrets.tsx) | `secrets` | 确认轮换并更新模拟版本号 |
+| [AI 安全概览](../starters/security.tsx) | `security` | 风险条目复核、重开和过滤 |
+| [视频巡检](../starters/video.tsx) | `video` | 选择巡检点并确认检查 |
+| [审计日志](../starters/audit.tsx) | `audit` | 事件筛选和排序菜单 |
+| [访问策略](../starters/policies.tsx) | `policies` | 切换身份测试授权结果 |
+
+### 营销
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [邮件分析](../starters/mail.tsx) | `mail` | 切换批次查看互动分布 |
+| [营销活动](../starters/campaigns.tsx) | `campaigns` | 活动草稿、重名校验与排期 |
+| [内容编辑](../starters/content.tsx) | `content` | 正文、标题预览、标签和还原 |
+| [读者分群](../starters/segments.tsx) | `segments` | 渠道与次数组合筛选 |
+
+### 智能体
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [智能体管理](../starters/agents.tsx) | `agents` | 搜索、暂停和恢复 |
+| [管线分析](../starters/pipeline.tsx) | `pipeline` | 切换任务及异常分组 |
+| [智能体评测](../starters/evaluation.tsx) | `evaluation` | 切换评测对象和阈值 |
+| [工作流编排](../starters/workflow.tsx) | `workflow` | 增删步骤、排序、单步模拟执行 |
+| [字段复核](../starters/review.tsx) | `review` | 对照表格摘录，修改数值并确认 |
+| [模型对比](../starters/comparison.tsx) | `comparison` | 切换质量与耗时指标 |
+| [运行日志](../starters/runs.tsx) | `runs` | 查看日志并模拟失败重试 |
+| [数据集管理](../starters/datasets.tsx) | `datasets` | 两列文本样本验证和导入预览 |
+
+### 财务
+
+| 模板源码 | CLI 名称 | 可试操作 |
+|---|---|---|
+| [财务总览](../starters/finance.tsx) | `finance` | 切换账户与现金流 |
+| [支出分析](../starters/spending.tsx) | `spending` | 对比账期及各类别占比 |
+| [团队费用](../starters/team-spend.tsx) | `team-spend` | 按组调整预算与超支提醒 |
+| [订阅管理](../starters/subscriptions.tsx) | `subscriptions` | 停止和恢复续费 |
+| [费用审批](../starters/approvals.tsx) | `approvals` | 查看申请、填写意见并退回 |
+| [交易流水](../starters/transactions.tsx) | `transactions` | 搜索、排序与翻页 |
+| [企业卡片](../starters/cards.tsx) | `cards` | 冻结、恢复与额度修改 |
+| [账单管理](../starters/invoices.tsx) | `invoices` | 按客户对账，标记收款与撤销 |
+| [储蓄目标](../starters/goals.tsx) | `goals` | 目标进度与金额限制 |
+| [现金流预测](../starters/forecast.tsx) | `forecast` | 调整收支查看未来 6 个月余额 |

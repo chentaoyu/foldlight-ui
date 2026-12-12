@@ -24,7 +24,12 @@ test('theme names, CSS variables and SSR', () => {
   }
   assert.throws(() => getTokens({ theme: 'constructor' }))
   const page = renderToString(
-    h(Theme, null, h(Stat, { label: '金额', value: 0 }), h(Trend, { values: [1, 1, 1], label: '相等' })),
+    h(
+      Theme,
+      null,
+      h(Stat, { label: '金额', value: 0 }),
+      h(Trend, { values: [1, 1, 1], label: '相等' }),
+    ),
   )
   assert.ok(page.includes('<strong>0</strong>') && !page.includes('NaN'))
 })
@@ -68,4 +73,43 @@ test('scaffolds do not overwrite existing projects', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('the public React API, CLI and standalone examples stay in sync', async () => {
+  const ui = await import('@chentaoyu/foldlight-ui/react')
+  const list = execFileSync(process.execPath, ['bin/foldlight.mjs', 'list', 'components'], {
+    encoding: 'utf8',
+  })
+    .trim()
+    .split('\n')
+  assert.deepEqual(list, Object.keys(ui).sort())
+  for (const name of list)
+    assert(readFileSync('site/examples/' + name + '.tsx', 'utf8').includes('<' + name))
+})
+test('charts handle missing, invalid and zero values without invalid SVG', async () => {
+  const ui = await import('@chentaoyu/foldlight-ui/react')
+  for (const [component, props] of [
+    [ui.BarChart, { data: [] }],
+    [ui.DonutChart, { data: [{ label: 'A', value: 0 }] }],
+    [ui.Progress, { value: 1, max: 0 }],
+    [ui.Heatmap, { columns: ['A'], rows: [{ label: 'B', values: [] }] }],
+    [ui.Gauge, { value: NaN }],
+    [ui.SparkStat, { values: [Infinity] }],
+    [
+      ui.Funnel,
+      {
+        data: [
+          { label: 'A', value: 1 },
+          { label: 'B', value: 2 },
+        ],
+      },
+    ],
+  ]) {
+    assert.match(renderToString(h(component, { ...props, label: 'test' })), /暂无有效数据/)
+  }
+  const data = [
+    { label: 'zero', value: 0 },
+    { label: 'other', value: 0 },
+  ]
+  assert.doesNotMatch(renderToString(h(ui.Ranking, { label: 'rank', data })), /NaN|Infinity/)
 })
