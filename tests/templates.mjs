@@ -1,4 +1,5 @@
-import { choose, rail } from './choose.mjs'
+import { choose } from './choose.mjs'
+import { cards, catalog, openExample, panel, preview } from './template-navigation.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -20,20 +21,26 @@ try {
       if (['warning', 'error'].includes(m.type())) issues.push(m.text())
     })
     const response = await p.goto(
-      (live || pathToFileURL('preview/foldlight-ui.html').href) + '#dashboard',
+      (live || pathToFileURL('preview/foldlight-ui.html').href) + '#preview/builder',
       {
         timeout: 45000,
       },
     )
     if (live) assert.equal(response.status(), 200)
-    await rail(p)
-    await p.locator('.layouts button').first().waitFor()
-    assert.equal(await p.locator('.layouts button').count(), Object.keys(registry).length)
+    await preview(p).locator('.fl-builder').waitFor()
+    assert.equal(new URL(p.url()).hash, '#studio/page-builder')
+    await catalog(p)
+    assert.deepEqual(
+      await cards(p).evaluateAll((links) => links.map((a) => a.hash.split('?')[0]).sort()),
+      Object.keys(registry)
+        .map((key) => '#studio/page-' + key)
+        .sort(),
+    )
     assert.equal(
       await p.locator('.version').textContent(),
       'v' + JSON.parse(readFileSync('package.json', 'utf8')).version,
     )
-    const scope = p.locator('.starter')
+    const scope = preview(p)
     const click = async (name) => scope.getByRole('button', { name, exact: true }).first().click()
     const field = (name) => scope.getByLabel(name, { exact: true }).first()
     const see = async (text) => {
@@ -64,24 +71,24 @@ try {
       )
       assert.deepEqual(raw, [], name + ' exposes native controls ' + raw.join(', '))
     }
-    const go = async (key) => {
-      await rail(p)
-      await p.locator('.layouts button[title="' + key + '"]').click()
-    }
-    if (width === 390) {
-      await p.getByLabel('深色模式').uncheck()
-      await p.getByLabel('紧凑布局').check()
-    }
     for (const key of Object.keys(registry)) {
       if (selected && !selected.includes(key)) continue
-      await go(key)
+      await openExample(p, key)
+      if (width === 390) {
+        await p.locator('.gl-controls').getByLabel('紧凑', { exact: true }).check()
+        assert.equal(await scope.getAttribute('data-mode'), 'light')
+        assert.equal(await scope.getAttribute('data-density'), 'compact')
+      }
       await auditFields(key)
       await fits(key)
+      await panel(p, '代码')
       assert.match(
-        await p.locator('.command code').innerText(),
-        new RegExp('--template ' + key + ' '),
+        await p.locator('.gl-detail > .gl-install code').innerText(),
+        new RegExp(
+          '--template ' + key + ' --theme aurora' + (width === 390 ? ' --compact' : '') + '$',
+        ),
       )
-      assert.equal(new URL(p.url()).hash, key === 'builder' ? '#preview/builder' : '#' + key)
+      await panel(p, '预览')
       switch (key) {
         case 'builder': {
           const zone = scope.locator('.fl-page')
@@ -114,8 +121,8 @@ try {
           await field('深色画布').check()
           await click('预览成品')
           await see('月度看板')
-          await p.getByRole('button', { name: '源码', exact: true }).click()
-          await p.getByRole('button', { name: '预览', exact: true }).click()
+          await panel(p, '代码')
+          await panel(p, '预览')
           await see('月度看板')
           await click('返回编辑')
           const save = async (button) => {
@@ -727,31 +734,25 @@ try {
       await p.close()
       continue
     }
-    await rail(p)
-    await p.getByLabel('搜索模板').fill('review')
-    assert.equal(await p.locator('.layouts button').count(), 1)
-    await rail(p, false)
-    await p.getByRole('link', { name: '组件工作台', exact: true }).click()
-    await p.locator('.part-picker[role=combobox]').waitFor({ state: 'attached' })
+    await catalog(p)
+    await p.getByLabel('在当前分类搜索').fill('review')
+    assert.equal(await cards(p).count(), 1)
+    assert.match(await cards(p).getAttribute('href'), /^#studio\/page-review\?/)
+    await catalog(p, true)
     if (width === 1440) {
-      const names = await p.locator('.part-picker option').allTextContents()
-      assert.equal(
-        names.length,
-        JSON.parse(readFileSync('dist/components.json', 'utf8')).length + 1,
-      )
-      for (const name of names.slice(1)) {
-        await choose(p.getByLabel('查看组件用法'), name)
-        assert.equal(new URL(p.url()).hash, '#controls/' + name)
-        await scope.locator('h2').first().waitFor()
-        assert.equal(await scope.locator('h2').first().innerText(), name)
+      const names = JSON.parse(readFileSync('dist/components.json', 'utf8'))
+      const links = await cards(p).evaluateAll((a) => a.map((el) => el.hash))
+      for (const name of names) {
+        assert.equal(links.filter((h) => h === '#components/' + name).length, 1, name)
+        await openExample(p, name, true)
         await auditFields(name)
-        await p.getByRole('button', { name: '源码', exact: true }).click()
-        assert((await p.locator('.code pre').innerText()).includes('<' + name))
+        await panel(p, '代码')
+        assert((await p.locator('.gl-detail > pre').innerText()).includes('<' + name), name)
       }
     }
-    await rail(p)
-    await choose(p.getByLabel('查看组件用法'), 'Heatmap')
-    await p.locator('.examples').getByRole('button', { name: '电商分析' }).click()
+    await openExample(p, 'Heatmap', true)
+    await p.locator('.gl-related a[href="#studio/page-analytics"]').click()
+    await p.locator('.gl-detail[data-entry="analytics"] .starter').waitFor()
     await see('留存率')
     assert.deepEqual(issues, [])
     console.log(
