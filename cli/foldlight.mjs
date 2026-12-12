@@ -18,6 +18,7 @@ import { themes, themeId, themeCSS } from '../dist/index.js'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const templates = JSON.parse(readFileSync(join(root, 'starters/templates.json'), 'utf8'))
 const usage = `Foldlight UI · 折光
+  foldlight studio [--mcp]
   foldlight create <目录> [--template <名称，见 list templates>] [--theme aurora] [--dark] [--compact]
   foldlight create <目录> --spec <page.json>
   foldlight plan <需求>
@@ -156,6 +157,12 @@ createRoot(document.getElementById('root')!).render(
 }
 
 async function main() {
+  const args=process.argv.slice(2)
+  if(args[0]==='studio'){
+    if(args.length>2 || (args[1]&&args[1]!=='--mcp'))throw Error('foldlight studio [--mcp]')
+    const {studio}=await import('./studio.mjs')
+    return studio(args[1]==='--mcp')
+  }
   const { positionals, values } = parseArgs({
     allowPositionals: true,
     options: {

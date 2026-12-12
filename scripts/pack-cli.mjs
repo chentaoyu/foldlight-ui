@@ -17,8 +17,9 @@ try {
   const notices = ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']
   for (const file of notices) cpSync(join(root, file), join(stage, file))
   const runtime = join(stage, 'runtime')
+  execFileSync('npm',['run','preview:offline'],{cwd:root,stdio:['ignore','ignore','inherit']})
   mkdirSync(out, { recursive: true })
-  for (const file of ['cli/foldlight.mjs', 'dist', 'starters', 'brand/icon.svg', ...notices]) {
+  for (const file of ['cli/foldlight.mjs', 'cli/studio.mjs','preview/foldlight-ui.html', 'dist', 'starters', 'brand/icon.svg', ...notices]) {
     cpSync(join(root, file), join(runtime, file), { recursive: true })
   }
   const { name, exports, types, main, peerDependencies, sideEffects } = library
@@ -32,6 +33,7 @@ try {
     version,
     description: 'Foldlight UI · 折光 CLI · Scaffold React and HTML projects with templates and themes',
     type: 'module',
+    dependencies:{ws:library.devDependencies.ws},
     bin: { foldlight: 'runtime/cli/foldlight.mjs' },
     files: ['runtime', ...notices],
     keywords: ['foldlight', 'cli', 'react', 'vite', 'scaffold', 'ui'],
