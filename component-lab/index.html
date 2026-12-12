@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>基础组件 · Foldlight</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#all" class="brand" aria-label="Foldlight 总览"
+        ><svg viewBox="0 0 34 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="a" x2="1" y2=".5">
+              <stop stop-color="#08beab" />
+              <stop offset="1" stop-color="#45efd1" />
+            </linearGradient>
+            <linearGradient id="b1" x2=".9" y2="0">
+              <stop stop-color="#017869" />
+              <stop offset="1" stop-color="#18cfb2" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#b1)" d="M1 14l10-5 3 6h12q3 0 1 2L3 38q-2 2-2-1z" />
+          <path fill="url(#a)" d="M1 27V12Q1 10 3 9L13 1h19q3 0 0 2z" /></svg
+        >Foldlight</a
+      ><span class="divider"></span>
+      <nav aria-label="顶部导航">
+        <a href="#all" id="top">基础组件</a><a href="#spec" id="spec">设计规范</a>
+      </nav>
+      <div class="end inline">
+        <span class="inline"><i class="dot"></i>极光 Aurora</span><span class="divider"></span
+        ><button class="icon" id="reset" title="恢复默认设置" aria-label="恢复默认设置">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="none"
+          >
+            <path d="M20 8a9 9 0 1 0 1 7M20 3v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <aside aria-label="组件目录"><p>组件目录</p></aside>
+    <main>
+      <div class="title">
+        <h1>基础组件</h1>
+        <button class="toggle" role="switch" aria-checked="true" id="fx">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="none"
+          >
+            <path
+              d="M3 19 14 8l2 2L5 21zM6 2v5M3.5 4.5h5M19 14v6M16 17h6M20 2v4M18 4h4M11 11l2 2"
+            />
+          </svg>
+          增强效果<i></i>
+        </button>
+      </div>
+      <div class="grid">
+        <section class="panel" id="b">
+          <div class="actions">
+            <button class="btn primary" id="new">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <path d="M12 3v18M3 12h18" />
+              </svg>
+              新建</button
+            ><button class="btn soft" id="save">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <path d="M3 3h14l4 4v14H3zM8 3v7h8V3" />
+              </svg>
+              保存</button
+            ><button class="btn" id="cancel">取消</button
+            ><button class="btn danger" id="del">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
+              </svg>
+              删除</button
+            ><button class="btn" disabled>禁用</button
+            ><button id="star" class="btn" aria-pressed="false" aria-label="收藏" title="收藏">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <path d="M12 2l3.1 6.4L22 9.5l-5 5 .95 7L12 18l-6.1 3.5 1-7-5-5L9 8.4z" />
+              </svg>
+            </button>
+          </div>
+        </section>
+        <section class="panel" id="i">
+          <label class="label" for="name">项目名称</label>
+          <div class="field" id="textField">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              fill="none"
+            >
+              <path d="M3 21l1-6L16 3q1-1 2 0l3 3q1 1 0 2L9 20zM14 5l5 5" /></svg
+            ><input
+              id="name"
+              placeholder="请输入项目名称"
+              autocomplete="off"
+              aria-describedby="counter error"
+            /><button hidden class="icon" id="clear" aria-label="清空">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg></button
+            ><span id="counter" class="count">0/12</span>
+          </div>
+          <div id="error" class="err" aria-live="polite" hidden></div>
+        </section>
+        <section class="panel" id="s">
+          <label class="label" id="sl" for="pick">标签颜色</label
+          ><button
+            id="pick"
+            class="field"
+            aria-controls="list"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-labelledby="sl value"
+          >
+            <i class="dot"></i><span id="value">松石绿</span
+            ><span class="caret inline"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                fill="none"
+              >
+                <path d="M5 9l7 7 7-7" /></svg
+            ></span>
+          </button>
+        </section>
+        <section class="panel" id="t">
+          <div class="scroller" role="region" aria-label="示例颜色数据" tabindex="0">
+            <table aria-label="色彩使用次数，模拟数据">
+              <thead>
+                <tr>
+                  <th scope="col">名称</th>
+                  <th scope="col">HEX 颜色</th>
+                  <th scope="col" id="sortCol" aria-sort="none">
+                    <button id="sort" title="按使用次数排序">
+                      使用次数<span id="order"></span>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel" id="d">
+          <div class="artbox">
+            <canvas id="art" aria-hidden="true"></canvas>
+          </div>
+          <button class="btn primary" id="launch">打开对话框</button>
+        </section>
+      </div>
+      <section class="panel" id="options" hidden>
+        <div class="actions"></div>
+        <p></p>
+      </section>
+      <div id="guide" hidden>
+        <section class="panel">
+          <h2>极光 <small>Aurora</small></h2>
+          <div id="swatches"></div>
+          <p>控件用底色区分层级，键盘聚焦时显示轮廓。错误同时提供文字说明。</p>
+        </section>
+        <section class="panel">
+          <h2>尺寸与排版</h2>
+          <p>
+            基准字号 15 px，控件高 42 px，表格行高 54 px。控件圆角 10 px，面板圆角 15
+            px。预览随窗口宽度等比微调。
+          </p>
+        </section>
+        <section class="panel">
+          <h2>状态与反馈</h2>
+          <p>
+            短过渡以 180 ms
+            为基准。按钮按下回弹，选择有勾选标记，表格更新时保留变化量。对话框沿边缘聚合与消散。
+          </p>
+        </section>
+        <section class="panel">
+          <h2>键盘与减少动态效果</h2>
+          <p>
+            Tab 切换焦点，方向键浏览选项，Enter 确认，Esc
+            退出。跟随系统减少动态效果的设置，也可以手动关闭增强。表格与按钮仅在本页模拟数据和操作。
+          </p>
+        </section>
+      </div>
+    </main>
+    <div id="popup" hidden>
+      <div class="field search">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          fill="none"
+        >
+          <path d="M17 10a7 7 0 1 0-14 0 7 7 0 1 0 14 0M15 15l6 6" /></svg
+        ><input
+          id="query"
+          type="text"
+          role="combobox"
+          aria-label="搜索标签颜色"
+          aria-autocomplete="list"
+          aria-controls="list"
+          aria-expanded="true"
+          placeholder="搜索颜色"
+          autocomplete="off"
+        />
+      </div>
+      <div id="list" role="listbox" aria-labelledby="sl"></div>
+      <p id="none" hidden role="status">没有匹配的颜色</p>
+    </div>
+    <div id="notice" role="status"></div>
+    <dialog aria-labelledby="dlgTitle" aria-describedby="dlgDesc">
+      <div class="row">
+        <h2 id="dlgTitle">恢复默认设置？</h2>
+        <button class="icon" id="close" aria-label="关闭">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            fill="none"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <p id="dlgDesc"></p>
+      <div class="row">
+        <button class="btn" id="no" autofocus>取消</button
+        ><button class="btn primary" id="yes">确认恢复</button>
+      </div>
+    </dialog>
+    <canvas id="dust" aria-hidden="true" hidden></canvas>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
