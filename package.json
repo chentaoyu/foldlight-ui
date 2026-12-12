@@ -60,6 +60,11 @@
       "import": "./dist/studio.js",
       "default": "./dist/studio.js"
     },
+    "./live": {
+      "types": "./dist/live.d.ts",
+      "import": "./dist/live.js",
+      "default": "./dist/live.js"
+    },
     "./motion": {
       "types": "./dist/motion.d.ts",
       "import": "./dist/motion.js",
@@ -104,7 +109,7 @@
     "prepack": "npm run --silent check:license",
     "pack:ui": "npm run --silent check:license && node scripts/pack-ui.mjs",
     "test:studio": "node tests/studio-browser.mjs && node tests/studio-mcp.mjs && node tests/studio-unified.mjs",
-    "test:motion": "node tests/motion.mjs"
+    "test:motion": "node tests/motion.mjs && node tests/live-motion.mjs"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"

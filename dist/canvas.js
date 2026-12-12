@@ -30,7 +30,7 @@ export function validate(doc, kinds = core) {
     function walk(nodes, depth) {
         probe(Array.isArray(nodes) && depth <= 12, '无效子层或嵌套过深');
         for (const n of nodes) {
-            fields(n, 'id kind title text width locked children motion columns span effect field event target');
+            fields(n, 'id kind title text width locked children live motion columns span effect field event target');
             add(n.id);
             probe(kinds.includes(n.kind), '未注册的组件 ' + n.kind);
             probe(typeof n.title === 'string' && n.title.length <= 120, '标题最多 120 字');
@@ -47,7 +47,11 @@ export function validate(doc, kinds = core) {
             else if (n.effect !== undefined)
                 probe(n.effect === '');
             if (n.motion !== undefined)
-                probe(['rise', 'fade', 'none'].includes(n.motion));
+                probe(['rise', 'fade', 'none', 'particles', 'wave', 'fold'].includes(n.motion));
+            if (n.live !== undefined)
+                probe(n.live === 'none' ||
+                    (n.live === 'entities' && n.kind === 'fx:sphere') ||
+                    (n.live === 'transport' && n.kind === 'fx:P02'), '数据绑定与图层不匹配');
             if (n.field !== undefined)
                 probe(['Input', 'Textarea', 'Switch', 'Checkbox', 'Select'].includes(n.kind) &&
                     typeof n.field === 'string' &&
@@ -55,7 +59,7 @@ export function validate(doc, kinds = core) {
             if (n.event !== undefined || n.target !== undefined) {
                 probe(n.kind === 'Button' &&
                     n.event &&
-                    ['notice', 'navigate', 'get', 'post'].includes(n.event) &&
+                    ['notice', 'navigate', 'toggle', 'get', 'post'].includes(n.event) &&
                     typeof n.target === 'string' &&
                     n.target.length <= 200, '无效按钮事件');
                 if (n.event === 'navigate')
@@ -74,7 +78,9 @@ export function validate(doc, kinds = core) {
     for (const p of doc.pages) {
         fields(p, 'id name children look');
         if (p.look !== undefined) {
-            fields(p.look, 'theme mode density accent radius gap background');
+            fields(p.look, 'theme mode density accent radius gap background transition');
+            if (p.look.transition !== undefined)
+                probe(['none', 'particles', 'wave', 'fold'].includes(p.look.transition), '未知页面转场');
             const { accent, radius, gap, background } = p.look;
             if (accent !== undefined)
                 probe(typeof accent === 'string' && /^#[a-f0-9]{6}$/i.test(accent), '品牌色需要六位十六进制色值');
@@ -93,9 +99,13 @@ export function validate(doc, kinds = core) {
         add(p.id);
         probe(typeof p.name === 'string' && p.name.trim() && p.name.length <= 80, '页面名称无效');
         walk(p.children, 1);
-        const names = flatten(p.children)
-            .map((n) => n.field)
-            .filter(Boolean);
+        const layers = flatten(p.children);
+        for (const node of layers)
+            if (node.event === 'toggle') {
+                const layer = layers.find((n) => n.id === node.target);
+                probe(layer && !flatten([layer]).includes(node), '请选择同页其他图层，不能隐藏触发按钮自身或其父级');
+            }
+        const names = layers.map((n) => n.field).filter(Boolean);
         probe(names.length === new Set(names).size, '同页字段名不能重复');
     }
     probe(JSON.stringify(doc).length <= 300000, '文档过大');
@@ -129,8 +139,9 @@ export function migratePage(input, uid = () => 'n' + crypto.randomUUID().replace
 /** Refuse lossy legacy export after the canvas grows beyond PageSpec. */
 export function legacyPage(p) {
     const [heading, grid] = p.children;
-    const { background, ...look } = p.look || {};
+    const { background, transition, ...look } = p.look || {};
     probe(!background &&
+        (!transition || transition === 'none') &&
         p.children.length === 2 &&
         heading?.kind === 'Heading' &&
         grid?.kind === 'Grid' &&
@@ -269,7 +280,7 @@ export function transaction(s, b, kinds = core, agent = false) {
         }
         else if (op.action === 'update') {
             fields(op, 'action id patch');
-            fields(op.patch, 'kind title text width motion columns span effect field event target');
+            fields(op.patch, 'kind title text width live motion columns span effect field event target');
             const { node } = lookup(op.id);
             if (node.children?.length)
                 probe(!flatten(node.children).some((n) => n.locked), '包含锁定图层');

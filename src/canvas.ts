@@ -9,12 +9,13 @@ export type Layer = {
   width?: number
   locked?: boolean
   children?: Layer[]
-  motion?: 'rise' | 'fade' | 'none'
+  motion?: 'rise' | 'fade' | 'none' | 'particles' | 'wave' | 'fold'
+  live?: 'entities' | 'transport' | 'none'
   columns?: number
   span?: 1 | 2 | 3
   effect?: string
   field?: string
-  event?: 'notice' | 'navigate' | 'get' | 'post'
+  event?: 'notice' | 'navigate' | 'toggle' | 'get' | 'post'
   target?: string
 }
 export type Look = {
@@ -22,6 +23,7 @@ export type Look = {
   radius?: number
   gap?: number
   background?: string
+  transition?: 'particles' | 'wave' | 'fold' | 'none'
   theme: string
   mode: 'dark' | 'light'
   density: 'regular' | 'compact'
@@ -81,7 +83,7 @@ export function validate(doc: CanvasDoc, kinds: readonly string[] = core) {
     for (const n of nodes) {
       fields(
         n,
-        'id kind title text width locked children motion columns span effect field event target',
+        'id kind title text width locked children live motion columns span effect field event target',
       )
       add(n.id)
       probe(kinds.includes(n.kind), '未注册的组件 ' + n.kind)
@@ -103,7 +105,15 @@ export function validate(doc: CanvasDoc, kinds: readonly string[] = core) {
       if (n.effect)
         probe(typeof n.effect === 'string' && kinds.includes('fx:' + n.effect), '未注册的图层动效')
       else if (n.effect !== undefined) probe(n.effect === '')
-      if (n.motion !== undefined) probe(['rise', 'fade', 'none'].includes(n.motion))
+      if (n.motion !== undefined)
+        probe(['rise', 'fade', 'none', 'particles', 'wave', 'fold'].includes(n.motion))
+      if (n.live !== undefined)
+        probe(
+          n.live === 'none' ||
+            (n.live === 'entities' && n.kind === 'fx:sphere') ||
+            (n.live === 'transport' && n.kind === 'fx:P02'),
+          '数据绑定与图层不匹配',
+        )
       if (n.field !== undefined)
         probe(
           ['Input', 'Textarea', 'Switch', 'Checkbox', 'Select'].includes(n.kind) &&
@@ -115,7 +125,7 @@ export function validate(doc: CanvasDoc, kinds: readonly string[] = core) {
         probe(
           n.kind === 'Button' &&
             n.event &&
-            ['notice', 'navigate', 'get', 'post'].includes(n.event) &&
+            ['notice', 'navigate', 'toggle', 'get', 'post'].includes(n.event) &&
             typeof n.target === 'string' &&
             n.target.length <= 200,
           '无效按钮事件',
@@ -138,7 +148,9 @@ export function validate(doc: CanvasDoc, kinds: readonly string[] = core) {
   for (const p of doc.pages) {
     fields(p, 'id name children look')
     if (p.look !== undefined) {
-      fields(p.look, 'theme mode density accent radius gap background')
+      fields(p.look, 'theme mode density accent radius gap background transition')
+      if (p.look.transition !== undefined)
+        probe(['none', 'particles', 'wave', 'fold'].includes(p.look.transition), '未知页面转场')
       const { accent, radius, gap, background } = p.look
       if (accent !== undefined)
         probe(
@@ -164,9 +176,16 @@ export function validate(doc: CanvasDoc, kinds: readonly string[] = core) {
     add(p.id)
     probe(typeof p.name === 'string' && p.name.trim() && p.name.length <= 80, '页面名称无效')
     walk(p.children, 1)
-    const names = flatten(p.children)
-      .map((n) => n.field)
-      .filter(Boolean)
+    const layers = flatten(p.children)
+    for (const node of layers)
+      if (node.event === 'toggle') {
+        const layer = layers.find((n) => n.id === node.target)
+        probe(
+          layer && !flatten([layer]).includes(node),
+          '请选择同页其他图层，不能隐藏触发按钮自身或其父级',
+        )
+      }
+    const names = layers.map((n) => n.field).filter(Boolean)
     probe(names.length === new Set(names).size, '同页字段名不能重复')
   }
   probe(JSON.stringify(doc).length <= 300000, '文档过大')
@@ -203,9 +222,10 @@ export function migratePage(
 /** Refuse lossy legacy export after the canvas grows beyond PageSpec. */
 export function legacyPage(p: CanvasPage): PageSpec {
   const [heading, grid] = p.children
-  const { background, ...look } = p.look || {}
+  const { background, transition, ...look } = p.look || {}
   probe(
     !background &&
+      (!transition || transition === 'none') &&
       p.children.length === 2 &&
       heading?.kind === 'Heading' &&
       grid?.kind === 'Grid' &&
@@ -346,7 +366,7 @@ export function transaction(
       if (!locate(page.children, next.id)) next.id = page.children[0]?.id || ''
     } else if (op.action === 'update') {
       fields(op, 'action id patch')
-      fields(op.patch, 'kind title text width motion columns span effect field event target')
+      fields(op.patch, 'kind title text width live motion columns span effect field event target')
       const { node } = lookup(op.id)
       if (node.children?.length)
         probe(!flatten(node.children).some((n) => n.locked), '包含锁定图层')

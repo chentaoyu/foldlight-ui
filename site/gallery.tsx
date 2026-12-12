@@ -1,6 +1,7 @@
 import { toStudio, templateRoute } from './studio/transfer'
 import { PageBuilder } from '@foldlight/ui/react'
 import { starterPage, type PageSpec } from '@foldlight/ui/studio'
+import { LiveLab } from './LiveLab'
 import { Lab } from './Lab'
 import { SiteHeader, type Appearance } from './SiteHeader'
 import { LicenseFooter } from './LicenseFooter'
@@ -236,7 +237,8 @@ function Detail({
   dark: boolean
   all: Entry[]
 }) {
-  const [mode, show] = useState('预览'),
+  const live = ['sphere', 'P02', 'P09', 'P10', 'Dialog'].includes(item.id)
+  const [mode, show] = useState(live && location.hash.endsWith('/live') ? '动效应用' : '预览'),
     [compact, dense] = useState(false),
     [mobile, narrow] = useState(false),
     [theme, choose] = useState('11')
@@ -361,25 +363,29 @@ function Detail({
         {motion ? motion.name + ' · ' + id : item.subtitle}　·　{item.note}
       </p>
       <div className="gl-tabs">
-        {['预览', '代码', ...(props ? ['属性 API'] : [])].map((x) => (
-          <button
-            key={x}
-            aria-pressed={x === mode}
-            onClick={() => {
-              show(x)
-              tell('')
-            }}
-          >
-            {x}
-          </button>
-        ))}
+        {['预览', ...(live ? ['动效应用'] : []), '代码', ...(props ? ['属性 API'] : [])].map(
+          (x) => (
+            <button
+              key={x}
+              aria-pressed={x === mode}
+              onClick={() => {
+                show(x)
+                tell('')
+              }}
+            >
+              {x}
+            </button>
+          ),
+        )}
         {studio && (
           <a className="gl-external" href={studio}>
             更多示例 <ExternalLink size={14} />
           </a>
         )}
       </div>
-      {mode === '预览' ? (
+      {mode === '动效应用' ? (
+        <LiveLab id={id} dark={dark} />
+      ) : mode === '预览' ? (
         <>
           <div className="gl-send-row">
             <button
@@ -873,6 +879,7 @@ export function Gallery({
                 </a>
               ))}
             </nav>
+            {section === 'lab' && !group && !q && <LiveLab dark={dark} />}
             {section === 'lab' && !group && !q && <Lab dark={dark} run={run} />}
             {section !== 'all' && facets.length > 1 && (
               <div className="gl-related gl-facets">

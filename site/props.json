@@ -518,6 +518,11 @@
       "placement",
       "\"center\" | \"end\"",
       "可选"
+    ],
+    [
+      "transition",
+      "TransitionEffect",
+      "可选"
     ]
   ],
   "Trend": [
@@ -1082,6 +1087,11 @@
       "closeLabel",
       "string",
       "可选"
+    ],
+    [
+      "transition",
+      "TransitionEffect",
+      "可选"
     ]
   ],
   "ConfirmDialog": [
@@ -1123,6 +1133,11 @@
     [
       "danger",
       "boolean",
+      "可选"
+    ],
+    [
+      "transition",
+      "TransitionEffect",
       "可选"
     ]
   ],

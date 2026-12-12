@@ -1,6 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { Transition } from './transition.js';
 import { Picker } from './pickers.js';
-import { forwardRef, useEffect, useId, useRef } from 'react';
+import { forwardRef, useLayoutEffect, useId, useRef } from 'react';
 import { themeId } from './index.js';
 const cx = (...names) => names.filter(Boolean).join(' ');
 export function Theme({ theme, mode = 'light', density = 'regular', className, ...props }) {
@@ -30,7 +31,7 @@ export function Badge({ tone = 'neutral', className, ...props }) {
 export function Alert({ tone = 'neutral', className, ...props }) {
     return (_jsx("div", { role: tone === 'danger' ? 'alert' : 'status', ...props, className: cx('fl-alert', className), "data-tone": tone }));
 }
-export function Stat({ label, value, note }) {
+export function Stat({ label, value, note, }) {
     return (_jsxs(Card, { className: "fl-stat", children: [_jsx("div", { className: "fl-muted", children: label }), _jsx("strong", { children: value }), note] }));
 }
 export const Input = forwardRef(function Input({ label, error, id, className, 'aria-describedby': description, ...props }, ref) {
@@ -53,23 +54,27 @@ export function EmptyState({ title, action }) {
 export function DataTable({ label, columns, rows, rowKey, empty = '暂无数据', }) {
     return (_jsxs("div", { className: "fl-table", role: "region", "aria-label": label, tabIndex: 0, children: [_jsxs("table", { "aria-label": label, children: [_jsx("thead", { children: _jsx("tr", { children: columns.map((col) => (_jsx("th", { scope: "col", style: { textAlign: col.align }, children: col.header }, col.id))) }) }), _jsx("tbody", { children: rows.map((row) => (_jsx("tr", { children: columns.map((col) => (_jsx("td", { style: { textAlign: col.align }, children: col.cell(row) }, col.id))) }, rowKey(row)))) })] }), !rows.length && _jsx(EmptyState, { title: empty })] }));
 }
-export function Dialog({ open, title, onClose, children, closeLabel = '关闭', placement = 'center', }) {
+export function Dialog({ open, title, onClose, children, closeLabel = '关闭', placement = 'center', transition, }) {
     const ref = useRef(null);
     const titleId = useId();
-    useEffect(() => {
+    useLayoutEffect(() => {
         const node = ref.current;
         if (open && !node.open)
             node.showModal();
-        if (!open && node.open)
+        if (!open && node.open && !transition)
             node.close();
-    }, [open]);
-    return (_jsxs("dialog", { ref: ref, className: "fl-dialog", "data-placement": placement, "aria-labelledby": titleId, onCancel: (event) => {
+    }, [open, transition]);
+    const content = (_jsxs(_Fragment, { children: [_jsxs("div", { className: "fl-header", children: [_jsx("h2", { id: titleId, children: title }), _jsx(Button, { variant: "quiet", "aria-label": closeLabel, onClick: onClose, children: "\u00D7" })] }), children] }));
+    return (_jsx("dialog", { ref: ref, className: "fl-dialog", "data-transition": transition, "data-placement": placement, "aria-labelledby": titleId, onCancel: (event) => {
             event.preventDefault();
             onClose();
         }, onClose: (event) => {
             if (open && !event.currentTarget.open)
                 onClose();
-        }, children: [_jsxs("div", { className: "fl-header", children: [_jsx("h2", { id: titleId, children: title }), _jsx(Button, { variant: "quiet", "aria-label": closeLabel, onClick: onClose, children: "\u00D7" })] }), children] }));
+        }, children: transition ? (_jsx(Transition, { open: open, effect: transition, onExited: () => {
+                if (!open)
+                    ref.current?.close();
+            }, children: _jsx("div", { className: "fl-dialog-panel", children: content }) })) : (content) }));
 }
 export function Trend({ values, label }) {
     const id = 'fl-' + useId().replaceAll(':', '');

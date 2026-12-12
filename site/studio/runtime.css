@@ -240,3 +240,5 @@
 .fs-paper .fs-grid > [data-span] > .fl-card {
   height: 100%;
 }
+
+.fs-paper [data-toggle]:empty { display:none }

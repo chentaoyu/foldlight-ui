@@ -1,6 +1,16 @@
-import { useId, useState, type ComponentType, type CSSProperties } from 'react'
+import {
+  Transition,
+  createFlow,
+  EntitySphere,
+  StreamFlow,
+  indexGraph,
+  type Graph,
+  type TransitionEffect,
+} from '@foldlight/ui/live'
+import { useMemo, useId, useState, type ComponentType, type CSSProperties } from 'react'
 import {
   Theme,
+  Dialog,
   PageCanvas,
   Card,
   Grid,
@@ -16,7 +26,7 @@ import {
   Avatar,
   DataTable,
 } from '@foldlight/ui/react'
-import type { Layer, CanvasPage } from '@foldlight/ui/canvas'
+import { flatten, type Layer, type CanvasPage } from '@foldlight/ui/canvas'
 import { brandVars, starterPage, type BlockKind } from '@foldlight/ui/studio'
 import logo from '../../brand/icon.svg'
 import { motions } from '../motions'
@@ -134,7 +144,59 @@ type Props = {
   selected?: string
   select?: (id: string) => void
 }
-export function Canvas({ page, selected, select, navigate }: Props) {
+export function Canvas(props: Props) {
+  if (!props.navigate) return <Paper {...props} />
+  return (
+    <Transition scene={props.page.id} effect={props.page.look?.transition || 'none'}>
+      <Paper {...props} />
+    </Transition>
+  )
+}
+function Modal({
+  title,
+  text,
+  transition,
+}: {
+  title: string
+  text: string
+  transition?: TransitionEffect
+}) {
+  const [open, toggle] = useState(false)
+  return (
+    <>
+      <Button onClick={() => toggle(true)}>打开{title}</Button>
+      <Dialog title={title} open={open} onClose={() => toggle(false)} transition={transition}>
+        {text || '已完成结算。'}
+      </Dialog>
+    </>
+  )
+}
+function GraphLayer({ text }: { text: string }) {
+  const graph = useMemo(() => {
+    try {
+      const g = JSON.parse(text) as Graph
+      indexGraph(g)
+      return g
+    } catch {
+      return null
+    }
+  }, [text])
+  return graph ? (
+    <EntitySphere graph={graph} />
+  ) : (
+    <p role="status">
+      请检查实体 JSON，节点要有唯一 id 和 label，连线的 source 和 target 需匹配节点。
+    </p>
+  )
+}
+function Paper({ page, selected, select, navigate }: Props) {
+  const [flow] = useState(createFlow)
+  const [hidden, hide] = useState<string[]>([])
+  const toggled = new Set(
+    flatten(page.children)
+      .filter((n) => n.event === 'toggle')
+      .map((n) => n.target),
+  )
   const [values, bind] = useState<Record<string, string>>({})
   const [message, report] = useState('')
   const [busy, pending] = useState(false)
@@ -144,6 +206,10 @@ export function Canvas({ page, selected, select, navigate }: Props) {
       .slice(0, 5000)
   async function act(n: Layer) {
     const target = n.target || ''
+    if (n.event === 'toggle') {
+      hide((ids) => (ids.includes(target) ? ids.filter((v) => v !== target) : [...ids, target]))
+      return
+    }
     if (n.event === 'navigate') {
       navigate?.(target)
       return
@@ -159,18 +225,23 @@ export function Canvas({ page, selected, select, navigate }: Props) {
     const post = n.event === 'post'
     if (!confirm((post ? '提交当前表单到 ' : '读取数据自 ') + target + '？')) return
     pending(true)
+    const payload = post ? JSON.stringify(values) : undefined
+    flow.emit({
+      direction: 'send',
+      bytes: payload ? new TextEncoder().encode(payload).byteLength : 0,
+    })
     try {
       const response = await fetch(target, {
         method: post ? 'POST' : 'GET',
         redirect: 'error',
         credentials: 'omit',
         signal: AbortSignal.timeout(10000),
-        ...(post
-          ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) }
-          : {}),
+        ...(post ? { headers: { 'Content-Type': 'application/json' }, body: payload } : {}),
       })
       if (!response.ok) throw Error('HTTP ' + response.status)
-      const body = await response.text()
+      const body = response.body
+        ? await new Response(response.body.pipeThrough(flow.tap())).text()
+        : await response.text()
       if (body.length > 100000) throw Error('响应过大')
       const data = body ? JSON.parse(body) : {}
       if (!data || Array.isArray(data) || typeof data !== 'object') throw Error('请返回 JSON 对象')
@@ -186,6 +257,7 @@ export function Canvas({ page, selected, select, navigate }: Props) {
       }))
       report(post ? '已提交' : '已更新数据')
     } catch (e) {
+      flow.emit({ direction: 'receive', state: 'error' })
       report('请求失败 · ' + String(e))
     } finally {
       pending(false)
@@ -204,6 +276,8 @@ export function Canvas({ page, selected, select, navigate }: Props) {
   })
   function draw(n: Layer) {
     const { kind, id } = n
+    const transition =
+      n.motion === 'particles' || n.motion === 'wave' || n.motion === 'fold' ? n.motion : undefined
     const Effect = motions.get(n.effect || '')?.Component
     const title = expand(n.title),
       text = expand(n.text || '')
@@ -224,6 +298,9 @@ export function Canvas({ page, selected, select, navigate }: Props) {
       : {}
     const children = n.children?.map(draw)
     function render() {
+      if (kind === 'Dialog') return <Modal title={title} text={text} transition={transition} />
+      if (n.live === 'entities') return <GraphLayer text={n.text || ''} />
+      if (n.live === 'transport') return <StreamFlow flow={flow} />
       const lines = text.split('\n').filter(Boolean)
       if (kind.startsWith('block:'))
         return (
@@ -378,6 +455,13 @@ export function Canvas({ page, selected, select, navigate }: Props) {
         }
       }
     }
+    const content = Effect ? (
+      <Effect low label={title}>
+        {render()}
+      </Effect>
+    ) : (
+      render()
+    )
     return (
       <section
         key={id}
@@ -385,6 +469,7 @@ export function Canvas({ page, selected, select, navigate }: Props) {
         data-kind={kind}
         data-selected={id === selected || undefined}
         data-motion={n.motion}
+        data-toggle={toggled.has(id) || undefined}
         data-span={n.span}
         data-effect={n.effect || undefined}
         style={{ width: n.width || undefined }}
@@ -401,12 +486,16 @@ export function Canvas({ page, selected, select, navigate }: Props) {
             : undefined
         }
       >
-        {Effect ? (
-          <Effect low label={title}>
-            {render()}
-          </Effect>
+        {(transition && kind !== 'Dialog') || toggled.has(id) ? (
+          <Transition
+            open={!hidden.includes(id)}
+            effect={transition || (n.motion === 'none' ? 'none' : 'particles')}
+            key={transition}
+          >
+            {content}
+          </Transition>
         ) : (
-          render()
+          content
         )}
       </section>
     )

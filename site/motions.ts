@@ -28,6 +28,19 @@ export const attributes = (id: string) => {
   if (id.startsWith('C')) rows.push(['before', 'boolean', '切换交互研究的基础版'])
   if (motions.get(id)?.pkg === 'particles')
     rows.push(['density', '10 … 150', '粒子密度百分比，默认 100'])
+  if (id === 'sphere')
+    rows.push([
+      'graph / selectedId / onEntity',
+      '{ nodes, edges } · string · callback',
+      '绑定数据后可旋转、搜索并沿连线查看实体字段',
+    ])
+  if (id === 'P02') rows.push(['flow', 'createFlow()', '按实际收发事件驱动，空闲时静止'])
+  if (id === 'P09' || id === 'P10')
+    rows.push([
+      'open / scene / onExited',
+      'boolean · string | number · callback',
+      '传入 open 或 scene 后，子元素本身按轮廓聚散',
+    ])
   if (name === 'CountUp')
     rows.push([
       'value / format',

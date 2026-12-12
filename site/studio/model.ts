@@ -5,6 +5,25 @@ import { kinds as blocks, defaults, type BlockKind } from '@foldlight/ui/studio'
 import projects from '../../projects/catalog.json'
 import { direct } from './Runtime'
 export const uid = () => 'n' + crypto.randomUUID().replaceAll('-', '')
+export const demoGraph = JSON.stringify(
+  {
+    nodes: [
+      { id: 'a', label: '澄海科技', group: '企业', fields: { 行业: '智能制造', 地区: '上海' } },
+      { id: 'b', label: '光学模组', group: '产品', fields: { 型号: 'GL-200' } },
+      { id: 'c', label: '森屿光电', group: '企业', fields: { 地区: '苏州' } },
+      { id: 'd', label: '镜头组件', group: '产品' },
+      { id: 'e', label: '北辰实验室', group: '研发机构' },
+    ],
+    edges: [
+      { source: 'a', target: 'b', label: '生产' },
+      { source: 'c', target: 'a', label: '供应' },
+      { source: 'b', target: 'd', label: '包含' },
+      { source: 'e', target: 'a', label: '合作' },
+    ],
+  },
+  null,
+  2,
+)
 const content: Record<string, string> = {
   Text: '输入一段文字',
   Metric: '128|条',
@@ -59,7 +78,20 @@ export function make(kind: string, label: string): Layer {
   }
 }
 export function copy(n: Layer): Layer {
-  return { ...n, id: uid(), locked: false, children: n.children?.map(copy) }
+  const ids = new Map<string, string>()
+  function clone(layer: Layer): Layer {
+    const id = uid()
+    ids.set(layer.id, id)
+    return { ...layer, id, locked: false, children: layer.children?.map(clone) }
+  }
+  const copied = clone(n)
+  function relink(layer: Layer) {
+    if (layer.event === 'toggle' && layer.target)
+      layer.target = ids.get(layer.target) ?? layer.target
+    layer.children?.forEach(relink)
+  }
+  relink(copied)
+  return copied
 }
 export const seed: CanvasDoc = {
   version: 2,

@@ -1,5 +1,7 @@
 # Foldlight 1.2 · React 动效
 
+[组件显隐、页面转场、实体关系和流式传输](live-motion.md)
+
 [动效实验室](https://chentaoyu.github.io/foldlight-ui/#gallery/lab) · [业务使用路径](https://chentaoyu.github.io/foldlight-ui/#scenes/coverage)
 
 安装与官网同版的组件包和 React 18.2+。保留了原有 [mountMotion](gallery.md) 接口。

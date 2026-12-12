@@ -1,6 +1,12 @@
 import type { Look, StudioState } from '@foldlight/ui/canvas'
 import type { PageSpec } from '@foldlight/ui/studio'
 export type Transfer =
+  | {
+      action: 'live'
+      kind: 'fx:sphere' | 'fx:P02' | 'Dialog'
+      effect?: 'particles' | 'wave' | 'fold'
+    }
+  | { action: 'transition'; effect: 'particles' | 'wave' | 'fold' }
   | { action: 'insert' | 'effect' | 'background'; kind: string }
   | { action: 'page'; kind: string; look: Look }
   | { action: 'theme'; look: Look }

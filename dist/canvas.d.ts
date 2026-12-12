@@ -8,12 +8,13 @@ export type Layer = {
     width?: number;
     locked?: boolean;
     children?: Layer[];
-    motion?: 'rise' | 'fade' | 'none';
+    motion?: 'rise' | 'fade' | 'none' | 'particles' | 'wave' | 'fold';
+    live?: 'entities' | 'transport' | 'none';
     columns?: number;
     span?: 1 | 2 | 3;
     effect?: string;
     field?: string;
-    event?: 'notice' | 'navigate' | 'get' | 'post';
+    event?: 'notice' | 'navigate' | 'toggle' | 'get' | 'post';
     target?: string;
 };
 export type Look = {
@@ -21,6 +22,7 @@ export type Look = {
     radius?: number;
     gap?: number;
     background?: string;
+    transition?: 'particles' | 'wave' | 'fold' | 'none';
     theme: string;
     mode: 'dark' | 'light';
     density: 'regular' | 'compact';

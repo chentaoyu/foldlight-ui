@@ -9,6 +9,7 @@ export default defineConfig({
   server: { fs: { allow: [source('')] } },
   resolve: {
     alias: [
+      { find: '@foldlight/ui/live', replacement: source('dist/live.js') },
       { find: '@foldlight/ui/animation', replacement: source('dist/animation.js') },
       { find: '@foldlight/ui/effects', replacement: source('dist/effects.js') },
       { find: '@foldlight/ui/particles', replacement: source('dist/particles.js') },

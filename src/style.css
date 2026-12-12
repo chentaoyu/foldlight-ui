@@ -1828,3 +1828,157 @@
 .fl input:not([type]) {
   appearance: none;
 }
+
+.fl .fl-dialog[data-transition] {
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.fl-dialog-panel {
+  background: var(--vc-surface);
+  border-radius: var(--vc-radius);
+  padding: var(--vc-gap);
+  max-height: 88dvh;
+  overflow: auto;
+  box-shadow: 0 24px 80px #071c2930;
+}
+.fl-dialog[data-placement='end'] .fl-dialog-panel {
+  height: 100dvh;
+  max-height: 100dvh;
+}
+.fl-orbit,
+.fl-flow {
+  color: #eaf3ff;
+  background: #09142a;
+  border-radius: var(--vc-radius, 14px);
+  overflow: hidden;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+.fl-orbit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(35%, 280px);
+  container-type: inline-size;
+}
+.fl-orbit-plot {
+  position: relative;
+  min-width: 0;
+  background: radial-gradient(circle at 50% 50%, #173563, #0b1831 60%, #09142a);
+}
+.fl-orbit canvas {
+  width: 100%;
+  height: clamp(320px, 55cqw, 490px);
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.fl-orbit-tools,
+.fl-orbit-key,
+.fl-flow > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c2d2f4;
+}
+.fl-orbit-tools,
+.fl-orbit-key {
+  position: absolute;
+  inset: auto 16px 12px;
+  pointer-events: none;
+}
+.fl-orbit-key {
+  top: 14px;
+  bottom: auto;
+  justify-content: flex-start;
+}
+.fl-orbit button,
+.fl-orbit input {
+  font: inherit;
+  background: #ffffff0c;
+  color: #eef5ff;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 7px;
+  min-width: 0;
+  pointer-events: auto;
+}
+.fl-orbit button {
+  cursor: pointer;
+}
+.fl-orbit button:hover {
+  background: #ffffff20;
+}
+.fl-orbit-info {
+  background: #111e36;
+  padding: 20px;
+  overflow: auto;
+  max-height: clamp(320px, 55cqw, 490px);
+  box-sizing: border-box;
+}
+.fl-orbit-info input {
+  width: 100%;
+  background: #20324e;
+  box-sizing: border-box;
+}
+.fl-orbit-info input::placeholder {
+  color: #adbed9;
+}
+.fl-orbit-info h3 {
+  font-size: 19px;
+  color: #f3f7ff;
+  margin: 18px 0 10px;
+}
+.fl-orbit-info dl {
+  margin: 0 0 18px;
+}
+.fl-orbit-info dl div,
+.fl-orbit-info button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.fl-orbit-info dd {
+  margin: 0;
+}
+.fl-orbit-info dt,
+.fl-orbit-info small,
+.fl-orbit-info button span {
+  color: #adc4e7;
+  text-align: left;
+}
+.fl-flow {
+  padding: 16px 20px;
+  background: radial-gradient(ellipse at center, #152d51, #09142a 70%);
+}
+.fl-flow canvas {
+  width: 100%;
+  display: block;
+}
+.fl-flow output {
+  display: block;
+  text-align: center;
+  color: #cbdaf7;
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+}
+@container (max-width:630px) {
+  .fl-orbit-plot,
+  .fl-orbit-info {
+    grid-column: 1/-1;
+  }
+  .fl-orbit-info {
+    max-height: 270px;
+    padding: 14px;
+  }
+}

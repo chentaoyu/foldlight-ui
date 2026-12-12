@@ -1,6 +1,9 @@
 'use client';
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from 'react';
+import { EntitySphere } from './entity-sphere.js';
+import { StreamFlow } from './stream.js';
+import { Transition } from './transition.js';
 const first = (reverse) => (reverse ? 1 : 0);
 function usePlayback(ref, id, props) {
     const { running, trigger = 'auto', loop, duration, density, direction, mode, theme, speed, low, color, before, progress, } = props;
@@ -303,6 +306,13 @@ function Counter({ options: p }) {
 /** Stable named components. Art scenes are lazy, content transitions never load the atlas. */
 export function defineMotion(id, name) {
     function Motion(options) {
+        if (id === 'sphere' && options.graph)
+            return (_jsx(EntitySphere, { graph: options.graph, selectedId: options.selectedId, onSelect: options.onEntity, running: options.running, label: options.label }));
+        if (id === 'P02' && options.flow)
+            return _jsx(StreamFlow, { flow: options.flow, label: options.label });
+        if ((id === 'P09' || id === 'P10') &&
+            (options.open !== undefined || options.scene !== undefined))
+            return (_jsx(Transition, { ...options, effect: "particles", children: options.children }));
         if (id === 'C2.4' && options.value != null)
             return _jsx(Counter, { options: options });
         if (options.children != null && entrances[id])

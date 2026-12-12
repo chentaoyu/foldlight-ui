@@ -90,8 +90,10 @@ try {
   await btn('采用方案').click()
   const rev = (await tool('get_canvas')).revision
   const form = [
+    { id: 'flow', kind: 'fx:P02', live: 'transport', title: '收发' },
     { id: 'org', kind: 'Input', field: 'org', title: '公司' },
     { id: 'read', kind: 'Text', title: '反馈', text: '跟踪 {{org}}' },
+    { id: 'flip', kind: 'Button', event: 'toggle', target: 'read', title: '切换反馈' },
     { id: 'load', kind: 'Button', event: 'get', target: '/api/news', title: '拉取' },
     { id: 'send', kind: 'Button', event: 'post', target: '/api/notes', title: '提交复核' },
     { id: 'jump', kind: 'Button', event: 'navigate', target: 'home', title: '跳到首页' },
@@ -101,6 +103,10 @@ try {
     baseRevision: rev,
     operations: [
       { action: 'page_add', id: 'form', name: '复核' },
+      {
+        action: 'page_style',
+        look: { theme: 'aurora', mode: 'light', density: 'regular', transition: 'particles' },
+      },
       ...form.map((node) => ({ action: 'insert', node, parent: 'form' })),
     ],
   })
@@ -147,10 +153,17 @@ try {
     await app.route('**/api/notes', (r) => r.fulfill({ json: {} }))
     await app.getByRole('button', { name: '拉取' }).click()
     await app.getByText('跟踪 示例公司').waitFor()
+    assert.match(await app.locator('.fl-flow output').innerText(), /传输完成.*↓ [1-9]/)
+    const flip = app.getByRole('button', { name: '切换反馈' })
+    await flip.click()
+    await app.getByText('跟踪 示例公司').waitFor({ state: 'hidden' })
+    await flip.click()
+    await app.getByText('跟踪 示例公司').waitFor()
     const posted = app.waitForRequest('**/api/notes')
     await app.getByRole('button', { name: '提交复核' }).click()
     assert.deepEqual((await posted).postDataJSON(), { org: '示例公司' })
     await app.getByText('已提交', { exact: true }).waitFor()
+    assert.match(await app.locator('.fl-flow output').innerText(), /传输完成.*↑ [1-9]/)
     await app.getByRole('button', { name: '跳到首页' }).click()
     await app.waitForURL('**/#home')
     await app.getByRole('heading', { name: '市场' }).waitFor()

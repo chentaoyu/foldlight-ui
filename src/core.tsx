@@ -1,5 +1,6 @@
+import { Transition, type TransitionEffect } from './transition.js'
 import { Picker } from './pickers.js'
-import { forwardRef, useEffect, useId, useRef } from 'react'
+import { forwardRef, useLayoutEffect, useId, useRef } from 'react'
 import type { ComponentPropsWithoutRef, CSSProperties, Key, ReactNode } from 'react'
 import { themeId } from './index.js'
 import type { ThemeOptions } from './types.js'
@@ -112,7 +113,15 @@ export function Alert({ tone = 'neutral', className, ...props }: Box & { tone?: 
   )
 }
 
-export function Stat({ label, value, note }: { label: ReactNode; value: ReactNode; note?: ReactNode }) {
+export function Stat({
+  label,
+  value,
+  note,
+}: {
+  label: ReactNode
+  value: ReactNode
+  note?: ReactNode
+}) {
   return (
     <Card className="fl-stat">
       <div className="fl-muted">{label}</div>
@@ -265,6 +274,7 @@ export function Dialog({
   children,
   closeLabel = '关闭',
   placement = 'center',
+  transition,
 }: {
   open: boolean
   title: ReactNode
@@ -272,18 +282,31 @@ export function Dialog({
   children: ReactNode
   closeLabel?: string
   placement?: 'center' | 'end'
+  transition?: TransitionEffect
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current!
     if (open && !node.open) node.showModal()
-    if (!open && node.open) node.close()
-  }, [open])
+    if (!open && node.open && !transition) node.close()
+  }, [open, transition])
+  const content = (
+    <>
+      <div className="fl-header">
+        <h2 id={titleId}>{title}</h2>
+        <Button variant="quiet" aria-label={closeLabel} onClick={onClose}>
+          ×
+        </Button>
+      </div>
+      {children}
+    </>
+  )
   return (
     <dialog
       ref={ref}
       className="fl-dialog"
+      data-transition={transition}
       data-placement={placement}
       aria-labelledby={titleId}
       onCancel={(event) => {
@@ -294,13 +317,19 @@ export function Dialog({
         if (open && !event.currentTarget.open) onClose()
       }}
     >
-      <div className="fl-header">
-        <h2 id={titleId}>{title}</h2>
-        <Button variant="quiet" aria-label={closeLabel} onClick={onClose}>
-          ×
-        </Button>
-      </div>
-      {children}
+      {transition ? (
+        <Transition
+          open={open}
+          effect={transition}
+          onExited={() => {
+            if (!open) ref.current?.close()
+          }}
+        >
+          <div className="fl-dialog-panel">{content}</div>
+        </Transition>
+      ) : (
+        content
+      )}
     </dialog>
   )
 }

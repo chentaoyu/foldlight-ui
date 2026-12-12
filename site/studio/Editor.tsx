@@ -27,6 +27,7 @@ import {
 } from 'lucide-react'
 import {
   containers,
+  flatten,
   migratePage,
   legacyPage,
   type CanvasPage,
@@ -49,7 +50,7 @@ import { localOptions, previewOptions, type Plan } from './plans'
 import { useBridge } from './connect'
 import { Canvas, direct } from './Runtime'
 import { exportApp } from './export'
-import { make, seed, library, copy, uid } from './model'
+import { demoGraph, make, seed, library, copy, uid } from './model'
 import type { Entry } from '../entries'
 import logo from '../../brand/icon.svg'
 import './editor.css'
@@ -126,6 +127,10 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     hit = locate(page.children, s.id),
     node = hit?.node,
     locked = hit?.blocked || node?.locked
+  const targets =
+    node?.kind === 'Button'
+      ? flatten(page.children).filter((n) => !flatten([n]).includes(node))
+      : []
   const [report, result] = useState<ReturnType<typeof inspect>>()
   useEffect(() => {
     if (side !== '检查' || preview) return
@@ -290,6 +295,24 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
       case 'legacy':
         load(request.page)
         break
+      case 'transition':
+        if (run({ action: 'page_style', look: { ...look, transition: request.effect } }))
+          tell('页面转场已设置，点击预览查看')
+        break
+      case 'live': {
+        const kind = request.kind
+        const layer = make(kind, catalog[kind].label)
+        if (kind === 'Dialog')
+          insert({
+            ...layer,
+            motion: request.effect || 'particles',
+            title: '订单详情',
+            text: '已完成结算。',
+          })
+        else if (kind === 'fx:sphere') insert({ ...layer, live: 'entities', text: demoGraph })
+        else insert({ ...layer, live: 'transport' })
+        break
+      }
       case 'insert':
         insert(make(request.kind, catalog[request.kind].label))
         break
@@ -302,7 +325,15 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
         break
       case 'effect':
         if (!node) tell('请先在画布选中图层')
-        else if (run({ action: 'update', id: node.id, patch: { effect: request.kind.slice(3) } }))
+        else if (
+          run({
+            action: 'update',
+            id: node.id,
+            patch: ['fx:P09', 'fx:P10'].includes(request.kind)
+              ? { motion: 'particles' }
+              : { effect: request.kind.slice(3) },
+          })
+        )
           tell('动效已应用到「' + node.title + '」')
         break
       case 'background':
@@ -314,7 +345,7 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     menu(false)
     try {
       if (format === 'css') {
-        const { background, theme, ...rest } = look
+        const { background, transition, theme, ...rest } = look
         const css = pageCSS({
           ...starterPage,
           ...rest,
@@ -706,7 +737,11 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                 ? (id) => commit({ ...s, page: id, id: '', revision: s.revision + 1 })
                 : undefined
             }
-            key={page.id + String(preview) + (candidate ? '-candidate-' + option : '')}
+            key={
+              (preview ? 'preview' : page.id) +
+              String(preview) +
+              (candidate ? '-candidate-' + option : '')
+            }
             page={candidate ? pageOf(candidate.state) : page}
             selected={preview || candidate ? undefined : s.id}
             select={preview || candidate ? undefined : select}
@@ -817,7 +852,58 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                     ))}
                   </Select>
                 )}
-                {(direct.includes(node.kind) || node.kind.startsWith('block:')) &&
+                {node.kind === 'fx:sphere' && (
+                  <>
+                    <Select
+                      label="球体内容"
+                      disabled={locked}
+                      value={node.live || 'none'}
+                      onChange={(e) =>
+                        update({
+                          live: e.target.value as Layer['live'],
+                          text: node.text || demoGraph,
+                        })
+                      }
+                    >
+                      <option value="none">装饰点云</option>
+                      <option value="entities">实体关系</option>
+                    </Select>
+                    {node.live === 'entities' && (
+                      <>
+                        <Textarea
+                          label="实体与关系 JSON"
+                          rows={9}
+                          disabled={locked}
+                          value={node.text || ''}
+                          onChange={(e) => update({ text: e.target.value })}
+                        />
+                        <small>
+                          预览时可旋转、点选和搜索。画布文本上限为 5000 字，大图请在导出后传入
+                          graph。
+                        </small>
+                      </>
+                    )}
+                  </>
+                )}
+                {node.kind === 'fx:P02' && (
+                  <>
+                    <Select
+                      label="流场驱动"
+                      disabled={locked}
+                      value={node.live || 'none'}
+                      onChange={(e) => update({ live: e.target.value as Layer['live'] })}
+                    >
+                      <option value="none">循环动画</option>
+                      <option value="transport">当前页面的 GET / POST</option>
+                    </Select>
+                    {node.live === 'transport' && (
+                      <small>在同页添加接口按钮，预览发起请求，按请求方向和响应数据块绘制。</small>
+                    )}
+                  </>
+                )}
+                {(node.kind === 'Dialog' ||
+                  direct.includes(node.kind) ||
+                  node.kind.startsWith('block:')) &&
                   ![
                     'Button',
                     'Badge',
@@ -879,20 +965,41 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                         update({
                           event,
                           target:
-                            event === 'navigate'
-                              ? page.id
-                              : event === 'notice'
-                                ? '已完成'
-                                : '/api/data',
+                            event === 'toggle'
+                              ? targets[0]?.id
+                              : event === 'navigate'
+                                ? page.id
+                                : event === 'notice'
+                                  ? '已完成'
+                                  : '/api/data',
                         })
                       }}
                     >
                       <option value="notice">显示消息</option>
                       <option value="navigate">跳转页面</option>
+                      {targets.length > 0 && <option value="toggle">显示 / 隐藏图层</option>}
                       <option value="get">读取数据 GET</option>
                       <option value="post">提交表单 POST</option>
                     </Select>
-                    {node.event === 'navigate' ? (
+                    {node.event === 'toggle' ? (
+                      <>
+                        <Select
+                          label="目标图层"
+                          disabled={locked}
+                          value={node.target}
+                          onChange={(e) => update({ target: e.target.value })}
+                        >
+                          {targets.map((n, i) => (
+                            <option value={n.id} key={n.id}>
+                              {i + 1} · {n.title}
+                            </option>
+                          ))}
+                        </Select>
+                        <small>
+                          预览时点击切换。默认粒子聚散，可在目标图层修改动效，隐藏会卸载内容。
+                        </small>
+                      </>
+                    ) : node.event === 'navigate' ? (
                       <Select
                         label="目标页面"
                         disabled={locked}
@@ -950,14 +1057,17 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                   ))}
                 </Select>
                 <Select
-                  label="入场动效"
+                  label={node.kind === 'Dialog' ? '弹窗开合' : '入场动效'}
                   disabled={locked}
                   value={node.motion || 'none'}
                   onChange={(e) => update({ motion: e.target.value as Layer['motion'] })}
                 >
                   <option value="none">无</option>
-                  <option value="fade">淡入</option>
-                  <option value="rise">上移淡入</option>
+                  {node.kind !== 'Dialog' && <option value="fade">淡入</option>}
+                  {node.kind !== 'Dialog' && <option value="rise">上移淡入</option>}
+                  <option value="particles">粒子聚散</option>
+                  <option value="wave">光幕扫过</option>
+                  <option value="fold">翻折</option>
                 </Select>
                 <div className="fs-actions">
                   {tool(
@@ -1092,6 +1202,21 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                     }}
                   />
                 ))}
+                <Select
+                  label="页面转场"
+                  value={look.transition || 'none'}
+                  onChange={(e) =>
+                    run({
+                      action: 'page_style',
+                      look: { ...look, transition: e.target.value as Look['transition'] },
+                    })
+                  }
+                >
+                  <option value="none">无</option>
+                  <option value="particles">粒子聚散</option>
+                  <option value="wave">光幕扫过</option>
+                  <option value="fold">翻折</option>
+                </Select>
                 {look.background &&
                   tool(
                     '移除页面背景',

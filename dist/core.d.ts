@@ -1,3 +1,4 @@
+import { type TransitionEffect } from './transition.js';
 import type { ComponentPropsWithoutRef, Key, ReactNode } from 'react';
 import type { ThemeOptions } from './types.js';
 type Box = ComponentPropsWithoutRef<'div'>;
@@ -24,7 +25,7 @@ export declare function Badge({ tone, className, ...props }: ComponentPropsWitho
 export declare function Alert({ tone, className, ...props }: Box & {
     tone?: Tone;
 }): import("react").JSX.Element;
-export declare function Stat({ label, value, note }: {
+export declare function Stat({ label, value, note, }: {
     label: ReactNode;
     value: ReactNode;
     note?: ReactNode;
@@ -64,13 +65,14 @@ export declare function DataTable<T>({ label, columns, rows, rowKey, empty, }: {
     rowKey: (row: T) => Key;
     empty?: ReactNode;
 }): import("react").JSX.Element;
-export declare function Dialog({ open, title, onClose, children, closeLabel, placement, }: {
+export declare function Dialog({ open, title, onClose, children, closeLabel, placement, transition, }: {
     open: boolean;
     title: ReactNode;
     onClose: () => void;
     children: ReactNode;
     closeLabel?: string;
     placement?: 'center' | 'end';
+    transition?: TransitionEffect;
 }): import("react").JSX.Element;
 export declare function Trend({ values, label }: {
     values: readonly number[];

@@ -1,5 +1,8 @@
 'use client'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { EntitySphere, type SphereProps } from './entity-sphere.js'
+import { StreamFlow, type Flow } from './stream.js'
+import { Transition, type TransitionProps } from './transition.js'
 import type { MotionOptions, mountMotion } from './motion.js'
 
 export type MotionProps = Omit<MotionOptions, 'amount' | 'density'> & {
@@ -14,6 +17,13 @@ export type MotionProps = Omit<MotionOptions, 'amount' | 'density'> & {
   format?: (value: number) => string
   /** Opacity of a decorative layer behind content. */
   opacity?: number
+  graph?: SphereProps['graph']
+  selectedId?: string
+  onEntity?: SphereProps['onSelect']
+  flow?: Flow
+  open?: boolean
+  scene?: TransitionProps['scene']
+  onExited?: TransitionProps['onExited']
 }
 type Player = Pick<ReturnType<typeof mountMotion>, 'play' | 'seek' | 'destroy'>
 type Host = { current: HTMLDivElement | null }
@@ -402,6 +412,27 @@ function Counter({ options: p }: { options: MotionProps }) {
 /** Stable named components. Art scenes are lazy, content transitions never load the atlas. */
 export function defineMotion(id: string, name: string) {
   function Motion(options: MotionProps) {
+    if (id === 'sphere' && options.graph)
+      return (
+        <EntitySphere
+          graph={options.graph}
+          selectedId={options.selectedId}
+          onSelect={options.onEntity}
+          running={options.running}
+          label={options.label}
+        />
+      )
+    if (id === 'P02' && options.flow)
+      return <StreamFlow flow={options.flow} label={options.label} />
+    if (
+      (id === 'P09' || id === 'P10') &&
+      (options.open !== undefined || options.scene !== undefined)
+    )
+      return (
+        <Transition {...options} effect="particles">
+          {options.children}
+        </Transition>
+      )
     if (id === 'C2.4' && options.value != null) return <Counter options={options} />
     if (options.children != null && entrances[id]) return <Content id={id} options={options} />
     return <Scene id={id} name={name} options={options} />

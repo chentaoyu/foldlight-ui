@@ -1,0 +1,169 @@
+.ml-demo.fl {
+  margin: 18px 0 30px;
+  font-size: 14px;
+  min-width: 0;
+  --vc-accent: var(--accent);
+  --vc-on-accent: var(--paper);
+  color: var(--ink);
+  background: transparent;
+}
+.ml-head,
+.ml-log,
+.ml-tools,
+.ml-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 14px;
+}
+.ml-head h2,
+.ml-demo h3 {
+  margin: 0;
+}
+.ml-demo p,
+.ml-head small,
+.ml-demo summary {
+  color: var(--mute);
+  line-height: 1.65;
+}
+.ml-demo .ml-tools {
+  justify-content: flex-start;
+  gap: 6px;
+}
+.ml-tools button,
+.ml-foot button,
+.ml-add {
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font: inherit;
+  font-weight: 550;
+}
+.ml-tools button:hover,
+.ml-foot button:hover,
+.ml-tools button[aria-pressed='true'],
+.ml-tools .fl-button:first-child {
+  color: var(--on);
+  background: var(--accent);
+}
+.gallery[data-dark='true'] .ml-tools button[aria-pressed='true'],
+.gallery[data-dark='true'] .ml-tools button:hover,
+.gallery[data-dark='true'] .ml-tools .fl-button:first-child {
+  color: #091b18;
+}
+.ml-tools button[aria-pressed='false'] {
+  background: transparent;
+  color: var(--mute);
+}
+.ml-tools button[aria-pressed='false']:hover {
+  background: var(--soft);
+}
+.ml-board {
+  padding: clamp(21px, 4vw, 45px);
+  border-radius: 15px;
+  background: radial-gradient(ellipse at top right, #255552, transparent 66%), #07182a;
+  color: #dcfff6;
+  min-height: 154px;
+}
+.ml-board.tone1 {
+  background: radial-gradient(ellipse at top right, #414b8c, transparent 65%), #101a33;
+}
+.ml-board.tone2 {
+  background: radial-gradient(ellipse at top right, #724756, transparent 65%), #17192e;
+}
+.ml-board h3 {
+  font-size: clamp(21px, 3vw, 34px);
+  margin: 13px 0;
+  color: white;
+}
+.ml-track {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  align-items: flex-start;
+  margin-top: 28px;
+}
+.ml-track span {
+  flex: 1;
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid #a2ffe467;
+}
+.ml-track i {
+  width: 9px;
+  height: 9px;
+  display: block;
+  background: #76efd0;
+  border-radius: 50%;
+  margin-top: -5px;
+  box-shadow: 0 0 12px #76efd080;
+}
+.ml-demo .fl-flow canvas {
+  height: 202px !important;
+}
+.ml-meter {
+  display: flex;
+  gap: 3px;
+}
+.ml-meter i {
+  background: var(--soft);
+  flex: 1;
+  height: 24px;
+  border-radius: 3px;
+}
+.ml-meter i[data-filled='true'] {
+  background: var(--accent);
+}
+.ml-demo summary {
+  cursor: pointer;
+}
+.ml-foot details {
+  max-width: 100%;
+}
+.ml-foot details[open] {
+  width: 100%;
+}
+.ml-foot pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--soft);
+  font-size: 13px;
+}
+.ml-entity {
+  padding: 8px 0;
+}
+.ml-entity .ml-log {
+  padding: 9px 0;
+}
+.ml-demo .fl-orbit button {
+  font-size: 13px;
+}
+@media (max-width: 630px) {
+  .ml-tools button {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .ml-demo .ml-tools {
+    gap: 4px;
+  }
+}
+
+.ml-demo .fl-orbit-info h3 {
+  margin: 16px 0 10px;
+}
+.ml-demo .fl-orbit-info small {
+  color: #b5c9e9;
+}
+.ml-demo .fl-orbit-info input {
+  min-height: 38px;
+}
+.ml-demo.fl > p {
+  margin: 10px 0 16px;
+}
