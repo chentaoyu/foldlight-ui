@@ -112,7 +112,6 @@ export const pickers = {
       paint()
       return col(box('fl-between', prev, title, next), grid, status)
     },
-    'pop',
   ),
   TimePicker: def(
     {
@@ -146,7 +145,6 @@ export const pickers = {
         note(p.start + ' – ' + (end >= 1440 ? '次日 ' : '') + p.end + ' · 每 ' + p.step + ' 分钟'),
       )
     },
-    'lift',
   ),
   ColorPicker: def(
     {
@@ -206,7 +204,6 @@ export const pickers = {
       if (!accepts(p.value)) update('value', extra.last || colors[0])
       return col(target, swatches, field, msg)
     },
-    'flash',
   ),
   Upload: def(
     { label: T('操作文字', '选择文件'), fail: B('首次模拟失败', false), disabled },
@@ -269,6 +266,5 @@ export const pickers = {
       cleanup(() => clearInterval(timer))
       return area
     },
-    'lift',
   ),
 }

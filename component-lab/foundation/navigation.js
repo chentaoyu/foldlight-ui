@@ -116,12 +116,11 @@ export const navigation = {
         {
           search: p.search,
           disabled: p.disabled,
-          effect: fx === 'lift' ? 'slide' : fx === 'pop' ? 'zoom' : fx,
+          effect: fx,
         },
       )
       return col(trigger, result)
     },
-    'lift',
   ),
   Tabs: def(
     { items: labels, active: value('介绍'), blockLast: B('禁用末项', false) },
@@ -213,7 +212,6 @@ export const navigation = {
         p.failed ? btn('重试当前步骤', () => set('failed', false)) : note('第 ' + current + ' 步'),
       )
     },
-    'pop',
   ),
   Segmented: def(
     { items: options('日,周,月'), active: value('周'), blockLast: B('禁用末项', false) },
@@ -246,7 +244,7 @@ export const navigation = {
           btn(name, () => {
             viewport.scrollTo({
               top: item.offsetTop,
-              behavior: fx === 'none' ? 'instant' : 'smooth',
+              behavior: fx() === 'none' ? 'instant' : 'smooth',
             })
             mark(i)
           }),

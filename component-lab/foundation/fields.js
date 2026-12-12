@@ -170,7 +170,6 @@ export const fields = {
         note(min + ' ~ ' + max + ' · 步长 ' + step),
       )
     },
-    'flash',
   ),
   AutoComplete: def(
     {
@@ -375,7 +374,6 @@ export const fields = {
         ),
       )
     },
-    'pop',
   ),
   Checkbox: def(
     { items: choices, value: value('开发'), all: B('显示全选'), disabled },
@@ -405,7 +403,6 @@ export const fields = {
       sync()
       return col(p.all && all, row(checks))
     },
-    'pop',
   ),
   Switch: def(
     { label: T('标签', '自动保存'), checked: B('开启'), fail: B('模拟失败', false), disabled },
@@ -437,7 +434,6 @@ export const fields = {
       })
       return col(trigger, msg)
     },
-    'flash',
   ),
   Slider: def(
     {
@@ -467,7 +463,6 @@ export const fields = {
       sync()
       return col(slider, label)
     },
-    'flash',
   ),
   Rating: def(
     { value: value('3'), max: C('满分', '5', ['3', '5', '7']), disabled },
@@ -493,7 +488,6 @@ export const fields = {
         )
       return col(keys(group, 'button'), note(score + ' / ' + p.max))
     },
-    'particles',
   ),
   TagInput: def(
     { value: value('折光,极光'), placeholder: T('占位文字', '输入后按回车'), disabled },
@@ -538,6 +532,5 @@ export const fields = {
       paint()
       return col(tags, field, msg)
     },
-    'pop',
   ),
 }

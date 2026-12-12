@@ -91,6 +91,7 @@ export function directory(sidebar, grid) {
     status.textContent = count ? count + ' 项' : '无匹配组件'
     sideSearch.value = search.value = value
   }
+  filter('')
   for (const field of [search, sideSearch])
     field.onkeydown = (e) => {
       if (e.isComposing) return
@@ -102,10 +103,6 @@ export function directory(sidebar, grid) {
     jump,
     show(all) {
       area.hidden = !all
-      filter('')
-      const active = sidebar.querySelector('.on')
-      if (active && innerWidth >= 986)
-        sidebar.scrollTop = all ? 0 : Math.max(0, active.offsetTop - sidebar.clientHeight * 0.4)
     },
   }
 }

@@ -132,16 +132,26 @@ html {
   justify-content: flex-start;
   align-items: center;
 }
-.editor:focus,
-.choice-button:focus-visible,
-.choice-search:focus {
-  outline: 2px solid #139184;
-  outline-offset: 1px;
-}
-.choice-button[aria-expanded='true'],
 .choice-button:hover:not(:disabled) {
   background: #e7f3ef;
 }
+.editor:focus,
+.choice-search:focus,
+button.choice-button:focus-visible,
+.choice-button[aria-expanded='true'],
+.stage button.choice-button:focus-visible,
+.stage button.choice-button[aria-expanded='true'],
+.prop-effect .choice-button:focus-visible {
+  outline: 0;
+  background: #cbf5eb;
+  caret-color: var(--teal);
+  color: #064c45;
+}
+.prop:focus-within label span,
+.demo-field:focus-within .demo-label {
+  color: var(--teal);
+}
+
 .choice-button span {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -379,30 +389,6 @@ html {
 .stage .btn:active {
   transform: none !important;
 }
-.spark {
-  position: fixed;
-  z-index: 20;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: #10b897;
-}
-.shine {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(112deg, transparent 32%, #fff9, transparent 68%);
-  animation: glint 0.5s both;
-  pointer-events: none;
-}
-@keyframes glint {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
 .demo-field {
   width: 100%;
   min-width: 0;
@@ -429,53 +415,17 @@ html {
 .stage .field.invalid {
   background: #ffe8ea;
 }
-.stage .field:focus-within:not(.invalid),
-#textField:focus-within:not(.invalid) {
-  box-shadow: none;
-}
-.stage .field:focus-within,
-#textField:focus-within {
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
-}
-.stage .field.invalid:focus-within {
-  outline-color: var(--danger);
-}
 .stage .field,
 .stage .choice-button {
   gap: 0.45rem;
 }
 .stage .field:not(.invalid):focus-within,
 #textField:not(.invalid):focus-within {
-  background: #e6f9f3;
+  background: #c9f6e9;
+  color: #054d45;
 }
-[data-effect='line'] .field::after,
-#textField[data-effect='line']::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 6px;
-  right: 6px;
-  height: 2px;
-  background: currentColor;
-  color: var(--teal);
-  transform: scaleX(0);
-  transition: transform 0.28s;
-}
-#textField {
-  position: relative;
-}
-[data-effect='line'] .field:focus-within:not(.invalid)::after,
-#textField[data-effect='line']:focus-within:not(.invalid)::after {
-  transform: scaleX(1);
-}
-[data-effect='glow'] .field:focus-within:not(.invalid),
-#textField[data-effect='glow']:focus-within:not(.invalid) {
-  box-shadow: 0 0 0 8px #21be9e26;
-}
-[data-effect='tint'] .field:focus-within:not(.invalid),
-#textField[data-effect='tint']:focus-within:not(.invalid) {
-  background: #ccf5e9;
+.stage .field.invalid:focus-within {
+  background: #ffd6df;
 }
 .stage[data-effect='none'] *,
 .stage[data-effect='none'] .btn.primary:hover {
@@ -483,20 +433,8 @@ html {
   animation: none !important;
   box-shadow: none;
 }
-.choices[data-effect='slide'] {
-  animation: appear var(--time) var(--ease);
-}
-.choices[data-effect='zoom'] {
-  animation: enter var(--time) var(--ease);
-}
 .choices[data-effect='fade'] {
   animation: fadeIn var(--time);
-}
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
 }
 .sample:has(.stage-t) .pair {
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -538,19 +476,6 @@ html {
 .demo-table .placeholder {
   text-align: center;
   height: 8.5rem;
-}
-.pulse span {
-  display: inline-block;
-  animation: up 0.55s;
-}
-.sweep td {
-  animation: highlight 1.1s;
-}
-@keyframes up {
-  50% {
-    transform: translateY(-3px) scale(1.15);
-    color: var(--teal);
-  }
 }
 .mini-dialog {
   background: white;
@@ -809,5 +734,82 @@ dialog .btn {
   }
   .glyph-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.stage,
+#textField,
+#t {
+  position: relative;
+}
+.stage {
+  isolation: isolate;
+}
+.aurora-fx {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  contain: strict;
+}
+.aurora-fx i {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+.fx-beam {
+  border-radius: 12px;
+  background: linear-gradient(
+      110deg,
+      transparent 32%,
+      #14c3904d 41%,
+      #87fceaa6 46%,
+      #fff9 49%,
+      #47b9ff80 52%,
+      #956bfa52 57%,
+      transparent 67%
+    )
+    97% 0/310% 100%;
+}
+.fx-wave {
+  background: radial-gradient(
+    circle closest-side,
+    #16d9a830 0%,
+    #11bfa539 48%,
+    #11ccb676 70%,
+    #58ddd500 100%
+  );
+  border-radius: 50%;
+}
+.fx-mote {
+  width: 8px;
+  height: 8px;
+}
+.effect-label,
+.effect-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.effect-label {
+  margin-bottom: 0.34rem;
+}
+.effect-label label {
+  margin: 0;
+}
+.effect-tools button {
+  color: var(--teal);
+  font-size: 0.78rem;
+}
+.effect-tools button:last-child {
+  color: #52606e;
+}
+@media (max-width: 610px) {
+  .effect-tools button {
+    min-height: 1.5rem;
   }
 }

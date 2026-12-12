@@ -1,5 +1,5 @@
 import { groups, routeFor } from './foundation/plan.js'
-import { effectsFor } from './foundation/kit.js'
+import { motion } from './motion.js'
 import { layout } from './foundation/layout.js'
 import { navigation } from './foundation/navigation.js'
 import { fields } from './foundation/fields.js'
@@ -13,22 +13,38 @@ export const themes = {
   aurora: {
     label: '极光 Aurora',
     tokens: { teal: '#08675e', mint: '#dcfaf1', fill: '#f1f3f5', danger: '#ad263f', time: '180ms' },
-    effects: {
-      b: {
-        default: 'ripple',
-        options: { ripple: '水波纹', press: '按压回弹', shine: '扫光', particles: '星屑迸发' },
-      },
-      i: { default: 'line', options: { line: '底线展开', glow: '柔光聚焦', tint: '底色过渡' } },
-      s: { default: 'slide', options: { slide: '滑入', fade: '淡入', zoom: '轻盈缩放' } },
-      t: { default: 'flash', options: { flash: '单元格高亮', pulse: '数字弹动', sweep: '行扫光' } },
-      d: {
-        default: 'particles',
-        options: { particles: '粒子聚散', zoom: '轻盈缩放', fade: '淡入', slide: '上移' },
-      },
-    },
+    effects: {},
   },
 }
-import { motion } from './motion.js'
+const auroraOptions = { ripple: '水波扩散', sweep: '极光扫过', particles: '粒子迸发' }
+const rippleDefaults = new Set([
+  'Button',
+  'ButtonGroup',
+  'Radio',
+  'Checkbox',
+  'Switch',
+  'Menu',
+  'Dropdown',
+  'Tabs',
+  'Segmented',
+  'Pagination',
+  'Slider',
+  'Tag',
+  'Accordion',
+  'Tree',
+  'Popover',
+])
+const particleDefaults = new Set([
+  'Icon',
+  'Avatar',
+  'Rating',
+  'Result',
+  'Badge',
+  'Dialog',
+  'Empty',
+  'Toast',
+])
+
 export { motion }
 export function resolved(theme, key, choice = 'theme') {
   const spec = theme.effects[key]
@@ -256,11 +272,16 @@ const definitions = { ...layout, ...navigation, ...fields, ...pickers, ...displa
 for (const [, rows] of groups)
   for (const [name, title, usage] of rows) {
     const key = routeFor(name)
+    const preferred = rippleDefaults.has(name)
+      ? 'ripple'
+      : particleDefaults.has(name)
+        ? 'particles'
+        : 'sweep'
+    themes.aurora.effects[key] = { default: preferred, options: auroraOptions }
     if (Object.hasOwn(catalog, key)) continue
     const spec = definitions[name]
     if (!spec) throw new Error('Missing component ' + name)
     catalog[key] = { name, title, usage, ...spec }
-    themes.aurora.effects[key] = effectsFor(spec)
   }
 export function properties(key, theme) {
   const { options, default: base } = theme.effects[key]
@@ -269,14 +290,10 @@ export function properties(key, theme) {
     effect: choice(
       '增强效果',
       'theme',
-      { theme: '跟随主题 · ' + options[base], ...options, none: '无效果' },
-      ({
-        b: '按下时播放。切换效果只演示外观，不执行操作。',
-        i: '聚焦输入框时生效。',
-        s: '打开选项列表时生效。',
-        t: '点击更新数据时生效。',
-        d: '打开时生效，粒子模式在关闭时消散。',
-      }[key] ?? '预览变化或触发组件时播放。') + ' 系统减少动态效果优先。',
+      Object.fromEntries(
+        Object.entries(options).map(([id, text]) => [id, text + (id === base ? ' · 默认' : '')]),
+      ),
+      '选中即预览，重播不会触发业务动作。theme 跟随主题，none 关闭效果。系统减少动态效果优先。',
     ),
   }
 }

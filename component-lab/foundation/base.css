@@ -39,8 +39,6 @@
   font-size: 0.83rem;
   color: #50606a;
 }
-.fl-search:focus-within,
-.fl-control:focus,
 .fl-slider:focus-visible,
 .fl-choice:has(input:focus-visible),
 .fl-demo [tabindex]:focus-visible {
@@ -64,10 +62,26 @@ aside {
   padding: 0;
   height: auto;
   font-size: 0.8rem;
-  outline: none;
+  outline: 0;
 }
-.fl-search:focus-within {
-  outline: 2px solid var(--teal);
+.fl-search:focus-within,
+#directory .fl-search:focus-within,
+.fl-demo .fl-control:focus,
+.fl-drawer .fl-control:focus,
+.fl-number:focus-within {
+  outline: 0;
+  background: #cbf5eb;
+  color: #064c45;
+  caret-color: var(--teal);
+}
+.fl-demo .fl-control[aria-invalid='true']:focus {
+  background: #ffd6df;
+  color: var(--danger);
+}
+@media (forced-colors: active) {
+  body :is(input, textarea, .choice-button):focus-visible {
+    outline: 2px solid Highlight !important;
+  }
 }
 aside .fl-search {
   position: sticky;
@@ -347,19 +361,6 @@ aside a span:not(.fl-g) {
 .fl-symbol svg {
   width: auto;
   height: auto;
-}
-.fl-spark {
-  position: absolute;
-  pointer-events: none;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  border-radius: 100%;
-  background: #00c4a6;
-}
-.fl-spark:nth-child(3n) {
-  background: #6d91fa;
 }
 .fl-link {
   color: var(--teal);

@@ -4,7 +4,8 @@ import { icon as ico, library } from './icons.js'
 import { catalog, themes, activeEffect, colors, motion } from './catalog.js'
 import { details, resetExamples } from './details.js'
 import { selectControl, dismiss } from './controls.js'
-import { burst, count } from './examples.js'
+import { animate, stopEffect } from './motion.js'
+import { count } from './examples.js'
 import './details.css'
 import './foundation/base.css'
 const $ = (s) => document.querySelector(s),
@@ -57,9 +58,10 @@ else
   )
 $$('[data-glyph]').forEach((n) => (n.outerHTML = ico(n.dataset.glyph)))
 document.addEventListener('click', (e) => {
-  const btn = e.target.closest('.btn:not(.sample-button)')
-  if (btn && btn.ariaDisabled !== 'true') burst(btn, e, activeEffect(theme, 'b'))
+  const btn = e.target.closest('.grid .btn')
+  if (btn && btn.ariaDisabled !== 'true') animate(btn, activeEffect(theme, 'b'))
 })
+inp.addEventListener('focus', () => animate($('#textField'), activeEffect(theme, 'i')))
 const menu = catalog
 const index = directory($('aside'), $('.grid'))
 for (const key of ['b', 'i', 's', 't', 'd']) {
@@ -118,14 +120,6 @@ function route() {
   if (all) $('#title-links').prepend(index.action)
   index.show(all)
   if (!root.hidden) dispose = details({ root, key: page, theme, tell, openDialog: openBox })
-  if (innerWidth < 986) {
-    const active = $('aside .on')
-    if (active) {
-      const prev = active.previousElementSibling
-      const first = prev?.tagName === 'A' ? prev : active
-      $('aside').scrollLeft = all ? 0 : first.offsetLeft - 50
-    }
-  }
   if (key === 'directory') index.jump(false)
   else window.scrollTo(0, 0)
   drawArt()
@@ -189,7 +183,7 @@ let counts = [...seed],
   step = 0,
   last = -1,
   delta = 0
-function paintTable(changed = false) {
+function paintTable() {
   $('#sortCol').setAttribute(
     'aria-sort',
     sort === 0 ? 'none' : sort > 0 ? 'ascending' : 'descending',
@@ -210,9 +204,7 @@ function paintTable(changed = false) {
         name +
         '</span></td><td>' +
         hex +
-        '</td><td class="' +
-        (changed && i === last ? activeEffect(theme, 't') : '') +
-        '">' +
+        '</td><td>' +
         counts[i].toLocaleString('en-US') +
         (i === last ? '<span class="jump">+' + delta + '</span>' : '') +
         '</td></tr>'
@@ -228,7 +220,8 @@ $('#update').onclick = () => {
   last = step % 3
   delta = [16, 8, 23, 11, 5][step++ % 5]
   counts[last] += delta
-  paintTable(true)
+  paintTable()
+  animate($('#t'), activeEffect(theme, 't'), $('#t tbody .jump')?.closest('tr') || $('#t'))
   let a = $('#update')
   a.classList.remove('busy')
   void a.offsetWidth
@@ -263,18 +256,15 @@ function openBox(del = false, opener = document.activeElement, props = null) {
   dlg.showModal()
   $(props?.variant === 'info' ? '#yes' : '#no').focus()
   const rect = dlg.getBoundingClientRect()
-  dlg.style.animation =
-    {
-      particles: 'fadeIn .21s ease-out',
-      slide: 'appear .23s ease-out',
-      zoom: 'enter .32s var(--ease)',
-      fade: 'fadeIn .22s ease-out',
-    }[dialogFx] || 'none'
-  if (dialogFx === 'particles') particles(rect, true)
+  if (dialogFx === 'particles') {
+    dlg.style.animation = 'fadeIn .21s ease-out'
+    particles(rect, true)
+  } else animate(dlg, dialogFx)
 }
 function finish(ok) {
   if (!dlg.open) return
   const rect = dlg.getBoundingClientRect()
+  stopEffect(dlg)
   dlg.close()
   stopDust()
   origin?.focus?.({ preventScroll: true })
@@ -325,7 +315,7 @@ function applyMotion() {
   document.body.classList.toggle('off', motion.matches)
   if (motion.matches) {
     stopDust()
-    $$('.spark,.splash,.shine').forEach((n) => n.remove())
+    $$('.aurora-fx').forEach((n) => stopEffect(n.parentElement))
   }
   setTheme(themeKeys.find((k) => themes[k] === theme))
   route()

@@ -17,11 +17,10 @@ export const tone = C('语义', 'success', {
   warning: '警告',
   danger: '错误',
 })
-export const def = (props, samples, render, effect = 'fade') => ({
+export const def = (props, samples, render) => ({
   props,
   samples: Object.entries(samples),
   render,
-  effect,
 })
 export const number = (v, min, max, fallback = min) =>
   Number.isFinite(Number(v)) && String(v).trim() !== ''
@@ -101,52 +100,4 @@ export function message(tone) {
   return g(
     { success: 'circle-check', info: 'info', warning: 'triangle-alert', danger: 'circle-x' }[tone],
   )
-}
-const effects = {
-  fade: '柔和淡入',
-  lift: '上移显现',
-  pop: '轻盈缩放',
-  flash: '局部高亮',
-  pulse: '轻弹',
-  spin: '旋转',
-  sweep: '扫光',
-  particles: '粒子迸发',
-}
-export function effectsFor({ effect }) {
-  const names = new Set([effect, 'fade', 'lift', 'pop', 'flash'])
-  return { default: effect, options: Object.fromEntries([...names].map((k) => [k, effects[k]])) }
-}
-export function animate(target, effect) {
-  if (effect === 'none' || !target?.animate) return
-  if (effect === 'particles') {
-    for (let i = 0; i < 18; i++) {
-      const dot = n('i', { class: 'fl-spark' }),
-        a = (2 * Math.PI * i) / 18
-      target.append(dot)
-      dot.animate(
-        [
-          { opacity: 1, transform: 'translate(0,0)' },
-          {
-            opacity: 0,
-            transform: 'translate(' + Math.cos(a) * 85 + 'px,' + Math.sin(a) * 58 + 'px)',
-          },
-        ],
-        { duration: 600, easing: 'ease-out' },
-      ).onfinish = () => dot.remove()
-    }
-    return
-  }
-  const frames = {
-    fade: [{ opacity: 0.25 }, { opacity: 1 }],
-    lift: [
-      { transform: 'translateY(6px)', opacity: 0.35 },
-      { transform: 'none', opacity: 1 },
-    ],
-    pop: [{ transform: 'scale(.95)' }, { transform: 'scale(1)' }],
-    flash: [{ backgroundColor: '#bdf2df' }, {}],
-    pulse: [{ transform: 'scale(.98)' }, { transform: 'scale(1.035)' }, { transform: 'none' }],
-    spin: [{ transform: 'rotate(-15deg)' }, { transform: 'rotate(0)' }],
-    sweep: [{ filter: 'brightness(1.14)' }, { filter: 'none' }],
-  }
-  if (frames[effect]) target.animate(frames[effect], { duration: 260, easing: 'ease-out' })
 }

@@ -15,9 +15,9 @@ import {
   value,
   tone,
   message,
-  animate,
 } from './kit.js'
 
+import { animate } from '../motion.js'
 const label = T('按钮文字', '查看说明')
 const title = T('标题', '设置已保存')
 const text = T('说明', '刷新后可查看最新内容。')
@@ -59,7 +59,7 @@ function floating({ p, cleanup, fx, host }, tip) {
     animate(panel, fx)
     if (!tip) {
       trigger.setAttribute('aria-expanded', true)
-      panel.lastChild.focus({ preventScroll: true })
+      panel.querySelector('button').focus({ preventScroll: true })
     }
   }
   function close(restore = false) {
@@ -148,13 +148,9 @@ export const overlay = {
       })
       return col(trigger, note(p.modal ? '打开后锁定背景' : '打开后可继续操作背景'))
     },
-    'lift',
   ),
-  Popover: def(
-    { label, text, side },
-    { 上方气泡: {}, 下方气泡: { side: 'bottom' } },
-    (ctx) => floating(ctx, false),
-    'pop',
+  Popover: def({ label, text, side }, { 上方气泡: {}, 下方气泡: { side: 'bottom' } }, (ctx) =>
+    floating(ctx, false),
   ),
   Tooltip: def(
     { label, text: T('提示文字', '进入详情后可以调节参数。'), side },
@@ -227,7 +223,6 @@ export const overlay = {
       })
       return col(trigger, note('悬停可暂停，重复触发只显示一次。'))
     },
-    'lift',
   ),
   Spinner: def(
     {
@@ -277,7 +272,6 @@ export const overlay = {
         }),
       )
     },
-    'flash',
   ),
   Skeleton: def(
     { busy: B('加载占位'), lines: C('文字行数', '2', ['1', '2', '3']), avatar: B('头像占位') },
@@ -314,6 +308,5 @@ export const overlay = {
           set('tone', 'success')
         }),
       ),
-    'pop',
   ),
 }

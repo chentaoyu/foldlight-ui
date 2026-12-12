@@ -1,7 +1,7 @@
-import { animate, box } from './foundation/kit.js'
-import { catalog } from './catalog.js'
+import { box } from './foundation/kit.js'
+import { stopEffect } from './motion.js'
 import { icon, escape as esc } from './icons.js'
-import { activeEffect, colors } from './catalog.js'
+import { activeEffect, colors, catalog } from './catalog.js'
 import { el, selectControl } from './controls.js'
 
 const segmenter =
@@ -10,53 +10,7 @@ const segmenter =
     : null
 export const count = (value) =>
   segmenter ? [...segmenter.segment(value)].length : Array.from(value).length
-export function burst(btn, e, fx) {
-  if (fx === 'ripple') {
-    const rect = btn.getBoundingClientRect()
-    const circle = el('i', 'splash')
-    circle.style.left = (e.detail ? e.clientX - rect.x : rect.width / 2) + 'px'
-    circle.style.top = (e.detail ? e.clientY - rect.y : rect.height / 2) + 'px'
-    btn.append(circle)
-    setTimeout(() => circle.remove(), 580)
-  }
-  if (fx === 'particles') {
-    const rect = btn.getBoundingClientRect()
-    for (let i = 0; i < 22; i++) {
-      const dot = el('i', 'spark')
-      const a = (i * Math.PI) / 11,
-        r = 1 + Math.random() * 0.55
-      dot.style.left = rect.x + rect.width / 2 + 'px'
-      dot.style.top = rect.y + rect.height / 2 + 'px'
-      document.body.append(dot)
-      dot.animate(
-        [
-          { opacity: 1, transform: 'scale(1)' },
-          {
-            opacity: 0,
-            transform:
-              'translate(' +
-              Math.cos(a) * (rect.width * 0.6 + 14) * r +
-              'px,' +
-              Math.sin(a) * (rect.height * 0.5 + 16) * r +
-              'px) scale(.35)',
-          },
-        ],
-        { duration: 520, easing: 'ease-out' },
-      ).onfinish = () => dot.remove()
-    }
-  }
-  if (fx === 'press')
-    btn.animate(
-      [{ transform: 'scale(.91)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
-      { duration: 260 },
-    )
-  if (fx === 'shine') {
-    const stripe = el('i', 'shine')
-    btn.append(stripe)
-    setTimeout(() => stripe.remove(), 600)
-  }
-}
-function button({ host, p, fx, extra, tell, openDialog }) {
+function button({ host, p, extra, tell, openDialog }) {
   const busy = p.state === 'loading',
     only = p.variant === 'icon'
   const btn = el('button', 'btn sample-button ' + p.variant + ' ' + p.shape)
@@ -70,9 +24,8 @@ function button({ host, p, fx, extra, tell, openDialog }) {
       ? '<span class="inline rot">' + icon('loader') + '</span>'
       : icon(only && p.icon === 'none' ? 'star' : p.icon)) +
     (only ? '' : '<span>' + esc(label) + '</span>')
-  btn.onclick = (e) => {
+  btn.onclick = () => {
     if (busy) return
-    burst(btn, e, fx)
     if (p.state === 'retry') {
       extra.failed = !extra.failed
       return tell(extra.failed ? '模拟失败，再次点击重试' : '重试成功')
@@ -163,7 +116,7 @@ const rows = [
   ['海洋', '#93C5FD'],
   ['霞光', '#FECACA'],
 ]
-function table({ host, p, extra, update, fx, tell }) {
+function table({ host, p, extra, update, tell }) {
   const wrap = el('div', 'demo-table ' + p.density + (p.striped ? ' striped' : ''))
   const refresh = el('button', 'compact-btn', icon('refresh-cw') + '更新数据')
   const scroll = el('div', 'table-scroll')
@@ -187,15 +140,11 @@ function table({ host, p, extra, update, fx, tell }) {
         ? idx
             .map(
               (i) =>
-                '<tr class="' +
-                (changed === i && fx === 'sweep' ? 'sweep' : '') +
-                '"><td>' +
+                '<tr><td>' +
                 rows[i][0] +
                 '</td>' +
                 (p.showHex ? '<td>' + rows[i][1] + '</td>' : '') +
-                '<td class="' +
-                (changed === i ? fx : '') +
-                '"><span>' +
+                '<td><span>' +
                 extra.values[i].toLocaleString('en-US') +
                 '</span>' +
                 (changed === i ? '<small class="jump">+16</small>' : '') +
@@ -258,6 +207,7 @@ const examples = { b: button, i: input, s: select, t: table, d: dialog }
 
 const cleanups = new WeakMap()
 export function unmount(host) {
+  stopEffect(host)
   cleanups.get(host)?.()
   cleanups.delete(host)
 }
@@ -265,8 +215,8 @@ export function preview(ctx) {
   unmount(ctx.host)
   const { host, key, p, theme } = ctx
   host.replaceChildren()
-  const fx = activeEffect(theme, key, p.effect)
-  host.dataset.effect = fx
+  const fx = () => activeEffect(theme, key, p.effect)
+  host.dataset.effect = fx()
   host.dataset.size = p.size || 'md'
   if (examples[key]) return examples[key]({ ...ctx, fx })
   const tasks = []
@@ -284,11 +234,4 @@ export function preview(ctx) {
   const content = catalog[key].render({ ...ctx, fx, cleanup: (fn) => tasks.push(fn), set, refresh })
   const wrap = box('fl-demo', content)
   host.append(wrap)
-  animate(wrap, fx)
-  wrap.addEventListener('change', () => {
-    if (wrap.isConnected) animate(wrap, fx)
-  })
-  wrap.addEventListener('click', (e) => {
-    if (e.target.closest('button') && wrap.isConnected) animate(wrap, fx)
-  })
 }

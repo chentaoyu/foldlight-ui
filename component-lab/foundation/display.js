@@ -102,7 +102,6 @@ export const display = {
       else fallback()
       return el
     },
-    'pop',
   ),
   Badge: def(
     {
@@ -124,13 +123,11 @@ export const display = {
         ),
       )
     },
-    'pulse',
   ),
   Tag: def(
     { items: options('设计,开发,测试'), tone, closable: B('允许移除', false) },
     { 分类标签: {}, 可关闭标签: { closable: true, tone: 'info' } },
     (ctx) => collection(ctx, false),
-    'pop',
   ),
   Card: def(
     { title, description, action, footer: B('显示操作区') },
@@ -144,7 +141,6 @@ export const display = {
           p.footer && btn([p.action, g('arrow-right')], () => tell('已选择「' + p.title + '」')),
         ),
       ),
-    'lift',
   ),
   Image: def(
     {
@@ -178,7 +174,6 @@ export const display = {
     { items, active: value('设计规范'), closable: B('允许移除') },
     { 可操作列表: {}, 空列表: { items: '' } },
     (ctx) => collection(ctx, true),
-    'flash',
   ),
   Tree: def(
     { label: T('根节点', '折光'), items, open: B('展开'), active: value('基础组件') },
@@ -232,7 +227,6 @@ export const display = {
       })
       return tree
     },
-    'lift',
   ),
   Accordion: def(
     { items, multiple: B('允许多项展开', false), value: value('设计规范'), description },
@@ -266,7 +260,6 @@ export const display = {
       })
       return keys(root, 'button', false)
     },
-    'lift',
   ),
   Descriptions: def(
     {
@@ -323,7 +316,6 @@ export const display = {
         ),
       )
     },
-    'pulse',
   ),
   Empty: def(
     {
@@ -345,6 +337,5 @@ export const display = {
         btn(action, () => tell('已模拟' + action)),
       )
     },
-    'lift',
   ),
 }

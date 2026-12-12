@@ -1,3 +1,4 @@
+import { interactionChecks } from './component-effects.mjs'
 import { foundation } from './component-foundation.mjs'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
@@ -138,7 +139,7 @@ try {
     assert.equal(await find('#t-4-state').innerText(), '有数据')
     await visit('d', 3)
     await find('#d-0-title').fill('测试窗口')
-    await choose('#d-0-effect', 'none')
+    await click('#example-d-0 .effect-tools button:last-child')
     await click('#example-d-0 .stage button')
     assert.equal(await find('#dlgTitle').innerText(), '测试窗口')
     assert.equal(await find('#dust').isVisible(), false)
@@ -184,6 +185,14 @@ try {
     })
     await foundation(full, url, width)
     await full.close()
+    if (width !== 390) {
+      const effects = await browser.newPage({
+        viewport: { width, height: 900 },
+        reducedMotion: 'no-preference',
+      })
+      await interactionChecks(effects, url, width)
+      await effects.close()
+    }
     console.log(engine, width, 'px — five components OK')
   }
 } finally {

@@ -1,5 +1,5 @@
 import { icon, escape as esc } from './icons.js'
-import { motion } from './motion.js'
+import { animate, stopEffect, motion } from './motion.js'
 export const el = (tag, cls, content = '') => {
   const n = document.createElement(tag)
   n.className = cls
@@ -32,6 +32,7 @@ window.addEventListener('scroll', () => place(), true)
 window.addEventListener('resize', () => place())
 window.visualViewport?.addEventListener('resize', () => place())
 function labelFor(key, spec, value) {
+  if (key === 'effect' && value === 'none') return '无效果'
   const item = (v) => (Object.hasOwn(spec.options, v) ? spec.options[v] : String(v))
   if (spec.multi) return value.length ? value.map(item).join('、') : '未选择'
   return item(value)
@@ -108,6 +109,7 @@ export function selectControl(
     close = (focus = false) => {
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('focusin', outside)
+      stopEffect(popup)
       popup.hidden = true
       btn.setAttribute('aria-expanded', 'false')
       btn.removeAttribute('aria-controls')
@@ -222,6 +224,7 @@ export function selectControl(
       if (e.key === 'Tab') close(true)
     }
     render()
+    if (key !== 'effect') animate(popup, popup.dataset.effect)
     target.focus({ preventScroll: true })
   }
   btn.onclick = open

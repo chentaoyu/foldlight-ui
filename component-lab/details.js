@@ -1,7 +1,8 @@
 import { icon, escape as esc, originals, library, notice } from './icons.js'
-import { catalog, properties, motion } from './catalog.js'
+import { catalog, properties, motion, resolved, activeEffect } from './catalog.js'
 import { el, selectControl, copyText, dismiss } from './controls.js'
-import { preview, burst, unmount } from './examples.js'
+import { replay } from './motion.js'
+import { preview, unmount } from './examples.js'
 
 const records = new Map()
 export function resetExamples() {
@@ -66,7 +67,30 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
     })
     config()
   }
+  // Playback is independent from render. Switching effects must not reset forms or uploads.
+  for (const type of ['click', 'change', 'focusin', 'drop', 'keydown']) {
+    host.addEventListener(type, (e) => {
+      if (type === 'focusin' && !e.target.matches('input,textarea')) return
+      if (type === 'keydown' && e.target.matches('input:not([type="range"]),textarea')) return
+      if (
+        type === 'keydown' &&
+        !['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'Enter', 'Home', 'End'].includes(e.key)
+      )
+        return
+      if (e.target.closest(':disabled,[aria-disabled="true"]')) return
+      replay(host)
+    })
+  }
   function change(k, v) {
+    if (k === 'effect') {
+      record.p.effect = v === theme.effects[key].default ? 'theme' : v
+      host.dataset.effect = activeEffect(theme, key, record.p.effect)
+      fields.get(k).sync()
+      config()
+      if (motion.matches && v !== 'none') tell('系统已开启减少动态效果')
+      replay(host, true)
+      return
+    }
     unmount(host)
     record.p[k] = v
     if (key === 's' && k === 'multiple' && !v) {
@@ -76,21 +100,13 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
     if (k === 'variant' || k === 'state') record.extra = {}
     if (k === 'value' && key === 's' && !record.p.multiple) record.p.value = v.slice(-1)
     draw()
-    if (
-      k === 'effect' &&
-      key === 'b' &&
-      record.p.state !== 'disabled' &&
-      record.p.state !== 'loading'
-    ) {
-      burst(host.querySelector('.sample-button'), { detail: 0 }, host.dataset.effect)
-    }
   }
   function mount() {
     controls.replaceChildren()
     for (const [k, spec] of Object.entries(schema)) {
       const field = el('div', 'prop prop-' + k)
       const caption = el('label', '', '<span>' + spec.title + '</span><code>' + k + '</code>')
-      const read = () => record.p[k]
+      const read = () => (k === 'effect' ? resolved(theme, key, record.p[k]) : record.p[k])
       let input, sync
       if (spec.options) {
         const picker = selectControl(k, spec, read, (v) => change(k, v))
@@ -115,7 +131,30 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
       }
       input.dataset.prop = k
       caption.htmlFor = input.id = id + '-' + k
-      field.append(caption, input)
+      if (k === 'effect') {
+        const tools = el('div', 'effect-tools')
+        const replayButton = el('button', 'inline-action', '重播')
+        replayButton.type = 'button'
+        replayButton.onclick = () => {
+          if (motion.matches) tell('系统已开启减少动态效果')
+          else replay(host, true)
+        }
+        const clear = el('button', 'inline-action', '关闭')
+        clear.type = 'button'
+        clear.onclick = () => {
+          change('effect', 'none')
+          input.focus({ preventScroll: true })
+        }
+        const syncPicker = sync
+        sync = () => {
+          syncPicker()
+          replayButton.hidden = clear.hidden = read() === 'none'
+        }
+        sync()
+        tools.append(replayButton, clear)
+        field.append(el('div', 'effect-label'), input)
+        field.firstChild.append(caption, tools)
+      } else field.append(caption, input)
       controls.append(field)
       fields.set(k, { sync })
     }

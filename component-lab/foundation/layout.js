@@ -45,7 +45,6 @@ export const layout = {
       )
       return keys(group, 'button')
     },
-    'pop',
   ),
   Icon: def(
     {
@@ -74,28 +73,27 @@ export const layout = {
       }
       return art
     },
-    'pop',
   ),
   Link: def(
     {
       label: T('文字', '查看按钮'),
       to: C('目标组件', 'b', { b: '按钮', i: '输入框', icons: '图标库', t: '表格' }),
-      newTab: B('新标签打开', false),
       underline: B('下划线'),
     },
-    { 站内链接: {}, 新标签链接: { label: '浏览图标', to: 'icons', newTab: true } },
+    { 下划线链接: {}, 文字链接: { label: '浏览图标', to: 'icons', underline: false } },
     ({ p }) =>
       n(
         'a',
         {
           class: 'fl-link',
           href: '#' + p.to,
-          target: p.newTab ? '_blank' : '_self',
+          target: '_blank',
+          title: '在新标签页打开',
           rel: 'noopener',
           style: { textDecoration: p.underline ? 'underline' : 'none' },
         },
         p.label || '打开',
-        g(p.newTab ? 'external-link' : 'arrow-right'),
+        g('external-link'),
       ),
   ),
   Typography: def(
@@ -311,7 +309,6 @@ export const layout = {
       }
       return root
     },
-    'flash',
   ),
   ScrollArea: def(
     {
