@@ -45,3 +45,14 @@ export declare function brandVars(page: PageSpec): {
 };
 export declare function pageCSS(input: unknown): string;
 export declare function pageSource(input: unknown): string;
+export type ProjectPlan = {
+    template: string;
+    components: string[];
+    theme: string;
+    mode: Mode;
+    density: Density;
+    page?: PageSpec;
+    command: string;
+};
+/** Offline, deterministic selection. Never interpolate user input in shell commands. */
+export declare function planProject(prompt: string): ProjectPlan;

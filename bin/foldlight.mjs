@@ -12,7 +12,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
-import { parsePage, pageSource } from '../dist/studio.js'
+import { planProject, parsePage, pageSource } from '../dist/studio.js'
 import { themes, themeId, themeCSS } from '../dist/index.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
@@ -20,6 +20,8 @@ const templates = JSON.parse(readFileSync(join(root, 'starters/templates.json'),
 const usage = `Foldlight UI · 折光
   foldlight create <目录> [--template <名称，见 list templates>] [--theme aurora] [--dark] [--compact]
   foldlight create <目录> --spec <page.json>
+  foldlight plan <需求>
+  foldlight create <目录> --prompt <需求>
   foldlight list [templates|themes|cases|components]
   foldlight brief <场景名> [--visual V09] [--theme 09] [--dark] [--compact]
   foldlight search <视觉关键词>
@@ -149,6 +151,7 @@ async function main() {
     allowPositionals: true,
     options: {
       template: { type: 'string' },
+      prompt: { type: 'string' },
       spec: { type: 'string' },
       theme: { type: 'string' },
       dark: { type: 'boolean' },
@@ -167,6 +170,17 @@ async function main() {
     theme: values.theme,
     mode: values.dark ? 'dark' : 'light',
     density: values.compact ? 'compact' : 'regular',
+  }
+  if (cmd === 'plan' || values.prompt !== undefined) {
+    if (
+      !['plan', 'create'].includes(cmd) ||
+      Object.keys(values).some((k) => k !== 'prompt') ||
+      (cmd === 'plan' && values.prompt !== undefined)
+    )
+      throw Error('plan 和 --prompt 独立指定需求，不能混用其他选项')
+    const plan = planProject(cmd === 'plan' ? arg : values.prompt)
+    if (cmd === 'plan') return console.log(json(plan).trimEnd())
+    return createProject(arg, plan.template, plan, plan.page)
   }
   if (values.spec !== undefined) {
     if (

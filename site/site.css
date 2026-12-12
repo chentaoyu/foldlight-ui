@@ -425,3 +425,8 @@
   outline: 3px solid #08675e;
   outline-offset: 1px;
 }
+
+.planner{margin-bottom:12px;font-size:14px;overflow-wrap:anywhere}
+.planner summary{cursor:pointer;padding:6px 0;font-weight:600}
+.planner form{display:grid;gap:8px;padding:6px 0;line-height:1.65}
+.planner textarea{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;resize:vertical;width:100%;box-sizing:border-box;padding:8px;min-height:68px}

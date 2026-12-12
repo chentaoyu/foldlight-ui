@@ -27,7 +27,7 @@ try {
     input: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }) + '\n',
     encoding: 'utf8',
   })
-  assert.equal(JSON.parse(tools).result.tools.length, 6)
+  assert.equal(JSON.parse(tools).result.tools.length, 7)
   const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
   const list = run(temp, cli, 'list', 'templates')
     .trim()

@@ -47,6 +47,9 @@ test('MCP stdio negotiates, serves only catalog entries and handles invalid call
     call('search_library', { query: '', kind: 'icon', offset: 248 }),
     call('write_file', {}),
     request('ping'),
+    call('plan_project', { prompt: '深色内容管理' }),
+    call('plan_project', { prompt: '趋势和排名' }),
+    call('plan_project', { prompt: '   ' }),
   ]
   const lines = items.map((msg, id) => JSON.stringify({ jsonrpc: '2.0', id, ...msg }))
   lines.splice(1, 0, JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }))
@@ -70,4 +73,7 @@ test('MCP stdio negotiates, serves only catalog entries and handles invalid call
   assert.equal(read(10).items.length, 8)
   assert.equal(rows[11].error.code, -32602)
   assert.deepEqual(rows[12].result, {})
+  assert.match(read(13).files['App.tsx'], /RichTextEditor/)
+  assert.deepEqual(JSON.parse(read(14).files['page.json']), read(14).page)
+  assert(rows[15].result.isError)
 })

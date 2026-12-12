@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from '../dist/react.js'
 import { panelsTopLeft, palette, fileText, listFilter, blocks, bot, type Glyph } from '../dist/icons.js'
-import { themes } from '../dist/index.js'
+import { planProject, type PageSpec } from '../dist/studio.js'
+import { themes, themeId } from '../dist/index.js'
 import { catalog, getBrief, searchVisuals } from '../dist/catalog.js'
 import {
   Theme,
@@ -220,6 +221,7 @@ function Studio() {
   useEffect(() => {
     function navigate() {
       if (!location.hash || pages.some((p) => '#' + p.key === location.hash)) {
+        setSeed(undefined)
         setIndex(hashIndex())
         setTab('templates')
         setCode(false)
@@ -240,6 +242,7 @@ function Studio() {
   )
   function choose(p: (typeof pages)[number]) {
     if (location.hash !== '#' + p.key) history.pushState(null, '', '#' + p.key)
+    setSeed(undefined)
     setIndex(pages.indexOf(p))
     setTab('templates')
     setCode(false)
@@ -260,6 +263,8 @@ function Studio() {
   const [compact, setCompact] = useState(false)
   const [code, setCode] = useState(false)
   const [notice, setNotice] = useState('')
+  const [seed, setSeed] = useState<PageSpec>()
+  const [feedback, report] = useState('')
   const { Component, key, source } = pages[index]
   const shownSource = tab === 'components' ? "'use client'\n" + snippets[demoPath] : source
   const command =
@@ -332,6 +337,43 @@ function Studio() {
               <h2>
                 起步模板 · {matches.length} / {pages.length}
               </h2>
+              <details className="planner">
+                <summary>用一句话选型</summary>
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    try {
+                      const plan = planProject(String(new FormData(event.currentTarget).get('intent')))
+                      search('')
+                      filter('')
+                      choose(pages.find((p) => p.key === plan.template)!)
+                      setTheme(themeId(plan.theme))
+                      setDark(plan.mode === 'dark')
+                      setCompact(plan.density === 'compact')
+                      setSeed(plan.page)
+                      report(
+                        '推荐 ' +
+                          plan.template +
+                          ' · ' +
+                          plan.components.join(' / ') +
+                          (plan.page ? '。示例数据可编辑，请在搭建器中导出。' : ''),
+                      )
+                    } catch (e) {
+                      report((e as Error).message)
+                    }
+                  }}
+                >
+                  <small>本地关键词匹配 · 新方案会替换当前预览，请先导出编辑内容。</small>
+                  <textarea
+                    aria-label="页面需求"
+                    name="intent"
+                    maxLength={1000}
+                    placeholder="深色数据中台，或带趋势和排名的看板"
+                  />
+                  <button>生成预览</button>
+                  <small role="status">{feedback}</small>
+                </form>
+              </details>
               <div className="catalog-filter">
                 <input
                   aria-label="搜索模板"
@@ -504,7 +546,13 @@ function Studio() {
               density={compact ? 'compact' : 'regular'}
             >
               {tab === 'templates' ? (
-                <Component />
+                seed ? (
+                  <main style={{ maxWidth: 1400 }}>
+                    <parts.PageBuilder key={JSON.stringify(seed)} initial={seed} />
+                  </main>
+                ) : (
+                  <Component />
+                )
               ) : tab === 'assets' ? (
                 <Assets />
               ) : Demo ? (

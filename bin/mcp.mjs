@@ -2,7 +2,7 @@
 // Read-only stdio transport. All filenames come from the packaged registry.
 import { createInterface } from 'node:readline'
 import { readFileSync } from 'node:fs'
-import { parsePage, pageSource, pageCSS, kinds } from '../dist/studio.js'
+import { planProject, parsePage, pageSource, pageCSS, kinds } from '../dist/studio.js'
 import { themes, getTokens } from '../dist/index.js'
 import * as icons from '../dist/icons.js'
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
@@ -51,6 +51,12 @@ function tool(name, description, properties, required) {
   }
 }
 const tools = [
+  tool(
+    'plan_project',
+    '用中英文关键词推荐一个项目，返回组件、命令、入口页面和样式。多场景请先拆分。自定义看板需将 page 保存为 page.json，细化内容用 compose_page。',
+    { prompt: str },
+    ['prompt'],
+  ),
   tool(
     'compose_page',
     '将用户的自然语言需求转为页面。请先自行规划布局和文案，再传入配置。返回可导入搭建器的 JSON、TSX 与 CSS。',
@@ -118,6 +124,15 @@ const tools = [
   ),
 ]
 function run(name, args) {
+  if (name === 'plan_project') {
+    const plan = planProject(args.prompt)
+    const files = {
+      'App.tsx': plan.page ? pageSource(plan.page) : read('starters/' + plan.template + '.tsx'),
+      'layout.css': read('starters/layout.css'),
+    }
+    if (plan.page) files['page.json'] = JSON.stringify(plan.page, null, 2)
+    return { ...plan, files }
+  }
   if (name === 'compose_page') {
     const page = parsePage(args.page)
     return { page, source: pageSource(page), css: pageCSS(page) }

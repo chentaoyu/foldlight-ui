@@ -175,3 +175,70 @@ export function pageSource(input) {
         json +
         '\n\nexport default function App() {\n  return <PageCanvas page={page} />\n}\n');
 }
+const solutions = [
+    [/压力测试|投资组合|portfolio|stress test/i, 'portfolio', ['CompareChart', 'Stat', 'Input']],
+    [/知识库|问答|copilot|knowledge base/i, 'copilot', ['MessageList', 'ChatComposer', 'SplitPane']],
+    [/数据中台|数据目录|字段字典|warehouse|data catalog/i, 'warehouse', ['TreeView', 'SmartTable']],
+    [/租户|开通空间|saas|tenant/i, 'tenant', ['ConditionalForm', 'PermissionMatrix']],
+    [/内容管理|内容发布|写文章|cms\b|publisher/i, 'publisher', ['RichTextEditor', 'FileManager']],
+    [/官网|作品集|agency|landing page/i, 'agency', ['Segmented', 'Dialog', 'ConditionalForm']],
+    [/pdf|原文复核|凭证核对/i, 'evidence', ['PdfViewer', 'SplitPane']],
+    [/投研|金融|research/i, 'research', ['CompareChart', 'DataTable']],
+    [/万行|大表格|ledger/i, 'ledger', ['DataGrid']],
+    [/搭建器|页面编辑器|builder/i, 'builder', ['PageBuilder']],
+];
+const blockRules = [
+    [/指标|kpi/i, 'stat', 'Stat'],
+    [/趋势|折线|trend/i, 'trend', 'Trend'],
+    [/柱状|条形|bar chart/i, 'bar', 'BarChart'],
+    [/环形|占比|donut/i, 'donut', 'DonutChart'],
+    [/排行|排名|ranking/i, 'ranking', 'Ranking'],
+    [/进度|progress/i, 'progress', 'Progress'],
+    [/文字|摘要|summary/i, 'text', 'Card'],
+    [/明细表|数据表|data table/i, 'table', 'DataTable'],
+];
+/** Offline, deterministic selection. Never interpolate user input in shell commands. */
+export function planProject(prompt) {
+    if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 1000)
+        throw Error('请填写 1 到 1000 个字符的页面需求');
+    const dark = /深色|暗色|\bdark\b/i.test(prompt);
+    const compact = /紧凑|\bcompact\b/i.test(prompt);
+    const styles = Object.values(themes).filter((t) => prompt.includes(t.name) || new RegExp('\\b' + t.slug + '\\b', 'i').test(prompt));
+    if (styles.length > 1 ||
+        (dark && /浅色|亮色|\blight\b/i.test(prompt)) ||
+        (compact && /宽松|常规|\bregular\b/i.test(prompt)))
+        throw Error('主题或布局有冲突，请各选一种');
+    const theme = styles[0]?.slug ?? 'aurora';
+    const mode = dark ? 'dark' : 'light', density = compact ? 'compact' : 'regular';
+    const hits = solutions.filter(([re]) => re.test(prompt));
+    if (hits.length > 1)
+        throw Error('匹配多个场景，请先选一个页面（' + hits.map(([, id]) => id).join('、') + '）');
+    const blocks = blockRules
+        .filter(([re]) => re.test(prompt))
+        .sort(([a], [b]) => prompt.search(a) - prompt.search(b));
+    if (!hits.length && !blocks.length && !/看板|仪表盘|dashboard/i.test(prompt))
+        throw Error('未匹配场景，试试「深色数据中台」或「指标、趋势和排名」');
+    const template = hits[0]?.[1] ?? (blocks.length ? 'builder' : 'dashboard');
+    const page = !hits.length && blocks.length
+        ? parsePage({
+            version: 1,
+            title: prompt.match(/[「“]([^」”]{1,40})[」”]/)?.[1] ?? '经营看板 · 示例',
+            theme,
+            mode,
+            density,
+            blocks: blocks.map(([, kind]) => ({ ...defaults[kind] })),
+        })
+        : undefined;
+    const components = hits[0]?.[2].slice() ??
+        (page ? ['PageCanvas', ...blocks.map(([, , name]) => name)] : ['Stat', 'Trend', 'DataTable']);
+    const command = 'npx foldlight create my-app ' +
+        (page
+            ? '--spec page.json'
+            : '--template ' +
+                template +
+                ' --theme ' +
+                theme +
+                (dark ? ' --dark' : '') +
+                (compact ? ' --compact' : ''));
+    return { template, components, theme, mode, density, page, command };
+}
