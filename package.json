@@ -96,7 +96,9 @@
   "scripts": {
     "build": "python3 -B scripts/build.py && node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/props.mjs && node scripts/motion-index.mjs",
     "dev": "vite site --host 127.0.0.1",
-    "dev:lab": "vite component-lab --host 127.0.0.1 --port 5176 --strictPort",
+    "dev:lab": "vite component-lab",
+    "build:lab": "vite build component-lab",
+    "preview:lab": "npm run build:lab && vite preview component-lab",
     "test:lab": "node tests/component-lab.mjs",
     "test": "node --test tests/*.test.mjs",
     "pack:cli": "npm run --silent check:license && node scripts/pack-cli.mjs",

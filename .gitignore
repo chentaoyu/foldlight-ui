@@ -5,6 +5,7 @@ __pycache__/
 .env*
 /preview/
 /site/dist/
+/component-lab/dist/
 skill/assets/offline/posts/
 skill/assets/offline/codefilm-studio/
 skill/assets/offline/source/*.tar.gz
