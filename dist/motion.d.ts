@@ -1,5 +1,6 @@
+import type { ThemeOptions } from './index.js';
 export declare const motionIds: readonly string[];
-export type MotionOptions = {
+export type MotionOptions = ThemeOptions & {
     running?: boolean;
     speed?: number;
     low?: boolean;

@@ -27,3 +27,18 @@ test('component reference covers every React export and does not embed build pat
     JSON.parse(readFileSync('dist/components.json')).sort(),
   )
 })
+
+test('all SVG illustrations use the active Foldlight palette at each sampled frame', async () => {
+  const { sceneColors } = await import('../dist/scene.js')
+  const { themes } = await import('../dist/index.js')
+  for (const theme of Object.keys(themes))
+    for (const mode of ['light', 'dark']) {
+      const palette = sceneColors({ theme, mode })
+      for (const id of motionIds.filter((id) => id.startsWith('A')))
+        for (const t of [0, 0.36, 1]) {
+          const frame = motionArt(id, t, undefined, palette)
+          assert(frame.includes(palette.haze), id + ' ' + theme + ' ' + mode)
+          assert.doesNotMatch(frame, /NaN|undefined|Infinity/)
+        }
+    }
+})

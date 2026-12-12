@@ -1,3 +1,4 @@
+import { sceneColors } from './scene.js'
 // Procedural scenes use a 600 by 360 coordinate system and periodic time.
 const { sin, cos, PI } = Math,
   tau = 2 * PI
@@ -7,6 +8,7 @@ export function drawLight(
   t: number,
   low: boolean,
   cursor?: [number, number],
+  colors = sceneColors(),
 ) {
   const c = canvas.getContext('2d')!
   const a = t * tau
@@ -29,13 +31,13 @@ export function drawLight(
   if (id === 'silk' || id === 'aurora') {
     const silk = id === 'silk'
     const palette = silk
-      ? ['#ff60a9', '#c33cc2', '#713bdf', '#ff9a75', '#ffc077']
-      : ['#111a40', '#311e72', '#0967b5', '#11998a', '#70ffd3']
+      ? [colors.sky, colors.accent, colors.deep, colors.sun, colors.mint]
+      : [colors.deep, colors.sky, colors.accent, colors.mint, colors.soft]
     const bg = c.createLinearGradient(20, 220, 535, 42)
     palette.forEach((s, i) => bg.addColorStop(i / 4, s))
     c.fillStyle = bg
     c.fillRect(0, 0, 600, 360)
-    glow(306 + dx, 340, 310, silk ? '#4926d9' : '#011839')
+    glow(306 + dx, 340, 310, silk ? colors.sky : colors.deep)
     for (let j = 0; j < 7; j++) {
       const y = (x: number) =>
         117 + j * 21 + sin(x * 0.0105 + a + j * 0.56) * 64 + sin(x * 0.019 - a + j * 0.25) * 29 + dy
@@ -67,10 +69,10 @@ export function drawLight(
     const atom = id === 'atom',
       ocean = id === 'ocean',
       tunnel = id === 'warp'
-    const tint = atom ? '#7584ff' : ocean ? '#60cfff' : '#29ffdd'
-    c.fillStyle = atom ? '#04091c' : '#010e14'
+    const tint = atom ? colors.sky : ocean ? colors.sky : colors.accent
+    c.fillStyle = colors.haze
     c.fillRect(0, 0, 600, 360)
-    c.globalCompositeOperation = 'lighter'
+    c.globalCompositeOperation = colors.dark ? 'lighter' : 'source-over'
     glow(300, 180, 275, tint + '19')
     for (let i = 1; i <= 190; i++) {
       const x = (i * 223.63) % 600,
@@ -82,9 +84,9 @@ export function drawLight(
     }
     c.translate(300 + dx, 180 + dy)
     if (atom) {
-      glow(0, 0, 89, '#323dca')
-      glow(0, 0, 40, '#49aaff')
-      c.strokeStyle = '#99c9ff'
+      glow(0, 0, 89, colors.sky)
+      glow(0, 0, 40, colors.accent)
+      c.strokeStyle = colors.ink
       c.lineWidth = 1.5
       for (const r of [13, 25]) {
         c.beginPath()
@@ -101,7 +103,7 @@ export function drawLight(
           h = 66
         for (let i = 0; i < 180; i++) {
           const u = (i / 180) * tau + a + j,
-            color = ['#15cfff', '#ed5fff', '#ffb235'][j]
+            color = [colors.accent, colors.sky, colors.sun][j]
           const x = w * cos(u),
             y = h * sin(u)
           pixel(x, y, 2.3 + cos(u - a), color, 0.86)
@@ -117,7 +119,13 @@ export function drawLight(
       for (let i = 0; i < 1400; i++) {
         const u = i * 2.399 + a,
           r = 15 + 390 * ((i / 1400 + t) % 1) ** 3
-        pixel(r * cos(u) * 1.5, r * sin(u), 1 + r / 115, i % 3 ? '#777fff' : '#ff74b9', 0.2 + r / 560)
+        pixel(
+          r * cos(u) * 1.5,
+          r * sin(u),
+          1 + r / 115,
+          i % 3 ? colors.accent : colors.sky,
+          0.2 + r / 560,
+        )
       }
     } else if (ocean) {
       for (let i = -30; i < 31; i += low ? 2 : 1)

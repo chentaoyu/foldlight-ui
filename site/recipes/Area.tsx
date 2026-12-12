@@ -13,8 +13,8 @@ export default function Example() {
     >
       <defs>
         <linearGradient id={id} x2="0" y2="1">
-          <stop stopColor="#02ce99" stopOpacity=".44" />
-          <stop offset="1" stopColor="#02ce99" stopOpacity="0" />
+          <stop stopColor="var(--vc-accent)" stopOpacity=".44" />
+          <stop offset="1" stopColor="var(--vc-accent)" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0, 20, 40, 60, 80, 100, 120].map((n) => (
@@ -38,7 +38,7 @@ export default function Example() {
             (j ? '' : ' V195 H66Z')
           }
           fill={j ? 'none' : 'url(#' + id + ')'}
-          stroke={j ? '#00bd8c' : 'none'}
+          stroke={j ? 'var(--vc-accent)' : 'none'}
           strokeWidth="2.8"
         />
       ))}
@@ -57,11 +57,22 @@ export default function Example() {
           </text>
           {k === i && (
             <g transform={'translate(0 ' + (195 - v * 0.0013) + ')'}>
-              <path d={'M0 0V' + v * 0.0013} stroke="#00ae80" strokeDasharray="3 3" opacity=".5" />
-              <circle r="6" stroke="white" fill="#00c68e" strokeWidth="2" />
+              <path
+                d={'M0 0V' + v * 0.0013}
+                stroke="var(--vc-accent)"
+                strokeDasharray="3 3"
+                opacity=".5"
+              />
+              <circle r="6" stroke="var(--vc-surface)" fill="var(--vc-accent)" strokeWidth="2" />
               <g transform={i === 5 ? 'translate(-17 0)' : undefined}>
-                <rect x="-36" y="-48" width="72" height="32" rx="8" fill="white" stroke="#e2eaec" />
-                <text y="-27" fill="#132230" fontSize={14} fontWeight={700} textAnchor="middle">
+                <rect x="-36" y="-48" width="72" height="32" rx="8" fill="var(--vc-surface)" />
+                <text
+                  y="-27"
+                  fill="var(--vc-ink)"
+                  fontSize={14}
+                  fontWeight={700}
+                  textAnchor="middle"
+                >
                   {v.toLocaleString('en-US')}
                 </text>
               </g>

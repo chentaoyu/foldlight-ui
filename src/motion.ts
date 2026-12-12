@@ -1,14 +1,22 @@
-import { motionArt, motionReferenceFrames, particleDemo, studyEngine as engine } from './atlas.js'
+import {
+  motionArt,
+  motionReferenceFrames,
+  particleDemo,
+  studyEngine,
+  createStudies,
+} from './atlas.js'
+import { sceneColors } from './scene.js'
+import type { ThemeOptions } from './index.js'
 import { drawLight } from './light.js'
 
 const lights = ['sphere', 'silk', 'atom', 'aurora', 'ocean', 'warp']
 export const motionIds = Object.freeze([
   ...lights,
   ...Array.from({ length: 39 }, (_, i) => 'A' + String(i + 1).padStart(2, '0')),
-  ...Object.keys(engine.demos).map((n) => 'C' + n),
+  ...Object.keys(studyEngine.demos).map((n) => 'C' + n),
   ...particleDemo.sample.slice(1).map((_, i) => 'P' + String(i + 1).padStart(2, '0')),
 ])
-export type MotionOptions = {
+export type MotionOptions = ThemeOptions & {
   running?: boolean
   speed?: number
   low?: boolean
@@ -20,6 +28,7 @@ type Point = [number, number]
 /** Mount into an empty node. Normalized progress is in [0,1]. Dispose on unmount. */
 export function mountMotion(host: HTMLElement, id: string, options: MotionOptions = {}) {
   if (!motionIds.includes(id)) throw new RangeError('Unknown motion ' + id)
+  const colors = sceneColors(options)
   const pane = document.createElement('div'),
     media = matchMedia('(prefers-reduced-motion: reduce)')
   const study = id.startsWith('C'),
@@ -28,7 +37,13 @@ export function mountMotion(host: HTMLElement, id: string, options: MotionOption
   const key = id.slice(1),
     n = Number(key),
     mode = options.before ? 'before' : 'after'
-  const duration = study ? engine.duration : particle ? particleDemo.durations[n] : svg ? 2.4 : 12
+  const duration = study
+    ? studyEngine.duration
+    : particle
+      ? particleDemo.durations[n]
+      : svg
+        ? 2.4
+        : 12
   const limit = (v: number) => Math.max(0, Math.min(1, v))
   let t = limit(
     options.progress ??
@@ -43,16 +58,27 @@ export function mountMotion(host: HTMLElement, id: string, options: MotionOption
   pane.style.cssText =
     'width:100%;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:' +
     (study ? '8/5' : svg || particle ? '15/8' : '5/3')
+  pane.style.background = colors.haze
+  pane.style.color = colors.ink
+  pane.style.fontFamily = colors.font
+  for (const [key, value] of Object.entries(colors)) {
+    if (typeof value === 'string') pane.style.setProperty('--' + key, value)
+  }
+  pane.style.setProperty('--radius', colors.radius + 'px')
+  pane.style.setProperty('--panel', colors.panel + 'px')
+  pane.style.setProperty(
+    '--scene',
+    'radial-gradient(ellipse at 85% 12%, ' + colors.soft + ', ' + colors.haze + ' 74%)',
+  )
+  pane.style.setProperty('--lift', '0 10px 24px -12px ' + colors.deep + '38')
   host.append(pane)
   let draw: () => void,
     cleanup = () => {}
   if (study) {
-    const dark = engine.patterns[key].theme === 'dark'
-    pane.style.background = dark ? '#05060c' : '#f6f7fa'
-    pane.style.color = dark ? '#f4f4f6' : '#0d0d0f'
+    const engine = createStudies(colors)
     const shadow = pane.attachShadow({ mode: 'open' })
     shadow.innerHTML =
-      '<style>:host{font:16px/normal system-ui,sans-serif;--font-mono:monospace}*{box-sizing:border-box;margin:0;padding:0}button{font:inherit}#art{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center;width:560px;height:350px;transform-origin:left top}:focus-visible{outline:3px solid #527bff;outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><div id="art"></div>'
+      '<style>:host{font:16px/normal var(--font)}*{box-sizing:border-box;margin:0;padding:0}button{font:inherit}#art{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;justify-content:center;width:560px;height:350px;transform-origin:left top}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style><div id="art"></div>'
     const art = shadow.querySelector<HTMLElement>('#art')!
     const result = engine.demos[key](art),
       tick = typeof result === 'function' ? result : result.tick
@@ -81,7 +107,7 @@ export function mountMotion(host: HTMLElement, id: string, options: MotionOption
     }
   } else if (svg) {
     draw = () => {
-      pane.innerHTML = motionArt(id, Math.min(1, t * 1.25), point && [point[0] * 360, point[1] * 192])
+      pane.innerHTML = motionArt(id, t, point && [point[0] * 360, point[1] * 192], colors)
     }
   } else {
     const canvas = document.createElement('canvas')
@@ -90,13 +116,13 @@ export function mountMotion(host: HTMLElement, id: string, options: MotionOption
     canvas.style.cssText = 'display:block;width:100%'
     pane.append(canvas)
     draw = () => {
-      if (!particle) return drawLight(canvas, id, t, !!options.low, point)
+      if (!particle) return drawLight(canvas, id, t, !!options.low, point, colors)
       const cursor: Point | undefined = point && [480 * point[0], 256 * point[1]]
       if (id === 'P06' && cursor) {
         trail.push(cursor)
         if (trail.length > 38) trail.shift()
       }
-      particleDemo.paint(canvas, n, t, !!options.low, cursor, trail)
+      particleDemo.paint(canvas, n, t, !!options.low, cursor, trail, colors)
     }
   }
   const update = () => {

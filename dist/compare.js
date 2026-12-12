@@ -1,7 +1,12 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState } from 'react';
 import { EmptyState, Row, Stack } from './core.js';
-const colors = ['var(--vc-accent)', '#d77932', '#8b74df', '#348bb8'];
+const colors = [
+    'var(--vc-accent)',
+    'var(--fl-series-orange)',
+    'var(--fl-series-purple)',
+    'var(--fl-series-blue)',
+];
 export function CompareChart({ label, labels, series, format = String, }) {
     const [cursor, set] = useState();
     if (!labels.length ||
@@ -27,5 +32,5 @@ export function CompareChart({ label, labels, series, format = String, }) {
                         }, onClick: (e) => {
                             const r = e.currentTarget.getBoundingClientRect();
                             point((e.clientX - r.left) / r.width);
-                        }, children: [_jsx("path", { d: "M0 16H600 M0 58H600 M0 100H600 M0 142H600 M0 184H600", fill: "none", stroke: "var(--vc-rule)", strokeDasharray: "4 5" }), low < 0 && high > 0 && _jsx("line", { x1: 0, x2: 600, y1: y(0), y2: y(0), stroke: "var(--vc-muted)" }), _jsx("line", { x1: x(index), x2: x(index), y1: 0, y2: 200, stroke: "var(--vc-muted)", strokeDasharray: "4 3" }), series.map((s, i) => (_jsxs("g", { stroke: s.color ?? colors[i % 4], children: [_jsx("polyline", { points: s.values.map((v, j) => x(j) + ',' + y(v)).join(' '), strokeWidth: 2.5, strokeDasharray: i % 2 ? '7 4' : undefined, fill: "none", vectorEffect: "non-scaling-stroke" }), _jsx("circle", { cx: x(index), cy: y(s.values[index]), r: 5, strokeWidth: 3, fill: "var(--vc-surface)" })] }, i)))] }), _jsx("small", { children: format(low) })] }), _jsx("input", { type: "range", min: 0, max: n - 1, value: index, onChange: (e) => set(Number(e.target.value)), "aria-label": label + '时间点', "aria-valuetext": labels[index] + ' ' + series.map((s) => s.name + format(s.values[index])).join(' '), style: { width: '100%', margin: 0 } }), _jsxs(Row, { style: { justifyContent: 'space-between' }, children: [_jsx("small", { children: labels[0] }), _jsx("small", { children: labels[n - 1] })] })] }));
+                        }, children: [_jsx("path", { d: "M0 16H600 M0 58H600 M0 100H600 M0 142H600 M0 184H600", fill: "none", stroke: "var(--vc-rule)", strokeDasharray: "4 5" }), low < 0 && high > 0 && (_jsx("line", { x1: 0, x2: 600, y1: y(0), y2: y(0), stroke: "var(--vc-muted)" })), _jsx("line", { x1: x(index), x2: x(index), y1: 0, y2: 200, stroke: "var(--vc-muted)", strokeDasharray: "4 3" }), series.map((s, i) => (_jsxs("g", { stroke: s.color ?? colors[i % 4], children: [_jsx("polyline", { points: s.values.map((v, j) => x(j) + ',' + y(v)).join(' '), strokeWidth: 2.5, strokeDasharray: i % 2 ? '7 4' : undefined, fill: "none", vectorEffect: "non-scaling-stroke" }), _jsx("circle", { cx: x(index), cy: y(s.values[index]), r: 5, strokeWidth: 3, fill: "var(--vc-surface)" })] }, i)))] }), _jsx("small", { children: format(low) })] }), _jsx("input", { type: "range", min: 0, max: n - 1, value: index, onChange: (e) => set(Number(e.target.value)), "aria-label": label + '时间点', "aria-valuetext": labels[index] + ' ' + series.map((s) => s.name + format(s.values[index])).join(' '), style: { width: '100%', margin: 0 } }), _jsxs(Row, { style: { justifyContent: 'space-between' }, children: [_jsx("small", { children: labels[0] }), _jsx("small", { children: labels[n - 1] })] })] }));
 }

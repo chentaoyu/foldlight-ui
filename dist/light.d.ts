@@ -1,1 +1,21 @@
-export declare function drawLight(canvas: HTMLCanvasElement, id: string, t: number, low: boolean, cursor?: [number, number]): void;
+export declare function drawLight(canvas: HTMLCanvasElement, id: string, t: number, low: boolean, cursor?: [number, number], colors?: {
+    accent: string;
+    ink: string;
+    canvas: string;
+    surface: string;
+    muted: string;
+    dark: boolean;
+    on: string;
+    font: string;
+    mono: string;
+    radius: number;
+    panel: number;
+    field: string;
+    soft: string;
+    line: string;
+    sky: string;
+    sun: string;
+    mint: string;
+    deep: string;
+    haze: string;
+}): void;

@@ -102,6 +102,8 @@ function useVisible() {
 function Movie({
   id,
   run,
+  dark,
+  theme = '11',
   thumb = false,
   speed = 1,
   low = false,
@@ -111,6 +113,8 @@ function Movie({
 }: {
   id: string
   run: boolean
+  dark: boolean
+  theme?: string
   thumb?: boolean
   speed?: number
   low?: boolean
@@ -122,6 +126,8 @@ function Movie({
   const player = useRef<ReturnType<typeof mountMotion> | null>(null)
   useEffect(() => {
     const p = mountMotion(ref.current!, id, {
+      theme,
+      mode: dark ? 'dark' : 'light',
       running: run,
       low: thumb || low,
       speed,
@@ -134,14 +140,14 @@ function Movie({
       p.destroy()
       player.current = null
     }
-  }, [id, thumb, speed, low, before])
+  }, [id, thumb, speed, low, before, theme, dark])
   useEffect(() => player.current?.play(run), [run])
   useEffect(() => {
     if (!run && progress != null) player.current?.seek(progress)
   }, [progress, run])
   return <div className="gl-film" ref={ref} />
 }
-function Thumbnail({ item, run }: { item: Entry; run: boolean }) {
+function Thumbnail({ item, run, dark }: { item: Entry; run: boolean; dark: boolean }) {
   const { ref, visible } = useVisible()
   const Demo = item.Demo
   const big =
@@ -189,12 +195,16 @@ function Thumbnail({ item, run }: { item: Entry; run: boolean }) {
       {visible &&
         (Demo ? (
           <div ref={node} className={'gl-scale' + (big ? ' gl-big' : '')} style={{ width }}>
-            <Theme theme="11" className={'gl-mini' + (big ? ' starter' : '')}>
+            <Theme
+              theme="11"
+              mode={dark ? 'dark' : 'light'}
+              className={'gl-mini' + (big ? ' starter' : '')}
+            >
               <Demo />
             </Theme>
           </div>
         ) : (
-          <Movie id={item.id} run={run} thumb />
+          <Movie id={item.id} run={run} dark={dark} thumb />
         ))}
       {!Demo && <span className="gl-play">{run ? <Play size={14} /> : <Pause size={14} />}</span>}
     </div>
@@ -204,12 +214,14 @@ function Tiles({
   items,
   section,
   run,
+  dark,
   star,
   save,
 }: {
   items: Entry[]
   section: string
   run: boolean
+  dark: boolean
   star: (item: Entry) => ReactNode
   save: () => void
 }) {
@@ -217,7 +229,7 @@ function Tiles({
     <div className="gl-grid">
       {items.map((item) => (
         <article key={item.id} className="gl-tile">
-          <Thumbnail item={item} run={run} />
+          <Thumbnail item={item} run={run} dark={dark} />
           <div className="gl-caption">
             <a href={link(section, item.id)} onClick={save}>
               <strong>{item.title}</strong>
@@ -280,7 +292,8 @@ function Detail({
         !['ArrowLeft', 'ArrowRight'].includes(e.key)
       )
         return
-      if (e.target !== document.body && !(e.target as HTMLElement).closest('.gl-back,.gl-row')) return
+      if (e.target !== document.body && !(e.target as HTMLElement).closest('.gl-back,.gl-row'))
+        return
       e.preventDefault()
       location.hash = link(
         section,
@@ -291,7 +304,11 @@ function Detail({
     return () => window.removeEventListener('keydown', move)
   }, [list, i, section])
   const props = Object.hasOwn(api, id) ? (api as Record<string, string[][]>)[id] : undefined
-  const motionOptions = JSON.stringify({ speed, low, before }, null, 2)
+  const motionOptions = JSON.stringify(
+    { theme: themes[theme].slug, mode: dark ? 'dark' : 'light', speed, low, before },
+    null,
+    2,
+  )
   const code = Demo
     ? id === 'html'
       ? item.source
@@ -317,7 +334,8 @@ export default function Example() {
       tell('请选中代码手动复制')
     }
   }
-  const studio = item.kind === 'templates' ? '#' + id : item.kind === 'components' ? '#controls' : ''
+  const studio =
+    item.kind === 'templates' ? '#' + id : item.kind === 'components' ? '#controls' : ''
   return (
     <div className="gl-detail">
       <div className="gl-line">
@@ -392,6 +410,13 @@ export default function Example() {
               <>
                 {control(run ? '暂停' : '播放', run ? Pause : Play, () => setRun(!run))}
                 <Theme className="gl-controls" theme="11" mode={dark ? 'dark' : 'light'}>
+                  <Select label="主题" value={theme} onChange={(e) => choose(e.target.value)}>
+                    {Object.entries(themes).map(([k, t]) => (
+                      <option key={k} value={k}>
+                        {t.name}
+                      </option>
+                    ))}
+                  </Select>
                   <RangeField
                     label="进度"
                     unit="%"
@@ -448,6 +473,8 @@ export default function Example() {
             ) : (
               <Movie
                 id={id}
+                theme={theme}
+                dark={dark}
                 run={run}
                 speed={speed}
                 low={low}
@@ -488,8 +515,8 @@ export default function Example() {
           ) : (
             Demo && (
               <p>
-                请在外层使用 Theme，当前主题为 {themes[theme].slug}。示例代码可放到已创建的 Foldlight
-                项目中。
+                请在外层使用 Theme，当前主题为 {themes[theme].slug}。示例代码可放到已创建的
+                Foldlight 项目中。
               </p>
             )
           )}
@@ -787,6 +814,7 @@ export function Gallery({ items, hash }: { items: Entry[]; hash: string }) {
             )}
             {visible.length ? (
               <Tiles
+                dark={dark}
                 section={section}
                 items={visible}
                 run={run}

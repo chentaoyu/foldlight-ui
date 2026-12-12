@@ -26,15 +26,19 @@ export default function App() {
                 viewBox="0 0 360 198"
                 role="img"
                 aria-label={sites[site] + ' 示意图'}
-                style={{ background: '#163543', borderRadius: 12 }}
+                style={{ background: 'var(--vc-canvas)', borderRadius: 'var(--vc-radius)' }}
               >
                 <path
                   d="M0 0L120 60H240L360 0M0 198L120 123H240L360 198M120 60V123M240 60V123"
-                  stroke="#749396"
+                  stroke="var(--vc-muted)"
                   fill="none"
                 />
                 {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <path key={i} d={'M' + i * 72 + ' 198L' + (120 + 24 * i) + ' 123'} stroke="#537579" />
+                  <path
+                    key={i}
+                    d={'M' + i * 72 + ' 198L' + (120 + 24 * i) + ' 123'}
+                    stroke="var(--vc-rule)"
+                  />
                 ))}
                 <rect
                   x={30 + site * 92}
@@ -42,10 +46,10 @@ export default function App() {
                   width="58"
                   height="75"
                   rx="4"
-                  fill="#82d7c233"
-                  stroke="#82d7c2"
+                  fill="var(--fl-soft)"
+                  stroke="var(--vc-accent)"
                 />
-                <text x="16" y="24" fill="#baf6e8" fontSize="12">
+                <text x="16" y="24" fill="var(--vc-ink)" fontSize="12">
                   CAM 0{site + 1}　/　DEMO
                 </text>
               </svg>

@@ -8,6 +8,8 @@
 
 [**264 个可浏览示例**](docs/gallery.md) · [组件](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#gallery/components) · [模板](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#gallery/templates) · [动画](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#gallery/motion) · [特效](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#gallery/effects) · [粒子](https://chentaoyu.github.io/foldlight-ui/?v=1.1.0#gallery/particles)
 
+当前在线预览和 main 分支采用浅底控件。展开[动效示例](https://chentaoyu.github.io/foldlight-ui/#gallery/motion/C1.7)可选择 11 套主题并切换明暗。已发布的 v1.1.0 附件及 npm 脚手架仍包含发布时的样式。
+
 ![折光示例库](brand/gallery.png)
 
 **78 个 React 组件 · 59 个起步模板**　[按任务查模板与对照结果](docs/coverage.md) · [单组件用例](site/examples/)

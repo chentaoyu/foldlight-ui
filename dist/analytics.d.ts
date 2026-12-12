@@ -16,7 +16,7 @@ export declare function Progress({ value, max, label, display, }: {
     display?: ReactNode;
 }): import("react").JSX.Element;
 export declare function BarChart({ data, label, format }: Chart): import("react").JSX.Element;
-export declare function DonutChart({ data, label, format, center }: Chart & {
+export declare function DonutChart({ data, label, format, center, }: Chart & {
     center?: ReactNode;
 }): import("react").JSX.Element;
 export declare function Ranking({ data, label, format }: Chart): import("react").JSX.Element;

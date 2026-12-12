@@ -1,7 +1,15 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { Badge, Card, EmptyState, Row, Stack, Trend } from './core.js';
 const valid = (data) => data.length > 0 && data.every((d) => Number.isFinite(d.value) && d.value >= 0);
-const color = (d, i) => d.color ?? ['var(--vc-accent)', '#7392e6', '#e6a25d', '#b181d7', '#5cb8cb', '#da7982'][i % 6];
+const color = (d, i) => d.color ??
+    [
+        'var(--vc-accent)',
+        'var(--fl-series-blue)',
+        'var(--fl-series-orange)',
+        'var(--fl-series-purple)',
+        'var(--fl-series-cyan)',
+        'var(--fl-series-rose)',
+    ][i % 6];
 const fallback = _jsx(EmptyState, { title: "\u6682\u65E0\u6709\u6548\u6570\u636E" });
 export function Progress({ value, max = 100, label, display, }) {
     if (!Number.isFinite(value) || !Number.isFinite(max) || max <= 0 || value < 0)
@@ -14,7 +22,7 @@ export function BarChart({ data, label, format = String }) {
     const max = Math.max(...data.map((d) => d.value)) || 1;
     return (_jsx("div", { role: "group", "aria-label": label, className: "fl-bars", children: data.map((d, i) => (_jsxs("div", { children: [_jsx("small", { children: format(d.value) }), _jsx("div", { children: _jsx("i", { style: { height: (d.value / max) * 100 + '%', background: d.color } }) }), _jsx("small", { children: d.label })] }, i))) }));
 }
-export function DonutChart({ data, label, format = String, center }) {
+export function DonutChart({ data, label, format = String, center, }) {
     const sum = data.reduce((s, d) => s + d.value, 0);
     if (!valid(data) || !sum || !Number.isFinite(sum))
         return fallback;
@@ -52,7 +60,9 @@ export function Heatmap({ label, columns, rows, }) {
                                 }, children: n ?? '—' }, j)))] }, i))) })] }) }));
 }
 export function SparkStat({ label, values, display, change, }) {
-    if (!values.length || !values.every(Number.isFinite) || (change != null && !Number.isFinite(change)))
+    if (!values.length ||
+        !values.every(Number.isFinite) ||
+        (change != null && !Number.isFinite(change)))
         return fallback;
     return (_jsxs(Card, { className: "fl-spark", children: [_jsxs(Row, { children: [_jsx("span", { className: "fl-muted", children: label }), change != null && (_jsxs(Badge, { tone: change < 0 ? 'danger' : 'positive', children: [change > 0 ? '+' : '', change, "%"] }))] }), _jsx("strong", { children: display ?? values.at(-1) }), _jsx(Trend, { label: label + ' ' + values.join('、'), values: values })] }));
 }

@@ -74,7 +74,13 @@ try {
               const sample = document.createElement('span')
               sample.style.backgroundColor = surface
               el.append(sample)
-              const match = style.backgroundColor === getComputedStyle(sample).backgroundColor
+              const match =
+                style.backgroundColor === getComputedStyle(sample).backgroundColor &&
+                style.borderWidth === '0px' &&
+                [...el.querySelectorAll('[role="option"]')].every((option) => {
+                  const css = getComputedStyle(option)
+                  return css.borderWidth === '0px' && css.boxShadow === 'none'
+                })
               sample.remove()
               return match
             })

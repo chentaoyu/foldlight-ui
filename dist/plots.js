@@ -2,8 +2,15 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { useState, useEffect } from 'react';
 import { EmptyState, Row, Badge } from './core.js';
 const empty = _jsx(EmptyState, { title: "\u6682\u65E0\u6709\u6548\u6570\u636E" });
-const mint = 'var(--vc-accent)', blue = '#7598ed';
-const palette = [mint, blue, '#df955b', '#ac86e8', '#52b6b9', '#e17f99'];
+const mint = 'var(--vc-accent)', blue = 'var(--fl-series-blue)';
+const palette = [
+    mint,
+    blue,
+    'var(--fl-series-orange)',
+    'var(--fl-series-purple)',
+    'var(--fl-series-cyan)',
+    'var(--fl-series-rose)',
+];
 const number = (v) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
 const positions = [0, 0.25, 0.5, 0.75, 1];
 function useNarrow() {
@@ -50,7 +57,11 @@ export function CandleChart({ label, data }) {
     const bottom = data.reduce((n, d) => Math.min(d.low, n), Infinity), top = data.reduce((n, d) => Math.max(d.high, n), -Infinity);
     const pad = (top - bottom) * 0.06 || 1;
     const range = [bottom - pad, top + pad], y = scale(...range);
-    return (_jsx(Plot, { label: label, labels: data.map((d) => d.label), left: range, read: (i) => (_jsxs(_Fragment, { children: [_jsxs("span", { children: ["\u5F00 ", number(data[i].open)] }), _jsxs("span", { children: ["\u9AD8 ", number(data[i].high)] }), _jsxs("span", { children: ["\u4F4E ", number(data[i].low)] }), _jsxs("b", { children: ["\u6536 ", number(data[i].close)] }), _jsx(Badge, { children: data[i].close > data[i].open ? '上涨' : data[i].close === data[i].open ? '平盘' : '下跌' })] })), draw: (x, w) => data.map((d, i) => {
+    return (_jsx(Plot, { label: label, labels: data.map((d) => d.label), left: range, read: (i) => (_jsxs(_Fragment, { children: [_jsxs("span", { children: ["\u5F00 ", number(data[i].open)] }), _jsxs("span", { children: ["\u9AD8 ", number(data[i].high)] }), _jsxs("span", { children: ["\u4F4E ", number(data[i].low)] }), _jsxs("b", { children: ["\u6536 ", number(data[i].close)] }), _jsx(Badge, { children: data[i].close > data[i].open
+                        ? '上涨'
+                        : data[i].close === data[i].open
+                            ? '平盘'
+                            : '下跌' })] })), draw: (x, w) => data.map((d, i) => {
             const color = d.close >= d.open ? mint : 'var(--vc-danger)';
             return (_jsxs("g", { stroke: color, children: [_jsx("line", { x1: x(i), x2: x(i), y1: y(d.low), y2: y(d.high) }), _jsx("rect", { x: x(i) - w * 0.31, width: w * 0.62, y: Math.min(y(d.close), y(d.open)), height: Math.max(1, Math.abs(y(d.close) - y(d.open))), fill: color, rx: "1" })] }, i));
         }) }));

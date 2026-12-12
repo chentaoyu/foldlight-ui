@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { EmptyState, Row, Stack } from './core.js'
 export type ComparisonSeries = { name: string; values: readonly number[]; color?: string }
-const colors = ['var(--vc-accent)', '#d77932', '#8b74df', '#348bb8']
+const colors = [
+  'var(--vc-accent)',
+  'var(--fl-series-orange)',
+  'var(--fl-series-purple)',
+  'var(--fl-series-blue)',
+]
 export function CompareChart({
   label,
   labels,
@@ -68,7 +73,9 @@ export function CompareChart({
             stroke="var(--vc-rule)"
             strokeDasharray="4 5"
           />
-          {low < 0 && high > 0 && <line x1={0} x2={600} y1={y(0)} y2={y(0)} stroke="var(--vc-muted)" />}
+          {low < 0 && high > 0 && (
+            <line x1={0} x2={600} y1={y(0)} y2={y(0)} stroke="var(--vc-muted)" />
+          )}
           <line
             x1={x(index)}
             x2={x(index)}

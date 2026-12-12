@@ -7,8 +7,15 @@ export type DualPoint = { label: string; left: number; right: number }
 type Chart<T> = { label: string; data: readonly T[] }
 const empty = <EmptyState title="暂无有效数据" />
 const mint = 'var(--vc-accent)',
-  blue = '#7598ed'
-const palette = [mint, blue, '#df955b', '#ac86e8', '#52b6b9', '#e17f99']
+  blue = 'var(--fl-series-blue)'
+const palette = [
+  mint,
+  blue,
+  'var(--fl-series-orange)',
+  'var(--fl-series-purple)',
+  'var(--fl-series-cyan)',
+  'var(--fl-series-rose)',
+]
 const number = (v: number) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 const positions = [0, 0.25, 0.5, 0.75, 1]
 function useNarrow() {
@@ -59,7 +66,13 @@ function Plot({
         <Badge>{labels[i]}</Badge>
         {read(i)}
       </Row>
-      <div ref={ref} className="fl-plot-scroll" tabIndex={0} role="region" aria-label={label + ' 图形'}>
+      <div
+        ref={ref}
+        className="fl-plot-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label={label + ' 图形'}
+      >
         <svg
           viewBox={'0 0 ' + width + ' 260'}
           aria-hidden="true"
@@ -89,7 +102,12 @@ function Plot({
             </g>
           ))}
           {draw(x, step)}
-          <path d={'M' + x(i) + ' 14V232'} stroke="var(--vc-ink)" strokeDasharray="3 4" opacity=".65" />
+          <path
+            d={'M' + x(i) + ' 14V232'}
+            stroke="var(--vc-ink)"
+            strokeDasharray="3 4"
+            opacity=".65"
+          />
           {labels.map(
             (v, n) =>
               n % Math.ceil(labels.length / (small ? 4 : 7)) === 0 && (
@@ -152,7 +170,11 @@ export function CandleChart({ label, data }: Chart<Candle>) {
           <span>低 {number(data[i].low)}</span>
           <b>收 {number(data[i].close)}</b>
           <Badge>
-            {data[i].close > data[i].open ? '上涨' : data[i].close === data[i].open ? '平盘' : '下跌'}
+            {data[i].close > data[i].open
+              ? '上涨'
+              : data[i].close === data[i].open
+                ? '平盘'
+                : '下跌'}
           </Badge>
         </>
       )}

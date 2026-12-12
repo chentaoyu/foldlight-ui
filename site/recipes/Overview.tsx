@@ -1,5 +1,14 @@
 import { useState } from 'react'
-import { Stack, Grid, Stat, Trend, DonutChart, Card, Select, Row } from '@chentaoyu/foldlight-ui/react'
+import {
+  Stack,
+  Grid,
+  Stat,
+  Trend,
+  DonutChart,
+  Card,
+  Select,
+  Row,
+} from '@chentaoyu/foldlight-ui/react'
 export default function Example() {
   const [days, set] = useState('30')
   const month = days === '30'
@@ -30,8 +39,8 @@ export default function Example() {
             label="来源"
             data={[
               { label: '桌面端', value: month ? 56 : 41 },
-              { label: '移动端', color: '#12c79d', value: month ? 36 : 51 },
-              { label: '其他', value: 8, color: '#96e6cd' },
+              { label: '移动端', value: month ? 36 : 51 },
+              { label: '其他', value: 8 },
             ]}
           />
         </Card>

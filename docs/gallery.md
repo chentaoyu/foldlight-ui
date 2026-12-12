@@ -18,13 +18,13 @@
 
 ## 在项目里用动效
 
-先按[升级说明](upgrade.md)安装 v1.1.0。浏览器挂载示例时传入空容器。React 中在 useEffect 里挂载并在清理函数中调用 destroy。每个动效的代码页都提供可复制的 TSX。
+主题联动需要包含本次更改的 main 分支构建。已发布的 1.1.0 安装包使用原版画面。浏览器挂载示例时传入空容器。React 中在 useEffect 里挂载并在清理函数中调用 destroy。每个动效的代码页都提供可复制的 TSX。
 
 ```ts
 import { mountMotion, motionIds } from '@chentaoyu/foldlight-ui/motion'
 
 const host = document.getElementById('hero')!
-const player = mountMotion(host, 'sphere', { speed: 0.5, low: true })
+const player = mountMotion(host, 'sphere', { theme: 'aurora', mode: 'dark', speed: 0.5, low: true })
 console.log(motionIds.length)
 player.play(false)
 player.seek(0.4)
@@ -34,13 +34,13 @@ player.play(true)
 
 | 参数 | 用法 |
 |---|---|
-| running | 默认尊重系统减少动态效果偏好。手动播放传 true，暂停传 false |
+| theme / mode | 与组件共用 11 个主题。传主题名或编号以及 light 或 dark。切换时销毁旧实例，重新挂载并传入原进度。金属、机械键帽和发光材质保留物理色彩。 |\n| running | 默认尊重系统减少动态效果偏好。手动播放传 true，暂停传 false |
 | progress / onProgress | 初始位置和绘制回调都用 0 到 1 的数值。页面上的滑杆换算为百分比 |
 | speed | 播放倍率，1 为默认。教学预览的循环时长适合观察，生产界面按实际反馈时长调节 |
 | low | Canvas 场景降低绘制分辨率，部分场景也减少粒子或采样点 |
 | before | C 系列切换到基础处理，方便比较过渡方式 |
 
-动效库提供 39 个 A 系列 SVG 演示、56 个 C 系列交互研究、10 个 P 系列 Canvas 场景和 6 个新增光影场景。分类按用途划分，条目只计一次。部分控件动画展示时间轴，业务逻辑仍由应用接入。C 系列来自 Continuity Craft，随包保留 [MIT 许可](../dist/continuity-license.txt)。动效入口可单独导入，React 组件入口不加载绘制引擎。页面不可见时暂停绘制。WebGL 的具体表现取决于浏览器及设备。
+动效库提供 39 个 A 系列 SVG 演示、56 个 C 系列交互研究、10 个 P 系列 Canvas 场景和 6 个新增光影场景。分类按用途划分，条目只计一次。部分控件动画展示时间轴，业务逻辑仍由应用接入。C 系列基于 Continuity Craft 的交互和物理算法改编，示例文案及界面按折光规范调整，随包保留 [MIT 许可](../dist/continuity-license.txt)。动效入口可单独导入，React 组件入口不加载绘制引擎。页面不可见时暂停绘制。WebGL 的具体表现取决于浏览器及设备。
 
 ## 参考的浏览方式
 

@@ -102,13 +102,15 @@
   height: 100%;
   font-weight: 540;
   white-space: nowrap;
-  border-bottom: 3px solid transparent !important;
+  position: relative;
   padding: 4px 6px 0 !important;
 }
 .gallery :is(.gl-header nav, .gl-tabs) [aria-current],
 .gallery .gl-tabs [aria-pressed='true'] {
   color: var(--accent);
-  border-bottom-color: #00af8a !important;
+  text-decoration: underline;
+  text-underline-offset: 9px;
+  text-decoration-thickness: 2px;
   font-weight: 650;
 }
 .gallery :is(.gl-header nav, .gl-tabs, .gl-back, .gl-related) :hover,
@@ -117,7 +119,7 @@
 }
 .gl-git {
   margin-left: auto;
-  border: 1px solid var(--line);
+  background: var(--soft);
   padding: 5px 13px;
   border-radius: 9px;
   gap: 6px;
@@ -170,10 +172,8 @@
   font-size: 13px;
   min-height: 40px;
   height: 40px;
-  border: 1px solid var(--line);
   color: var(--ink);
   border-radius: 9px;
-  background: var(--paper);
 }
 .gl-search.fl .fl-control::placeholder {
   color: var(--mute);
@@ -187,6 +187,7 @@
   color: var(--mute);
 }
 .gl-search > svg {
+  z-index: 1;
   left: 10px;
   pointer-events: none;
 }
@@ -268,7 +269,8 @@
   gap: 16px;
 }
 .gl-pill {
-  border: 1px solid var(--line);
+  background: var(--soft);
+  padding: 3px;
   border-radius: 9px;
   gap: 0;
 }
@@ -278,7 +280,7 @@
 .gl-pill .gl-icon[aria-pressed='true'] {
   background: var(--on);
   color: var(--accent);
-  box-shadow: 0 0 0 1px #23b18f60;
+  font-weight: 650;
 }
 .gl-pill .gl-icon[aria-pressed='true'] svg {
   fill: currentColor;
@@ -304,7 +306,7 @@
 .gl-thumb {
   background:
     radial-gradient(#97b8ad31 0.65px, transparent 1px) 0 0/10px 10px,
-    #f6faf9;
+    var(--soft);
   aspect-ratio: 5/3;
   position: relative;
   overflow: hidden;
@@ -313,16 +315,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color-scheme: light;
   contain: strict;
-}
-.gl-thumb::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 1px solid #70899e2b;
-  border-radius: inherit;
-  pointer-events: none;
 }
 .gl-thumb .gl-scale {
   position: absolute;
@@ -345,7 +338,7 @@
   min-height: 640px;
 }
 .gl-thumb:is([data-id='Area'], [data-id='Overview']) {
-  background-color: white;
+  background-color: var(--soft);
 }
 .gl-thumb[data-id='Area'] .gl-mini {
   padding: 0;
@@ -356,25 +349,11 @@
 .gl-thumb[data-id='Overview'] .fl-select label {
   display: none;
 }
-.gl-thumb[data-id='Views'] {
-  background: linear-gradient(151deg, #fff 10%, #e3f8f2 60%, white);
-}
 .gl-thumb[data-id='Views'] .fl-segmented {
-  background: #ffffffb5;
-  box-shadow: 0 10px 20px #107f7828;
-  border-radius: 15px;
   width: 100%;
 }
 .gl-thumb[data-id='Views'] .fl-segmented button {
   flex: 1;
-  border-radius: 11px;
-  font-weight: 600;
-  min-height: 42px;
-}
-.gl-thumb[data-id='Views'] .fl-segmented button[aria-pressed='true'] {
-  background: linear-gradient(#05d9ae, #00aa87);
-  color: white;
-  box-shadow: 0 7px 14px #0aca9861;
 }
 .gl-thumb .gl-film {
   width: 100%;
@@ -392,7 +371,7 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  border: 1px solid #ffffff6b;
+  border: 0;
   background: #07121d66;
   color: white;
   border-radius: 6px;
@@ -433,7 +412,7 @@
 }
 .gl-tile:has(a:hover) .gl-thumb {
   box-shadow: 0 6px 18px #20394e1a;
-  outline: 1px solid #00b09277;
+  transform: translateY(-2px);
 }
 .gl-tile:has(a:hover) strong {
   color: var(--accent);
@@ -516,7 +495,7 @@
   min-width: 96px;
 }
 .gl-preview {
-  border: 1px solid var(--line);
+  background: var(--soft);
   border-radius: 14px;
   max-width: 100%;
   margin: auto;
@@ -764,26 +743,9 @@
   color: var(--accent);
   font-size: 14px;
 }
-.gl-thumb .gl-film > div {
-  min-width: 100%;
-}
-.gl-thumb:has(.gl-film) {
-  background: #f6f7fa;
-}
-.gl-thumb .gl-film:has(canvas),
-.gl-thumb .gl-film:has(.art) {
+/* The 15:8 stages bleed into the 5:3 thumbnail without letterboxing. */
+.gl-thumb:is([data-id^='A'], [data-id^='P']) .gl-film {
   min-width: 112.5%;
-}
-.gl-thumb:is(
-    [data-id='sphere'],
-    [data-id='atom'],
-    [data-id='silk'],
-    [data-id='ocean'],
-    [data-id='warp'],
-    [data-id='aurora']
-  )
-  .gl-film {
-  min-width: 100%;
 }
 .gl-preview:has(.gl-film) {
   max-width: min(100%, 950px, 103vh);

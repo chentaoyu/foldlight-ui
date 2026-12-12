@@ -5,7 +5,15 @@ type Chart = { label: string; data: readonly Datum[]; format?: (value: number) =
 const valid = (data: readonly Datum[]) =>
   data.length > 0 && data.every((d) => Number.isFinite(d.value) && d.value >= 0)
 const color = (d: Datum, i: number) =>
-  d.color ?? ['var(--vc-accent)', '#7392e6', '#e6a25d', '#b181d7', '#5cb8cb', '#da7982'][i % 6]
+  d.color ??
+  [
+    'var(--vc-accent)',
+    'var(--fl-series-blue)',
+    'var(--fl-series-orange)',
+    'var(--fl-series-purple)',
+    'var(--fl-series-cyan)',
+    'var(--fl-series-rose)',
+  ][i % 6]
 const fallback = <EmptyState title="暂无有效数据" />
 export function Progress({
   value,
@@ -46,7 +54,12 @@ export function BarChart({ data, label, format = String }: Chart) {
     </div>
   )
 }
-export function DonutChart({ data, label, format = String, center }: Chart & { center?: ReactNode }) {
+export function DonutChart({
+  data,
+  label,
+  format = String,
+  center,
+}: Chart & { center?: ReactNode }) {
   const sum = data.reduce((s, d) => s + d.value, 0)
   if (!valid(data) || !sum || !Number.isFinite(sum)) return fallback
   let start = 0
@@ -195,7 +208,11 @@ export function SparkStat({
   display?: ReactNode
   change?: number
 }) {
-  if (!values.length || !values.every(Number.isFinite) || (change != null && !Number.isFinite(change)))
+  if (
+    !values.length ||
+    !values.every(Number.isFinite) ||
+    (change != null && !Number.isFinite(change))
+  )
     return fallback
   return (
     <Card className="fl-spark">
@@ -218,7 +235,13 @@ export function Gauge({ label, value, max = 100 }: { label: string; value: numbe
   const pct = (value / max) * 100
   return (
     <div className="fl-gauge">
-      <svg viewBox="0 0 120 68" fill="none" aria-hidden="true" strokeWidth="10" strokeLinecap="round">
+      <svg
+        viewBox="0 0 120 68"
+        fill="none"
+        aria-hidden="true"
+        strokeWidth="10"
+        strokeLinecap="round"
+      >
         <path d="M8 60A52 52 0 0 1 112 60" stroke="var(--vc-rule)" />
         {pct > 0 && (
           <path

@@ -56,6 +56,14 @@ try {
     await canvas.waitFor()
     await fit()
     const data = () => canvas.evaluate((c) => c.toDataURL())
+    const original = await data()
+    await choose(page.getByRole('combobox', { name: '主题' }), '02')
+    await page.waitForFunction(
+      (previous) => document.querySelector('.gl-preview canvas')?.toDataURL() !== previous,
+      original,
+    )
+    await button('切换深色').click()
+    await page.locator('.gallery[data-dark=true]').waitFor()
     const paused = await data()
     await button('播放').click()
     await page.waitForFunction(
@@ -71,6 +79,9 @@ try {
     assert.equal(await page.getByRole('slider').inputValue(), '0')
     await button('代码').click()
     assert.match(await page.locator('pre').innerText(), /mountMotion[\s\S]*"speed": 2/)
+    assert.match(await page.locator('pre').innerText(), /"theme": "cinnabar"/)
+    assert.match(await page.locator('pre').innerText(), /"mode": "dark"/)
+    await button('切换浅色').click()
     await page.locator('.gl-logo').click()
     await tiles.first().waitFor()
     if (width <= 900) await button('打开分类').click()
@@ -122,7 +133,9 @@ try {
           page.on('console', (m) => {
             if (m.type() === 'error') errors.push([id, m.text().slice(0, 120)])
           })
-          await page.goto(live || pathToFileURL('preview/foldlight-ui.html').href, { timeout: 55000 })
+          await page.goto(live || pathToFileURL('preview/foldlight-ui.html').href, {
+            timeout: 55000,
+          })
           await page.locator('.gl-tile').first().waitFor()
           await prev.close()
         }
@@ -131,7 +144,8 @@ try {
           .waitForFunction(
             (k) =>
               document.querySelector('.gl-detail h1') &&
-              document.querySelector('.gl-detail .gl-row small').textContent.trim() === k + ' / 264',
+              document.querySelector('.gl-detail .gl-row small').textContent.trim() ===
+                k + ' / 264',
             ids.indexOf(key) + 1,
           )
           .catch(async (err) => {
@@ -146,7 +160,31 @@ try {
         if (motionIds.includes(key)) {
           await page.locator('.gl-preview .gl-film>div').waitFor()
           await page.getByRole('slider').press('End')
-        } else await page.locator('.gl-preview>.starter').waitFor()
+        } else {
+          const sample = page.locator('.gl-preview>.starter')
+          await sample.waitFor()
+          const framed = await sample
+            .locator('input, textarea, button, [role=combobox], [role=tab], [contenteditable=true]')
+            .evaluateAll((els) =>
+              els
+                .filter((el) => {
+                  const css = getComputedStyle(el)
+                  return (
+                    el.getClientRects().length &&
+                    css.visibility !== 'hidden' &&
+                    css.opacity !== '0' &&
+                    [
+                      css.borderTopWidth,
+                      css.borderRightWidth,
+                      css.borderBottomWidth,
+                      css.borderLeftWidth,
+                    ].some((v) => parseFloat(v) > 0)
+                  )
+                })
+                .map((el) => el.outerHTML.slice(0, 90)),
+            )
+          assert.deepEqual(framed, [], id + ' has framed controls ' + framed.join(', '))
+        }
         await fit()
         if (errors.length) throw new Error(JSON.stringify(errors.slice(0, 4)))
       }
