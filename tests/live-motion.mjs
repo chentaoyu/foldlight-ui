@@ -4,18 +4,27 @@ import assert from 'node:assert/strict'
 const b = await (process.env.ENGINE === 'webkit'
   ? webkit.launch()
   : chromium.launch({ channel: 'chrome' }))
-const url = pathToFileURL('preview/foldlight-ui.html').href
+const url = process.env.FOLDLIGHT_URL || pathToFileURL('preview/foldlight-ui.html').href
 try {
-  const p = await b.newPage({ viewport: { width: 1360, height: 950 }, offline: true })
+  const p = await b.newPage({
+    viewport: { width: 1360, height: 950 },
+    offline: !process.env.FOLDLIGHT_URL,
+  })
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text())
+  })
   p.setDefaultTimeout(5500)
+  p.setDefaultNavigationTimeout(55000)
   const demo = p.locator('.ml-demo')
   const btn = (name) => demo.getByRole('button', { name, exact: true })
   const screenshot = async (name) => {
     if (process.env.SHOTS) await demo.screenshot({ path: process.env.SHOTS + '/' + name + '.png' })
   }
   await p.goto(url + '#gallery/lab/sphere/live')
+  await p.waitForFunction(() => location.hash === '#components/sphere?view=live')
+  await p.getByRole('button', { name: '动效应用', pressed: true }).waitFor()
   const plot = demo.locator('.fl-orbit-plot canvas')
   await plot.waitFor()
   await btn('暂停').click()
@@ -29,7 +38,7 @@ try {
   await demo.locator('.fl-orbit-info button').first().click()
   assert.match(await demo.locator('.fl-orbit-info').innerText(), /N2048/)
   await screenshot('dense')
-  await btn('查看实体详情').click()
+  await btn('查看实体详情').press('Enter')
   await p
     .locator('dialog[open] [data-phase=in] canvas:not([hidden])')
     .waitFor({ state: 'attached' })
@@ -37,8 +46,7 @@ try {
   await p.keyboard.press('Escape')
   await p.locator('dialog[open] [data-phase=out]').waitFor({ state: 'attached' })
   await p.locator('dialog').waitFor({ state: 'hidden' })
-  if (process.env.ENGINE !== 'webkit')
-    assert.equal(await btn('查看实体详情').evaluate((el) => el === document.activeElement), true)
+  assert.equal(await btn('查看实体详情').evaluate((el) => el === document.activeElement), true)
   await btn('弹窗开合').click()
   await btn('隐藏卡片').click()
   await btn('显示卡片').click()
@@ -74,8 +82,25 @@ try {
   await btn('查看实体详情').click()
   assert.equal(await demo.locator('dialog[open] canvas:not([hidden])').count(), 0)
   await btn('完成').click()
+  for (const [id, tab, source] of [
+    ['P02', '数据传输', 'createFlow'],
+    ['P09', '页面切换', 'Transition'],
+    ['P10', '页面切换', 'Transition'],
+    ['Dialog', '弹窗开合', 'Dialog'],
+    ['sphere', '关系球', 'ParticleSphere'],
+  ]) {
+    const hash = '#components/' + id + '?view=live'
+    await p.goto(url + hash)
+    await p.locator('.gl-detail[data-entry="' + id + '"] .ml-demo').waitFor()
+    assert.equal(new URL(p.url()).hash, hash)
+    assert.equal(await btn(tab).getAttribute('aria-pressed'), 'true')
+    await demo.getByText('查看接入代码').click()
+    assert.ok((await demo.locator('pre').innerText()).includes(source))
+    await btn('复制接入代码').waitFor()
+  }
   await btn('添加示例关系球 → Studio').click()
   await p.locator('.fs-editor .fl-orbit').waitFor()
+  assert.equal(new URL(p.url()).hash, '#studio/canvas')
   await p.getByRole('button', { name: '预览', exact: true }).click()
   await p.locator('.fs-editor .fl-orbit-info button').first().click()
   await p.locator('.fl-orbit-info h3').filter({ hasText: '光学模组' }).waitFor()

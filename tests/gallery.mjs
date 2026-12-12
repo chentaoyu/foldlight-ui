@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium, webkit, firefox } from 'playwright'
 import { pathToFileURL } from 'node:url'
+import { details, recipes } from './ia-catalog.mjs'
 import { choose } from './choose.mjs'
 import { motionIds } from '../dist/motion.js'
 import * as animations from '../dist/animation.js'
@@ -12,25 +13,38 @@ const motionEntries = new Map(
   ),
 )
 const live = process.env.FOLDLIGHT_URL
+const base = live || pathToFileURL('preview/foldlight-ui.html').href
+const components = details.filter((r) => r.root === 'components')
+const pages = details.filter((r) => r.cat === 'pages')
+const scenes = details.filter((r) => r.root === 'scenes')
+const examples = [...components, ...pages, ...recipes]
+const entryId = (row) => row.legacy.split('/').at(-1)
+assert.equal(examples.length, 264)
+assert.equal(new Set(examples.map(entryId)).size, 264)
 const engine = process.env.ENGINE || 'chromium'
 const b = await { chromium, webkit, firefox }[engine].launch(
   engine === 'chromium' ? { channel: 'chrome' } : {},
 )
 try {
   for (const width of [1440, 390, 320]) {
-    let page = await b.newPage({
-      viewport: { width, height: 900 },
-      offline: !live,
-      reducedMotion: 'reduce',
-    })
-    page.setDefaultTimeout(5000)
-    let id = 'gallery'
+    let id = 'home'
     const errors = []
-    page.on('pageerror', (e) => errors.push([id, e.message.slice(0, 130)]))
-    page.on('console', (m) => {
-      if (m.type() === 'error') errors.push([id, m.text().slice(0, 120)])
-    })
-    await page.goto(live || pathToFileURL('preview/foldlight-ui.html').href, { timeout: 55000 })
+    async function open() {
+      const page = await b.newPage({
+        viewport: { width, height: 900 },
+        offline: !live,
+        reducedMotion: 'reduce',
+      })
+      page.setDefaultTimeout(5000)
+      page.on('pageerror', (e) => errors.push([id, e.message.slice(0, 130)]))
+      page.on('console', (m) => {
+        if (m.type() === 'error') errors.push([id, m.text().slice(0, 120)])
+      })
+      await page.goto(base, { timeout: 55000 })
+      await page.locator('.ia-hero').waitFor()
+      return page
+    }
+    let page = await open()
     const button = (name) => page.getByRole('button', { name, exact: true })
     const go = async (hash) => {
       await page.evaluate((h) => (location.hash = h), hash)
@@ -41,25 +55,50 @@ try {
           throw err
         })
     }
-    const tiles = page.locator('.gl-tile')
-    await tiles.first().waitFor()
-    const ids = await page.locator('.gl-thumb').evaluateAll((els) => els.map((el) => el.dataset.id))
-    assert.equal(new Set(ids).size, 264)
-    assert.equal(await page.locator('.gallery').getAttribute('data-paused'), 'true')
+    const menu = (name) => page.locator('header.ia-top').getByRole('link', { name, exact: true })
+    const grid = page.locator('.ia-grid[data-list]')
+    const cards = grid.locator('article.ia-card')
+    const links = cards.locator('.ia-pad > h2 > a')
+    async function catalog(rows) {
+      await grid.locator('.ia-pad > h2 > a[href^="' + rows[0].hash + '"]').waitFor()
+      assert.deepEqual(
+        await links.evaluateAll((els) => els.map((a) => a.hash.split('?')[0])),
+        rows.map((r) => r.hash),
+      )
+      assert.deepEqual(
+        await cards.locator('.gl-thumb').evaluateAll((els) => els.map((el) => el.dataset.id)),
+        rows.filter((r) => r.root !== 'scenes').map(entryId),
+      )
+      await fit()
+    }
     const fit = async () =>
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         width + ' overflow ' + id,
       )
     await fit()
+    await menu('Studio').click()
+    await menu('页面模板').click()
+    await catalog(pages)
+    await menu('场景').click()
+    await catalog(scenes)
+    await menu('组件').click()
+    await catalog(components)
+    await grid.locator('.gl-thumb[data-id=sphere] canvas').waitFor()
+    assert.equal(await page.locator('.gallery').getAttribute('data-paused'), 'true')
     await button('列表视图').click()
+    assert.equal(await grid.getAttribute('data-list'), 'true')
+    assert.equal(await cards.count(), 189)
+    assert.equal(await cards.locator('.gl-thumb').count(), 0)
     await button('收藏点云球体').click()
     await page.reload({ timeout: 55000 })
     await button('取消收藏点云球体').waitFor()
-    if (width <= 900) await button('打开分类').click()
-    await page.locator('.gl-rail a[href="#gallery/favorites"]').click()
-    await page.waitForFunction(() => document.querySelectorAll('.gl-tile').length === 1)
-    await page.locator('.gl-caption a').first().click()
+    await button('我的收藏').click()
+    const favorites = page.locator('.ia-finder [role=option]')
+    await favorites.first().waitFor()
+    assert.equal(await favorites.count(), 1)
+    assert.equal(await favorites.getAttribute('href'), '#components/sphere')
+    await favorites.click()
     const canvas = page.locator('.gl-preview canvas')
     await canvas.waitFor()
     await fit()
@@ -75,7 +114,8 @@ try {
     const paused = await data()
     await button('播放').click()
     await page.waitForFunction(
-      () => document.querySelector('.gl-controls input[type=range]').value !== '42',
+      (previous) => document.querySelector('.gl-preview canvas')?.toDataURL() !== previous,
+      paused,
     )
     await button('暂停').click()
     assert.notEqual(await data(), paused)
@@ -90,29 +130,41 @@ try {
     assert.match(await page.locator('pre').innerText(), /theme="cinnabar"/)
     assert.match(await page.locator('pre').innerText(), /mode="dark"/)
     await button('切换浅色').click()
-    await page.locator('.gl-logo').click()
-    await tiles.first().waitFor()
-    if (width <= 900) await button('打开分类').click()
-    else await page.keyboard.press('/')
-    await page.getByLabel('搜索示例').fill('联动下拉')
-    await page.getByLabel('搜索示例').press('Enter')
+    await menu('Foldlight UI 首页').click()
+    await page.locator('.ia-hero').waitFor()
+    assert.equal(new URL(page.url()).hash, '#home')
+    await page.keyboard.press('/')
+    await page.getByLabel('搜索组件、场景、模板').fill('联动下拉')
+    await page.locator('.ia-finder [role=option][href="#scenes/booking"]').waitFor()
+    await page.keyboard.press('Escape')
+    await menu('场景').click()
+    const search = page.getByLabel('在当前分类搜索')
+    await search.fill('联动下拉')
+    await search.press('Enter')
+    await page.locator('.case-page [data-entry=Regions]').waitFor()
     await choose(page.getByRole('combobox', { name: '区域' }), { label: '华南' })
     assert.match(await page.getByRole('combobox', { name: '城市' }).innerText(), /广州/)
     await fit()
-    await page.locator('.gl-back').first().click()
-    await tiles.first().waitFor()
-    assert.equal(await tiles.count(), 1)
-    await page.locator('.gl-logo').click()
-    await page.locator('.gl-tabs [href="#gallery/particles"]').click()
-    await page.waitForFunction(() => document.querySelectorAll('.gl-tile').length === 14)
-    await page.locator('.gl-caption a').last().click()
+    await page.locator('.case-page .gl-intro .gl-back').click()
+    await links.first().waitFor()
+    assert.equal(await search.inputValue(), '联动下拉')
+    assert.equal(await cards.count(), 1)
+    await menu('组件').click()
+    await menu('粒子').click()
+    await grid.locator('a[href$="?cat=particles"]').first().waitFor()
+    assert.equal(await cards.count(), 14)
+    await links.last().evaluate((a) => a.scrollIntoView({ block: 'center' }))
+    const scroll = await page.evaluate(() => scrollY)
+    assert(scroll > 100)
+    await links.last().click()
     await page.locator('.gl-preview').waitFor()
     await page.getByRole('link', { name: '下一个示例' }).click()
     await page.locator('.gl-detail h1').filter({ hasText: '点云球体' }).waitFor()
-    await page.locator('.gl-back').first().click()
-    await tiles.first().waitFor()
-    assert(await page.evaluate(() => scrollY > 100))
-    await go('#gallery/form/Select')
+    assert.equal(new URL(page.url()).hash, '#components/sphere?cat=particles')
+    await page.locator('.detail-nav .gl-back').click()
+    await links.last().waitFor()
+    assert(Math.abs((await page.evaluate(() => scrollY)) - scroll) <= 1, 'particle list scroll')
+    await go('#components/Select')
     await button('属性 API').click()
     assert.match(await page.locator('.gl-detail table').innerText(), /multiple/)
     await button('预览').click()
@@ -126,45 +178,32 @@ try {
     assert.equal(await page.locator('.gl-preview>.starter').getAttribute('data-mode'), 'dark')
     await fit()
     if (width === 1440) {
-      for (const key of ids) {
+      for (const [i, row] of examples.entries()) {
+        const key = entryId(row)
         id = key
         // Split long sweeps across documents to stay below browser navigation throttles.
-        if (ids.indexOf(key) > 0 && ids.indexOf(key) % 70 === 0) {
+        if (i && i % 70 === 0) {
           const prev = page
-          page = await b.newPage({
-            viewport: { width, height: 900 },
-            offline: !live,
-            reducedMotion: 'reduce',
-          })
-          page.setDefaultTimeout(5000)
-          page.on('pageerror', (e) => errors.push([id, e.message.slice(0, 130)]))
-          page.on('console', (m) => {
-            if (m.type() === 'error') errors.push([id, m.text().slice(0, 120)])
-          })
-          await page.goto(live || pathToFileURL('preview/foldlight-ui.html').href, {
-            timeout: 55000,
-          })
-          await page.locator('.gl-tile').first().waitFor()
+          page = await open()
           await prev.close()
         }
-        await go('#gallery/all/' + key)
-        await page
-          .waitForFunction(
-            (k) =>
-              document.querySelector('.gl-detail h1') &&
-              document.querySelector('.gl-detail .gl-row small').textContent.trim() ===
-                k + ' / 264',
-            ids.indexOf(key) + 1,
+        await go(row.hash)
+        const panel = page.locator('.gl-detail[data-entry="' + key + '"]')
+        await panel.waitFor()
+        if (row.cat === 'recipe') {
+          assert.equal(await panel.locator('h2').first().innerText(), row.title)
+          assert.equal(
+            await page.locator('.case-page h1').innerText(),
+            scenes.find((s) => s.hash === row.hash).title,
           )
-          .catch(async (err) => {
-            console.log(
-              id,
-              page.url(),
-              await page.locator('.gl-row').allTextContents(),
-              errors.slice(-2),
-            )
-            throw err
-          })
+        } else {
+          const list = row.cat === 'pages' ? pages : components
+          assert.equal(await panel.locator('.gl-intro h1').innerText(), row.title)
+          assert.equal(
+            await panel.locator('.detail-nav small').textContent(),
+            list.indexOf(row) + 1 + ' / ' + list.length,
+          )
+        }
         if (motionIds.includes(key)) {
           await page.locator('.gl-preview .gl-film>div').waitFor()
           await page.getByRole('slider').first().press('End')
@@ -193,9 +232,18 @@ try {
             )
           assert.deepEqual(framed, [], id + ' has framed controls ' + framed.join(', '))
         }
-        await button('代码').click()
-        const source = await page.locator('.gl-detail pre code').innerText()
-        if (key !== 'html') {
+        await panel
+          .locator('.gl-tabs')
+          .getByRole('button', {
+            name: row.cat === 'recipe' ? '查看组合代码' : '代码',
+            exact: true,
+          })
+          .click()
+        const source = await panel.locator(':scope > pre code').innerText()
+        assert.equal(new URL(page.url()).hash, row.hash + '?view=code')
+        if (key === 'html') {
+          assert.match(source, /<!doctype html>/i)
+        } else {
           // Hand-drawn SVG recipes only use the stylesheet.
           const entry = motionEntries.get(key) ?? 'style.css'
           assert.ok(source.includes('@foldlight/ui/' + entry), key + ' import')
@@ -209,7 +257,25 @@ try {
         await fit()
         if (errors.length) throw new Error(JSON.stringify(errors.slice(0, 4)))
       }
-      console.log('PASS all', ids.length, 'detail routes including', motionIds.length, 'motions')
+      console.log(
+        'PASS all',
+        examples.length,
+        'detail routes including',
+        motionIds.length,
+        'motions',
+      )
+    }
+    for (const [hash, entry, kind] of [
+      ['#components/Select', 'Select', 'Select'],
+      ['#components/sphere', 'sphere', 'fx:sphere'],
+      ['#scenes/booking', 'Regions', 'recipe:Regions'],
+    ]) {
+      id = entry
+      await go(hash)
+      await page.locator('.gl-detail[data-entry="' + entry + '"] button.gl-send').click()
+      await page.locator('.fs-editor [data-selected][data-kind="' + kind + '"]').waitFor()
+      assert.equal(new URL(page.url()).hash, '#studio/canvas')
+      await fit()
     }
     assert.deepEqual(errors, [])
     console.log('PASS gallery', engine, width, live ? 'Pages' : 'offline')
