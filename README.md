@@ -4,27 +4,39 @@
 
 一套可离线使用的 Web 组件库和项目脚手架。默认主题「极光 Aurora」以深海蓝为底，薄荷色折带构成字母 F。11 套主题各有亮暗、常规和紧凑模式。浏览器预览、React 组件和静态网页使用同一组语义变量。
 
-[在线体验 Foldlight UI](https://chentaoyu.github.io/foldlight-ui/) · [版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.2.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
+[在线体验 Foldlight UI](https://chentaoyu.github.io/foldlight-ui/) · [版本与离线预览](https://github.com/chentaoyu/foldlight-ui/releases/tag/v0.3.0) · [图标 SVG](brand/icon.svg) · [图标 PNG](brand/icon.png) · [设计技能](skill/SKILL.md)
 
-**52 个 React 组件 · 40 个起步模板**　[按任务查模板与对照结果](docs/coverage.md) · [单组件用例](site/examples/)
+**59 个 React 组件 · 45 个起步模板**　[按任务查模板与对照结果](docs/coverage.md) · [单组件用例](site/examples/)
+
+## v0.3.0 交互示例
+
+| 模板 | 试用 |
+|---|---|
+| [万行数据表](https://chentaoyu.github.io/foldlight-ui/#ledger) | 下滑到第 10,000 行，按编号排序。点击已收款金额，输入数字后按回车，再撤销。 |
+| [流程画布](https://chentaoyu.github.io/foldlight-ui/#canvas) | 拖动节点，用「开始连线」指定目标。试着把末节点连到入口，查看循环校验。 |
+| [行情研究](https://chentaoyu.github.io/foldlight-ui/#markets) | 切换区间，滑动时间点查看 OHLC、成交量和换手率。 |
+| [渠道归因](https://chentaoyu.github.io/foldlight-ui/#attribution) | 选一条流向，再查看矩形区域占比。 |
+| [依赖关系](https://chentaoyu.github.io/foldlight-ui/#network) | 选择节点重排关联网络，在下表核对上下游方向。 |
+
+详见[组件参数、输入约束与接入示例](docs/advanced.md)。
 
 ![模板、颜色与源码切换](brand/showcase.png)
 
-在线预览使用 v0.2.0 的模拟数据。GitHub Pages 从 `gh-pages` 分支根目录提供 `index.html`，更新主分支不会自动替换线上预览。
+在线预览使用 v0.3.0 的模拟数据。GitHub Pages 从 `gh-pages` 分支根目录提供 `index.html`，更新主分支不会自动替换线上预览。
 
 ## 现有项目安装
 
 使用 GitHub CLI 下载版本包，在目标项目根目录执行。包内带编译后的 ESM、声明、CSS、图标、CLI 和起步模板。将下载的 tgz 放进项目的版本控制，方便其他开发机和 CI 复现依赖。
 
 ```sh
-gh release download v0.2.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
-npm install ./vendor/chentaoyu-foldlight-ui-0.2.0.tgz
+gh release download v0.3.0 -R chentaoyu/foldlight-ui --pattern 'chentaoyu-foldlight-ui-*.tgz' --dir vendor
+npm install ./vendor/chentaoyu-foldlight-ui-0.3.0.tgz
 ```
 
 也可用 Git 客户端安装固定标签。
 
 ```sh
-npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v0.2.0'
+npm install 'git+https://github.com/chentaoyu/foldlight-ui.git#v0.3.0'
 ```
 
 React 18 或 19 项目在应用入口引入一次 CSS。Next.js App Router 可以在根布局引入 CSS，交互式组件的回调放在客户端组件内。
@@ -58,22 +70,22 @@ npm run dev
 
 运行 `npx foldlight list templates` 查看完整目录，运行 `npx foldlight list components` 查看可导入的 React 组件。
 
-- 经营　dashboard、customers、analytics、performance、reports、board
+- 经营　ledger、attribution、dashboard、customers、analytics、performance、reports、board
 - 系统　settings、auth、integrations、notifications
 - 网站　landing、html、help
 - 安全　secrets、security、video、audit、policies
 - 营销　mail、campaigns、content、segments
-- 智能体　agents、pipeline、evaluation、workflow、review、comparison、runs、datasets
-- 财务　finance、spending、team-spend、subscriptions、approvals、transactions、cards、invoices、goals、forecast
+- 智能体　canvas、network、agents、pipeline、evaluation、workflow、review、comparison、runs、datasets
+- 财务　markets、finance、spending、team-spend、subscriptions、approvals、transactions、cards、invoices、goals、forecast
 
-[全部模板及具体操作](docs/coverage.md)中，html 直接打开 index.html，其余 39 个为 React + TypeScript + Vite 示例，带可编辑的 App.tsx 和本地 `vendor/foldlight-ui` 运行库快照，新项目能独立移动。接入后端时用项目真实数据替换示例，并按实际权限及错误路径验收。升级快照时用新版本包替换本地文件依赖。预览页上的命令适用于已安装 CLI 的目录。
+[全部模板及具体操作](docs/coverage.md)中，html 直接打开 index.html，其余 44 个为 React + TypeScript + Vite 示例，带可编辑的 App.tsx 和本地 `vendor/foldlight-ui` 运行库快照，新项目能独立移动。接入后端时用项目真实数据替换示例，并按实际权限及错误路径验收。升级快照时用新版本包替换本地文件依赖。预览页上的命令适用于已安装 CLI 的目录。
 
 ## 按需引用
 
 | 入口 | 能力 |
 |---|---|
 | `@chentaoyu/foldlight-ui` | 无框架依赖的 themes、themeId、getTokens、themeCSS、applyTheme |
-| `@chentaoyu/foldlight-ui/react` | [52 个具名组件](docs/coverage.md)，包括表单、布局、图表、反馈、导航、编辑与财务模块 |
+| `@chentaoyu/foldlight-ui/react` | [59 个具名组件](docs/coverage.md)，包括表单、布局、图表、反馈、导航、编辑与财务模块 |
 | `@chentaoyu/foldlight-ui/catalog` | catalog、getBrief、searchVisuals。48 个任务、77 项元素检查、16 个分类、221 个视觉参考 |
 | `@chentaoyu/foldlight-ui/style.css` | 限定在 .fl 内的语义变量和组件样式 |
 | `@chentaoyu/foldlight-ui/icon.svg` | 品牌图标，可作为站点图标 |

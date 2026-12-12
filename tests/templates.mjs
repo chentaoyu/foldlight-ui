@@ -35,7 +35,108 @@ try {
       await go(key)
       await fits(key)
       assert.match(await p.locator('.command code').innerText(), new RegExp('--template ' + key + ' '))
+      assert.equal(new URL(p.url()).hash, '#' + key)
       switch (key) {
+        case 'ledger': {
+          const view = scope.locator('.fl-data-grid')
+          const count = await view.locator('tbody tr').count()
+          assert(count < 30 && count > 5)
+          const first = view.locator('tbody tr[aria-rowindex] td').first()
+          const left = (await first.boundingBox()).x
+          await view.evaluate((el) => {
+            el.scrollTop = el.scrollHeight
+            el.scrollLeft = el.scrollWidth
+          })
+          await view.getByText('F10000', { exact: true }).waitFor()
+          assert(Math.abs((await first.boundingBox()).x - left) < 2)
+          await click('编号')
+          await click('编号')
+          assert.equal(await first.innerText(), 'F10000')
+          await field('查找客户或编号').fill('F00001')
+          await see('匹配 1 行')
+          const btn = scope.getByRole('button', { name: '编辑 已收款 · F00001' })
+          await view.evaluate((el) => (el.scrollLeft = 492))
+          await btn.click()
+          const edit = field('已收款 · F00001')
+          await edit.fill('30000')
+          await edit.press('Enter')
+          await see('不超过合同额')
+          await edit.fill('12456')
+          await edit.press('Enter')
+          await see('12,456')
+          await see('7,544')
+          await click('撤销上次修改')
+          await see('10,000')
+          await btn.click()
+          await edit.fill('1')
+          await edit.press('Escape')
+          assert.match(await btn.innerText(), /10,000/)
+          break
+        }
+        case 'markets':
+          await click('10 日')
+          await field('模拟行情 时间点').press('Home')
+          await see('12/21')
+          await field('成交情况 时间点').press('Home')
+          assert.equal(await field('成交情况 时间点').inputValue(), '0')
+          break
+        case 'attribution':
+          await click('12 月')
+          await see('944 单')
+          await click('搜索 → 复购 · 310')
+          await click('搜索 · 新客 230')
+          await see('24.4%')
+          break
+        case 'network':
+          await click('数据仓库')
+          await see('数据仓库 · 直连 4 个节点')
+          await field('显示下游关联').uncheck()
+          await see('数据仓库 · 直连 1 个节点')
+          break
+        case 'canvas': {
+          const node = scope.getByRole('button', { name: '接收文件', exact: true })
+          await node.focus()
+          await node.press('ArrowRight')
+          assert.equal(await node.evaluate((n) => n.style.left), '34px')
+          await click('撤销')
+          assert.equal(await node.evaluate((n) => n.style.left), '24px')
+          if (width === 1440) {
+            await node.scrollIntoViewIfNeeded()
+            const box = await node.boundingBox()
+            await p.mouse.move(box.x + 35, box.y + 20)
+            await p.mouse.down()
+            await p.mouse.move(box.x + 55, box.y + 40, { steps: 4 })
+            await p.mouse.up()
+            assert.equal(await node.evaluate((n) => n.style.left), '44px')
+          }
+          await click('合并复核')
+          await click('开始连线')
+          await click('接收文件')
+          await see('无法连接')
+          await click('取消连线')
+          await click('断开 接收文件 → 识别版面')
+          await see('4 条连线')
+          await click('接收文件')
+          await click('开始连线')
+          await click('识别版面')
+          await see('5 条连线')
+          await field('节点名称').fill('新任务')
+          await click('添加节点')
+          await see('6 个节点')
+          await click('删除节点')
+          await see('5 个节点')
+          await click('全览')
+          assert(await scope.locator('.fl-board').evaluate((n) => n.scrollWidth <= n.clientWidth + 1))
+          await click('回放流程')
+          await click('暂停回放')
+          await see('继续回放')
+          await click('继续回放')
+          if (width === 1440) await scope.getByText('回放完成 · 5 个节点').waitFor({ timeout: 7000 })
+          await click('结束')
+          const url = await scope.locator('a[download]').getAttribute('href')
+          assert.equal(JSON.parse(decodeURIComponent(url.split(',')[1])).edges.length, 5)
+          break
+        }
         case 'dashboard':
         case 'customers':
         case 'settings':
@@ -241,7 +342,7 @@ try {
     await p.getByRole('button', { name: '组件', exact: true }).click()
     if (width === 1440) {
       const names = await p.locator('.part-picker option').allTextContents()
-      assert.equal(names.length, 53)
+      assert.equal(names.length, 60)
       for (const name of names.slice(1)) {
         await p.getByLabel('查看组件用法').selectOption(name)
         await scope.locator('h2').first().waitFor()

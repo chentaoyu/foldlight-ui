@@ -1470,3 +1470,208 @@
   font-size: clamp(20px, 3vw, 30px);
   line-height: 1.3;
 }
+
+.fl .fl-data-grid,
+.fl .fl-board {
+  border: var(--fl-border);
+  border-radius: var(--vc-radius);
+  overflow: auto;
+  isolation: isolate;
+  position: relative;
+  max-width: 100%;
+  background: var(--vc-surface);
+}
+.fl .fl-data-grid table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  text-align: left;
+}
+.fl .fl-data-grid :is(th, td) {
+  padding: 0 12px;
+  height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-block-end: var(--fl-border);
+  background: var(--vc-surface);
+}
+.fl .fl-data-grid thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.fl .fl-data-grid th {
+  font-weight: 600;
+  background: var(--fl-soft);
+}
+.fl .fl-data-grid thead tr:first-child th {
+  color: var(--vc-muted);
+  font-size: 13px;
+  border-right: var(--fl-border);
+}
+.fl .fl-data-grid :is(th, td)[data-frozen='true'] {
+  position: sticky;
+  z-index: 1;
+  border-right: var(--fl-border);
+}
+.fl .fl-data-grid tbody tr:is(:hover, :focus-within) td {
+  background: var(--fl-soft);
+}
+.fl .fl-data-grid :is(button, td > div) {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 42px;
+}
+.fl .fl-data-grid button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 40px;
+  text-align: inherit;
+  padding: 0;
+}
+.fl .fl-data-grid button:focus-visible {
+  outline-offset: -3px;
+}
+.fl .fl-data-grid button span,
+.fl .fl-data-grid button:hover {
+  color: var(--vc-accent);
+}
+.fl .fl-data-grid input {
+  width: 100%;
+  background: var(--vc-surface);
+  padding: 5px 7px;
+  border: var(--fl-border);
+  border-radius: 5px;
+}
+.fl .fl-data-grid input[aria-invalid='true'] {
+  outline-color: var(--vc-danger);
+}
+.fl .fl-plot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 14px;
+}
+.fl .fl-plot-scroll {
+  overflow: auto;
+}
+.fl .fl-plot svg {
+  width: 100%;
+  min-width: 0;
+  display: block;
+}
+.fl .fl-plot svg text {
+  fill: var(--vc-muted);
+  font: 13px var(--vc-font);
+}
+.fl .fl-plot input[type='range'] {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.fl .fl-route {
+  border: var(--fl-border);
+  background: var(--vc-surface);
+  border-radius: 8px;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+.fl .fl-route[aria-pressed='true'],
+.fl .fl-route:hover {
+  color: var(--vc-accent);
+  background: var(--fl-soft);
+  border-color: currentColor;
+}
+.fl .fl-tiles {
+  position: relative;
+  height: clamp(240px, 28vw, 380px);
+  margin: 0 0 10px;
+}
+.fl .fl-tiles button {
+  position: absolute;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  border: 2px solid var(--vc-surface);
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+.fl .fl-tiles button:is(:hover, [aria-pressed='true']) {
+  box-shadow: inset 0 0 0 2px var(--vc-accent);
+}
+.fl .fl-tiles button:focus-visible {
+  outline-offset: -5px;
+}
+.fl .fl-board {
+  max-height: 420px;
+  background-color: var(--vc-canvas);
+  background-image: radial-gradient(var(--vc-rule) 1px, transparent 1.4px);
+  background-size: 16px 16px;
+}
+.fl .fl-flow-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+  border: 1px solid var(--vc-rule);
+  border-radius: 12px;
+  padding: 10px;
+  color: var(--vc-ink);
+  background: var(--vc-surface);
+  box-shadow: 0 5px 14px #06192f12;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.fl .fl-flow-node:active {
+  cursor: grabbing;
+  z-index: 2;
+}
+.fl .fl-flow-node b {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 14px;
+}
+.fl .fl-flow-node span {
+  background: var(--fl-soft);
+  border-radius: 8px;
+  color: var(--vc-accent);
+  padding: 7px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.fl .fl-flow-node[aria-pressed='true'] {
+  border-color: var(--vc-accent);
+  box-shadow: 0 0 0 3px var(--fl-soft);
+}
+.fl .fl-flow-node[data-running='true'] {
+  background: var(--vc-accent);
+  color: var(--vc-on-accent);
+}
+
+.fl .fl-tiles button {
+  container-type: size;
+}
+@container (max-width: 70px) or (max-height: 58px) {
+  .fl .fl-tiles button b {
+    display: none;
+  }
+}
+@container (max-width: 36px) or (max-height: 20px) {
+  .fl .fl-tiles button span {
+    display: none;
+  }
+}

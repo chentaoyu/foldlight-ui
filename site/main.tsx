@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { themes } from '../dist/index.js'
 import { catalog, getBrief, searchVisuals } from '../dist/catalog.js'
@@ -198,7 +198,25 @@ function Components() {
   )
 }
 function Studio() {
-  const [index, setIndex] = useState(0)
+  const hashIndex = () =>
+    Math.max(
+      0,
+      pages.findIndex((p) => location.hash === '#' + p.key),
+    )
+  const [index, setIndex] = useState(hashIndex)
+  useEffect(() => {
+    function navigate() {
+      if (!location.hash || pages.some((p) => '#' + p.key === location.hash)) {
+        setIndex(hashIndex())
+        setTab('templates')
+        setCode(false)
+        search('')
+        filter('')
+      }
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [])
   const [query, search] = useState('')
   const [group, filter] = useState('')
   const [part, selectPart] = useState('')
@@ -208,6 +226,7 @@ function Studio() {
       [p.key, p.label, p.group].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
   )
   function choose(p: (typeof pages)[number]) {
+    if (location.hash !== '#' + p.key) history.pushState(null, '', '#' + p.key)
     setIndex(pages.indexOf(p))
     setTab('templates')
     setCode(false)
@@ -315,7 +334,11 @@ function Studio() {
                   >
                     <i className={'wire ' + p.key} aria-hidden="true" />
                     {p.label}
-                    <small aria-hidden="true">{p.group}</small>
+                    <small aria-hidden="true">
+                      {['ledger', 'markets', 'canvas', 'attribution', 'network'].includes(p.key)
+                        ? 'v0.3'
+                        : p.group}
+                    </small>
                   </button>
                 ))}
               </div>

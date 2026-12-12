@@ -1,15 +1,15 @@
-# Foldlight UI v0.2.0 · 对照与使用索引
+# Foldlight UI v0.3.0 · 对照与使用索引
 
 对照日期为 2026-12-12。参考 [Ingot UI 组件与页面分类](https://ingotui.com/categories/page-templates)、[公开模板](https://ingotui.com/templates)及[官网](https://ingotui.com/)。这里只比较可见的任务类型，折光独立编写代码、交互、示例数据和图形。
 
 | 口径 | Ingot UI 公开页面 | 折光 |
 |---|---|---|
-| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 52 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
-| 页面 | 分类显示 188 条，另列 17 个免费示例 | 40 个可用 CLI 创建的模板，共 39 个 React 与 1 个 HTML |
+| 组件 | 总目录显示 4,128 项，跨系统、含多种页面和状态 | 59 个具名 React 导出，每个有[独立 TSX 用例](../site/examples/) |
+| 页面 | 分类显示 188 条，另列 17 个免费示例 | 45 个可用 CLI 创建的模板，共 44 个 React 与 1 个 HTML |
 | 视觉 | 11 套设计系统 | 11 组主题配色，复用同一组控件 |
-| 图表 | 499 个目录条目 | 趋势、柱形、环图、排名、漏斗、热力图、仪表盘等基础类型 |
+| 图表 | 499 个目录条目 | 趋势、柱形、环图、排名、漏斗、热力图、仪表盘、K 线、双轴、桑基、矩形树图与关系图 |
 
-两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库、Figma 图层和 MCP 服务。依赖关系图、复杂画布编排、实时视频流、企业级可编辑数据表、完整富文本排版和支付服务仍需专门实现。
+两边统计单位不同。折光不把配色、弹层开关和同表单不同模式重复计数。下表只表示有对应业务入口，不表示页面细节、可用功能或代码与对方相同。尚未覆盖全部付费变体、完整图标库、Figma 图层和 MCP 服务。多级流量布局、大规模图自动排版、实时任务调度、服务端分页、富文本排版和支付服务仍需专门实现。详见[进阶使用说明](advanced.md)。
 
 ## 17 个公开示例的场景映射
 
@@ -33,7 +33,7 @@
 |---|---|
 | 身份与支付 | AuthForm、PasswordInput、PaymentCard、InvoiceSummary |
 | 指标 | Stat、SparkStat、Progress |
-| 列表与表格 | DataTable、ActivityList、KeyValues、Pagination |
+| 列表与表格 | DataGrid、DataTable、ActivityList、KeyValues、Pagination |
 | 卡片与布局 | Theme、Grid、Row、Stack、Card、BudgetCard、Avatar |
 | 模态框 | Dialog、ConfirmDialog |
 | 抽屉 | Drawer |
@@ -42,10 +42,10 @@
 | 页头 | PageHeader |
 | 菜单 | ActionMenu |
 | 浮层 | Popover |
-| 编辑 | TagEditor、NoteEditor |
+| 编辑 | TagEditor、NoteEditor、WorkflowCanvas |
 | 反馈 | Skeleton、EmptyState、Alert、Toast |
 | 操作与标记 | Button、Badge、Accordion |
-| 图表 | Trend、BarChart、DonutChart、Funnel、Heatmap、Ranking、Gauge |
+| 图表 | Trend、BarChart、DonutChart、Funnel、Heatmap、Ranking、Gauge、CandleChart、DualAxisChart、SankeyChart、TreeMap、NetworkGraph |
 
 在预览的「组件」里选择名称，可看实时用例、复制源码、跳到使用此组件的模板。引入 `@chentaoyu/foldlight-ui/style.css` 并把选中的用例放在 `Theme` 内。图表使用传入的数值，柱形、环图和排名面向非负值。漏斗按从大到小的步骤展示。热力图用 null 表示空单元格。弹窗和抽屉由调用方控制开关。菜单以按钮组方式支持 Tab 与 Esc。
 
@@ -57,6 +57,8 @@
 
 | 模板源码 | CLI 名称 | 可试操作 |
 |---|---|---|
+| [万行数据表](../starters/ledger.tsx) | `ledger` | 虚拟滚动、分组表头、冻结、筛选、排序与编辑 |
+| [渠道归因](../starters/attribution.tsx) | `attribution` | 切换月份，高亮订单流向与占比 |
 | [经营看板](../starters/dashboard.tsx) | `dashboard` | 切换时段，打开每日明细 |
 | [客户管理](../starters/customers.tsx) | `customers` | 批量分派、撤销 |
 | [电商分析](../starters/analytics.tsx) | `analytics` | 切换渠道，联动订单、漏斗和留存 |
@@ -104,6 +106,8 @@
 
 | 模板源码 | CLI 名称 | 可试操作 |
 |---|---|---|
+| [流程画布](../starters/canvas.tsx) | `canvas` | 增删移动节点、连接、回放、撤销与 JSON 导出 |
+| [依赖关系](../starters/network.tsx) | `network` | 切换下游关联，按节点查看邻居 |
 | [智能体管理](../starters/agents.tsx) | `agents` | 搜索、暂停和恢复 |
 | [管线分析](../starters/pipeline.tsx) | `pipeline` | 切换任务及异常分组 |
 | [智能体评测](../starters/evaluation.tsx) | `evaluation` | 切换评测对象和阈值 |
@@ -117,6 +121,7 @@
 
 | 模板源码 | CLI 名称 | 可试操作 |
 |---|---|---|
+| [行情研究](../starters/markets.tsx) | `markets` | 按时间段查看价格与成交情况 |
 | [财务总览](../starters/finance.tsx) | `finance` | 切换账户与现金流 |
 | [支出分析](../starters/spending.tsx) | `spending` | 对比账期及各类别占比 |
 | [团队费用](../starters/team-spend.tsx) | `team-spend` | 按组调整预算与超支提醒 |

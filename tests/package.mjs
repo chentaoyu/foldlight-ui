@@ -12,7 +12,7 @@ try {
   const pkg = run(process.cwd(), 'npm', 'pack', '--silent', '--pack-destination', temp).trim()
   install(temp, join(temp, pkg))
   const cli = join(temp, 'node_modules', '.bin', 'foldlight')
-  assert.equal(run(temp, cli, 'list', 'components').trim().split('\n').length, 52)
+  assert.equal(run(temp, cli, 'list', 'components').trim().split('\n').length, 59)
   const registry = JSON.parse(readFileSync('starters/templates.json', 'utf8'))
   const list = run(temp, cli, 'list', 'templates')
     .trim()
