@@ -1,0 +1,210 @@
+{
+  "harbor": {
+    "经营概览": [
+      "Badge",
+      "Button",
+      "Card",
+      "CompareChart",
+      "DonutChart",
+      "Grid",
+      "Icon",
+      "PageHeader",
+      "Ranking",
+      "Row",
+      "Segmented",
+      "Select",
+      "SparkStat",
+      "Stack",
+      "Stat",
+      "Theme"
+    ],
+    "渠道分析": [
+      "BarChart",
+      "Funnel",
+      "SankeyChart"
+    ],
+    "库存管理": [
+      "DataGrid",
+      "SearchField"
+    ],
+    "库存管理 → 搜索不存在的商品": [
+      "EmptyState"
+    ],
+    "库存管理 → 修改库存并回车": [
+      "Toast"
+    ]
+  },
+  "prism": {
+    "自选行情": [
+      "Badge",
+      "Button",
+      "CandleChart",
+      "Card",
+      "DualAxisChart",
+      "Icon",
+      "KeyValues",
+      "PageHeader",
+      "Popover",
+      "RangeField",
+      "Row",
+      "Segmented",
+      "Select",
+      "Stack",
+      "Theme",
+      "Trend"
+    ],
+    "自选行情 → 切换标的": [
+      "Skeleton"
+    ],
+    "行业分布": [
+      "Grid",
+      "Heatmap",
+      "TreeMap"
+    ],
+    "研究笔记": [
+      "NoteEditor",
+      "TagEditor"
+    ],
+    "研究笔记 → 保存笔记": [
+      "Alert",
+      "DataTable"
+    ]
+  },
+  "ledger": {
+    "费用概览": [
+      "Accordion",
+      "ActivityList",
+      "BudgetCard",
+      "Button",
+      "Card",
+      "Icon",
+      "PageHeader",
+      "PaymentCard",
+      "Progress",
+      "Segmented",
+      "Stack",
+      "Theme"
+    ],
+    "申请报销": [
+      "Checkbox",
+      "DateRange",
+      "FileDropzone",
+      "Input",
+      "RadioGroup",
+      "Row",
+      "Steps",
+      "Textarea"
+    ],
+    "申请报销 → 填入超预算金额": [
+      "Alert"
+    ],
+    "申请报销 → 选择 PDF 票据": [
+      "PdfViewer"
+    ],
+    "申请报销 → 填写并核对申请": [
+      "ConfirmDialog",
+      "InvoiceSummary"
+    ],
+    "费用明细": [
+      "Badge",
+      "DataTable"
+    ],
+    "费用明细 → 点击事由": [
+      "Drawer",
+      "KeyValues"
+    ]
+  },
+  "folio": {
+    "编审台": [
+      "ActionMenu",
+      "AgentTimeline",
+      "Avatar",
+      "Badge",
+      "Breadcrumbs",
+      "Button",
+      "Card",
+      "ChatComposer",
+      "Icon",
+      "MessageList",
+      "RichTextEditor",
+      "Row",
+      "Segmented",
+      "SplitPane",
+      "Stack",
+      "Theme",
+      "TreeView"
+    ],
+    "编审台 → 提交审阅": [
+      "ActivityList",
+      "Alert"
+    ],
+    "素材库": [
+      "FileManager"
+    ]
+  },
+  "orbit": {
+    "成员": [
+      "Avatar",
+      "Button",
+      "Card",
+      "Grid",
+      "Icon",
+      "PageHeader",
+      "Pagination",
+      "Row",
+      "Segmented",
+      "SmartTable",
+      "Stack",
+      "Stat",
+      "Theme"
+    ],
+    "成员 → 按成员和角色筛选": [
+      "FilterBuilder"
+    ],
+    "成员 → 邀请成员": [
+      "ConditionalForm",
+      "Dialog"
+    ],
+    "角色权限": [
+      "KeyValues",
+      "PermissionMatrix"
+    ],
+    "账户安全": [
+      "PasswordInput",
+      "Switch",
+      "Tabs"
+    ],
+    "账户安全 → 找回账户": [
+      "AuthForm"
+    ]
+  },
+  "stage": {
+    "展板预览": [
+      "AppShell",
+      "Badge",
+      "Icon",
+      "PageCanvas",
+      "PageHeader",
+      "Row",
+      "Stack",
+      "Theme"
+    ],
+    "页面编辑": [
+      "PageBuilder"
+    ],
+    "审批流程": [
+      "WorkflowCanvas"
+    ],
+    "发布检查": [
+      "Button",
+      "Card",
+      "Gauge",
+      "Grid",
+      "NetworkGraph",
+      "Switch"
+    ],
+    "发布检查 → 复核并模拟发布": [
+      "Alert"
+    ]
+  }
+}

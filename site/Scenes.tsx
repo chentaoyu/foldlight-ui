@@ -222,6 +222,7 @@ export function Scenes({ name, choose, dark }: Selection) {
       <p>
         {brief.project} · {name}
       </p>
+      <a className="gl-back" href="#scenes">← 全部示例项目</a>
       <section className="case-brief">
         <ol className="case-steps">
           {brief.steps.map((step, i) => (

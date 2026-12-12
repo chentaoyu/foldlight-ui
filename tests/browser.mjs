@@ -84,6 +84,7 @@ try {
     await page.getByText('请缩短至 12 个字以内').waitFor()
     await fits()
     await page.getByRole('link', { name: '场景与视觉' }).click()
+    await page.locator('.gl-main a[href="#scenes/guide"]').click()
     await choose(page.getByLabel('业务场景'), { label: '市场日报' })
     await page.getByLabel('查找视觉参考').fill('V09')
     await page.getByText('1 条匹配', { exact: true }).waitFor()

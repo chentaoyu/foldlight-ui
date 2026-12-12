@@ -26,3 +26,4 @@ jobs:
         run: FOLDLIGHT_ONLY=dashboard,html node tests/cli.mjs
       - run: node tests/a11y.mjs
       - run: node tests/layout.mjs
+      - run: node tests/projects.mjs

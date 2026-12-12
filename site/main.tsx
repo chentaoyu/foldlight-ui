@@ -43,6 +43,7 @@ import registry from '../starters/templates.json'
 import * as parts from '../dist/react.js'
 import type { ComponentType } from 'react'
 import { Gallery } from './gallery'
+import { Projects, ProjectsRail } from './Projects'
 import { SceneRail, Scenes } from './Scenes'
 import { entries } from './entries'
 import staticSource from '../starters/static.html?raw'
@@ -213,7 +214,13 @@ function Studio({
   toggle,
   route,
 }: Appearance & { hash: string; route: (hash: string) => void }) {
-  const tab = hash === '#scenes' ? 'assets' : hash === '#controls' ? 'components' : 'templates'
+  const projectKey = hash.split('/')[1] || ''
+  const tab =
+    hash === '#scenes' || hash.startsWith('#scenes/')
+      ? 'assets'
+      : hash === '#controls'
+        ? 'components'
+        : 'templates'
   const index = Math.max(
     0,
     pages.findIndex((p) => '#' + p.key === hash),
@@ -312,7 +319,11 @@ function Studio({
       <div className="shell" data-builder={builder}>
         <aside className="gl-rail" data-open={drawer} id="site-rail">
           {tab === 'assets' ? (
-            <SceneRail dark={dark} name={scene} choose={chooseScene} />
+            projectKey === 'guide' ? (
+              <SceneRail dark={dark} name={scene} choose={chooseScene} />
+            ) : (
+              <ProjectsRail route={projectKey} />
+            )
           ) : (
             <>
               <Theme className="tools" theme="11" mode={mode}>
@@ -491,7 +502,11 @@ function Studio({
           inert={drawer || undefined}
         >
           {tab === 'assets' ? (
-            <Scenes dark={dark} name={scene} choose={chooseScene} />
+            projectKey === 'guide' ? (
+              <Scenes dark={dark} name={scene} choose={chooseScene} />
+            ) : (
+              <Projects key={projectKey} route={projectKey} items={items} dark={dark} />
+            )
           ) : (
             <>
               <div className="gl-line gl-intro">

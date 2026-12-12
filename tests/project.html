@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><link
+    rel="icon"
+    href="data:,"
+  /><title>Foldlight</title>
+  <body style="margin: 0">
+    <div id="root"></div>
+    <script type="module">
+      import React from 'react'
+      import { createRoot } from 'react-dom/client'
+      const params = new URLSearchParams(location.search)
+      const apps = import.meta.glob('../projects/*.tsx', { eager: true })
+      window.seen = new Set()
+      createRoot(document.querySelector('#root')).render(
+        React.createElement(apps['../projects/' + params.get('id') + '.tsx'].default, {
+          dark: params.has('dark'),
+        }),
+      )
+    </script>
+  </body>
+</html>

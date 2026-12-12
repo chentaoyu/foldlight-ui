@@ -1,0 +1,205 @@
+.sample-app.fl {
+  --vc-gap: 16px;
+  --vc-radius: 14px;
+  --vc-control-radius: 9px;
+  --vc-control: 36px;
+  font-size: 14px;
+  min-width: 0;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  min-height: 620px;
+  line-height: 1.55;
+}
+.sample-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--vc-surface);
+  padding: 14px clamp(14px, 2.3%, 36px);
+  flex-wrap: wrap;
+}
+.sample-top strong,
+.sample-top i,
+.sample-between {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sample-top strong {
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.sample-top i {
+  background: var(--vc-accent);
+  color: var(--vc-on-accent, white);
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  border-radius: 11px 11px 11px 2px;
+}
+.sample-top small {
+  color: var(--vc-muted);
+  font-size: 12px;
+}
+.sample-app.fl .sample-top .fl-segmented {
+  padding: 3px;
+}
+.sample-page {
+  padding: clamp(12px, 2.3%, 36px);
+  max-width: 1490px;
+  margin: auto;
+}
+.sample-app.fl .sample-page h1 {
+  font-size: clamp(20px, 2.5cqw, 30px);
+}
+.sample-app.fl .sample-page h2 {
+  font-size: 16px;
+}
+.sample-page .fl-button {
+  font-size: 14px;
+}
+.sample-page .fl-grid {
+  align-items: stretch;
+}
+.sample-app .fl-stack,
+.sample-page .fl-grid > *,
+.sample-page .fl-row > *,
+.sample-page .fl-header > *,
+.sample-page .fl-card > * {
+  min-width: 0;
+}
+.sample-between {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sample-app .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+  gap: var(--vc-gap);
+  align-items: start;
+}
+.sample-app .pair.equal {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sample-app .lead {
+  background: var(--vc-accent);
+  color: var(--vc-on-accent, #fff);
+  padding: 24px;
+  border-radius: var(--vc-radius);
+}
+.sample-app .amount {
+  font-size: clamp(27px, 4.3cqw, 50px);
+  letter-spacing: -0.045em;
+  line-height: 1.24;
+  font-weight: 630;
+  display: block;
+}
+.sample-app.fl .lead .fl-trend {
+  color: inherit;
+}
+.sample-app .lead small {
+  font-size: 13px;
+}
+.sample-app .fl-shell-body > *,
+.sample-app .fl-split > *,
+.sample-app .fl-builder,
+.sample-app .fl-page {
+  min-width: 0;
+}
+.sample-app .fl-card .fl-plot {
+  margin: 0;
+}
+.sample-app .fl-table {
+  max-width: 100%;
+}
+.sample-app .fl-row {
+  gap: 10px;
+}
+.sample-app .fl-header .fl-muted {
+  font-size: 13px;
+}
+.sample-app .fl-grid .fl-stat strong {
+  font-size: clamp(21px, 2.3cqw, 32px);
+}
+.sample-app .fl-dialog {
+  overflow-wrap: anywhere;
+}
+.sample-app .fl-card .fl-stack {
+  gap: 12px;
+}
+.sample-app .fl-builder {
+  overflow-wrap: anywhere;
+}
+.sample-app .fl-row .fl-field {
+  flex: 1 1 135px;
+}
+.sample-app .fl-split,
+.sample-app .fl-shell {
+  max-width: 100%;
+}
+.sample-app .fl-header .fl-row {
+  max-width: 100%;
+}
+.sample-app .fl-control,
+.sample-app .fl-field {
+  max-width: 100%;
+  min-width: 0;
+}
+.sample-app .fl-meter {
+  min-width: 0;
+}
+@container (max-width:740px) {
+  .sample-app.fl .pair,
+  .sample-app.fl .pair.equal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sample-top .fl-segmented {
+    order: 3;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sample-top .fl-segmented .fl-button {
+    flex: auto;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .sample-app .fl-header {
+    gap: 10px;
+  }
+  .sample-app .fl-button {
+    padding-inline: 10px;
+  }
+  .sample-page {
+    padding: 12px;
+  }
+  .sample-app .fl-card {
+    padding: 14px;
+  }
+}
+@container (max-width:440px) {
+  .sample-app .sample-page .fl-header .fl-button,
+  .sample-app .fl-tabs button {
+    font-size: 13px;
+    padding-inline: 7px;
+  }
+  .sample-app .fl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sample-page .fl-select-trigger {
+    min-width: 0;
+  }
+  .sample-app .lead {
+    padding: 16px;
+  }
+  .sample-app .sample-top {
+    padding: 11px;
+  }
+  .sample-top .fl-segmented .fl-button {
+    padding-inline: 4px;
+  }
+  .sample-app .fl-card .fl-card {
+    padding: 8px;
+  }
+}
