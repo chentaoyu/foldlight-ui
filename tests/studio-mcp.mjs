@@ -39,6 +39,8 @@ try{
  await tool('apply_batch',{baseRevision:first.revision,operations})
  const target=p.locator('[data-layer="feed"] strong')
  await target.getByText('今日公告').waitFor()
+ const measured=await tool('inspect_canvas')
+ assert.equal(measured.boxes.find(v=>v.id==='feed').width,400)
  await btn('撤销').click()
  assert.equal(await target.innerText(),'新闻时间轴')
  await btn('属性').click()

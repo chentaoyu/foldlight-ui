@@ -2,6 +2,7 @@ import {useMemo,useRef,useState,useEffect,type ReactNode} from 'react'
 import {Theme,Input,Textarea,Select} from '@foldlight/ui/react'
 import {ChevronUp,ChevronDown,Copy,Trash2,Undo2,Redo2,Monitor,Smartphone,Play,Upload,Lock,Unlock,Plus,List,File,Type,PanelsTopLeft,ChartLine,Grid2X2,Layers,Menu,SlidersHorizontal,X} from 'lucide-react'
 import {containers,start,locate,pageOf,transaction,travel,type ToolOp,type Layer,type StudioState,type CanvasDoc} from '@foldlight/ui/canvas'
+import {inspect} from './inspect'
 import {localOptions,previewOptions,type Plan} from './plans'
 import {useBridge} from './connect'
 import {Canvas,direct} from './Runtime'
@@ -21,6 +22,13 @@ export function Editor({items}:{items:Entry[]}){
  const [side,panel]=useState(location.hash.includes('?pair=')?'Agent':'属性'),[left,tab]=useState('图层'),[mobile,resize]=useState(false),[preview,show]=useState(false),[drawer,open]=useState(''),[query,search]=useState(''),[group,filter]=useState('全部'),[notice,tell]=useState('')
  const file=useRef<HTMLInputElement>(null)
  const page=pageOf(s),hit=locate(page.children,s.id),node=hit?.node,locked=hit?.blocked||node?.locked
+ const [report,result]=useState<ReturnType<typeof inspect>>()
+ useEffect(()=>{if(side!=='检查'||preview)return
+ const obs=new ResizeObserver(()=>result(inspect()))
+ const frame=document.querySelector('.fs-frame')
+ if(frame)obs.observe(frame)
+ return()=>obs.disconnect()
+ },[side,s,mobile,preview])
  const current=useRef(s)
  const [plans,choose]=useState<ReturnType<typeof previewOptions>>([]),[option,compare]=useState(0),[prompt,describe]=useState('生成「迅研」投研工作台')
  const candidate=plans[option]
@@ -75,9 +83,15 @@ export function Editor({items}:{items:Entry[]}){
  {candidate&&<div className="fs-compare">{plans.map((plan,i)=><button key={i} data-active={option===i} className="fs-tool" onClick={()=>compare(i)}>{plan.label}</button>)}{tool('采用方案',()=>commit(candidate.state),'采用方案')}{tool('放弃',()=>choose([]),'放弃')}</div>}
  <div className="fs-frame" data-mobile={mobile}><Canvas key={page.id+String(preview)} page={candidate?pageOf(candidate.state):page} selected={preview||candidate?undefined:s.id} select={preview||candidate?undefined:select}/></div>
  </main>
- {!preview&&<aside className="fs-right">{tabs(['属性','Agent'],side,panel)}
+ {!preview&&<aside className="fs-right">{tabs(['属性','Agent','检查'],side,panel)}
  <div className="fs-panel">
- {side==='Agent'?<>
+ {side==='检查'?<>
+ <b>当前画布 · {report?.width} × {report?.height}</b>
+ <small>检查同级重叠、横向溢出、截断、纯色文字对比度和空图层。切换手机画布可复查窄屏。</small>
+ {tool('重新检查',()=>result(inspect()),'重新检查')}
+ {report&&<strong>{report.boxes.length} 个图层 · {report.findings.length} 项提醒</strong>}
+ {report?.findings.map(f=><button className="fs-layer" key={f.id+f.issue} onClick={()=>{select(f.id);document.querySelector('[data-selected]')?.scrollIntoView({block:'nearest'})}}>{f.id} · {f.issue}</button>)}
+ </>:side==='Agent'?<>
  <b>方案预览</b><Textarea label="描述需求" rows={3} value={prompt} onChange={e=>describe(e.target.value)}/>
  <small>离线规则支持投研、电商和项目管理。选区支持改名「标题」、400px、淡入。完整语义由外部 Agent 处理。</small><div className="fs-actions">{tool('生成三案',()=>generate(false),'生成三案')}{tool('只改选区',()=>generate(true),'只改选区',!node)}</div>
  <b>本机 Agent · {bridge.status}</b>
