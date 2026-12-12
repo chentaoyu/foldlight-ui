@@ -49,6 +49,25 @@ try {
     assert.equal(JSON.parse(tools).result.tools.length, 7)
     console.log('PASS UI library and standalone MCP without a bundled CLI')
   } else {
+    const requests = [
+      ['tools/list'], ['resources/list'], ['prompts/list'],
+      ['resources/read', { uri: 'foldlight://design/studio' }],
+      ['tools/call', { name: 'search_motion', arguments: { query: '实体关系' } }],
+      ['tools/call', { name: 'design_brief', arguments: {} }],
+    ]
+    const result = execFileSync(cli, ['mcp'], {
+      cwd: temp, timeout: 12000, encoding: 'utf8',
+      input: requests.map(([method, params], id) =>
+        JSON.stringify({ jsonrpc: '2.0', id: id+1, method, params })).join('\n')+'\n',
+    }).trim().split('\n').map(line=>JSON.parse(line)).sort((a,b)=>a.id-b.id).map(r=>r.result)
+    for (const name of ['apply_batch','search_library','bind_motion','export_app','capture_canvas'])
+      assert.ok(result[0].tools.some(t=>t.name===name), name)
+    assert.equal(result[1].resources.length,6)
+    assert.equal(result[2].prompts.length,3)
+    assert.match(result[3].contents[0].text,/sync_design_system/)
+    assert.ok(JSON.parse(result[4].content[0].text).items.some(m=>m.id==='sphere'))
+    assert.ok(JSON.parse(result[5].content[0].text).scenarios.length)
+    console.log('PASS packaged unified MCP')
     checkScaffolds(temp, cli)
   }
 } finally {

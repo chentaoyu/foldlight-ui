@@ -2,7 +2,8 @@ import { toStudio, templateRoute } from './studio/transfer'
 import { Editor } from './studio/Editor'
 import { LicenseFooter } from './LicenseFooter'
 import { useState, useLayoutEffect } from 'react'
-import { SiteHeader, type Appearance } from './SiteHeader'
+import { resolve, sceneName } from './routes'
+import { SiteHeader, Trail, type Appearance } from './SiteHeader'
 import { PanelsTopLeft, ExternalLink } from 'lucide-react'
 import { createRoot } from 'react-dom/client'
 import { Icon } from '../dist/react.js'
@@ -220,7 +221,7 @@ function Showcase({
   const tab =
     hash === '#scenes' || hash.startsWith('#scenes/')
       ? 'assets'
-      : hash === '#controls'
+      : hash.split('/')[0] === '#controls'
         ? 'components'
         : 'templates'
   const index = Math.max(
@@ -244,7 +245,6 @@ function Showcase({
     function reset() {
       search('')
       filter('')
-      selectPart('')
       report('')
     }
     window.addEventListener('hashchange', reset)
@@ -252,7 +252,7 @@ function Showcase({
   }, [])
   const [query, search] = useState('')
   const [group, filter] = useState('')
-  const [part, selectPart] = useState('')
+  const part = tab === 'components' ? projectKey : ''
   const matches = pages.filter(
     (p) =>
       (!group || group === p.group) &&
@@ -442,7 +442,7 @@ function Showcase({
                       aria-label="查看组件用法"
                       value={part}
                       onChange={(e) => {
-                        selectPart(e.target.value)
+                        location.hash = '#controls' + (e.target.value ? '/' + e.target.value : '')
                         open(false)
                         window.scrollTo(0, 0)
                         setCode(false)
@@ -515,6 +515,26 @@ function Showcase({
           tabIndex={-1}
           inert={drawer || undefined}
         >
+          <Trail
+            steps={
+              tab === 'assets'
+                ? [
+                    ['场景与视觉', '#scenes'],
+                    ...(projectKey ? [[sceneName(projectKey)!] as [string]] : []),
+                  ]
+                : tab === 'templates'
+                  ? [
+                      ['页面模板', '#gallery/templates'],
+                      [pages[index].label, '#gallery/templates/' + key],
+                      ['工作台'],
+                    ]
+                  : [
+                      ['组件', '#gallery/components'],
+                      ...(part ? [[part, '#gallery/components/' + part] as [string, string]] : []),
+                      ['工作台'],
+                    ]
+            }
+          />
           {tab === 'assets' ? (
             projectKey === 'guide' ? (
               <Scenes dark={dark} name={scene} choose={chooseScene} />
@@ -666,7 +686,17 @@ function Showcase({
 }
 const items = entries(pages, demos, snippets)
 function Root() {
-  const [hash, setHash] = useState(location.hash)
+  const [requested, setHash] = useState(location.hash)
+  const resolved = resolve(requested, items, names)
+  const hash = resolved ?? requested
+  useLayoutEffect(() => {
+    if (resolved !== null && resolved !== requested) {
+      history.replaceState(null, '', resolved)
+      setHash(resolved)
+    }
+    if (resolved === null) window.scrollTo(0, 0)
+    if (hash.startsWith('#studio') || hash === '#builder') document.title = 'Foldlight Studio'
+  }, [requested, resolved])
   const [dark, toggle] = useState(false)
   useLayoutEffect(() => {
     history.scrollRestoration = 'manual'
@@ -675,9 +705,18 @@ function Root() {
     sync()
     return () => window.removeEventListener('hashchange', sync)
   }, [])
+  if (resolved === null)
+    return (
+      <main className="gallery fl-missing" data-dark={dark}>
+        <Trail steps={[['找不到页面']]} />
+        <h1>这个地址没有对应的页面</h1>
+        <p>可以回到首页，或从示例库按名称搜索。</p>
+        <a href="#home">返回首页</a>　<a href="#gallery">浏览示例库 →</a>
+      </main>
+    )
   const legacy = hash.split('?')[0] === '#builder'
   if (legacy || hash.split('?')[0] === '#studio') return <Editor items={items} legacy={legacy} />
-  return !hash || hash === '#gallery' || hash.startsWith('#gallery/') ? (
+  return !hash || hash === '#home' || hash === '#gallery' || hash.startsWith('#gallery/') ? (
     <Gallery items={items} hash={hash} dark={dark} toggle={toggle} />
   ) : (
     <Showcase hash={hash} dark={dark} toggle={toggle} route={setHash} />

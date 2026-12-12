@@ -8,9 +8,9 @@ v1.1.1 的 `plan` 输出已使用 `npx @foldlight/cli create`，可直接复制�
 
 [在线示例库](https://chentaoyu.github.io/foldlight-ui/) · [Studio](https://chentaoyu.github.io/foldlight-ui/#studio) · [GitHub](https://github.com/chentaoyu/foldlight-ui)
 
-## Studio 2.1
+## Studio 3.0
 
-本机运行 `npx @foldlight/cli@2.1.0 studio`。外部客户端使用 `npx -y @foldlight/cli@2.1.0 studio --mcp`。调用 open_studio，打开其返回的本机地址，在 Agent 面板点击允许连接。[完整指南](https://github.com/chentaoyu/foldlight-ui/blob/main/docs/agent-studio.md)
+本机运行 `npx @foldlight/cli@3.0.0 studio`。外部客户端使用 `npx -y @foldlight/cli@3.0.0 mcp`。调用 open_studio，打开其返回的本机地址，在 Agent 面板点击允许连接。[完整指南](https://github.com/chentaoyu/foldlight-ui/blob/main/docs/agent-studio.md)
 
 ## 快速开始
 

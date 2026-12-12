@@ -3,7 +3,8 @@ import { PageBuilder } from '@foldlight/ui/react'
 import { starterPage, type PageSpec } from '@foldlight/ui/studio'
 import { LiveLab } from './LiveLab'
 import { Lab } from './Lab'
-import { SiteHeader, type Appearance } from './SiteHeader'
+import { link, liveExamples, isMotion } from './routes'
+import { SiteHeader, Trail, type Appearance } from './SiteHeader'
 import { LicenseFooter } from './LicenseFooter'
 import { useState, useRef, useEffect, useLayoutEffect, type ReactNode } from 'react'
 import {
@@ -67,7 +68,6 @@ const groups = [
   ['lab', 'motion', 'effects', 'particles'],
 ]
 const routes = ['all', 'components', 'templates', 'lab', 'motion', 'effects', 'particles']
-const link = (s: string, id?: string) => '#gallery/' + s + (id ? '/' + id : '')
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)')
 const storage = 'foldlight.saved.v1'
 function loadSaved(): string[] {
@@ -237,9 +237,8 @@ function Detail({
   dark: boolean
   all: Entry[]
 }) {
-  const live = ['sphere', 'P02', 'P09', 'P10', 'Dialog'].includes(item.id)
-  const [mode, show] = useState(live && location.hash.endsWith('/live') ? '动效应用' : '预览'),
-    [compact, dense] = useState(false),
+  const live = liveExamples.includes(item.id)
+  const [compact, dense] = useState(false),
     [mobile, narrow] = useState(false),
     [theme, choose] = useState('11')
   const [speed, rate] = useState(1),
@@ -302,6 +301,21 @@ function Detail({
     : motion
       ? attributes(id)
       : undefined
+  const tabs: Record<string, string> = {
+    预览: '',
+    动效应用: '/live',
+    代码: '/code',
+    '属性 API': '/api',
+  }
+  const sub = location.hash.split('/')[3]
+  const mode =
+    sub === 'code'
+      ? '代码'
+      : sub === 'api' && props
+        ? '属性 API'
+        : sub === 'live' && live
+          ? '动效应用'
+          : '预览'
   const code = Demo
     ? id === 'html'
       ? item.source
@@ -328,7 +342,11 @@ function Detail({
   } as const
   const kind = motion ? 'fx:' + id : item.note === '组合用法' ? 'recipe:' + id : id
   const studio =
-    item.kind === 'templates' ? templateRoute(id) : item.kind === 'components' ? '#controls' : ''
+    item.kind === 'templates'
+      ? templateRoute(id)
+      : item.kind === 'components' && Object.hasOwn(api, id)
+        ? '#controls/' + id
+        : ''
   return (
     <div className="gl-detail">
       <div className="gl-line gl-intro">
@@ -369,7 +387,7 @@ function Detail({
               key={x}
               aria-pressed={x === mode}
               onClick={() => {
-                show(x)
+                location.hash = link(section, id) + tabs[x]
                 tell('')
               }}
             >
@@ -661,9 +679,23 @@ export function Gallery({
   dark,
   toggle,
 }: Appearance & { items: Entry[]; hash: string }) {
+  const home = !hash || hash === '#home'
   const [, path, id] = hash.split('/')
   const section = Object.hasOwn(sections, path) ? path : 'all'
   const selected = items.find((x) => x.id === id)
+  const active = isMotion(section)
+    ? 'lab'
+    : section === 'templates'
+      ? 'templates'
+      : section === 'components' || groups[1].includes(section)
+        ? 'components'
+        : 'gallery'
+  const parent = active === 'gallery' ? 'all' : active
+  const steps: [string, string?][] = [
+    [sections[parent], parent === 'all' ? '#gallery' : link(parent)],
+  ]
+  if (section !== parent) steps.push([sections[section], link(section)])
+  if (selected) steps.push([selected.title])
   const [q, search] = useState(''),
     [group, filter] = useState(''),
     [list, layout] = useState(false),
@@ -691,14 +723,15 @@ export function Gallery({
   )
   useLayoutEffect(() => {
     const same = was.current === section
-    if (!same) {
+    if (!same || home) {
       filter('')
       search('')
     }
     was.current = section
     open(false)
-    window.scrollTo(0, !id && same ? scroll.current : 0)
-    if (!id) scroll.current = 0
+    window.scrollTo(0, !id && same && !home ? scroll.current : 0)
+    if (!id || !same) scroll.current = 0
+    if (home) document.title = 'Foldlight UI · 折光'
   }, [hash])
   useEffect(() => {
     function keys(e: KeyboardEvent) {
@@ -749,13 +782,7 @@ export function Gallery({
   return (
     <div className="gallery" data-dark={dark} data-list={list} data-paused={!run}>
       <SiteHeader
-        active={
-          section === 'templates'
-            ? 'templates'
-            : section === 'components' || groups[1].includes(section)
-              ? 'components'
-              : 'gallery'
-        }
+        active={home ? 'home' : active}
         dark={dark}
         toggle={toggle}
         drawer={drawer}
@@ -817,6 +844,33 @@ export function Gallery({
         <LicenseFooter />
       </aside>
       <main className="gl-main" id="display" tabIndex={-1} inert={drawer || undefined}>
+        {home && !q ? (
+          <section className="fl-welcome">
+            <div>
+              <small>FOLDLIGHT UI　 /　 3.0</small>
+              <h2>
+                从一个组件，
+                <br />
+                到一整套应用。
+              </h2>
+              <p>挑选示例，带进 Studio。和你的 Agent 在同一张画布上编辑，导出 React 工程。</p>
+              <div>
+                <a href="#studio">打开 Studio　↗</a>
+                <a href="#scenes">体验项目 →</a>
+              </div>
+            </div>
+            <a
+              className="fl-feature"
+              href="#gallery/particles/sphere/live"
+              aria-label="体验可交互的实体关系球"
+            >
+              <Movie id="sphere" run={run} dark={true} />
+              <span>点云球体　/　查看数据应用 ↗</span>
+            </a>
+          </section>
+        ) : (
+          <Trail steps={steps} />
+        )}
         {selected ? (
           <Detail
             key={selected.id}
@@ -864,18 +918,25 @@ export function Gallery({
               )}
             </p>
             <nav className="gl-tabs gl-sections" aria-label="示例类型">
-              {routes.map((s) => (
+              {(active === 'components'
+                ? ['components', ...groups[1]]
+                : active === 'lab'
+                  ? groups[2]
+                  : active === 'templates'
+                    ? ['templates', 'favorites']
+                    : routes
+              ).map((s) => (
                 <a
                   href={link(s)}
                   key={s}
                   onClick={clear}
-                  aria-current={
-                    section === s || (s === 'components' && groups[1].includes(section))
-                      ? 'page'
-                      : undefined
-                  }
+                  aria-current={section === s ? 'page' : undefined}
                 >
-                  {s === 'all' ? '精选' : sections[s]}
+                  {s === 'all'
+                    ? '全部'
+                    : s === active && ['lab', 'components', 'templates'].includes(s)
+                      ? '全部' + (s === 'lab' ? '动效' : sections[s])
+                      : sections[s]}
                 </a>
               ))}
             </nav>

@@ -8,6 +8,7 @@ const navigation = [
   ['gallery', '示例库', '#gallery'],
   ['templates', '页面模板', '#gallery/templates'],
   ['components', '组件', '#gallery/components'],
+  ['lab', '动效', '#gallery/lab'],
   ['scenes', '场景与视觉', '#scenes'],
   ['studio', 'Studio', '#studio'],
 ]
@@ -67,7 +68,7 @@ export function SiteHeader({
         >
           {drawer ? <X /> : <Menu />}
         </button>
-        <a className="gl-logo" href="#gallery" onClick={clear}>
+        <a className="gl-logo" aria-label="Foldlight UI 首页" href="#home" onClick={clear}>
           <img width="36" height="36" src={logo} alt="" />
           Foldlight UI
         </a>
@@ -93,5 +94,31 @@ export function SiteHeader({
       </header>
       {drawer && <div className="gl-shade" onClick={() => open(false)} />}
     </>
+  )
+}
+
+export function Trail({ steps }: { steps: [string, string?][] }) {
+  const list: [string, string?][] = [['首页', '#home'], ...steps]
+  useEffect(() => {
+    document.title =
+      list
+        .map(([title]) => title)
+        .reverse()
+        .join(' · ') + ' | Foldlight UI'
+  })
+  return (
+    <nav aria-label="页面路径" className="fl-path">
+      {list.map(([label, url], i) =>
+        i === list.length - 1 ? (
+          <strong aria-current="page" key={i}>
+            {label}
+          </strong>
+        ) : (
+          <a key={i} href={url}>
+            {label}
+          </a>
+        ),
+      )}
+    </nav>
   )
 }

@@ -820,7 +820,7 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
                     <p>
                       在支持 MCP 的客户端添加以下 stdio 命令，调用 open_studio 打开专属配对链接。
                     </p>
-                    <code>npx @foldlight/cli studio --mcp</code>
+                    <code>npx -y @foldlight/cli mcp</code>
                     <small>需要 CLI 2.0 或以上。在线草稿可导出 JSON 后导入本机。</small>
                   </>
                 )}
