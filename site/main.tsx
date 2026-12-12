@@ -1,3 +1,4 @@
+import {Editor} from './studio/Editor'
 import { LicenseFooter } from './LicenseFooter'
 import { useState, useLayoutEffect } from 'react'
 import { SiteHeader, type Appearance } from './SiteHeader'
@@ -639,6 +640,7 @@ function Root() {
     sync()
     return () => window.removeEventListener('hashchange', sync)
   }, [])
+  if(hash.split('?')[0]==='#studio')return <Editor items={items}/>
   return !hash || hash === '#gallery' || hash.startsWith('#gallery/') ? (
     <Gallery items={items} hash={hash} dark={dark} toggle={toggle} />
   ) : (

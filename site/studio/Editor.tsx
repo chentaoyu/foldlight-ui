@@ -1,0 +1,82 @@
+import {useMemo,useRef,useState,useEffect,type ReactNode} from 'react'
+import {Theme,Input,Textarea,Select} from '@foldlight/ui/react'
+import {ChevronUp,ChevronDown,Copy,Trash2,Undo2,Redo2,Monitor,Smartphone,Play,Upload,Lock,Unlock,Plus,List,File,Type,PanelsTopLeft,ChartLine,Grid2X2,Layers,Menu,SlidersHorizontal,X} from 'lucide-react'
+import {containers,start,locate,pageOf,transaction,travel,type ToolOp,type Layer,type StudioState,type CanvasDoc} from '@foldlight/ui/canvas'
+import {Canvas,direct} from './Runtime'
+import {make,seed,library,copy} from './model'
+import type {Entry} from '../entries'
+import logo from '../../brand/icon.svg'
+import './editor.css'
+const key='foldlight:studio:2'
+function icon(kind:string){const Icon=kind==='Grid'?Grid2X2:kind==='Chart'?ChartLine:kind==='Text'||kind==='Heading'?Type:kind==='Timeline'?List:PanelsTopLeft;return <Icon/>}
+function save(name:string,blob:Blob){
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+export function Editor({items}:{items:Entry[]}){
+ const catalog=useMemo(()=>library(items),[items])
+ const kinds=useMemo(()=>Object.keys(catalog),[catalog])
+ const [s,set]=useState<StudioState>(()=>{try{const old=localStorage.getItem(key);if(old)return start(JSON.parse(old),kinds)}catch{}return {...start(seed,kinds),id:'feed'}})
+ const [side,panel]=useState('属性'),[left,tab]=useState('图层'),[mobile,resize]=useState(false),[preview,show]=useState(false),[drawer,open]=useState(''),[query,search]=useState(''),[group,filter]=useState('全部'),[notice,tell]=useState('')
+ const file=useRef<HTMLInputElement>(null)
+ const page=pageOf(s),hit=locate(page.children,s.id),node=hit?.node,locked=hit?.blocked||node?.locked
+ const current=useRef(s)
+ function commit(next:StudioState){current.current=next;set(next);tell('')}
+ useEffect(()=>{try{localStorage.setItem(key,JSON.stringify(s.doc))}catch{tell('本机保存失败，请导出 JSON')}},[s.doc])
+ useEffect(()=>{if(!notice)return;const t=setTimeout(()=>tell(''),4500);return()=>clearTimeout(t)},[notice])
+ function select(id:string){commit({...s,id});panel('属性')}
+ function run(...operations:ToolOp[]){
+ try{commit(transaction(current.current,{baseRevision:s.revision,operations},kinds));return true}catch(e){tell(String(e));return false}}
+ function update(patch:Partial<Layer>){run({action:'update',id:s.id,patch})}
+ function insert(layer:Layer){const dest=node&&containers.includes(node.kind)?node.id:page.id
+ if(run({action:'insert',parent:dest,node:layer})){open('');panel('属性');requestAnimationFrame(()=>document.querySelector('[data-selected]')?.scrollIntoView({block:'nearest'}))}}
+ function load(doc:CanvasDoc){try{const next=start(doc,kinds);if(!confirm('用导入的文档替换当前草稿？可撤销此操作。'))return
+ commit({...next,revision:s.revision+1,past:[...s.past.slice(-59),{page:s.page,id:s.id,doc:s.doc}]})}catch(e){tell(String(e))}}
+ function tool(label:string,action:()=>void,content:ReactNode,disabled=false,active=false){return <button type="button" className="fs-tool" title={label} aria-label={label} onClick={action} disabled={disabled} data-active={active}>{content}</button>}
+ function tree(list:Layer[],parent:string,depth=0):ReactNode{return list.map((n,i)=><div key={n.id}>
+ <button type="button" className="fs-layer" data-active={s.id===n.id} draggable onDragStart={e=>e.dataTransfer.setData('text/plain',n.id)} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();run({action:'move',id:e.dataTransfer.getData('text/plain'),parent,index:i})}} style={{paddingLeft:10+depth*13}} onClick={()=>{select(n.id);open('')}}>
+ {n.children?<ChevronDown/>:null}{icon(n.kind)}<span>{n.title||catalog[n.kind].label}</span>{n.locked&&<Lock/>}</button>
+ {n.children&&tree(n.children,n.id,depth+1)}</div>)}
+ function move(dir:number){
+ if(!hit)return
+ const find=(nodes:Layer[],pid:string):string=>nodes===hit.list?pid:nodes.map(n=>n.children&&find(n.children,n.id)).find(Boolean)||''
+ run({action:'move',id:s.id,parent:find(page.children,page.id),index:hit.list.indexOf(hit.node)+dir})
+ }
+ function tabs(opts:string[],active:string,fn:(t:string)=>void){return <div className="fs-tabs">{opts.map(t=><button key={t} onClick={()=>fn(t)} aria-pressed={active===t}>{t}</button>)}</div>}
+ const matches=Object.entries(catalog).filter(([k,c])=>(group==='全部'||group===c.group)&&[k,c.label,c.group,c.mode].join(' ').toLowerCase().includes(query.toLowerCase()))
+ return <Theme className="fs-editor" data-preview={preview} data-drawer={drawer}>
+ <header className="fs-bar"><div><a href="#gallery" aria-label="返回示例库"><img src={logo} alt=""/><b>Foldlight Studio</b></a></div>
+ <div>{!preview&&<>{tool('撤销',()=>commit(travel(s)),<Undo2/>,!s.past.length)}{tool('重做',()=>commit(travel(s,true)),<Redo2/>,!s.future.length)}<i/></>}
+ {tool('桌面画布',()=>resize(false),<Monitor/>,false,!mobile)}{tool('手机画布',()=>resize(true),<Smartphone/>,false,mobile)}</div>
+ <div>{tool(preview?'返回编辑':'预览',()=>{show(!preview);open('')},<>{preview?<X/>:<Play/>}<span>{preview?'返回编辑':'预览'}</span></>)}
+ <div className="fs-export">{tool('导出项目',()=>save('studio.json',new Blob([JSON.stringify(s.doc,null,2)],{type:'application/json'})),<><Upload/><span>导出项目</span></>)}</div></div></header>
+ {!preview&&<div className="fs-small">{tool('图层与组件',()=>open(drawer==='left'?'':'left'),<><Menu/>图层与组件</>)}{tool('编辑面板',()=>open(drawer==='right'?'':'right'),<><SlidersHorizontal/>编辑面板</>)}</div>}
+ {!preview&&<aside className="fs-left">
+ <div className="fs-pages"><div><b>页面</b>{tool('导入 JSON',()=>file.current?.click(),<Upload/>)}
+ <input hidden type="file" ref={file} accept=".json" onChange={async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{if(f.size>1200000)throw Error('文件过大');load(JSON.parse(await f.text()))}catch(e){tell(String(e))}}}/></div>
+ {s.doc.pages.map(p=><button key={p.id} data-active={s.page===p.id} className="fs-layer" onClick={()=>commit({...s,page:p.id,id:''})}><File/>{p.name}</button>)}</div>
+ {tabs(['图层','组件'],left,tab)}
+ {left==='图层'?<div className="fs-tree"><button className="fs-layer" onClick={()=>select('')}><ChevronDown/><Layers/>{page.name}（画布）</button>{tree(page.children,page.id,1)}</div>:
+ <div className="fs-lib"><Input label={'搜索 · '+matches.length} value={query} placeholder="组件或动效" onChange={e=>search(e.target.value)}/><Select label="分类" value={group} onChange={e=>filter(e.target.value)}>{['全部',...new Set(Object.values(catalog).map(c=>c.group))].map(g=><option key={g}>{g}</option>)}</Select>
+ <small>添加到 {node&&containers.includes(node.kind)?node.title:page.name}</small>
+ {matches.map(([k,c])=><button className="fs-layer" data-kind-key={k} key={k} title={k+' · '+c.mode} onClick={()=>insert(make(k,c.label))}><Plus/>{c.label}</button>)}</div>}
+ </aside>}
+ <main id="display" className="fs-stage" onClick={e=>{if(e.target===e.currentTarget){open('');select('')}}}>
+ <div className="fs-frame" data-mobile={mobile}><Canvas key={page.id+String(preview)} page={page} selected={preview?undefined:s.id} select={preview?undefined:select}/></div>
+ </main>
+ {!preview&&<aside className="fs-right">{tabs(['属性'],side,panel)}
+ <div className="fs-panel">
+ {node&&hit?<><div className="fs-title">{icon(node.kind)}<div><b>{node.title||catalog[node.kind].label}</b><small>{node.kind} · {catalog[node.kind].mode}</small></div></div>
+ <Input label="名称" disabled={locked} value={node.title} onChange={e=>update({title:e.target.value})}/>
+ {direct.includes(node.kind)&&!['Button','Badge','Avatar','Switch','Checkbox','Heading',...containers].includes(node.kind)&&<Textarea rows={6} label="内容" disabled={locked} value={node.text||''} onChange={e=>update({text:e.target.value})}/>}
+ {node.kind==='Grid'&&<Select label="列数" disabled={locked} value={node.columns||3} onChange={e=>update({columns:Number(e.target.value)})}>{[1,2,3,4,5,6].map(i=><option key={i}>{i}</option>)}</Select>}
+ <Select label="宽度" disabled={locked} value={node.width||0} onChange={e=>update({width:Number(e.target.value)})}>{[0,240,320,400,560,720,960,...(node.width&&![240,320,400,560,720,960].includes(node.width)?[node.width]:[])].map(i=><option key={i} value={i}>{i?i+' px':'自适应'}</option>)}</Select>
+ <Select label="入场动效" disabled={locked} value={node.motion||'none'} onChange={e=>update({motion:e.target.value as Layer['motion']})}><option value="none">无</option><option value="fade">淡入</option><option value="rise">上移淡入</option></Select>
+ <div className="fs-actions">{tool(node.locked?'解锁':'锁定',()=>run({action:'lock',id:s.id,locked:!node.locked}),<>{node.locked?<Unlock/>:<Lock/>}{node.locked?'解锁':'锁定'}</>,hit.blocked)}
+ {tool('复制',()=>run({action:'insert',parent:page.id,node:copy(node)}),<><Copy/>复制</>)}
+ {tool('删除',()=>run({action:'remove',id:s.id}),<><Trash2/>删除</>,!!locked)}
+ {tool('上移',()=>move(-1),<ChevronUp/>,!!locked||hit.list[0]===node)}
+ {tool('下移',()=>move(1),<ChevronDown/>,!!locked||hit.list.at(-1)===node)}</div></>:<p>选择图层编辑，或从组件库添加内容。</p>}
+ </div></aside>}
+ {notice&&<div role="status" className="fs-toast">{notice}</div>}
+ </Theme>
+}

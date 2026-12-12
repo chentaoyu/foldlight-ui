@@ -10,6 +10,7 @@ const navigation = [
   ['components', '组件', '#gallery/components'],
   ['scenes', '场景与视觉', '#scenes'],
   ['builder', '搭建器', '#builder'],
+  ['studio', 'Studio', '#studio'],
 ]
 
 export function SiteHeader({

@@ -12,6 +12,7 @@ export default defineConfig({
       { find: '@foldlight/ui/animation', replacement: source('dist/animation.js') },
       { find: '@foldlight/ui/effects', replacement: source('dist/effects.js') },
       { find: '@foldlight/ui/particles', replacement: source('dist/particles.js') },
+      { find: '@foldlight/ui/canvas', replacement: source('dist/canvas.js') },
       { find: '@foldlight/ui/studio', replacement: source('dist/studio.js') },
       { find: '@foldlight/ui/icons', replacement: source('dist/icons.js') },
       { find: '@foldlight/ui/react', replacement: source('dist/react.js') },
