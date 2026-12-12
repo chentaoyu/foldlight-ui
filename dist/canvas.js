@@ -27,7 +27,7 @@ export function validate(doc, kinds = core) {
     function walk(nodes, depth) {
         probe(Array.isArray(nodes) && depth <= 12, '无效子层或嵌套过深');
         for (const n of nodes) {
-            fields(n, 'id kind title text width locked children motion columns');
+            fields(n, 'id kind title text width locked children motion columns field event target');
             add(n.id);
             probe(kinds.includes(n.kind), '未注册的组件 ' + n.kind);
             probe(typeof n.title === 'string' && n.title.length <= 120, '标题最多 120 字');
@@ -39,6 +39,15 @@ export function validate(doc, kinds = core) {
                 probe(n.kind === 'Grid' && Number.isInteger(n.columns) && n.columns >= 1 && n.columns <= 6, '网格列数为 1–6');
             if (n.motion !== undefined)
                 probe(['rise', 'fade', 'none'].includes(n.motion));
+            if (n.field !== undefined)
+                probe(['Input', 'Textarea', 'Switch', 'Checkbox', 'Select'].includes(n.kind) && typeof n.field === 'string' && /^(?:[A-Za-z][a-zA-Z0-9_]{0,39})?$/.test(n.field), '字段名须以字母开头，仅含字母、数字、下划线');
+            if (n.event !== undefined || n.target !== undefined) {
+                probe(n.kind === 'Button' && n.event && ['notice', 'navigate', 'get', 'post'].includes(n.event) && typeof n.target === 'string' && n.target.length <= 200, '无效按钮事件');
+                if (n.event === 'navigate')
+                    probe(doc.pages.some(p => p.id === n.target), '目标页面不存在');
+                if (n.event === 'post' || n.event === 'get')
+                    probe(/^\/api\/[\w/-]+$/.test(n.target || ''), '仅支持 /api/ 下的同源路径');
+            }
             if (n.locked !== undefined)
                 probe(typeof n.locked === 'boolean');
             if (n.children !== undefined) {
@@ -52,6 +61,8 @@ export function validate(doc, kinds = core) {
         add(p.id);
         probe(typeof p.name === 'string' && p.name.trim() && p.name.length <= 64, '页面名称无效');
         walk(p.children, 1);
+        const names = flatten(p.children).map(n => n.field).filter(Boolean);
+        probe(names.length === new Set(names).size, '同页字段名不能重复');
     }
     probe(JSON.stringify(doc).length <= 300000, '文档过大');
     return doc;
@@ -148,7 +159,7 @@ export function transaction(s, b, kinds = core, agent = false) {
         }
         else if (op.action === 'update') {
             fields(op, 'action id patch');
-            fields(op.patch, 'kind title text width motion columns');
+            fields(op.patch, 'kind title text width motion columns field event target');
             const { node } = lookup(op.id);
             if (node.children?.length)
                 probe(!flatten(node.children).some((n) => n.locked), '包含锁定图层');

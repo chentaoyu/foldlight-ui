@@ -61,3 +61,4 @@ test('Studio invalid operations leave draft and history intact', () => {
   assert.deepEqual(s, init())
   assert.throws(() => validate({ ...s.doc, html: '<script>' }))
 })
+test("Forms reject duplicate fields, off-site calls and dangling routes",()=>{const doc=init().doc;const kinds=["Input","Button"];const input={kind:"Input",id:"company",title:"公司",field:"company"};for(const extra of [{...input,id:"dup"},{kind:"Button",id:"go",title:"确认",event:"post",target:"//host/path"},{kind:"Button",id:"go",title:"确认",event:"get",target:"/api/../admin"},{kind:"Button",id:"go",title:"确认",event:"navigate",target:"missing"}]){doc.pages[0].children=[input,extra];assert.throws(()=>validate(doc,kinds))}doc.pages[0].children=[input,{id:"load",title:"读取",kind:"Button",event:"get",target:"/api/data"}];validate(doc,kinds)})

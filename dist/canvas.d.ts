@@ -9,6 +9,9 @@ export type Layer = {
     children?: Layer[];
     motion?: 'rise' | 'fade' | 'none';
     columns?: number;
+    field?: string;
+    event?: 'notice' | 'navigate' | 'get' | 'post';
+    target?: string;
 };
 export type CanvasPage = {
     id: string;
