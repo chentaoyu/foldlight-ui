@@ -220,7 +220,9 @@ function Tiles({
     </div>
   )
 }
+type PreviewLook = { theme: string; compact: boolean }
 type DetailProps = {
+  templateLook?: [PreviewLook, (next: PreviewLook) => void]
   item: Entry
   others: Entry[]
   run: boolean
@@ -312,9 +314,9 @@ export function ExamplePanel({
 }) {
   const { run = false, setRun = () => {}, all = [] } = navigation ?? {}
   const live = liveExamples.includes(item.id)
-  const [compact, dense] = useState(false),
-    [mobile, narrow] = useState(false),
-    [theme, choose] = useState('11')
+  const localLook = useState({ theme: '11', compact: false })
+  const [{ theme, compact }, setLook] = navigation?.templateLook ?? localLook
+  const [mobile, narrow] = useState(false)
   const [speed, rate] = useState(1),
     [low, thin] = useState(false),
     [before, compare] = useState(false),
@@ -460,7 +462,11 @@ export function ExamplePanel({
                   {control('手机宽度', Smartphone, () => narrow(true), mobile)}
                 </div>
                 <Theme className="gl-controls" theme="11" mode={dark ? 'dark' : 'light'}>
-                  <Select label="主题" value={theme} onChange={(e) => choose(e.target.value)}>
+                  <Select
+                    label="主题"
+                    value={theme}
+                    onChange={(e) => setLook({ theme: e.target.value, compact })}
+                  >
                     {Object.entries(themes).map(([k, t]) => (
                       <option key={k} value={k}>
                         {t.name}
@@ -469,7 +475,11 @@ export function ExamplePanel({
                   </Select>
                   <div className="gl-adjust">
                     {tune?.controls}
-                    <Switch label="紧凑" checked={compact} onChange={() => dense(!compact)} />
+                    <Switch
+                      label="紧凑"
+                      checked={compact}
+                      onChange={() => setLook({ theme, compact: !compact })}
+                    />
                   </div>
                 </Theme>
               </>
@@ -480,7 +490,11 @@ export function ExamplePanel({
                   setRun(!run)
                 })}
                 <Theme className="gl-controls" theme="11" mode={dark ? 'dark' : 'light'}>
-                  <Select label="主题" value={theme} onChange={(e) => choose(e.target.value)}>
+                  <Select
+                    label="主题"
+                    value={theme}
+                    onChange={(e) => setLook({ theme: e.target.value, compact })}
+                  >
                     {Object.entries(themes).map(([k, t]) => (
                       <option key={k} value={k}>
                         {t.name}
@@ -629,7 +643,7 @@ export function ExamplePanel({
           {item.kind === 'templates' ? (
             <div className="gl-install">
               <code>{command}</code>
-              <CopyButton text={command} label="复制命令" />
+              <CopyButton key={command} text={command} label="复制命令" />
             </div>
           ) : (
             Demo && (
