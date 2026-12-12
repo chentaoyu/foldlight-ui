@@ -19,7 +19,7 @@ let browser
 try {
   await server.listen()
   const url = server.resolvedUrls.local[0]
-  browser = await launcher.launch()
+  browser = await launcher.launch(process.env.LAB_CHANNEL ? { channel: process.env.LAB_CHANNEL } : {})
   await mobileRoutes(browser, url)
   for (const width of [1440, 390, 320]) {
     const page = await browser.newPage({

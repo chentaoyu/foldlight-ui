@@ -18,6 +18,7 @@ assert.ok(read('NOTICE').includes('Copyright (c) 2026 chentaoyu'))
 for (const path of ['README.md', 'docs/cli.md']) assert.ok(read(path).includes('Apache-2.0'), path)
 const notices = read('THIRD_PARTY_NOTICES.md').replaceAll('\r\n', '\n')
 for (const path of [
+  'node_modules/react-router/LICENSE.md', 'node_modules/cookie/LICENSE', 'node_modules/set-cookie-parser/LICENSE',
   'dist/LUCIDE-LICENSE', 'dist/continuity-license.txt',
   'skill/assets/offline/continuity-craft/LICENSE',
   ...['react', 'react-dom', 'scheduler', 'lucide-react', 'html-to-image'].map((pkg) => 'node_modules/' + pkg + '/LICENSE'),

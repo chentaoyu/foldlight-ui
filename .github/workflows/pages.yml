@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       digest: ${{ steps.site.outputs.digest }}
+      lab_digest: ${{ steps.site.outputs.lab_digest }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +37,9 @@ jobs:
           FOLDLIGHT_TGZ=$(echo preview/foldlight-ui-*.tgz) node tests/package.mjs
       - id: site
         run: |
-          mkdir public
+          mkdir -p public/lab
+          cp preview/foldlight-lab.html public/lab/index.html
+          echo "lab_digest=$(sha256sum public/lab/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
           cp preview/foldlight-ui.html public/index.html
           cp preview/foldlight-ui-*.tgz public/
           cp -R preview/projects public/
@@ -74,10 +77,13 @@ jobs:
         env:
           URL: ${{ steps.deploy.outputs.page_url }}
           DIGEST: ${{ needs.build.outputs.digest }}
+          LAB_DIGEST: ${{ needs.build.outputs.lab_digest }}
         run: |
           for attempt in {1..18}; do
             if curl -fsSL --max-time 15 "${URL%/}/?rev=$GITHUB_SHA&try=$attempt" -o live.html &&
-              echo "$DIGEST  live.html" | sha256sum -c -; then exit 0; fi
+              echo "$DIGEST  live.html" | sha256sum -c - &&
+              curl -fsSL --max-time 15 "${URL%/}/lab/?rev=$GITHUB_SHA&try=$attempt" -o lab.html &&
+              echo "$LAB_DIGEST  lab.html" | sha256sum -c -; then exit 0; fi
             sleep 5
           done
           exit 1

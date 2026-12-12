@@ -54,11 +54,11 @@ export function Home({ run, setRun }: Playback) {
             <br />在 Studio 里搭建。
           </h1>
           <p>找一个控件，试一段交互，或从完整项目开始。</p>
-          <a href="#components">
-            浏览组件 <ArrowRight size={17} />
+          <a href={location.protocol === 'file:' ? './foldlight-lab.html' : './lab/'}>
+            基础组件实验室 <ArrowRight size={17} />
           </a>
-          <a href="#scenes">
-            探索场景 <ArrowUpRight size={16} />
+          <a href="#components">
+            浏览组件 <ArrowUpRight size={16} />
           </a>
         </div>
         <div className="ia-orb">

@@ -9,7 +9,7 @@
 安装与官网同版的组件包和 React 18.2+。保留了原有 [mountMotion](gallery.md) 接口。
 
 ```sh
-npm install @foldlight/ui@3.2.0
+npm install @foldlight/ui@3.3.0
 ```
 
 ## 把动效用到内容上

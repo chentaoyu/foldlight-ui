@@ -29,3 +29,19 @@ target = root / "preview/foldlight-ui.html"
 target.parent.mkdir(exist_ok=True)
 target.write_text(page, encoding="utf-8")
 print(target)
+
+# Ship the lab as a standalone file so the same bytes work at /lab/ and offline.
+lab = root / "component-lab/dist"
+html = (lab / "index.html").read_text()
+entry, = (lab / "assets").glob("*.js")
+css, = (lab / "assets").glob("*.css")
+html, scripts = re.subn(r'<script type="module"[^>]*></script>', '', html)
+html, styles = re.subn(r'<link rel="stylesheet"[^>]*>', lambda _: "<style>" + css.read_text() + "</style>", html)
+if scripts != 1 or styles != 1:
+    raise ValueError("Expected one script and one stylesheet for the lab")
+bundle = entry.read_text().replace("</script", r"<\/script")
+html = html.replace("</body>", '<script type="text/plain" id="foldlight-licenses">' + notices +
+                    '</script>\n<script type="module">' + bundle + '</script></body>')
+target = target.with_name("foldlight-lab.html")
+target.write_text(html, encoding="utf-8")
+print(target)

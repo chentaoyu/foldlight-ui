@@ -1,3 +1,4 @@
+import mark from '../brand/icon.svg?url'
 import { mountLab } from './router.jsx'
 import { directory } from './foundation/directory.js'
 import { createParticles } from './particles.js'
@@ -11,6 +12,7 @@ import './details.css'
 import './foundation/base.css'
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)]
+$('link[rel=icon]').href = mark
 const dlg = $('dialog'),
   inp = $('#name'),
   save = $('#save'),

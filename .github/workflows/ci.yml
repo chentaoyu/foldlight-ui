@@ -20,6 +20,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build && npm test
       - run: npm run preview:offline
+      - run: LAB_CHANNEL=chrome npm run test:lab
       - run: npm run test:motion
       - run: npm run test:package
       - run: npm run pack:cli
