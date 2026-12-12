@@ -100,6 +100,12 @@ export const catalog = {
     name: 'Button',
     usage: '用于触发操作。一个区域只突出一个主要操作，危险操作先请求确认。',
     props: {
+      toggle: toggle(
+        '持续选中',
+        false,
+        '点击切换按下状态，可用于收藏或工具栏。危险与重试操作优先。',
+      ),
+      block: toggle('占满行宽', false, '在可用区域内横向拉伸。'),
       label: text('按钮文字', '新建', '显示文字。纯图标按钮使用此值作为无障碍名称。'),
       variant: choice(
         '类型',
@@ -137,6 +143,7 @@ export const catalog = {
       ['文字按钮', { variant: 'text', label: '查看详情', icon: 'external-link' }],
       ['图标按钮', { variant: 'icon', icon: 'star', label: '收藏', shape: 'pill' }],
       ['加载按钮', { state: 'loading', label: '提交中' }],
+      ['切换按钮', { label: '收藏', toggle: true, icon: 'star', variant: 'soft', block: true }],
       ['禁用按钮', { state: 'disabled', variant: 'neutral', label: '禁用' }],
     ],
   },
@@ -164,6 +171,13 @@ export const catalog = {
         { normal: '可编辑', readonly: '只读', disabled: '禁用' },
         '只读允许选择和复制，禁用不可聚焦。',
       ),
+      format: choice(
+        '内容格式',
+        'text',
+        { text: '普通文本', email: '邮箱', url: '网页地址' },
+        '输入邮箱或 HTTP(S) 网址时检查格式，空值允许。',
+      ),
+      trim: toggle('移除首尾空格', false, '编辑完成离开输入框时清理首尾空白。'),
       clearable: toggle('允许清空', true, '有值且可编辑时显示清空按钮。'),
     },
     samples: [
@@ -171,6 +185,17 @@ export const catalog = {
       ['搜索输入', { icon: 'search', label: '关键词', placeholder: '搜索组件', limit: '0' }],
       ['超限提示', { value: '这一段文字已经超过十二个字了' }],
       ['只读输入', { state: 'readonly', value: 'Foldlight', prefix: '@', suffix: '.ui' }],
+      [
+        '邮箱校验',
+        {
+          label: '联系邮箱',
+          placeholder: 'name@example.com',
+          format: 'email',
+          trim: true,
+          limit: '50',
+          icon: 'mail',
+        },
+      ],
       ['禁用输入', { state: 'disabled', value: '不可编辑' }],
     ],
   },
@@ -181,6 +206,13 @@ export const catalog = {
     props: {
       label: text('标签', '标签颜色', '标明选择内容。'),
       placeholder: text('占位文字', '选择颜色', '未选中任何项时显示。'),
+      maxCount: choice(
+        '多选上限',
+        '0',
+        { 0: '不限', 2: '2 项', 3: '3 项' },
+        '达到上限后仅允许取消，调低上限保留先选的项。',
+      ),
+      clearable: toggle('允许清空', true, '清空已有选择，禁用状态不可用。'),
       multiple: toggle('允许多选', false, '切回单选时仅保留首项。'),
       value: {
         ...choice(
@@ -199,13 +231,15 @@ export const catalog = {
       ['单选', {}],
       ['多选', { multiple: true, value: ['green', 'blue'] }],
       ['仅浏览选项', { searchable: false, value: [] }],
+      ['限选两项', { multiple: true, maxCount: '2', value: ['rose'] }],
       ['禁用选择', { state: 'disabled', value: ['violet'] }],
     ],
   },
   t: {
     title: '表格',
     name: 'Table',
-    usage: '用于对照结构化数据。点击更新数据观察反馈，点击使用次数排序。这里使用三行本地示例。',
+    usage:
+      '用于对照结构化数据。点击更新数据观察反馈，点击使用次数排序。切换到大数据集可横向查看固定列，纵向仅渲染可见行及缓冲行，定位按当前排序与筛选结果计算。',
     props: {
       state: choice(
         '数据状态',
@@ -225,11 +259,28 @@ export const catalog = {
         { original: '原始顺序', asc: '次数升序', desc: '次数降序' },
         '按使用次数排序，更新数值后再次排序。',
       ),
+      rowCount: choice(
+        '数据量',
+        '3',
+        { 3: '3 行', 1000: '1,000 行', 10000: '10,000 行', 50000: '50,000 行' },
+        '超过三行使用固定行高虚拟滚动，表头随纵向滚动固定。',
+      ),
+      fixed: choice(
+        '固定列',
+        'none',
+        { none: '不固定', left: '固定首列', right: '固定末列', both: '固定两侧' },
+        '横向滚动时锁定名称或使用次数列。',
+      ),
+      selectable: toggle('允许勾选', false, '按行标识保存选择，排序和筛选不丢失。'),
       striped: toggle('斑马纹', false, '交替显示行底色。'),
       showHex: toggle('显示色值', true, '隐藏或显示 HEX 颜色列。'),
     },
     samples: [
       ['基础表格', {}],
+      [
+        '固定列与虚拟滚动',
+        { rowCount: '10000', fixed: 'both', selectable: true, striped: true, density: 'compact' },
+      ],
       ['紧凑表格', { striped: true, density: 'compact', order: 'desc' }],
       ['空数据', { state: 'empty' }],
       ['加载状态', { state: 'loading' }],
@@ -256,6 +307,7 @@ export const catalog = {
         { sm: '小', md: '中', lg: '大' },
         '最大宽度为 20、25 或 32 rem。小屏保留页边距。',
       ),
+      confirmText: text('确认口令', '', '留空直接确认。填写后仅在输入完全一致时允许确认。'),
       maskClose: toggle('点击遮罩关闭', true, '仅控制背景点击。关闭键和 Esc 始终可用。'),
     },
     samples: [
@@ -277,6 +329,7 @@ export const catalog = {
           title: '删除项目？',
           description: '这是模拟操作，不会删除文件。',
           confirm: '删除',
+          confirmText: '删除',
           maskClose: false,
         },
       ],

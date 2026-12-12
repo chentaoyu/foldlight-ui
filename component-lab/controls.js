@@ -44,6 +44,7 @@ export function selectControl(
   change,
   {
     preview = false,
+    maxCount = 0,
     search = key === 'icon',
     effect,
     disabled = false,
@@ -151,7 +152,10 @@ export function selectControl(
       const filtered = values.filter((v) =>
         (v + ' ' + spec.options[v]).toLowerCase().includes(input.value.trim().toLowerCase()),
       )
-      shown = filtered.filter((v) => v !== 'gray')
+      const limit = typeof maxCount === 'function' ? maxCount() : maxCount
+      const locked = (v) =>
+        v === 'gray' || (spec.multi && limit > 0 && read().length >= limit && !read().includes(v))
+      shown = filtered.filter((v) => !locked(v))
       list.innerHTML =
         filtered
           .map((v, i) => {
@@ -162,7 +166,7 @@ export function selectControl(
               '" role="option" data-value="' +
               esc(v) +
               '" aria-disabled="' +
-              (v === 'gray') +
+              locked(v) +
               '" aria-selected="' +
               yes +
               '">' +
@@ -170,7 +174,13 @@ export function selectControl(
               '<span>' +
               esc(spec.options[v]) +
               '</span>' +
-              (yes ? icon('check') : v === 'gray' ? '<small>禁用</small>' : '') +
+              (yes
+                ? icon('check')
+                : v === 'gray'
+                  ? '<small>禁用</small>'
+                  : locked(v)
+                    ? '<small>已达上限</small>'
+                    : '') +
               '</div>'
             )
           })

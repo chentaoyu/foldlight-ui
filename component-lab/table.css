@@ -1,0 +1,167 @@
+.ledger .table-scroll {
+  position: relative;
+  isolation: isolate;
+  overflow-anchor: none;
+  scroll-padding-top: 40px;
+  scrollbar-width: thin;
+}
+.ledger .table-scroll:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.ledger .ledger-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.ledger .ledger-tools:first-child {
+  margin-bottom: 0.55rem;
+}
+.ledger .ledger-tools:last-child:has(:not([hidden]):not(:empty)) {
+  margin-top: 0.65rem;
+}
+.ledger .ledger-tools .compact-btn {
+  margin: 0 0 0 auto;
+}
+.ledger .ledger-tools input {
+  background: var(--fill);
+  width: 4rem;
+  color: inherit;
+  font-size: 0.82rem;
+  padding: 0.42rem 0.55rem;
+}
+.ledger .ledger-tools input[type='search'] {
+  flex: 1 1 7rem;
+}
+.ledger .ledger-tools input:focus {
+  background: var(--mint);
+  color: var(--teal);
+}
+.ledger .ledger-range {
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+  font-size: 0.78rem;
+}
+.ledger .ledger-tools button:not(:disabled) {
+  color: var(--teal);
+}
+.ledger button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.ledger.windowed table {
+  min-width: 730px;
+  table-layout: fixed;
+}
+.ledger.windowed th:first-child {
+  width: 111px;
+}
+.ledger.windowed th:last-child {
+  width: 106px;
+}
+.ledger .table-scroll th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 40px;
+  border-radius: 0;
+}
+.ledger .table-scroll td:not(.placeholder) {
+  height: var(--row-h);
+  background: white;
+}
+.ledger .table-scroll .stripe td {
+  background: #f6f8fa;
+}
+.ledger .table-scroll .marked td {
+  background: var(--mint);
+  color: var(--teal);
+}
+.ledger .ledger-gap td {
+  padding: 0;
+  border: 0;
+}
+.ledger .ledger-choice {
+  gap: 4px;
+  height: 32px;
+  vertical-align: middle;
+  font-size: 13px;
+}
+.ledger .ledger-choice .fl-g {
+  color: var(--teal);
+}
+.ledger .ledger-choice:focus-visible {
+  outline-offset: -2px;
+}
+.ledger:is([data-fixed='left'], [data-fixed='both'])
+  tr:not(.ledger-gap)
+  > :first-child:not(.placeholder) {
+  position: sticky;
+  left: 0;
+  box-shadow: 4px 0 8px -6px #24473e70;
+  z-index: 1;
+}
+.ledger:is([data-fixed='right'], [data-fixed='both'])
+  tr:not(.ledger-gap)
+  > :last-child:not(.placeholder) {
+  position: sticky;
+  right: 0;
+  box-shadow: -4px 0 8px -6px #24473e70;
+  z-index: 1;
+}
+.ledger[data-fixed] .table-scroll thead tr:not(.ledger-gap) th:is(:first-child, :last-child) {
+  z-index: 3;
+}
+.ledger.windowed td:last-child {
+  text-align: right;
+  padding-right: 0.65rem;
+}
+.ledger.windowed .jump {
+  margin-left: 3px;
+  font-size: 10px;
+  padding: 0;
+}
+.ledger.windowed .table-scroll td.placeholder {
+  height: calc(var(--row-h) * 6);
+}
+
+.ledger.windowed {
+  container-type: inline-size;
+}
+.ledger.windowed .ledger-sort {
+  height: 36px;
+  font-size: 13px;
+}
+@container (max-width: 360px) {
+  .ledger.windowed th:first-child {
+    width: 72px;
+  }
+  .ledger.windowed th:last-child {
+    width: 78px;
+  }
+  .ledger.windowed .table-scroll :is(td, th) {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .ledger.windowed td:first-child span:not(.fl-g) {
+    display: inline-block;
+    white-space: normal;
+    line-height: 14px;
+    max-width: 40px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .ledger.windowed .ledger-choice {
+    gap: 2px;
+  }
+  .ledger.windowed .ledger-sort {
+    font-size: 12px;
+  }
+  .ledger.windowed .jump {
+    display: block;
+    line-height: 11px;
+  }
+}

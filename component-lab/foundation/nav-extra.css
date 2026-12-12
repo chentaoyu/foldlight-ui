@@ -1,0 +1,52 @@
+.fl-type mark {
+  background: #fceaa4;
+  color: #54420a;
+  border-radius: 0.18rem;
+}
+.fl-demo .fl-side-right {
+  flex-direction: row-reverse;
+}
+.fl-grow > .fl-block {
+  flex: 1 1 auto;
+  align-self: stretch;
+}
+.fl-grid-lead .fl-block:first-child {
+  grid-column: 1 / -1;
+}
+.fl-labeled-line {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.5rem;
+  color: var(--teal);
+  font-size: 0.84rem;
+}
+.fl-labeled-line .fl-line {
+  flex-basis: 0;
+}
+.fl-labeled-line span {
+  max-width: 75%;
+}
+.fl-page-tools .fl-control {
+  width: 5rem;
+  text-align: center;
+}
+.fl-page-tools .choice-button {
+  width: auto;
+}
+.fl-group.fl-stacked {
+  flex-flow: column;
+  align-items: stretch;
+}
+.fl-group.fl-even {
+  width: 100%;
+}
+.fl-group.fl-even > button {
+  flex: 1 1 4rem;
+}
+.fl-anchor.fl-snap {
+  scroll-snap-type: y mandatory;
+}
+.fl-anchor.fl-snap > * {
+  scroll-snap-align: start;
+}

@@ -2,9 +2,9 @@
 
 # Foldlight UI · 折光
 
-[**打开基础组件实验室**](https://chentaoyu.github.io/foldlight-ui/projects/lab/) · [本地运行](component-lab/README.md) · [下载离线版](https://github.com/chentaoyu/foldlight-ui/releases/download/v3.3.0/foldlight-lab.html)
+[**打开基础组件实验室**](https://chentaoyu.github.io/foldlight-ui/projects/lab/) · [本地运行](component-lab/README.md) · [下载 3.3.0 离线版](https://github.com/chentaoyu/foldlight-ui/releases/download/v3.3.0/foldlight-lab.html)
 
-在极光主题下试用 60 个基础组件和 145 个可编辑示例。修改属性后可以直接操作组件，查看交互动效或复制 JSON。实验室与 Studio 独立，示例配置仅在当前页面会话中保留。
+在极光主题下试用 60 个基础组件和 149 个可编辑示例。修改属性后可以直接操作组件，查看交互动效或复制 JSON。实验室与 Studio 独立，示例配置仅在当前页面会话中保留。见[60 个组件的功能增强清单](component-lab/features.md)。
 
 [**打开 Foldlight Studio 3.3**](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#studio/canvas) · [Agent 配对、设计方案与多页工程导出](docs/agent-studio.md)
 

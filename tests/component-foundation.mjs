@@ -81,7 +81,7 @@ export async function foundation(page, url, width) {
   }, keys)
   assert.deepEqual(errors, [])
   assert.deepEqual(audit.issues, [])
-  assert(audit.samples >= 145)
+  assert(audit.samples >= 149)
   console.log(width, 'px — 60 components,', audit.samples, 'editable examples')
   if (width === 390) return
   let id

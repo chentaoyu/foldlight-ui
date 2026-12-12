@@ -86,8 +86,12 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
       record.p.value = record.p.value.slice(0, 1)
       fields.get('value').sync()
     }
-    if (k === 'variant' || k === 'state') record.extra = {}
-    if (k === 'value' && key === 's' && !record.p.multiple) record.p.value = v.slice(-1)
+    if (k === 'variant' || k === 'state' || k === 'rowCount') record.extra = {}
+    if (key === 's' && ['value', 'maxCount'].includes(k)) {
+      if (!record.p.multiple) record.p.value = record.p.value.slice(-1)
+      else if (+record.p.maxCount) record.p.value = record.p.value.slice(0, +record.p.maxCount)
+      fields.get('value').sync()
+    }
     draw()
     replay(host, false, before)
   }
@@ -99,7 +103,10 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
       const read = () => (k === 'effect' ? resolved(theme, key, record.p[k]) : record.p[k])
       let input, sync
       if (spec.options) {
-        const picker = selectControl(k, spec, read, (v) => change(k, v))
+        const picker = selectControl(k, spec, read, (v) => change(k, v), {
+          maxCount: () =>
+            key === 's' && k === 'value' && record.p.multiple ? +record.p.maxCount : 0,
+        })
         input = picker.btn
         sync = picker.sync
       } else {

@@ -223,8 +223,20 @@ function openBox(del = false, opener = document.activeElement, props = null) {
   dlg.style.width =
     'min(' + ({ sm: 20, md: 25, lg: 32 }[props?.width] || 25) + 'rem, calc(100% - 32px))'
   dlg.style.animation = 'none'
+  const phrase = props?.confirmText || ''
+  const challenge = $('#dlgChallenge input')
+  $('#dlgChallenge').hidden = !phrase
+  $('#dlgChallenge span').textContent = '请输入「' + phrase + '」以确认'
+  challenge.value = ''
+  $('#yes').disabled = !!phrase
+  challenge.oninput = (e) => {
+    $('#yes').disabled = e.isComposing || challenge.value !== phrase
+  }
+  challenge.oncompositionend = () => {
+    $('#yes').disabled = challenge.value !== phrase
+  }
   dlg.showModal()
-  $(props?.variant === 'info' ? '#yes' : '#no').focus()
+  ;(phrase ? challenge : $(props?.variant === 'info' ? '#yes' : '#no')).focus()
   animate(dlg, dialogFx)
 }
 function finish(ok, immediate = false) {

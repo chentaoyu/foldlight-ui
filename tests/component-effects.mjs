@@ -128,7 +128,7 @@ export async function interactionChecks(page, url, width) {
   await page.locator('#example-b-0 .sample-button').click()
   await expectPart('#example-b-0 .sample-button', 'press')
   await visit('s')
-  await page.locator('#example-s-0 .stage button').click()
+  await page.locator('#example-s-0 .stage .choice-button').click()
   await expectPart('#choices [role=option]', 'item')
   await page.locator('#choices [data-value=blue]').click()
   await expectPart('#example-s-0 .stage .choice-button span', 'selection')
@@ -216,7 +216,7 @@ export async function interactionChecks(page, url, width) {
       groups.flatMap(([, rows]) => rows.map(([name]) => routeFor(name))),
     )
     assert.deepEqual(result.issues.slice(0, 12), [], result.issues.length + ' interaction failures')
-    assert(result.checked >= 435)
+    assert(result.checked >= 447)
     console.log(result.checked, 'effect combinations and replays OK')
   }
   assert.deepEqual(errors, [])

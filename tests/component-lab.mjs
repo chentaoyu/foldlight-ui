@@ -1,3 +1,7 @@
+import { coreChecks } from './lab-core.mjs'
+import { inputChecks } from './lab-inputs.mjs'
+import { displayChecks } from './lab-display.mjs'
+import { navigationChecks } from './lab-nav.mjs'
 import { mobileRoutes } from './component-routing.mjs'
 import { interactionChecks } from './component-effects.mjs'
 import { foundation } from './component-foundation.mjs'
@@ -19,7 +23,9 @@ let browser
 try {
   await server.listen()
   const url = server.resolvedUrls.local[0]
-  browser = await launcher.launch(process.env.LAB_CHANNEL ? { channel: process.env.LAB_CHANNEL } : {})
+  browser = await launcher.launch(
+    process.env.LAB_CHANNEL ? { channel: process.env.LAB_CHANNEL } : {},
+  )
   await mobileRoutes(browser, url)
   for (const width of [1440, 390, 320]) {
     const page = await browser.newPage({
@@ -93,7 +99,7 @@ try {
         }),
       )
     }
-    await visit('b', 8)
+    await visit('b', 9)
     await find('#b-0-label').fill('添加任务')
     assert.equal(await find('#example-b-0 .sample-button').innerText(), '添加任务')
     assert.equal(await find('#example-b-1 .sample-button').innerText(), '保存')
@@ -119,14 +125,14 @@ try {
     })
     await click('#example-b-0 .code-box button')
     assert.deepEqual(await page.evaluate(() => JSON.parse(window.copied)), config)
-    await visit('i', 5)
+    await visit('i', 6)
     await find('#example-i-0 .stage input').fill('正在编辑')
     assert.equal(await find('#i-0-value').inputValue(), '正在编辑')
     await find('#i-0-value').fill('01234567890123456')
     await find('#example-i-0 .err').waitFor()
     await choose('#i-0-limit', '24')
     assert.equal(await find('#example-i-0 .err').isVisible(), false)
-    await visit('s', 4)
+    await visit('s', 5)
     await click('#example-s-1-pick')
     await click('#choices [data-value=rose]')
     await page.keyboard.press('Escape')
@@ -135,11 +141,11 @@ try {
     assert.equal(await find('#example-s-1-pick span').innerText(), '松石绿')
     await choose('#example-s-1-pick', 'blue')
     assert.equal(await find('#s-1-value span').innerText(), '海洋蓝')
-    await visit('t', 5)
+    await visit('t', 6)
     await click('#example-t-0 .compact-btn')
     await find('#example-t-0 .jump').waitFor()
-    await click('#example-t-4 tbody button')
-    assert.equal(await find('#t-4-state').innerText(), '有数据')
+    await click('#example-t-5 tbody button')
+    assert.equal(await find('#t-5-state').innerText(), '有数据')
     await visit('d', 3)
     await find('#d-0-title').fill('测试窗口')
     await click('#example-d-0 .effect-tools button:last-child')
@@ -161,7 +167,7 @@ try {
     )
     await click('#yes')
     await find('dialog').waitFor({ state: 'hidden' })
-    await visit('b', 8)
+    await visit('b', 9)
     assert.equal(await find('#b-0-label').inputValue(), '添加任务')
     await click('#example-b-0 .sample-head button:first-of-type')
     assert.equal(await find('#b-0-label').inputValue(), '新建')
@@ -184,7 +190,7 @@ try {
     await find('.glyph').first().click()
     assert(await page.evaluate(() => window.copied.includes('ISC License')))
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await visit('b', 8)
+    await visit('b', 9)
     assert.equal(await find('#example-b-0 .stage').getAttribute('data-effect'), 'none')
     await click('#top')
     await find('#launch').waitFor()
@@ -204,6 +210,14 @@ try {
     await foundation(full, url, width)
     await full.close()
     if (width !== 390) {
+      for (const check of [coreChecks, navigationChecks, inputChecks, displayChecks]) {
+        const tab = await browser.newPage({
+          viewport: { width, height: 900 },
+          reducedMotion: 'reduce',
+        })
+        await check(tab, url, width)
+        await tab.close()
+      }
       const effects = await browser.newPage({
         viewport: { width, height: 900 },
         reducedMotion: 'no-preference',

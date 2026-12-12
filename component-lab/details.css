@@ -460,15 +460,6 @@ button.choice-button:focus-visible,
   padding: 0 0.4rem;
   width: auto;
 }
-.demo-table.compact td {
-  height: 2.24rem;
-}
-.demo-table.relaxed td {
-  height: 4.12rem;
-}
-.demo-table.striped tr:nth-child(even) td {
-  background: #f5f7f9;
-}
 .demo-table .placeholder {
   text-align: center;
   height: 8.5rem;
@@ -797,4 +788,36 @@ dialog .btn {
   .stage .sample-button:active:not(:disabled, [aria-disabled='true']) {
     transform: none !important;
   }
+}
+
+#dlgChallenge {
+  font-size: 0.86rem;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+#dlgChallenge input {
+  background: var(--fill);
+}
+#yes:disabled,
+.demo-field button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.sample-button[aria-pressed='true'] {
+  background: var(--teal);
+  color: white;
+}
+.sample-button[aria-pressed='true']::before {
+  content: '✓';
+}
+.demo-field .inline-action {
+  color: var(--teal);
+  float: right;
+  min-height: 32px;
+}
+.select-limit {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 32px;
 }
