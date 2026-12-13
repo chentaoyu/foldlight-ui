@@ -462,6 +462,7 @@ export function replay(host, explicit = false, before) {
       : name === 'Link'
         ? 'link'
         : 'content'
+  if (get('.ix-demo')) return parts(host, '.ix-part', fx, 'selection')
   const selector = targets[name]
   if (selector && parts(host, selector, fx, role)) return
   const leaf = get(
@@ -524,6 +525,7 @@ export function bindInteraction(host) {
     }
   })
   host.addEventListener('click', (e) => {
+    if (e.target.closest('.ix-demo')) return
     // A set() already re-rendered and animated the new selection.
     if (!e.target.isConnected || e.target.closest(':disabled,[aria-disabled=true]')) return
     const action = e.target.closest('button,a')

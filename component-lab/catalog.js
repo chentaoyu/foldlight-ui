@@ -1,3 +1,4 @@
+import { interactions } from './interactions/index.js'
 import { groups, routeFor } from './foundation/plan.js'
 import { motion } from './motion.js'
 import { layout } from './foundation/layout.js'
@@ -352,6 +353,10 @@ for (const [, rows] of groups)
     if (!spec) throw new Error('Missing component ' + name)
     catalog[key] = { name, title, usage, ...spec }
   }
+for (const [key, spec] of Object.entries(interactions)) {
+  catalog[key] = spec
+  themes.aurora.effects[key] = { default: 'ripple', options: auroraOptions(spec.name) }
+}
 export function properties(key, theme) {
   const { options, default: base } = theme.effects[key]
   return {

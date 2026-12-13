@@ -10,6 +10,7 @@ import { animate, stopEffect, cancelExit, exit } from './motion.js'
 import { count } from './examples.js'
 import './details.css'
 import './foundation/base.css'
+import './interactions/style.css'
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)]
 $('link[rel=icon]').href = mark

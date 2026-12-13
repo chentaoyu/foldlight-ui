@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Link, Route, Routes, useNavigate, useParams } from 'react-router'
 import { catalog } from './catalog.js'
-import { details } from './details.js'
+import { switchMenu } from './interactions/index.js'
+import { details, playground } from './details.js'
 import { dismiss } from './controls.js'
 import { icon, library } from './icons.js'
 
@@ -16,11 +17,19 @@ const guide = document.querySelector('#guide')
 
 function Page({ lab, revision }) {
   const { slug } = useParams()
-  const key = Object.hasOwn(catalog, slug) || slug === 'spec' || slug === 'directory' ? slug : 'all'
+  const key =
+    Object.hasOwn(catalog, slug) ||
+    slug === 'interactions' ||
+    slug === 'spec' ||
+    slug === 'directory'
+      ? slug
+      : 'all'
   const spec = key === 'spec'
   const all = key === 'all' || key === 'directory'
-  const entry = catalog[key]
-  const heading = entry?.title || (spec ? '设计规范' : '基础组件')
+  const entry = Object.hasOwn(catalog, key) ? catalog[key] : null
+  const overview = key === 'interactions'
+  const interactive = overview || !!entry?.interaction
+  const heading = entry?.title || (spec ? '设计规范' : overview ? '基础交互' : '基础组件')
   const root = useRef(null)
   const positions = useRef(new Map())
   const focusSearch = useRef(false)
@@ -68,7 +77,8 @@ function Page({ lab, revision }) {
     dismiss()
     lab.closeDialog()
     document.title = heading + ' · Foldlight'
-    root.current.hidden = !entry
+    lab.menu(interactive)
+    root.current.hidden = !entry && !overview
     if (!entry && root.current.childElementCount) root.current.replaceChildren()
     grid.hidden = !all
     guide.hidden = !spec
@@ -80,17 +90,18 @@ function Page({ lab, revision }) {
       else link.removeAttribute('aria-current')
     }
     const scrollTop = positions.current.get(key) ?? 0
-    const dispose =
-      entry &&
-      details({
-        root: root.current,
-        key,
-        theme: lab.theme(),
-        tell: lab.tell,
-        openDialog: lab.openDialog,
-        content,
-        scrollTop,
-      })
+    const dispose = overview
+      ? playground(root.current, lab.theme(), lab.tell)
+      : entry &&
+        details({
+          root: root.current,
+          key,
+          theme: lab.theme(),
+          tell: lab.tell,
+          openDialog: lab.openDialog,
+          content,
+          scrollTop,
+        })
     if (key === 'directory' && (focusSearch.current || !positions.current.has(key)))
       lab.index.jump(focusSearch.current)
     else if (!entry) content.scrollTo({ top: scrollTop, behavior: 'instant' })
@@ -110,13 +121,24 @@ function Page({ lab, revision }) {
           <Link
             id="top"
             to="/all"
-            className={!spec ? 'on' : ''}
-            aria-current={!spec ? 'page' : undefined}
+            className={!spec && !interactive ? 'on' : ''}
+            aria-current={!spec && !interactive ? 'page' : undefined}
             onClick={(event) => {
               if (key === 'all') event.preventDefault()
             }}
           >
             基础组件
+          </Link>
+          <Link
+            id="interaction-tab"
+            to="/interactions"
+            className={interactive ? 'on' : ''}
+            aria-current={interactive ? 'page' : undefined}
+            onClick={(e) => {
+              if (overview) e.preventDefault()
+            }}
+          >
+            基础交互
           </Link>
           <Link
             id="spec"
@@ -139,6 +161,7 @@ function Page({ lab, revision }) {
             {entry && <small>{entry.name}</small>}
           </h1>
           <div id="title-links">
+            {overview && <span className="ix-count">5 类 · 16 项</span>}
             {all && (
               <>
                 <Link
@@ -162,9 +185,9 @@ function Page({ lab, revision }) {
               </>
             )}
             {entry && (
-              <Link to="/all">
+              <Link to={interactive ? '/interactions' : '/all'}>
                 <span className="fl-g" dangerouslySetInnerHTML={{ __html: icon('arrow-left') }} />
-                全部组件
+                {interactive ? '全部交互' : '全部组件'}
               </Link>
             )}
           </div>
@@ -177,6 +200,7 @@ function Page({ lab, revision }) {
 }
 
 export function mountLab(lab) {
+  lab.menu = switchMenu(side)
   const app = createRoot(document.querySelector('#outlet'))
   let revision = 0
   return () => {

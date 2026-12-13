@@ -1,3 +1,4 @@
+import { gestureChecks } from './lab-interactions.mjs'
 import { coreChecks } from './lab-core.mjs'
 import { inputChecks } from './lab-inputs.mjs'
 import { displayChecks } from './lab-display.mjs'
@@ -27,6 +28,7 @@ try {
     process.env.LAB_CHANNEL ? { channel: process.env.LAB_CHANNEL } : {},
   )
   await mobileRoutes(browser, url)
+  await gestureChecks(browser, url, engine)
   for (const width of [1440, 390, 320]) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },

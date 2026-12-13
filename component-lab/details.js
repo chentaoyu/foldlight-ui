@@ -1,3 +1,6 @@
+import { sections as interactionGroups } from './interactions/index.js'
+import { slug } from './foundation/plan.js'
+import { n, g, box, ib } from './foundation/kit.js'
 import { icon, escape as esc, originals, library, notice } from './icons.js'
 import { catalog, properties, motion, resolved, activeEffect } from './catalog.js'
 import { el, selectControl, copyText, dismiss } from './controls.js'
@@ -8,7 +11,7 @@ const records = new Map()
 export function resetExamples() {
   records.clear()
 }
-function buildSection(key, theme, schema, index, tell, openDialog) {
+function sampleState(key, schema, index) {
   const [heading, preset] = catalog[key].samples[index]
   const id = key + '-' + index
   const make = () => ({
@@ -19,7 +22,62 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
     extra: {},
   })
   if (!records.has(id)) records.set(id, make())
-  const record = records.get(id)
+  return { record: records.get(id), id, heading, make }
+}
+export function playground(root, theme, tell) {
+  const stages = []
+  const panels = interactionGroups.map(([group, items]) => {
+    const cards = items.map(({ name, title, glyph, hint }) => {
+      const key = slug(name)
+      const { record, make } = sampleState(key, properties(key, theme), 0)
+      const host = box('stage ix-preview')
+      host.dataset.component = name
+      stages.push(host)
+      const draw = () =>
+        preview({
+          host,
+          key,
+          theme,
+          ...record,
+          tell,
+          update: (k, v) => {
+            record.p[k] = v
+          },
+        })
+      draw()
+      const reset = ib(
+        'rotate-ccw',
+        '重置' + title,
+        () => {
+          unmount(host)
+          Object.assign(record, make())
+          draw()
+        },
+        { class: 'icon' },
+      )
+      const link = n(
+        'a',
+        { href: '#/' + key },
+        g(glyph),
+        title,
+        n('small', {}, name),
+        g('arrow-right'),
+      )
+      return n(
+        'section',
+        { class: 'panel ix-card', 'data-ix': key, 'aria-label': title },
+        box('ix-heading', n('h3', {}, link), reset),
+        n('p', {}, hint),
+        host,
+      )
+    })
+    return box('ix-group', n('h2', {}, group, n('small', {}, items.length)), box('ix-grid', cards))
+  })
+  root.replaceChildren(...panels)
+  return () => stages.forEach(unmount)
+}
+function buildSection(key, theme, schema, index, tell, openDialog) {
+  const { record, id, heading, make } = sampleState(key, schema, index)
   const section = el('section', 'sample panel')
   section.id = 'example-' + id
   section.setAttribute('aria-label', heading)
@@ -42,7 +100,12 @@ function buildSection(key, theme, schema, index, tell, openDialog) {
   }
   head.append(reset, source)
   split.append(host, controls)
-  section.append(head, split, code)
+  section.append(head)
+  if (catalog[key].interaction) {
+    section.classList.add('ix-detail')
+    section.append(n('p', { class: 'ix-hint' }, catalog[key].hint))
+  }
+  section.append(split, code)
   const fields = new Map()
   function config() {
     pre.textContent = JSON.stringify(
