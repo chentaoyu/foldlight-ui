@@ -24,6 +24,3 @@ export function takeRequest() {
   delete session.request
   return request
 }
-export function templateRoute(key: string) {
-  return '#studio/page-' + key
-}

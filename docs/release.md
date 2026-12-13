@@ -3,7 +3,7 @@
 ## 日常开发
 
 - 每次 push 和 pull request 运行 CI，校验源码构建、授权、单元测试、离线预览、UI 安装包、MCP、React 和 HTML 脚手架及无障碍检查。
-- main 更新后，Pages 从该提交构建并部署官网，按 SHA-256 核对线上 HTML。官网和 npm 版本可能不同。官网同时提供经过安装测试的 @foldlight/ui 压缩包，下载文件名与代码示例使用同一版本。
+- main 更新后，Pages 从该提交构建并部署官网，按 SHA-256 核对线上 HTML。官网只部署 component-lab 生成的单文件和许可声明，CLI 本机编辑器与 npm 包独立构建。
 - 在 Actions → Foldlight npm release → Run workflow 可手动演练打包、模拟发布和全部模板构建。改动发布流程的主分支提交也会演练。这两种事件都不会写入 npm 或 Release。
 
 ## 发布正式版

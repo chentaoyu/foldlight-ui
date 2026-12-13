@@ -17,10 +17,9 @@ try {
   const notices = ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md']
   for (const file of notices) cpSync(join(root, file), join(stage, file))
   const runtime = join(stage, 'runtime')
-  execFileSync('npm', ['run', 'preview:offline'], {
-    cwd: root,
-    stdio: ['ignore', 'ignore', 'inherit'],
-  })
+  for (const task of ['preview:offline', 'build:editor']) {
+    execFileSync('npm', ['run', task], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] })
+  }
   mkdirSync(out, { recursive: true })
   for (const file of [
     'cli/foldlight.mjs',
@@ -34,8 +33,8 @@ try {
     'docs/agent-studio.md',
     'bin/library.mjs',
     'site/examples',
+    'preview/cli-editor.html',
     'preview/foldlight-ui.html',
-    'preview/foldlight-lab.html',
     'dist',
     'starters',
     'brand/icon.svg',

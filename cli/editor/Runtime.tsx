@@ -31,7 +31,7 @@ import { brandVars, starterPage, type BlockKind } from '@foldlight/ui/studio'
 import logo from '../../brand/icon.svg'
 import { motions } from '../motions'
 import './runtime.css'
-const examples = import.meta.glob<ComponentType>('../examples/*.tsx', {
+const examples = import.meta.glob<ComponentType>('../../site/examples/*.tsx', {
   eager: true,
   import: 'default',
 })
@@ -39,7 +39,7 @@ const templates = import.meta.glob<ComponentType>('../../starters/*.tsx', {
   eager: true,
   import: 'default',
 })
-const recipes = import.meta.glob<ComponentType>('../recipes/*.tsx', {
+const recipes = import.meta.glob<ComponentType>('../../site/recipes/*.tsx', {
   eager: true,
   import: 'default',
 })
@@ -332,7 +332,7 @@ function Paper({ page, selected, select, navigate }: Props) {
         type === 'template'
           ? templates['../../starters/' + key + '.tsx']
           : type === 'recipe'
-            ? recipes['../recipes/' + key + '.tsx']
+            ? recipes['../../site/recipes/' + key + '.tsx']
             : undefined
       const Project = type === 'project' ? projects['../../projects/' + key + '.tsx'] : undefined
       if (Template)
@@ -441,7 +441,7 @@ function Paper({ page, selected, select, navigate }: Props) {
             return (
               <Scene label={title} low style={{ display: 'block', width: '100%', height: 220 }} />
             )
-          const Demo = examples['../examples/' + kind + '.tsx']
+          const Demo = examples['../../site/examples/' + kind + '.tsx']
           return Demo ? (
             <>
               <strong>{title}</strong>

@@ -1,6 +1,6 @@
 # 基础控件与下拉菜单
 
-[在线试用](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#controls) · [Select 示例](../site/examples/Select.tsx) · [操作菜单](../site/examples/ActionMenu.tsx)
+[Select 示例](../site/examples/Select.tsx) · [操作菜单](../site/examples/ActionMenu.tsx)
 
 ## 控件的视觉状态
 
@@ -43,8 +43,7 @@ export function Region() {
 
 ## 检查范围
 
-- `node tests/templates.mjs` 检查 59 个模板和 78 个独立组件示例的可见表单控件，覆盖模板交互和窄屏布局。
-- `node tests/fields.mjs` 在 1440、390、320 像素下操作控件，桌面遍历 11 套主题的明暗与密度组合。可用 ENGINE 指定 chromium、webkit 或 firefox。
-- `node tests/a11y.mjs` 扫描经营看板、搭建器、工作台、控件总览和展开中的菜单。以上检查需要先构建离线页。
+- `npm run test:lab` 检查官网 60 个组件与 16 项基础交互。
+- `npm run preview:offline && node tests/a11y.mjs` 扫描离线页面。
 
-范围限于本库提供的页面和控件。项目自行插入的原生元素、系统文件选择窗口、浏览器内置 PDF 阅读器不在页内样式控制范围内。复杂级联选择、远程检索和跨时区日期时间编辑仍需另行实现。
+范围限于本库提供的页面和控件。项目自行插入的原生元素、系统文件选择窗口和浏览器内置 PDF 阅读器不在页内样式控制范围内。

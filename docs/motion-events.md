@@ -2,7 +2,7 @@
 
 `createMotionRuntime()` 创建一个隔离的内存实例。业务层根据请求结果更新表单、状态、错误提示和焦点，再发出事件。动画可以关闭、取消或失败，业务流程都应照常完成。不要用 `emit` 的返回值决定是否保存，也不要等待动画结束再提交。
 
-运行时实现不依赖 React、DOM 或计时器。公共入口 `@foldlight/ui/live` 同时导出 React 组件，使用该入口的应用仍需安装 React。站内使用相同的 `dist/live.js` 导出。
+运行时实现不依赖 React、DOM 或计时器。公共入口 `@foldlight/ui/live` 同时导出 React 组件，使用该入口的应用仍需安装 React。
 
 ## 接口与顺序
 

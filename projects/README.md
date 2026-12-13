@@ -1,8 +1,8 @@
 # Foldlight 示例项目
 
-[项目预览](https://chentaoyu.github.io/foldlight-ui/#scenes) · [按组件查操作路径](https://chentaoyu.github.io/foldlight-ui/#scenes/coverage)
+[项目清单](catalog.json) · [组件覆盖](coverage.json)
 
-每个项目都使用 @foldlight/ui 的公共接口。页面内数据仅用于演示，刷新后重置。下载项目 ZIP 后，在解压目录执行 `npm install` 和 `npm run dev`。ZIP 内附与网站配套的 UI 压缩包，无需从 npm 单独下载组件库。
+每个项目都使用 @foldlight/ui 的公共接口。页面内数据仅用于演示，刷新后重置。在仓库根目录运行 `node tests/projects.mjs` 可复验项目用例。
 
 | 项目 | 试一试 |
 | --- | --- |
@@ -21,13 +21,11 @@
 npm ci
 npm run build
 node tests/projects.mjs
-npm run preview:offline
-node tests/layout.mjs
 npm run pack:ui
 python3 -B scripts/projects.py
 ```
 
-下载包生成在 `preview/projects/`。开发时用 `npm run dev`，打开 `/#scenes`。
+下载包生成在 `preview/projects/`。解压示例后执行 `npm install` 和 `npm run dev`。
 
 ## 覆盖率口径
 
@@ -35,6 +33,6 @@ python3 -B scripts/projects.py
 
 新增组件后将它加入适用的业务流程，在 `tests/projects.mjs` 补相应操作，再运行 `node tests/projects.mjs --update` 并核对 `coverage.json`。有公开组件未覆盖时更新会失败。CI 对比完整清单，确保路径和组件没有悄悄变化。
 
-另以 projects/motions.json 记录业务页面实际可见的动效，使用 `npm run test:motion` 检查三个动效入口和实验室全部场景。业务项目与实验室分别统计，合并按标识去重。
+另以 projects/motions.json 记录业务页面实际可见的动效，使用 `node tests/projects.mjs` 检查项目覆盖范围。
 
 此指标不衡量每个属性、状态组合或代码分支。配方、模板和图标素材不单独计入组件总数。

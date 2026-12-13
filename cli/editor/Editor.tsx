@@ -2,7 +2,6 @@ import { syncStyles, tokens } from './system'
 import { useMemo, useRef, useState, useEffect, type ReactNode } from 'react'
 import { Theme, Input, Textarea, Select } from '@foldlight/ui/react'
 import {
-  ArrowLeft,
   ChevronUp,
   ChevronDown,
   Copy,
@@ -45,7 +44,7 @@ import {
   type CanvasDoc,
 } from '@foldlight/ui/canvas'
 import { pageCSS, pageSource, starterPage } from '@foldlight/ui/studio'
-import { canvasRoute, takeRequest, session, templateRoute } from './transfer'
+import { canvasRoute, takeRequest, session } from './transfer'
 import { themes } from '../../dist/index.js'
 import { inspect } from './inspect'
 import { localOptions, previewOptions, type Plan } from './plans'
@@ -476,11 +475,7 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
     <Theme className="fs-editor" data-preview={preview} data-drawer={drawer}>
       <header className="fs-bar">
         <div>
-          <a href="#studio" aria-label="返回 Studio 模板" title="返回 Studio 模板">
-            <ArrowLeft />
-            <img src={logo} alt="" />
-            <b>返回 Studio</b>
-          </a>
+          <img src={logo} alt="Foldlight" width={24} />
           <span className="fs-crumb">{page.name}</span>
         </div>
         <div>
@@ -573,12 +568,6 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
       )}
       {!preview && (
         <aside className="fs-left">
-          <div className="fs-sources">
-            <a href="#components">组件</a>
-            <a href="#scenes">场景</a>
-            <a href="#studio?cat=projects">项目模板</a>
-            <a href="#studio?cat=pages">页面模板</a>
-          </div>
           <div className="fs-pages">
             <div>
               <b style={{ flex: 1 }}>页面</b>
@@ -671,7 +660,6 @@ export function Editor({ items, legacy = false }: { items: Entry[]; legacy?: boo
               {left === '模板' ? (
                 <small>
                   模板会新建一页，内部内容请在导出工程中修改。静态网页保留 HTML 源文件。
-                  <a href={templateRoute('builder')}>打开可视化搭建器</a>
                 </small>
               ) : (
                 <small>添加到 {locate(page.children, insertTarget)?.node.title || page.name}</small>

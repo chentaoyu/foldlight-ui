@@ -13,5 +13,7 @@ test('React starters and component examples use shared form controls', () => {
       )
     }
   }
-  assert.doesNotMatch(readFileSync('site/main.tsx', 'utf8'), /<(?:input|select|textarea)\b/)
+  // File import is invoked by a styled button. The native picker stays hidden.
+  const editor = readFileSync('cli/editor/Editor.tsx', 'utf8')
+  assert.doesNotMatch(editor, /<(?:input(?!\s+hidden\s+type="file")|select|textarea)\b/)
 })

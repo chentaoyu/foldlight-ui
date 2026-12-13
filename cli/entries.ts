@@ -1,6 +1,6 @@
 import { catalog } from '../dist/catalog.js'
 import { motionIds } from '../dist/motion.js'
-import type { ComponentType } from 'react'
+import registry from '../starters/templates.json'
 export interface Entry {
   id: string
   title: string
@@ -9,8 +9,6 @@ export interface Entry {
   section: string
   group: string
   note: string
-  source: string
-  Demo?: ComponentType
 }
 export const sections: Record<string, string> = {
   all: '全部示例',
@@ -24,7 +22,7 @@ export const sections: Record<string, string> = {
   data: '数据展示',
   charts: '图表',
   enterprise: '企业组件',
-  lab:'动效实验室',
+  lab: '动效实验室',
   motion: '动画',
   effects: '特效',
   particles: '粒子',
@@ -68,24 +66,12 @@ const lights: Record<string, string[]> = {
   aurora: ['特效', '极光帷幕', 'Aurora Veil', '上下移动指针，控制光幕高度。'],
   warp: ['粒子', '星际穿梭', 'Star Tunnel', '移动指针，改变星轨的消失点。'],
 }
-const views = import.meta.glob<ComponentType>('./recipes/*.tsx', { eager: true, import: 'default' })
-const source = import.meta.glob<string>('./recipes/*.tsx', {
-  eager: true,
-  import: 'default',
-  query: '?raw',
-})
-export function entries(
-  pages: { key: string; label: string; group: string; source: string; Component: ComponentType }[],
-  demos: Record<string, ComponentType>,
-  snippets: Record<string, string>,
-) {
+export function entries() {
   const items: Entry[] = []
   for (const [section, words] of Object.entries(groups)) {
     const pairs = words.split(' ')
     for (let i = 0; i < pairs.length; i += 2) {
-      const id = pairs[i],
-        path = './examples/' + id + '.tsx'
-      if (!demos[path]) throw new Error('Missing example ' + id)
+      const id = pairs[i]
       items.push({
         id,
         title: pairs[i + 1],
@@ -94,14 +80,10 @@ export function entries(
         section,
         group: sections[section],
         note: '基础用法',
-        Demo: demos[path],
-        source: snippets[path],
       })
     }
   }
-  if (items.length !== Object.keys(demos).length) throw new Error('Missing component category')
   for (const [id, section, title, subtitle] of recipes) {
-    const path = './recipes/' + id + '.tsx'
     items.push({
       id,
       title,
@@ -110,21 +92,17 @@ export function entries(
       section,
       group: sections[section],
       note: '组合用法',
-      Demo: views[path],
-      source: source[path],
     })
   }
-  for (const p of pages)
+  for (const [id, [title, group]] of Object.entries(registry))
     items.push({
-      id: p.key,
-      title: p.label,
-      subtitle: p.key,
+      id,
+      title,
+      subtitle: id,
       kind: 'templates',
       section: 'templates',
-      group: p.group,
-      note: p.group + ' · ' + (p.key === 'html' ? 'HTML' : 'React'),
-      Demo: p.Component,
-      source: p.source,
+      group,
+      note: group,
     })
   for (const id of motionIds) {
     const light = lights[id],
@@ -146,7 +124,6 @@ export function entries(
       kind: section,
       section,
       note: light?.[3] ?? v.details.slice(0, id[0] === 'P' ? 2 : 1).join('。'),
-      source: '',
     })
   }
   const featured = [

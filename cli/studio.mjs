@@ -126,12 +126,12 @@ const tools = [
     true,
   ),
 ]
-export async function serve(html, mcp = false, lab = null) {
+export async function serve(html, mcp = false) {
   const token = randomBytes(32).toString('hex')
   let origin, peer
   const pending = new Map()
   const http = createServer((req, res) => {
-    const page = req.url === '/' ? html : req.url === '/projects/lab/' ? lab : null
+    const page = req.url === '/' ? html : null
     if (req.headers.host !== new URL(origin).host || req.method !== 'GET' || page == null) {
       res.writeHead(404).end()
       return
@@ -218,9 +218,8 @@ export async function studio(mcp, unified = false) {
     ...(design?.designTools || []),
     ...(design?.motionTools || []),
   ]
-  const html = readFileSync(new URL('../preview/foldlight-ui.html', import.meta.url))
-  const lab = readFileSync(new URL('../preview/foldlight-lab.html', import.meta.url))
-  const server = await serve(html, mcp, lab)
+  const html = readFileSync(new URL('../preview/cli-editor.html', import.meta.url))
+  const server = await serve(html, mcp)
   if (!mcp) {
     console.log(server.url)
     return

@@ -63,8 +63,8 @@ function prepare() {
   renameSync(out + '/' + packed, ui)
   verifyUi(JSON.parse(run('tar', '-xOf', ui, 'package/package.json')), version)
   const uiDigest = createHash('sha512').update(readFileSync(ui)).digest('base64')
-  for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'preview/foldlight-ui.html', 'preview/foldlight-lab.html',
-    'brand/icon.svg', 'brand/icon.png', 'brand/showcase.png', 'brand/gallery.png',
+  for (const file of ['LICENSE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'preview/foldlight-ui.html',
+    'brand/icon.svg', 'brand/icon.png', 'brand/component-lab.png',
     ...readdirSync('docs').filter((s) => s.endsWith('.md')).map((s) => 'docs/' + s)]) {
     copyFileSync(file, out + '/' + file.split('/').pop())
   }

@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-也可以[直接试用工作台](https://chentaoyu.github.io/foldlight-ui/?v=2.0.0#workspace)。先打开「研报批注」，写下一句话，再切到「收藏夹」并关闭收藏夹标签。批注会保留在页面内存中，刷新或切换模板会清空。
+可以使用[工作台模板](../starters/workspace.tsx)。先打开「研报批注」，写下一句话，再切到「收藏夹」并关闭收藏夹标签。批注会保留在页面内存中，刷新或切换模板会清空。
 
 ## v0.4 的十个工作区组件
 

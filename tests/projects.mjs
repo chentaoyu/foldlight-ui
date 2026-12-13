@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import assert from 'node:assert/strict'
 import * as api from '../dist/react.js'
 import { choose } from './choose.mjs'
-import config from '../site/vite.config.mjs'
+import config from '../cli/vite.config.mjs'
 const catalog = JSON.parse(readFileSync('projects/catalog.json'))
 const keys = Object.keys(api).sort()
 const trace = resolve('tests/project-trace.js')

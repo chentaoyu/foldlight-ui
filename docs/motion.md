@@ -4,9 +4,7 @@
 
 [组件显隐、页面转场、实体关系和流式传输](live-motion.md)
 
-[动效实验室](https://chentaoyu.github.io/foldlight-ui/#components?panel=lab) · [业务使用路径](https://chentaoyu.github.io/foldlight-ui/#studio?cat=projects&panel=coverage)
-
-安装与官网同版的组件包和 React 18.2+。保留了原有 [mountMotion](gallery.md) 接口。
+安装组件包和 React 18.2+。保留了原有 [mountMotion](gallery.md) 接口。
 
 ```sh
 npm install @foldlight/ui@3.3.0
@@ -40,7 +38,7 @@ export function Summary({ revenue }: { revenue: number }) {
 }
 ```
 
-- 不传 children 时，组件播放与实验室一致的完整独立场景。C 系列展示交互原理，涉及的工作流和业务数据需应用自行实现。
+- 不传 children 时，组件播放独立场景。C 系列展示交互原理，涉及的工作流和业务数据需应用自行实现。
 - FadeIn、Crossfade、SlideForward、CircleReveal、DialogLift、BottomSheet、ScrollReveal、PressBounce、FocusGlow、Shimmer 接收 children 后，对真实 DOM 内容做进入、按压或扫光。默认播放一次。PressBounce 默认点击触发，FocusGlow 默认悬停触发。Shimmer 内部裁切扫光区域，弹出层建议放在外侧。
 - CountUp 传 value 启用数值模式，从旧值滚到新值，可传 format、duration、speed 和 onFinish。服务端渲染显示最终值。
 - 其余场景传 children 时，场景成为不可交互的装饰背景，内容仍能正常点击。用 opacity 调节背景不透明度，默认 0.32。优先给内容留足对比度。
@@ -69,124 +67,124 @@ export function Summary({ revenue }: { revenue: number }) {
 
 | 组件 | 场景 | ID |
 | --- | --- | --- |
-| [UnderlineIn](https://chentaoyu.github.io/foldlight-ui/#components/A01) | 下划线划入 | A01 |
-| [FocusGlow](https://chentaoyu.github.io/foldlight-ui/#components/A02) | 柔光聚焦 | A02 |
-| [PressBounce](https://chentaoyu.github.io/foldlight-ui/#components/A03) | 轻压回弹 | A03 |
-| [WaterRipple](https://chentaoyu.github.io/foldlight-ui/#components/A04) | 水波扩散 | A04 |
-| [FocusRing](https://chentaoyu.github.io/foldlight-ui/#components/A05) | 焦点光环 | A05 |
-| [FloatingLabel](https://chentaoyu.github.io/foldlight-ui/#components/A06) | 浮动标签 | A06 |
-| [CheckStroke](https://chentaoyu.github.io/foldlight-ui/#components/A07) | 勾选描线 | A07 |
-| [RadioDot](https://chentaoyu.github.io/foldlight-ui/#components/A08) | 单选圆点 | A08 |
-| [AnchorExpand](https://chentaoyu.github.io/foldlight-ui/#components/A09) | 锚点展开 | A09 |
-| [SubmenuSlide](https://chentaoyu.github.io/foldlight-ui/#components/A10) | 子菜单推入 | A10 |
-| [DialogLift](https://chentaoyu.github.io/foldlight-ui/#components/A11) | 浮起对话框 | A11 |
-| [BottomSheet](https://chentaoyu.github.io/foldlight-ui/#components/A12) | 底部抽屉 | A12 |
-| [Crossfade](https://chentaoyu.github.io/foldlight-ui/#components/A13) | 交叉淡化 | A13 |
-| [SlideForward](https://chentaoyu.github.io/foldlight-ui/#components/A14) | 横向推进 | A14 |
-| [AccordionExpand](https://chentaoyu.github.io/foldlight-ui/#components/A16) | 手风琴展开 | A16 |
-| [ReadProgress](https://chentaoyu.github.io/foldlight-ui/#components/A17) | 阅读进度 | A17 |
-| [StickyCollapse](https://chentaoyu.github.io/foldlight-ui/#components/A18) | 吸顶收拢 | A18 |
-| [ScrollReveal](https://chentaoyu.github.io/foldlight-ui/#components/A20) | 入屏揭示 | A20 |
-| [SkeletonFade](https://chentaoyu.github.io/foldlight-ui/#components/A21) | 骨架过渡 | A21 |
-| [StaggerList](https://chentaoyu.github.io/foldlight-ui/#components/A22) | 列表错峰 | A22 |
-| [DrawChart](https://chentaoyu.github.io/foldlight-ui/#components/A23) | 图表绘线 | A23 |
-| [FadeIn](https://chentaoyu.github.io/foldlight-ui/#components/A25) | 首屏轻入 | A25 |
-| [RouteLoading](https://chentaoyu.github.io/foldlight-ui/#components/A26) | 跳转等待条 | A26 |
-| [InlineSpinner](https://chentaoyu.github.io/foldlight-ui/#components/A27) | 行内旋转环 | A27 |
-| [WaitingDots](https://chentaoyu.github.io/foldlight-ui/#components/A28) | 三点等待 | A28 |
-| [SkeletonPulse](https://chentaoyu.github.io/foldlight-ui/#components/A29) | 骨架微动 | A29 |
-| [TaskProgress](https://chentaoyu.github.io/foldlight-ui/#components/A30) | 任务进度条 | A30 |
-| [ArcIntro](https://chentaoyu.github.io/foldlight-ui/#components/A33) | 弧幕开场 | A33 |
-| [BlockSweep](https://chentaoyu.github.io/foldlight-ui/#components/A34) | 分块扫光 | A34 |
-| [SweepLight](https://chentaoyu.github.io/foldlight-ui/#components/A35) | 整区共同扫光 | A35 |
-| [SkeletonSections](https://chentaoyu.github.io/foldlight-ui/#components/A36) | 骨架分区过渡 | A36 |
-| [NavStack](https://chentaoyu.github.io/foldlight-ui/#components/A37) | 导航栈推拉 | A37 |
-| [SharedElement](https://chentaoyu.github.io/foldlight-ui/#components/C1.1) | 共享元素转场 | C1.1 |
-| [ExpandCard](https://chentaoyu.github.io/foldlight-ui/#components/C1.2) | 卡片展开与下拉关闭 | C1.2 |
-| [MiniPlayer](https://chentaoyu.github.io/foldlight-ui/#components/C1.3) | 迷你栏纵深展开 | C1.3 |
-| [DockSearch](https://chentaoyu.github.io/foldlight-ui/#components/C1.4) | 搜索框停靠 | C1.4 |
-| [ChartZoom](https://chentaoyu.github.io/foldlight-ui/#components/C1.5) | 图表连续放大 | C1.5 |
-| [MenuCascade](https://chentaoyu.github.io/foldlight-ui/#components/C1.6) | 菜单逐项展开 | C1.6 |
-| [ElasticTabs](https://chentaoyu.github.io/foldlight-ui/#components/C1.7) | 弹性标签滑块 | C1.7 |
-| [FlipList](https://chentaoyu.github.io/foldlight-ui/#components/C1.8) | 列表重排 FLIP | C1.8 |
-| [StatusPill](https://chentaoyu.github.io/foldlight-ui/#components/C2.1) | 状态胶囊变高 | C2.1 |
-| [MorphButton](https://chentaoyu.github.io/foldlight-ui/#components/C2.2) | 按钮变形 | C2.2 |
-| [ToastStack](https://chentaoyu.github.io/foldlight-ui/#components/C2.3) | 通知堆叠 | C2.3 |
-| [CountUp](https://chentaoyu.github.io/foldlight-ui/#components/C2.4) | 数字滚轮 | C2.4 |
-| [Typewriter](https://chentaoyu.github.io/foldlight-ui/#components/C2.5) | 流式文本 | C2.5 |
-| [StepPanel](https://chentaoyu.github.io/foldlight-ui/#components/C2.6) | 分步面板 | C2.6 |
-| [CommandDrill](https://chentaoyu.github.io/foldlight-ui/#components/C7.1) | 命令面板下钻 | C7.1 |
-| [MenuAim](https://chentaoyu.github.io/foldlight-ui/#components/C7.2) | 子菜单指针容错 | C7.2 |
-| [SnapGrid](https://chentaoyu.github.io/foldlight-ui/#components/C7.3) | 网格对齐 | C7.3 |
-| [PullRefresh](https://chentaoyu.github.io/foldlight-ui/#components/C7.4) | 弹性下拉刷新 | C7.4 |
-| [LassoSelect](https://chentaoyu.github.io/foldlight-ui/#components/C7.5) | 框选与套索 | C7.5 |
-| [SplitDrag](https://chentaoyu.github.io/foldlight-ui/#components/C7.6) | 分栏拖拽 | C7.6 |
+| `UnderlineIn` | 下划线划入 | A01 |
+| `FocusGlow` | 柔光聚焦 | A02 |
+| `PressBounce` | 轻压回弹 | A03 |
+| `WaterRipple` | 水波扩散 | A04 |
+| `FocusRing` | 焦点光环 | A05 |
+| `FloatingLabel` | 浮动标签 | A06 |
+| `CheckStroke` | 勾选描线 | A07 |
+| `RadioDot` | 单选圆点 | A08 |
+| `AnchorExpand` | 锚点展开 | A09 |
+| `SubmenuSlide` | 子菜单推入 | A10 |
+| `DialogLift` | 浮起对话框 | A11 |
+| `BottomSheet` | 底部抽屉 | A12 |
+| `Crossfade` | 交叉淡化 | A13 |
+| `SlideForward` | 横向推进 | A14 |
+| `AccordionExpand` | 手风琴展开 | A16 |
+| `ReadProgress` | 阅读进度 | A17 |
+| `StickyCollapse` | 吸顶收拢 | A18 |
+| `ScrollReveal` | 入屏揭示 | A20 |
+| `SkeletonFade` | 骨架过渡 | A21 |
+| `StaggerList` | 列表错峰 | A22 |
+| `DrawChart` | 图表绘线 | A23 |
+| `FadeIn` | 首屏轻入 | A25 |
+| `RouteLoading` | 跳转等待条 | A26 |
+| `InlineSpinner` | 行内旋转环 | A27 |
+| `WaitingDots` | 三点等待 | A28 |
+| `SkeletonPulse` | 骨架微动 | A29 |
+| `TaskProgress` | 任务进度条 | A30 |
+| `ArcIntro` | 弧幕开场 | A33 |
+| `BlockSweep` | 分块扫光 | A34 |
+| `SweepLight` | 整区共同扫光 | A35 |
+| `SkeletonSections` | 骨架分区过渡 | A36 |
+| `NavStack` | 导航栈推拉 | A37 |
+| `SharedElement` | 共享元素转场 | C1.1 |
+| `ExpandCard` | 卡片展开与下拉关闭 | C1.2 |
+| `MiniPlayer` | 迷你栏纵深展开 | C1.3 |
+| `DockSearch` | 搜索框停靠 | C1.4 |
+| `ChartZoom` | 图表连续放大 | C1.5 |
+| `MenuCascade` | 菜单逐项展开 | C1.6 |
+| `ElasticTabs` | 弹性标签滑块 | C1.7 |
+| `FlipList` | 列表重排 FLIP | C1.8 |
+| `StatusPill` | 状态胶囊变高 | C2.1 |
+| `MorphButton` | 按钮变形 | C2.2 |
+| `ToastStack` | 通知堆叠 | C2.3 |
+| `CountUp` | 数字滚轮 | C2.4 |
+| `Typewriter` | 流式文本 | C2.5 |
+| `StepPanel` | 分步面板 | C2.6 |
+| `CommandDrill` | 命令面板下钻 | C7.1 |
+| `MenuAim` | 子菜单指针容错 | C7.2 |
+| `SnapGrid` | 网格对齐 | C7.3 |
+| `PullRefresh` | 弹性下拉刷新 | C7.4 |
+| `LassoSelect` | 框选与套索 | C7.5 |
+| `SplitDrag` | 分栏拖拽 | C7.6 |
 
 ## 特效 · 45 项 · `@foldlight/ui/effects`
 
 | 组件 | 场景 | ID |
 | --- | --- | --- |
-| [SilkWaves](https://chentaoyu.github.io/foldlight-ui/#components/silk) | 流光波纹 | silk |
-| [Aurora](https://chentaoyu.github.io/foldlight-ui/#components/aurora) | 极光帷幕 | aurora |
-| [CircleReveal](https://chentaoyu.github.io/foldlight-ui/#components/A15) | 圆形揭幕 | A15 |
-| [ParallaxLayers](https://chentaoyu.github.io/foldlight-ui/#components/A19) | 分层视差 | A19 |
-| [PixelTransition](https://chentaoyu.github.io/foldlight-ui/#components/A24) | 像素分格切换 | A24 |
-| [TextPreload](https://chentaoyu.github.io/foldlight-ui/#components/A31) | 逐字预载 | A31 |
-| [ImageDissolve](https://chentaoyu.github.io/foldlight-ui/#components/A32) | 影像叠切 | A32 |
-| [WaveMask](https://chentaoyu.github.io/foldlight-ui/#components/A38) | 波浪遮罩 | A38 |
-| [TouchRipple](https://chentaoyu.github.io/foldlight-ui/#components/A39) | 触点涟漪 | A39 |
-| [StickySplit](https://chentaoyu.github.io/foldlight-ui/#components/C3.1) | 黏性分裂 | C3.1 |
-| [ElasticSlider](https://chentaoyu.github.io/foldlight-ui/#components/C3.2) | 弹性滑杆 | C3.2 |
-| [MagneticButton](https://chentaoyu.github.io/foldlight-ui/#components/C3.3) | 磁吸按钮 | C3.3 |
-| [DockZoom](https://chentaoyu.github.io/foldlight-ui/#components/C3.4) | 工具栏联动放大 | C3.4 |
-| [SwipeSnap](https://chentaoyu.github.io/foldlight-ui/#components/C3.5) | 侧滑吸附 | C3.5 |
-| [Shimmer](https://chentaoyu.github.io/foldlight-ui/#components/C3.6) | 金属倾斜反光 | C3.6 |
-| [CursorScale](https://chentaoyu.github.io/foldlight-ui/#components/C4.1) | 游标刻度 | C4.1 |
-| [FlipClock](https://chentaoyu.github.io/foldlight-ui/#components/C4.2) | 机械翻牌 | C4.2 |
-| [CardShuffle](https://chentaoyu.github.io/foldlight-ui/#components/C4.3) | 卡牌洗叠 | C4.3 |
-| [SelectionBar](https://chentaoyu.github.io/foldlight-ui/#components/C4.4) | 选区浮栏 | C4.4 |
-| [RotaryDial](https://chentaoyu.github.io/foldlight-ui/#components/C4.5) | 旋转拨盘 | C4.5 |
-| [WeightWave](https://chentaoyu.github.io/foldlight-ui/#components/C4.6) | 字重波浪 | C4.6 |
-| [LiquidLens](https://chentaoyu.github.io/foldlight-ui/#components/C5.1) | 液态玻璃透镜 | C5.1 |
-| [FlutedGlass](https://chentaoyu.github.io/foldlight-ui/#components/C5.2) | 长虹玻璃帘幕 | C5.2 |
-| [ElasticLink](https://chentaoyu.github.io/foldlight-ui/#components/C5.3) | 弹性连线 | C5.3 |
-| [PixelLens](https://chentaoyu.github.io/foldlight-ui/#components/C5.4) | 像素放大镜 | C5.4 |
-| [DepthLayers](https://chentaoyu.github.io/foldlight-ui/#components/C5.5) | 三层景深 | C5.5 |
-| [MagneticDots](https://chentaoyu.github.io/foldlight-ui/#components/C5.6) | 磁性点阵 | C5.6 |
-| [VoiceWave](https://chentaoyu.github.io/foldlight-ui/#components/C6.1) | 语音波形 | C6.1 |
-| [Crosshair](https://chentaoyu.github.io/foldlight-ui/#components/C6.2) | 十字线读数 | C6.2 |
-| [DecodeText](https://chentaoyu.github.io/foldlight-ui/#components/C6.3) | 字符解码 | C6.3 |
-| [ProgressRings](https://chentaoyu.github.io/foldlight-ui/#components/C6.4) | 同心进度环 | C6.4 |
-| [ElasticStroke](https://chentaoyu.github.io/foldlight-ui/#components/C6.5) | 弹性笔触 | C6.5 |
-| [AudioScrub](https://chentaoyu.github.io/foldlight-ui/#components/C6.6) | 音频波形定位 | C6.6 |
-| [ToggleLever](https://chentaoyu.github.io/foldlight-ui/#components/C8.1) | 实体拨动开关 | C8.1 |
-| [LedToggle](https://chentaoyu.github.io/foldlight-ui/#components/C8.2) | 点阵灯切换 | C8.2 |
-| [KeyPress](https://chentaoyu.github.io/foldlight-ui/#components/C8.3) | 机械键帽 | C8.3 |
-| [StepKnob](https://chentaoyu.github.io/foldlight-ui/#components/C8.4) | 分档旋钮 | C8.4 |
-| [InertiaGauge](https://chentaoyu.github.io/foldlight-ui/#components/C8.5) | 惯性表针 | C8.5 |
-| [Iris](https://chentaoyu.github.io/foldlight-ui/#components/C8.6) | 光圈开合 | C8.6 |
-| [VoiceOrb](https://chentaoyu.github.io/foldlight-ui/#components/C9.1) | 流体语音球 | C9.1 |
-| [ProcessCollapse](https://chentaoyu.github.io/foldlight-ui/#components/C9.2) | 过程区折叠 | C9.2 |
-| [CanvasSplit](https://chentaoyu.github.io/foldlight-ui/#components/C9.3) | 画布分屏 | C9.3 |
-| [InlineDiff](https://chentaoyu.github.io/foldlight-ui/#components/C9.4) | 行内差异 | C9.4 |
-| [AgentFlow](https://chentaoyu.github.io/foldlight-ui/#components/C9.5) | 任务节点协作 | C9.5 |
-| [ToolMorph](https://chentaoyu.github.io/foldlight-ui/#components/C9.6) | 工具调用变形 | C9.6 |
+| `SilkWaves` | 流光波纹 | silk |
+| `Aurora` | 极光帷幕 | aurora |
+| `CircleReveal` | 圆形揭幕 | A15 |
+| `ParallaxLayers` | 分层视差 | A19 |
+| `PixelTransition` | 像素分格切换 | A24 |
+| `TextPreload` | 逐字预载 | A31 |
+| `ImageDissolve` | 影像叠切 | A32 |
+| `WaveMask` | 波浪遮罩 | A38 |
+| `TouchRipple` | 触点涟漪 | A39 |
+| `StickySplit` | 黏性分裂 | C3.1 |
+| `ElasticSlider` | 弹性滑杆 | C3.2 |
+| `MagneticButton` | 磁吸按钮 | C3.3 |
+| `DockZoom` | 工具栏联动放大 | C3.4 |
+| `SwipeSnap` | 侧滑吸附 | C3.5 |
+| `Shimmer` | 金属倾斜反光 | C3.6 |
+| `CursorScale` | 游标刻度 | C4.1 |
+| `FlipClock` | 机械翻牌 | C4.2 |
+| `CardShuffle` | 卡牌洗叠 | C4.3 |
+| `SelectionBar` | 选区浮栏 | C4.4 |
+| `RotaryDial` | 旋转拨盘 | C4.5 |
+| `WeightWave` | 字重波浪 | C4.6 |
+| `LiquidLens` | 液态玻璃透镜 | C5.1 |
+| `FlutedGlass` | 长虹玻璃帘幕 | C5.2 |
+| `ElasticLink` | 弹性连线 | C5.3 |
+| `PixelLens` | 像素放大镜 | C5.4 |
+| `DepthLayers` | 三层景深 | C5.5 |
+| `MagneticDots` | 磁性点阵 | C5.6 |
+| `VoiceWave` | 语音波形 | C6.1 |
+| `Crosshair` | 十字线读数 | C6.2 |
+| `DecodeText` | 字符解码 | C6.3 |
+| `ProgressRings` | 同心进度环 | C6.4 |
+| `ElasticStroke` | 弹性笔触 | C6.5 |
+| `AudioScrub` | 音频波形定位 | C6.6 |
+| `ToggleLever` | 实体拨动开关 | C8.1 |
+| `LedToggle` | 点阵灯切换 | C8.2 |
+| `KeyPress` | 机械键帽 | C8.3 |
+| `StepKnob` | 分档旋钮 | C8.4 |
+| `InertiaGauge` | 惯性表针 | C8.5 |
+| `Iris` | 光圈开合 | C8.6 |
+| `VoiceOrb` | 流体语音球 | C9.1 |
+| `ProcessCollapse` | 过程区折叠 | C9.2 |
+| `CanvasSplit` | 画布分屏 | C9.3 |
+| `InlineDiff` | 行内差异 | C9.4 |
+| `AgentFlow` | 任务节点协作 | C9.5 |
+| `ToolMorph` | 工具调用变形 | C9.6 |
 
 ## 粒子 · 14 项 · `@foldlight/ui/particles`
 
 | 组件 | 场景 | ID |
 | --- | --- | --- |
-| [ParticleSphere](https://chentaoyu.github.io/foldlight-ui/#components/sphere) | 点云球体 | sphere |
-| [AtomOrbit](https://chentaoyu.github.io/foldlight-ui/#components/atom) | 原子轨道 | atom |
-| [ParticleOcean](https://chentaoyu.github.io/foldlight-ui/#components/ocean) | 粒子波峰 | ocean |
-| [StarTunnel](https://chentaoyu.github.io/foldlight-ui/#components/warp) | 星际穿梭 | warp |
-| [Galaxy](https://chentaoyu.github.io/foldlight-ui/#components/P01) | 星河旋臂 | P01 |
-| [ColorFlow](https://chentaoyu.github.io/foldlight-ui/#components/P02) | 彩光流场 | P02 |
-| [DotWave](https://chentaoyu.github.io/foldlight-ui/#components/P03) | 波浪点阵 | P03 |
-| [Fireflies](https://chentaoyu.github.io/foldlight-ui/#components/P04) | 萤火微光 | P04 |
-| [GravityLinks](https://chentaoyu.github.io/foldlight-ui/#components/P05) | 引力连线 | P05 |
-| [SparkTrail](https://chentaoyu.github.io/foldlight-ui/#components/P06) | 星火拖尾 | P06 |
-| [Fireworks](https://chentaoyu.github.io/foldlight-ui/#components/P07) | 点击烟花 | P07 |
-| [StarBurst](https://chentaoyu.github.io/foldlight-ui/#components/P08) | 收藏迸星 | P08 |
-| [ParticleText](https://chentaoyu.github.io/foldlight-ui/#components/P09) | 文字聚合 | P09 |
-| [PixelDust](https://chentaoyu.github.io/foldlight-ui/#components/P10) | 图像消散 | P10 |
+| `ParticleSphere` | 点云球体 | sphere |
+| `AtomOrbit` | 原子轨道 | atom |
+| `ParticleOcean` | 粒子波峰 | ocean |
+| `StarTunnel` | 星际穿梭 | warp |
+| `Galaxy` | 星河旋臂 | P01 |
+| `ColorFlow` | 彩光流场 | P02 |
+| `DotWave` | 波浪点阵 | P03 |
+| `Fireflies` | 萤火微光 | P04 |
+| `GravityLinks` | 引力连线 | P05 |
+| `SparkTrail` | 星火拖尾 | P06 |
+| `Fireworks` | 点击烟花 | P07 |
+| `StarBurst` | 收藏迸星 | P08 |
+| `ParticleText` | 文字聚合 | P09 |
+| `PixelDust` | 图像消散 | P10 |

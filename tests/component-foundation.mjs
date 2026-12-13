@@ -31,8 +31,7 @@ export async function foundation(page, url, width) {
     const issues = []
     let samples = 0
     for (const key of routes) {
-      // Exercise all pre-router bookmarks as well as the canonical links.
-      location.hash = key
+      location.hash = '/' + key
       for (
         let frame = 0;
         document.querySelector('main').dataset.page !== key && frame < 30;

@@ -4,6 +4,7 @@ __pycache__/
 *.tgz
 .env*
 /preview/
+/cli/dist/
 /site/dist/
 /component-lab/dist/
 skill/assets/offline/posts/

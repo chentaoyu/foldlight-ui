@@ -10,5 +10,5 @@
     "types": ["vite/client"],
     "skipLibCheck": true
   },
-  "include": ["site/**/*.tsx", "starters/*.tsx"]
+  "include": ["cli/**/*.tsx", "site/**/*.tsx", "starters/*.tsx"]
 }

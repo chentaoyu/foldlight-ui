@@ -26,20 +26,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build && npm run check:license && npm test
       - run: npm run preview:offline
-      - run: npm run test:motion
-      - run: node tests/a11y.mjs
-      - name: Build and test the UI download shown beside the examples
-        run: |
-          npm run pack:ui
-          node tests/projects.mjs
-          python3 -B scripts/projects.py
-          FOLDLIGHT_TGZ=$(echo preview/foldlight-ui-*.tgz) node tests/package.mjs
+      - name: Check the standalone website
+        run: node tests/a11y.mjs
       - id: site
         run: |
           mkdir public
           cp preview/foldlight-ui.html public/index.html
-          cp preview/foldlight-ui-*.tgz public/
-          cp -R preview/projects public/
           cp LICENSE NOTICE THIRD_PARTY_NOTICES.md public/
           echo "digest=$(sha256sum public/index.html | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

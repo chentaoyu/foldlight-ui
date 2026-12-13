@@ -16,32 +16,6 @@ try {
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(m.text())
   })
-  const press = (key) => page.keyboard.press(key)
-  const at = (hash) => page.waitForURL((u) => u.hash === hash)
-  const focused = async (locator) => {
-    await locator.and(page.locator(':focus')).waitFor()
-    assert(
-      await locator.evaluate((el) => document.activeElement === el),
-      'Expected focus on ' + locator,
-    )
-  }
-  const enter = async (locator) => {
-    await locator.focus()
-    await focused(locator)
-    await press('Enter')
-  }
-  async function tabTo(locator) {
-    // The skip link and route changes put focus on main. Reach the live
-    // preview in document order, including the detail controls above it.
-    for (let i = 0; i < 32; i++) {
-      await press('Tab')
-      if (await locator.evaluate((el) => document.activeElement === el)) return
-    }
-    assert.fail('Preview control not reachable by Tab: ' + locator)
-  }
-  const main = page.locator('#display')
-  const header = page.locator('.ia-top')
-  const menu = (name) => header.getByRole('link', { name, exact: true })
   const failures = []
   async function scan(label) {
     const issues = await page.evaluate(async () =>
@@ -54,93 +28,39 @@ try {
     console.log(label, issues)
     failures.push(...issues)
   }
-  async function preview(id, label = id) {
-    const route = id === 'Select' ? 'controls' : id
-    const sample = main.locator(
-      '.gl-detail[data-entry="' +
-        id +
-        '"] .gl-preview .starter[data-preview-route="' +
-        route +
-        '"]',
-    )
-    await sample.waitFor()
-    assert.equal(
-      await sample
-        .locator('button')
-        .first()
-        .evaluate((el) => getComputedStyle(el).transitionDuration),
-      '0s',
-      label + ' reduced motion',
-    )
-    await scan(label)
-  }
 
-  await page.goto(base.href + '#dashboard')
-  await at('#studio/page-dashboard')
+  await page.goto(base.href)
+  const ready = (key) => page.locator('main[data-page="' + key + '"]').waitFor()
+  await ready('all')
   await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
-  await press('Tab')
-  await focused(page.getByRole('link', { name: '跳到主要内容' }))
-  await press('Enter')
-  await focused(main)
-  await at('#studio/page-dashboard')
-  await preview('dashboard')
-  for (const id of ['builder', 'workspace']) {
-    await enter(main.getByRole('link', { name: '返回页面模板' }))
-    await at('#studio?cat=pages')
-    await enter(main.locator('article a[href^="#studio/page-' + id + '?"]'))
-    await at('#studio/page-' + id + '?cat=pages')
-    await focused(main)
-    await preview(id)
+  const nav = page.locator('header nav a')
+  assert.deepEqual(await nav.allTextContents(), ['基础组件', '基础交互', '设计规范'])
+  assert.equal(await page.locator('#directory a').count(), 60)
+  assert.equal(await page.locator('a[href^="#"]:not([href^="#/"])').count(), 0)
+  await scan('home')
+  async function enter(key) {
+    const link = page.locator('a[href="#/' + key + '"]:visible').first()
+    await link.focus()
+    await page.keyboard.press('Enter')
+    await ready(key)
   }
-
-  await enter(menu('组件'))
-  await at('#components')
-  await main.locator('article a[href="#components/Select"]').waitFor()
-  await focused(main)
-  await scan('components')
-  await enter(menu('表单'))
-  await at('#components?cat=form')
-  const card = main.locator('article a[href="#components/Select?cat=form"]')
-  await enter(card)
-  await at('#components/Select?cat=form')
-  await focused(main)
-  await preview('Select')
-  const select = main.locator('.gl-preview').getByRole('combobox', { name: '区域', exact: true })
-  await tabTo(select)
-  await press('Enter')
-  const options = page.getByRole('listbox', { name: '区域', exact: true })
-  await options.waitFor()
-  assert.equal(await select.getAttribute('aria-expanded'), 'true')
-  await preview('Select', 'opened')
-  await press('Escape')
-  await options.waitFor({ state: 'hidden' })
-  await focused(select)
-  assert.equal(await select.getAttribute('aria-expanded'), 'false')
-  await page.goBack()
-  await at('#components?cat=form')
-  await focused(card)
-
-  const search = header.getByRole('button', { name: '全站搜索' })
-  await enter(search)
-  const finder = page.getByRole('dialog', { name: '全站搜索' })
-  const field = finder.getByRole('combobox')
-  await focused(field)
-  await scan('finder')
-  await press('Escape')
-  await finder.waitFor({ state: 'hidden' })
-  await focused(search)
-  await enter(menu('场景'))
-  await at('#scenes')
-  await main.locator('article a[href="#scenes/digest"]').waitFor()
-  await scan('scenes')
-  await enter(menu('Studio'))
-  await at('#studio')
-  await main.locator('article a[href^="#studio/project-prism"]').waitFor()
-  await scan('projects')
-  await enter(menu('当前画布'))
-  await at('#studio/canvas')
-  await page.locator('.fs-frame').waitFor()
-  await scan('canvas')
+  await enter('interactions')
+  assert.equal(await page.locator('.ix-card').count(), 16)
+  await scan('interactions')
+  await enter('sortable')
+  const first = page.locator('#example-sortable-0 .ix-item').first()
+  await first.press('ArrowDown')
+  assert.equal(await page.locator('#sortable-0-order').inputValue(), '开发,设计,测试,发布')
+  await scan('sortable')
+  await enter('connectable')
+  await scan('connectable')
+  await enter('spec')
+  await scan('spec')
+  await enter('all')
+  for (const key of ['b', 'i', 's', 'd', 't']) {
+    await enter(key)
+    await scan(key)
+  }
   assert.deepEqual(errors, [])
   assert.deepEqual(failures, [])
 } finally {

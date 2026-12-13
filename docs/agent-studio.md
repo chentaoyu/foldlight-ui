@@ -1,6 +1,6 @@
-# Foldlight Studio 3.3
+# Foldlight CLI 本机画布
 
-[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#studio/canvas) · [旧版看板](studio.md)
+本页仅说明 CLI 的本地编辑功能。运行 `npx @foldlight/cli@3.3.0 studio` 后打开终端返回的本机地址。
 
 ## 从设计到运行
 
@@ -10,7 +10,7 @@
 4. 「页面」旁的加号新建一页。添加 Input 并设字段名 company，添加正文，内容填「当前公司 {{company}}」。预览里输入文字，正文会联动。Button 可以显示消息、跳转到指定页或调用接口。接口只接受同源 /api/ 路径，点击后需用户确认。POST 提交当前页绑定值，GET 与 POST 可返回扁平 JSON 对象更新字段。请求不携带凭证，不跟随重定向。静态预览不提供数据后端，请在导出的工程中接入自己的服务。
 5. 导出 React 工程 ZIP，解压后运行 npm install，再运行 npm run dev 或 npm run build。入口 studio/App.tsx 使用哈希路由。工程包含本地组件库、所用组合示例、动效入口和许可证。要继续编辑，可导入工程中的 studio/studio.json，或单独导出画布 JSON。导出针对已采用的项目。请勿把密钥或敏感内容放进草稿。
 
-草稿按浏览器来源保存一份，最近 60 次变更可在当前会话撤销。CLI 每次使用随机端口，关闭前请导出 JSON。旧链接 `#builder` 自动转到 `#studio/canvas`。`#studio` 进入模板目录。旧版 `#studio?pair=…` 仍可发起本机配对，凭据会从地址栏清除。同一标签页内往返目录和画布 会保留选区和撤销历史，刷新后恢复上次编辑的页面和选区。离开 Studio 会断开本机 Agent，重新配对后才能继续远程编辑。
+草稿按浏览器来源保存一份，最近 60 次变更可在当前会话撤销。CLI 每次使用随机端口，关闭前请导出 JSON。
 
 ## 动效应用
 
@@ -18,14 +18,10 @@
 
 ## 资源与旧看板
 
-- 从组件详情点「添加到 Studio」。在 Studio 左侧也可以将组件或区块拖到画布，或选中容器后点击添加。
-- 在动效详情可以添加独立图层、应用到选中图层，或作为页面背景。添加使用该动效的默认参数，预览中的速度、密度等临时选项不随动效迁移。移除动效请选中图层，移除背景请选中画布。切换主题可从示例详情应用，也可以调整画布属性中的品牌色、圆角和间距。
-- 「模板」收录 58 个 React 页面、1 个静态 HTML 页面和 6 个项目。每次创建一个新页面，原有页面保留。模板和项目作为一个组合图层插入，预览可交互，内部逻辑和数据在导出工程的 starters 或 projects 中修改。嵌入式 PageBuilder 另作[开发示例](https://chentaoyu.github.io/foldlight-ui/#studio/page-builder)，可将示例中最后一次有效的看板转到 Studio。
+- 「模板」收录 58 个 React 页面、1 个静态 HTML 页面和 6 个项目。每次创建一个新页面，原有页面保留。模板和项目作为一个组合图层插入，预览可交互，内部逻辑和数据在导出工程的 starters 或 projects 中修改。
 - 导入 PageSpec v1 文件或选择「迁移为新页面」，8 类旧区块会转成可编辑图层，原浏览器草稿保留。无效输入不会覆盖现有项目。选择三列网格再从「区块」添加数据。「看板 TSX」和「看板 JSON v1」适用于一个标题加一个三列数据网格的页面。额外图层、动效、背景等无法写入 v1 时请导出完整画布 JSON 或 React 工程。CLI 的 `create --spec` 继续读取 v1。
 
 ## 外部 Agent
-
-在[官网首页](https://chentaoyu.github.io/foldlight-ui/#home)点击「复制给 Agent」，将提示词粘贴到支持本地工具的客户端。也可以先展开「接入详情」，填入设计需求，再复制。首页只生成文本，不会替你写入配置或授权画布。
 
 Foldlight MCP 内置 [visual-choice](../skill/SKILL.md) 的设计指南。可通过 `design_brief({"guide":"foldlight://design/strategy"})` 读取，无需单独安装 Skill。若客户端无法自动配置，请按其要求合并下方示例。保留其他服务，按需重新加载客户端。看到 `design_brief` 和 `open_studio` 表示工具可用，连接成功还需要在本机授权后用 `get_canvas` 读到画布。
 

@@ -404,29 +404,6 @@
   pointer-events: none;
 }
 
-.fs-sources {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-around;
-  margin: 3px 0 16px;
-  background: #f6f6fb;
-  border-radius: 9px;
-}
-.fs-sources a {
-  font-size: 13px;
-  text-decoration: none;
-  padding: 8px 3px;
-  font-weight: 500;
-  color: #514773;
-}
-.fs-sources a:hover {
-  color: var(--brand);
-  text-decoration: underline;
-}
-.fs-lib small a {
-  color: var(--brand);
-}
 .fs-editor .fs-lib [draggable='true'] {
   cursor: grab;
 }

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 const lan = { host: '0.0.0.0', strictPort: true }
 
 export default {
+  base: './',
   server: {
     ...lan,
     port: 5176,

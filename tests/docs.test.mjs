@@ -11,6 +11,9 @@ test('coverage index, local docs links and importable page match the package', (
     assert(coverage.includes('`' + name + '`'), name)
   for (const path of [
     'README.md',
+    'component-lab/README.md',
+    'component-lab/features.md',
+    'docs/gallery.md',
     'docs/coverage.md',
     'docs/controls.md',
     'docs/workspace.md',
@@ -19,7 +22,12 @@ test('coverage index, local docs links and importable page match the package', (
     'docs/roadmap.md',
   ]) {
     for (const [, link] of read(path).matchAll(/\]\(([^)]+)\)/g))
-      if (!link.includes('://')) assert(existsSync(resolve(dirname(path), link.split('#')[0])), link)
+      if (link.startsWith('https://chentaoyu.github.io/foldlight-ui/')) {
+        const url = new URL(link)
+        assert.equal(url.pathname, '/foldlight-ui/', link)
+        assert(!url.hash || url.hash.startsWith('#/'), link)
+      } else if (!link.includes('://'))
+        assert(existsSync(resolve(dirname(path), link.split('#')[0])), link)
   }
   parsePage(JSON.parse(read('docs/studio.md').split('```json')[1].split('```')[0]))
 })

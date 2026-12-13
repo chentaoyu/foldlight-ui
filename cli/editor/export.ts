@@ -13,8 +13,8 @@ const files = import.meta.glob<string>(
     '../../LICENSE',
     '../../NOTICE',
     '../../THIRD_PARTY_NOTICES.md',
-    '../examples/*.tsx',
-    '../recipes/*.tsx',
+    '../../site/examples/*.tsx',
+    '../../site/recipes/*.tsx',
     '../../starters/*.tsx',
     '../../starters/static.html',
     '../../starters/layout.css',
@@ -78,6 +78,7 @@ export function exportApp(doc: CanvasDoc) {
     'studio/studio.json': json(doc),
     'studio/App.tsx': app,
     'studio/Runtime.tsx': runtime
+      .replaceAll('../../site/', '../')
       .replaceAll('../../starters/', '../starters/')
       .replaceAll('../../projects/', '../projects/')
       .replace('../../brand/icon.svg', '../vendor/foldlight-ui/brand/icon.svg'),
@@ -114,11 +115,11 @@ export function exportApp(doc: CanvasDoc) {
           [...selected].some((k) => k.startsWith('project:')))
       )
         output[path.slice(6)] = source
-    } else if (path.startsWith('../recipes/')) {
+    } else if (path.startsWith('../../site/recipes/')) {
       if (selected.has('recipe:' + path.split('/').pop()!.slice(0, -4)))
-        output[path.slice(3)] = source
-    } else if (path.startsWith('../examples/')) {
-      if (selected.has(path.slice('../examples/'.length, -4))) output[path.slice(3)] = source
+        output[path.slice('../../site/'.length)] = source
+    } else if (path.startsWith('../../site/examples/')) {
+      if (selected.has(path.slice('../../site/examples/'.length, -4))) output[path.slice('../../site/'.length)] = source
     } else {
       const relative = path.slice(6)
       output[vendor + relative] = source

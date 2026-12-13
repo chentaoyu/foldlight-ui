@@ -1,8 +1,8 @@
 # PageBuilder · 嵌入式看板组件
 
-[打开 Studio](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#studio/canvas) · [下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
+[下载版本包和离线 HTML](https://github.com/chentaoyu/foldlight-ui/releases/latest)
 
-新项目请使用 [Studio 工作台](agent-studio.md)。以下说明适用于嵌入到其他应用中的 [PageBuilder 示例](https://chentaoyu.github.io/foldlight-ui/#preview/builder)。原有 page.json 可直接导入 Studio，作为新页保存。
+新项目请使用 [Studio 工作台](agent-studio.md)。以下说明适用于嵌入到其他应用中的 [PageBuilder 示例](../starters/builder.tsx)。原有 page.json 可直接导入 Studio，作为新页保存。
 
 ## 一次完整操作
 
@@ -91,11 +91,11 @@ export function Editor() {
 
 ## 两个业务模板
 
-- [PDF 联动复核](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#studio/page-evidence)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
-- [投研对比](https://chentaoyu.github.io/foldlight-ui/?v=3.3.0#studio/page-research)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
+- [PDF 联动复核](../starters/evidence.tsx)使用浏览器原生 PDF 阅读器。先导出样例字段了解格式，再载入自己的 PDF 和字段数组。每项含 name、source、value 三个非空字符串、从 1 开始的整数 page 和可选布尔值 done。PDF 上限 20 MiB，JSON 上限 2 MiB，最多 500 条记录。页面按已提供的页码定位，无法核验文档是否匹配。部分阅读器会忽略页码提示。没有内置 OCR 或自动提取。
+- [投研对比](../starters/research.tsx)使用本地虚构的月末样本。选择区间和标的，拖动时间轴核对同一时点的累计涨跌幅。CompareChart 使用同一纵轴，labels 与各序列的 values 需要等长。示例未接入真实行情。
 
 ## 升级与验证
 
 v0.4 的组件名、模板名、工具和包入口保留。早期脚手架创建的项目使用 vendor 中的本地副本，升级需同时替换编译文件、包描述和 CSS。也可从 npm 安装 @foldlight/ui 和 @foldlight/cli。
 
-源码仓库运行 npm ci、npm run build、npm test、npm run test:browser、npm run test:templates、npm run test:package 和 npm run test:cli。线上发布后，在相同提交下执行 npm run test:live，先比较公开 HTML 与本地预览的 SHA-256，再运行三个窗口宽度的浏览器回归。
+源码仓库执行 `npm ci && npm run build && npm test`。

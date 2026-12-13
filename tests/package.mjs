@@ -86,7 +86,7 @@ function checkScaffolds(temp, cli) {
   const root = join(temp, 'node_modules/@foldlight/cli')
   checkNotices(root, true)
   checkNotices(join(root, 'runtime'), true)
-  const lab = readFileSync(join(root, 'runtime/preview/foldlight-lab.html'), 'utf8')
+  const lab = readFileSync(join(root, 'runtime/preview/foldlight-ui.html'), 'utf8')
   assert.match(lab, /基础组件 · Foldlight/)
   assert.ok(!lab.includes('<script type="module" crossorigin src='))
   const manifest = JSON.parse(readFileSync(join(temp, 'node_modules/@foldlight/cli/package.json')))
