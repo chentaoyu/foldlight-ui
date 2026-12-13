@@ -330,7 +330,8 @@ export const display = {
         el.replaceChildren(
           label ? Array.from(label).slice(0, 2).join('').toUpperCase() : g('ui-avatar'),
         )
-      if (p.image && !p.fail) el.append(n('img', { src: mark, alt: '', onerror: fallback }))
+      if (p.image && !p.fail)
+        el.append(n('img', { src: p.src || mark, alt: '', onerror: fallback }))
       else fallback()
       return p.presence === 'none'
         ? el
@@ -447,7 +448,7 @@ export const display = {
         frame.append(
           n('img', {
             alt: p.alt,
-            src: mark,
+            src: p.src || mark,
             style: { objectFit: p.fit, width: zoom, maxWidth: 'none', height: zoom, flex: 'none' },
             onerror: fail,
           }),

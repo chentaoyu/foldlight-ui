@@ -30,72 +30,56 @@
 
 [60 个组件逐项说明](https://github.com/chentaoyu/foldlight-ui/blob/main/component-lab/features.md) · [16 项交互与操作指南](https://github.com/chentaoyu/foldlight-ui/blob/main/component-lab/README.md#基础交互)
 
-## 在项目中使用已发布的 npm 包
+## 在项目中使用 3.4.0
 
-下方示例固定为 3.3.0。官网展示 main 分支的交互实现，示例 JSON 记录可编辑参数。接入 npm 时请按 [React 组件索引](docs/coverage.md) 使用公开接口。16 项基础交互尚未单独导出。
-
-### 已有 React 项目
-
-使用 React 18.2+ 或 19，在应用入口引入一次样式。下面的示例展示订单总数和四天的变化趋势。
+**升级提醒**　3.4.0 是一次不兼容的重构。旧版 Studio、画布、独立动效入口和旧模板已移除。依赖旧 API 的项目请先精确锁定 3.3.0，检查锁文件，逐项迁移。React 组件从 3.4.0 开始直接使用官网的属性定义和浏览器交互实现。
 
 ```sh
-npm install @foldlight/ui@3.3.0
+npm install --save-exact @foldlight/ui@3.4.0
 ```
 
 ```tsx
+import { useState } from 'react'
+import { Input, Button, Stack } from '@foldlight/ui'
 import '@foldlight/ui/style.css'
-import { Theme, Grid, Stat, Card, Trend } from '@foldlight/ui/react'
 
-export function Overview() {
+export function Search({ submit }: { submit: (q: string) => void }) {
+  const [query, setQuery] = useState('')
   return (
-    <Theme theme="aurora" mode="light" density="regular">
-      <Grid>
-        <Stat label="近四天订单" value="1,280" />
-        <Card>
-          <Trend label="每日订单 240、310、280、450" values={[240, 310, 280, 450]} />
-        </Card>
-      </Grid>
-    </Theme>
+    <Stack align="end">
+      <Input label="搜索" icon="search" limit="0" value={query} onValueChange={setQuery} />
+      <Button label="查询" effect="ripple" onClick={() => submit(query)} />
+    </Stack>
   )
 }
 ```
 
-将 `mode` 改为 `dark` 可切换深色，将 `density` 改为 `compact` 可缩小间距。Next.js App Router 可在根布局引入样式，把需要事件回调的交互放入客户端组件。
+适用 React 18.2+ 和 19。交互在客户端挂载，服务端只输出容器。组件的可调参数可在官网复制，或通过 `npx --yes @foldlight/cli@3.4.0 inspect Input` 查看。默认值包含示例数据，使用时按项目传参并接入应用状态。
 
-### 新建项目
+| 入口或组件 | 用法 |
+| --- | --- |
+| `@foldlight/ui`、`@foldlight/ui/react` | 60 个基础组件和 16 项交互的命名导出，包含 TypeScript 类型 |
+| `@foldlight/ui/catalog`、`@foldlight/ui/icons` | 命名导出 catalog、icons，后者同时导出 Icon |
+| Input、Select | onValueChange 返回字符串或键数组。Select 的 options 是键到显示文字的映射 |
+| Table | 同时传 rows 与至少两列 columns，每列含 key 和 title。首列筛选、末列排序、fixed="both"、onSelectionChange 回传选中行 |
+| Sortable、Connectable | order 用逗号分隔 2–6 个不同名称，通过 onChange 接收更新。nodes 依次为源和两个目标，onConnectionsChange 返回目标索引 |
+| Dialog | 传 trigger 使用内置入口，或传 open 和 onOpenChange 控制显隐，确认触发 onConfirm |
+| 交互动效 | 实例属性 effect 可取 theme、ripple、sweep、particles、none。系统减少动效优先 |
 
-建议使用 Node.js 22.12+ 和 npm。将 `my-app` 换成一个尚未创建的目录名。
+## 新模板与 Agent
 
 ```sh
-npx @foldlight/cli@3.3.0 create my-app --template dashboard --theme aurora
+npx --yes @foldlight/cli@3.4.0 create my-app --template dispatch
 cd my-app
 npm install
 npm run dev
 ```
 
-打开终端输出的地址，修改 `App.tsx` 查看效果。生成的 React 工程通过 `@foldlight/ui` 引用随项目复制的 `vendor/foldlight-ui`，移动项目时请保留该目录。模板使用演示数据，接入业务时需自行配置后端。
+三个起点分别是 [工单分拣](templates/dispatch.tsx)、[演出排期](templates/rundown.tsx) 和 [库存核查](templates/inventory.tsx)。用 `rundown` 或 `inventory` 替换上面的 `dispatch` 即可试用。所有项目使用相同版本的 npm 包，演示数据仅在内存中。
 
-| 目标 | 命令 |
-| --- | --- |
-| 浏览模板 | `npx @foldlight/cli@3.3.0 list templates` |
-| 查看主题 | `npx @foldlight/cli@3.3.0 list themes` |
-| 先看选型建议 | `npx @foldlight/cli@3.3.0 plan '深色紧凑石墨数据中台'` |
-| 用中文需求创建项目 | `npx @foldlight/cli@3.3.0 create warehouse --prompt '深色紧凑石墨数据中台'` |
-| 生成可直接打开的静态页 | `npx @foldlight/cli@3.3.0 create landing-page --template html` |
+[CLI、MCP 与 Skill 安装](docs/cli.md) · [visual-choice](skill/SKILL.md)
 
-[CLI 用法](docs/cli.md) · [模板与组件索引](docs/coverage.md) · [旧项目迁移](docs/upgrade.md) · [版本与离线下载](https://github.com/chentaoyu/foldlight-ui/releases)
-
-## 按需引用
-
-| 包入口 | 主要用途 |
-| --- | --- |
-| `@foldlight/ui`、`@foldlight/ui/style.css` | 主题变量与样式。原生网页可用 `applyTheme` 设置主题 |
-| `@foldlight/ui/react` | [表单和导航](docs/controls.md)、[图表与数据展示](docs/advanced.md)、[组件示例源码](site/examples/) |
-| `@foldlight/ui/icons` | 256 个 Lucide 图标，见[图标许可](dist/LUCIDE-LICENSE) |
-| `@foldlight/ui/animation`、`@foldlight/ui/effects`、`@foldlight/ui/particles` | [52 个动画、45 个特效和 14 个粒子组件](docs/motion.md) |
-| `@foldlight/ui/live` | [转场、关系球与传输](docs/live-motion.md)，[业务事件运行时](docs/motion-events.md) |
-| `@foldlight/ui/studio`、`@foldlight/ui/canvas` | 页面配置、图层操作与画布状态 |
-| `@foldlight/ui/catalog` | 场景与设计参考检索，见[工作台指南](docs/workspace.md) |
+> 请使用 $visual-choice 和 Foldlight MCP，先调用 list_templates、search_library 与 get_component，按现有项目组件选型。用极光主题实现工单队列，支持分派、完成和重新打开。检查窄屏和键盘操作，说明哪些数据仍需接后端。如果没有 MCP，使用 npx --yes @foldlight/cli@3.4.0 list 和 inspect 查询。
 
 ## 本地开发
 
@@ -120,7 +104,7 @@ npm run dev
 
 官网开发和预览服务会监听所有 IPv4 网卡，请在可信网络使用。离线查看最新交互时，请从 `main` 自行构建。Release 附件保留对应版本的内容。
 
-**源码导航**　[官网与交互](https://github.com/chentaoyu/foldlight-ui/tree/main/component-lab) · [组件与主题](https://github.com/chentaoyu/foldlight-ui/tree/main/src) · [脚手架模板](starters/) · [构建脚本](https://github.com/chentaoyu/foldlight-ui/tree/main/scripts)
+**源码导航**　[官网与交互](https://github.com/chentaoyu/foldlight-ui/tree/main/component-lab) · [组件与主题](https://github.com/chentaoyu/foldlight-ui/tree/main/src) · [脚手架模板](templates/) · [构建脚本](https://github.com/chentaoyu/foldlight-ui/tree/main/scripts)
 
 推送 `main` 后，GitHub Actions 自动更新 Pages。发布与包版本匹配的正式 GitHub Release 才会触发 npm 发布。详见[发布指南](docs/release.md)。
 
@@ -130,6 +114,6 @@ Copyright (c) 2026 chentaoyu
 
 Foldlight UI 自 v1.1.1 起，原创代码、模板与 CLI 采用 [Apache License 2.0](LICENSE)（`Apache-2.0`）。允许商业使用、修改和分发。再分发时请附许可证，保留适用的版权、归属和 [NOTICE](NOTICE) 声明，并在修改过的文件中标明变更。完整条件以许可证原文为准。
 
-[第三方声明](THIRD_PARTY_NOTICES.md)列出图标、动效、字体及图表等资源的许可。引用资料和第三方作品保留原许可。
+[第三方声明](THIRD_PARTY_NOTICES.md)列出图标与前端运行时等资源的许可。引用资料和第三方作品保留原许可。
 
-生成项目中的折光授权文件位于 `licenses/foldlight-ui/`（静态 HTML）或 `public/licenses/foldlight-ui/`（React，构建时复制到 dist）。业务代码可自行选择许可。发版前运行 `npm run check:license`，组件包和 CLI 打包时也会自动校验。
+生成项目中的折光授权文件位于 `public/licenses/foldlight-ui/`（React，构建时复制到 dist）。业务代码可自行选择许可。发版前运行 `npm run check:license`，组件包和 CLI 打包时也会自动校验。

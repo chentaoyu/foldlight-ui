@@ -4,11 +4,5 @@ __pycache__/
 *.tgz
 .env*
 /preview/
-/cli/dist/
-/site/dist/
 /component-lab/dist/
-skill/assets/offline/posts/
-skill/assets/offline/codefilm-studio/
-skill/assets/offline/source/*.tar.gz
-skill/assets/offline/source/lemo-opuscar-LICENSE.txt
-skill/assets/offline/source/gif-factory-LICENSE.txt
+/skill/assets/

@@ -1,15 +1,155 @@
-export * from './core.js';
-export * from './controls.js';
-export * from './analytics.js';
-export * from './blocks.js';
-export * from './data-grid.js';
-export * from './plots.js';
-export { WorkflowCanvas } from './workflow.js';
-export type { FlowNode, Workflow } from './workflow.js';
-export * from './workspace.js';
-export * from './documents.js';
-export * from './agents.js';
-export { PageBuilder, PageCanvas } from './builder.js';
-export { CompareChart } from './compare.js';
-export type { ComparisonSeries } from './compare.js';
-export * from './enterprise.js';
+import type {ComponentType,CSSProperties,ReactNode} from 'react'
+export type ComponentName="Button"|"Input"|"Select"|"Table"|"Dialog"|"ButtonGroup"|"Icon"|"Link"|"Typography"|"Container"|"AppShell"|"Stack"|"Grid"|"Divider"|"SplitPane"|"ScrollArea"|"Menu"|"Dropdown"|"Tabs"|"Breadcrumb"|"Pagination"|"Steps"|"Segmented"|"Anchor"|"Form"|"Textarea"|"NumberInput"|"AutoComplete"|"Cascader"|"TreeSelect"|"Radio"|"Checkbox"|"Switch"|"Slider"|"DatePicker"|"TimePicker"|"ColorPicker"|"Upload"|"TagInput"|"Rating"|"Avatar"|"Badge"|"Tag"|"Card"|"Image"|"List"|"Tree"|"Accordion"|"Descriptions"|"Statistic"|"Empty"|"Drawer"|"Popover"|"Tooltip"|"Alert"|"Toast"|"Spinner"|"Progress"|"Skeleton"|"Result"|"Draggable"|"Droppable"|"Sortable"|"Resizable"|"Pannable"|"Zoomable"|"Rotatable"|"Snap"|"Selectable"|"Marquee"|"Port"|"Connector"|"Connectable"|"Swipeable"|"LongPress"|"Hoverable"
+type Base={className?:string;style?:CSSProperties;onMessage?:(text:string)=>void;onChange?:(key:string,value:unknown)=>void}
+export type ButtonProps=Base & {"toggle"?:boolean;"block"?:boolean;"label"?:string;"variant"?:"primary"|"soft"|"neutral"|"danger"|"text"|"icon";"size"?:"sm"|"md"|"lg";"icon"?:"none"|"ui-button"|"ui-button-group"|"ui-icon"|"ui-link"|"ui-typography"|"ui-container"|"ui-app-shell"|"ui-stack"|"ui-grid"|"ui-divider"|"ui-split-pane"|"ui-scroll-area"|"ui-menu"|"ui-dropdown"|"ui-tabs"|"ui-breadcrumb"|"ui-pagination"|"ui-steps"|"ui-segmented"|"ui-anchor"|"ui-form"|"ui-input"|"ui-textarea"|"ui-number-input"|"ui-auto-complete"|"ui-select"|"ui-cascader"|"ui-tree-select"|"ui-radio"|"ui-checkbox"|"ui-switch"|"ui-slider"|"ui-date-picker"|"ui-time-picker"|"ui-color-picker"|"ui-upload"|"ui-tag-input"|"ui-rating"|"ui-avatar"|"ui-badge"|"ui-tag"|"ui-card"|"ui-image"|"ui-list"|"ui-table"|"ui-tree"|"ui-accordion"|"ui-descriptions"|"ui-statistic"|"ui-empty"|"ui-dialog"|"ui-drawer"|"ui-popover"|"ui-tooltip"|"ui-alert"|"ui-toast"|"ui-spinner"|"ui-progress"|"ui-skeleton"|"ui-result"|"activity"|"alarm-clock"|"aperture"|"archive"|"arrow-left"|"arrow-right"|"at-sign"|"audio-lines"|"backpack"|"badge-check"|"banknote"|"barcode"|"baseline"|"battery"|"battery-charging"|"bell"|"bike"|"bitcoin"|"blocks"|"bluetooth"|"bold"|"book-open"|"bookmark"|"bot"|"braces"|"brain"|"briefcase"|"building"|"bus"|"calculator"|"calendar"|"calendar-check"|"calendar-clock"|"calendar-days"|"calendar-minus"|"calendar-plus"|"calendar-range"|"camera"|"car"|"case-sensitive"|"chart-bar"|"chart-candlestick"|"chart-line"|"chart-pie"|"check"|"chevron-down"|"chevron-right"|"circle-check"|"circle-question-mark"|"circle-x"|"clapperboard"|"clipboard"|"clipboard-check"|"clock"|"clock-3"|"clock-6"|"cloud"|"cloud-lightning"|"cloud-rain"|"cloud-sun"|"code"|"coins"|"columns-2"|"compass"|"contact"|"copy"|"cpu"|"credit-card"|"crop"|"currency"|"database"|"disc"|"dollar-sign"|"download"|"droplets"|"ellipsis"|"euro"|"external-link"|"eye"|"eye-off"|"factory"|"fast-forward"|"file"|"file-code"|"file-spreadsheet"|"file-text"|"files"|"film"|"flag"|"flame"|"flower"|"folder"|"folder-open"|"fuel"|"gallery-horizontal"|"git-branch"|"globe"|"grip-vertical"|"hard-drive"|"heading"|"heading-1"|"heading-2"|"headphones"|"heart"|"history"|"hotel"|"hourglass"|"house"|"image"|"inbox"|"info"|"italic"|"japanese-yen"|"key"|"keyboard"|"landmark"|"laptop"|"layers"|"layout-dashboard"|"layout-grid"|"layout-list"|"layout-template"|"leaf"|"link"|"list"|"list-checks"|"list-filter"|"list-ordered"|"loader"|"lock"|"lock-open"|"luggage"|"mail"|"map"|"map-pin"|"maximize"|"menu"|"message-square"|"messages-square"|"mic"|"mic-off"|"milestone"|"minimize"|"minus"|"monitor"|"moon"|"mountain"|"mouse"|"mouse-pointer"|"move"|"move-horizontal"|"move-vertical"|"music"|"navigation"|"network"|"package"|"paintbrush"|"palette"|"panel-bottom"|"panel-left"|"panel-right"|"panel-top"|"panels-top-left"|"paperclip"|"parking-meter"|"pause"|"pencil"|"percent"|"phone"|"piggy-bank"|"pilcrow"|"plane"|"play"|"plus"|"podcast"|"printer"|"quote"|"radio"|"receipt"|"redo"|"refresh-cw"|"repeat"|"rewind"|"rotate-ccw"|"rotate-cw"|"route"|"router"|"rows-2"|"save"|"scale"|"scan"|"scissors"|"search"|"send"|"server"|"settings"|"share-2"|"shield"|"ship"|"shopping-cart"|"signpost"|"skip-back"|"skip-forward"|"sliders-horizontal"|"smartphone"|"snowflake"|"sparkles"|"speaker"|"sprout"|"square"|"star"|"store"|"strikethrough"|"subscript"|"sun"|"sunrise"|"sunset"|"superscript"|"table"|"tablet"|"tag"|"tent"|"terminal"|"thermometer"|"timer"|"train-front"|"trash-2"|"tree-pine"|"trees"|"trending-down"|"trending-up"|"triangle-alert"|"truck"|"type"|"umbrella"|"underline"|"undo"|"upload"|"usb"|"user"|"user-plus"|"users"|"video"|"video-off"|"volume-2"|"volume-x"|"wallet"|"watch"|"waves"|"webcam"|"wifi"|"wind"|"workflow"|"wrench"|"x"|"zap";"shape"?:"rounded"|"pill"|"square";"state"?:"normal"|"disabled"|"loading"|"retry";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';children?:string;onClick?:()=>void}
+export declare const Button:ComponentType<ButtonProps>
+export type InputProps=Base & {"label"?:string;"value"?:string;"placeholder"?:string;"icon"?:"none"|"ui-button"|"ui-button-group"|"ui-icon"|"ui-link"|"ui-typography"|"ui-container"|"ui-app-shell"|"ui-stack"|"ui-grid"|"ui-divider"|"ui-split-pane"|"ui-scroll-area"|"ui-menu"|"ui-dropdown"|"ui-tabs"|"ui-breadcrumb"|"ui-pagination"|"ui-steps"|"ui-segmented"|"ui-anchor"|"ui-form"|"ui-input"|"ui-textarea"|"ui-number-input"|"ui-auto-complete"|"ui-select"|"ui-cascader"|"ui-tree-select"|"ui-radio"|"ui-checkbox"|"ui-switch"|"ui-slider"|"ui-date-picker"|"ui-time-picker"|"ui-color-picker"|"ui-upload"|"ui-tag-input"|"ui-rating"|"ui-avatar"|"ui-badge"|"ui-tag"|"ui-card"|"ui-image"|"ui-list"|"ui-table"|"ui-tree"|"ui-accordion"|"ui-descriptions"|"ui-statistic"|"ui-empty"|"ui-dialog"|"ui-drawer"|"ui-popover"|"ui-tooltip"|"ui-alert"|"ui-toast"|"ui-spinner"|"ui-progress"|"ui-skeleton"|"ui-result"|"activity"|"alarm-clock"|"aperture"|"archive"|"arrow-left"|"arrow-right"|"at-sign"|"audio-lines"|"backpack"|"badge-check"|"banknote"|"barcode"|"baseline"|"battery"|"battery-charging"|"bell"|"bike"|"bitcoin"|"blocks"|"bluetooth"|"bold"|"book-open"|"bookmark"|"bot"|"braces"|"brain"|"briefcase"|"building"|"bus"|"calculator"|"calendar"|"calendar-check"|"calendar-clock"|"calendar-days"|"calendar-minus"|"calendar-plus"|"calendar-range"|"camera"|"car"|"case-sensitive"|"chart-bar"|"chart-candlestick"|"chart-line"|"chart-pie"|"check"|"chevron-down"|"chevron-right"|"circle-check"|"circle-question-mark"|"circle-x"|"clapperboard"|"clipboard"|"clipboard-check"|"clock"|"clock-3"|"clock-6"|"cloud"|"cloud-lightning"|"cloud-rain"|"cloud-sun"|"code"|"coins"|"columns-2"|"compass"|"contact"|"copy"|"cpu"|"credit-card"|"crop"|"currency"|"database"|"disc"|"dollar-sign"|"download"|"droplets"|"ellipsis"|"euro"|"external-link"|"eye"|"eye-off"|"factory"|"fast-forward"|"file"|"file-code"|"file-spreadsheet"|"file-text"|"files"|"film"|"flag"|"flame"|"flower"|"folder"|"folder-open"|"fuel"|"gallery-horizontal"|"git-branch"|"globe"|"grip-vertical"|"hard-drive"|"heading"|"heading-1"|"heading-2"|"headphones"|"heart"|"history"|"hotel"|"hourglass"|"house"|"image"|"inbox"|"info"|"italic"|"japanese-yen"|"key"|"keyboard"|"landmark"|"laptop"|"layers"|"layout-dashboard"|"layout-grid"|"layout-list"|"layout-template"|"leaf"|"link"|"list"|"list-checks"|"list-filter"|"list-ordered"|"loader"|"lock"|"lock-open"|"luggage"|"mail"|"map"|"map-pin"|"maximize"|"menu"|"message-square"|"messages-square"|"mic"|"mic-off"|"milestone"|"minimize"|"minus"|"monitor"|"moon"|"mountain"|"mouse"|"mouse-pointer"|"move"|"move-horizontal"|"move-vertical"|"music"|"navigation"|"network"|"package"|"paintbrush"|"palette"|"panel-bottom"|"panel-left"|"panel-right"|"panel-top"|"panels-top-left"|"paperclip"|"parking-meter"|"pause"|"pencil"|"percent"|"phone"|"piggy-bank"|"pilcrow"|"plane"|"play"|"plus"|"podcast"|"printer"|"quote"|"radio"|"receipt"|"redo"|"refresh-cw"|"repeat"|"rewind"|"rotate-ccw"|"rotate-cw"|"route"|"router"|"rows-2"|"save"|"scale"|"scan"|"scissors"|"search"|"send"|"server"|"settings"|"share-2"|"shield"|"ship"|"shopping-cart"|"signpost"|"skip-back"|"skip-forward"|"sliders-horizontal"|"smartphone"|"snowflake"|"sparkles"|"speaker"|"sprout"|"square"|"star"|"store"|"strikethrough"|"subscript"|"sun"|"sunrise"|"sunset"|"superscript"|"table"|"tablet"|"tag"|"tent"|"terminal"|"thermometer"|"timer"|"train-front"|"trash-2"|"tree-pine"|"trees"|"trending-down"|"trending-up"|"triangle-alert"|"truck"|"type"|"umbrella"|"underline"|"undo"|"upload"|"usb"|"user"|"user-plus"|"users"|"video"|"video-off"|"volume-2"|"volume-x"|"wallet"|"watch"|"waves"|"webcam"|"wifi"|"wind"|"workflow"|"wrench"|"x"|"zap";"size"?:"sm"|"md"|"lg";"prefix"?:string;"suffix"?:string;"limit"?:"0"|"12"|"24"|"50";"state"?:"normal"|"readonly"|"disabled";"format"?:"text"|"email"|"url";"trim"?:boolean;"clearable"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Input:ComponentType<InputProps>
+export type SelectProps=Base & {"label"?:string;"placeholder"?:string;"maxCount"?:"0"|"2"|"3";"clearable"?:boolean;"multiple"?:boolean;"value"?:string[];"searchable"?:boolean;"size"?:"sm"|"md"|"lg";"state"?:"normal"|"disabled";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string[])=>void;options?:Record<string,string>}
+export declare const Select:ComponentType<SelectProps>
+export type TableProps=Base & {"state"?:"ready"|"empty"|"loading"|"error";"density"?:"compact"|"regular"|"relaxed";"order"?:"original"|"asc"|"desc";"rowCount"?:"3"|"1000"|"10000"|"50000";"fixed"?:"none"|"left"|"right"|"both";"selectable"?:boolean;"striped"?:boolean;"showHex"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';rows?: readonly object[];columns?: readonly {key:string;title:string}[];label?:string;onSelectionChange?:(rows:object[])=>void}
+export declare const Table:ComponentType<TableProps>
+export type DialogProps=Base & {"title"?:string;"description"?:string;"confirm"?:string;"variant"?:"confirm"|"info"|"danger";"width"?:"sm"|"md"|"lg";"confirmText"?:string;"maskClose"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';trigger?:string;open?:boolean;onOpenChange?:(open:boolean)=>void;onConfirm?:()=>void}
+export declare const Dialog:ComponentType<DialogProps>
+export type ButtonGroupProps=Base & {"items"?:string;"active"?:string;"multiple"?:boolean;"axis"?:"row"|"column";"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const ButtonGroup:ComponentType<ButtonGroupProps>
+export type IconProps=Base & {"icon"?:"ui-button"|"ui-button-group"|"ui-icon"|"ui-link"|"ui-typography"|"ui-container"|"ui-app-shell"|"ui-stack"|"ui-grid"|"ui-divider"|"ui-split-pane"|"ui-scroll-area"|"ui-menu"|"ui-dropdown"|"ui-tabs"|"ui-breadcrumb"|"ui-pagination"|"ui-steps"|"ui-segmented"|"ui-anchor"|"ui-form"|"ui-input"|"ui-textarea"|"ui-number-input"|"ui-auto-complete"|"ui-select"|"ui-cascader"|"ui-tree-select"|"ui-radio"|"ui-checkbox"|"ui-switch"|"ui-slider"|"ui-date-picker"|"ui-time-picker"|"ui-color-picker"|"ui-upload"|"ui-tag-input"|"ui-rating"|"ui-avatar"|"ui-badge"|"ui-tag"|"ui-card"|"ui-image"|"ui-list"|"ui-table"|"ui-tree"|"ui-accordion"|"ui-descriptions"|"ui-statistic"|"ui-empty"|"ui-dialog"|"ui-drawer"|"ui-popover"|"ui-tooltip"|"ui-alert"|"ui-toast"|"ui-spinner"|"ui-progress"|"ui-skeleton"|"ui-result"|"activity"|"alarm-clock"|"aperture"|"archive"|"arrow-left"|"arrow-right"|"at-sign"|"audio-lines"|"backpack"|"badge-check"|"banknote"|"barcode"|"baseline"|"battery"|"battery-charging"|"bell"|"bike"|"bitcoin"|"blocks"|"bluetooth"|"bold"|"book-open"|"bookmark"|"bot"|"braces"|"brain"|"briefcase"|"building"|"bus"|"calculator"|"calendar"|"calendar-check"|"calendar-clock"|"calendar-days"|"calendar-minus"|"calendar-plus"|"calendar-range"|"camera"|"car"|"case-sensitive"|"chart-bar"|"chart-candlestick"|"chart-line"|"chart-pie"|"check"|"chevron-down"|"chevron-right"|"circle-check"|"circle-question-mark"|"circle-x"|"clapperboard"|"clipboard"|"clipboard-check"|"clock"|"clock-3"|"clock-6"|"cloud"|"cloud-lightning"|"cloud-rain"|"cloud-sun"|"code"|"coins"|"columns-2"|"compass"|"contact"|"copy"|"cpu"|"credit-card"|"crop"|"currency"|"database"|"disc"|"dollar-sign"|"download"|"droplets"|"ellipsis"|"euro"|"external-link"|"eye"|"eye-off"|"factory"|"fast-forward"|"file"|"file-code"|"file-spreadsheet"|"file-text"|"files"|"film"|"flag"|"flame"|"flower"|"folder"|"folder-open"|"fuel"|"gallery-horizontal"|"git-branch"|"globe"|"grip-vertical"|"hard-drive"|"heading"|"heading-1"|"heading-2"|"headphones"|"heart"|"history"|"hotel"|"hourglass"|"house"|"image"|"inbox"|"info"|"italic"|"japanese-yen"|"key"|"keyboard"|"landmark"|"laptop"|"layers"|"layout-dashboard"|"layout-grid"|"layout-list"|"layout-template"|"leaf"|"link"|"list"|"list-checks"|"list-filter"|"list-ordered"|"loader"|"lock"|"lock-open"|"luggage"|"mail"|"map"|"map-pin"|"maximize"|"menu"|"message-square"|"messages-square"|"mic"|"mic-off"|"milestone"|"minimize"|"minus"|"monitor"|"moon"|"mountain"|"mouse"|"mouse-pointer"|"move"|"move-horizontal"|"move-vertical"|"music"|"navigation"|"network"|"package"|"paintbrush"|"palette"|"panel-bottom"|"panel-left"|"panel-right"|"panel-top"|"panels-top-left"|"paperclip"|"parking-meter"|"pause"|"pencil"|"percent"|"phone"|"piggy-bank"|"pilcrow"|"plane"|"play"|"plus"|"podcast"|"printer"|"quote"|"radio"|"receipt"|"redo"|"refresh-cw"|"repeat"|"rewind"|"rotate-ccw"|"rotate-cw"|"route"|"router"|"rows-2"|"save"|"scale"|"scan"|"scissors"|"search"|"send"|"server"|"settings"|"share-2"|"shield"|"ship"|"shopping-cart"|"signpost"|"skip-back"|"skip-forward"|"sliders-horizontal"|"smartphone"|"snowflake"|"sparkles"|"speaker"|"sprout"|"square"|"star"|"store"|"strikethrough"|"subscript"|"sun"|"sunrise"|"sunset"|"superscript"|"table"|"tablet"|"tag"|"tent"|"terminal"|"thermometer"|"timer"|"train-front"|"trash-2"|"tree-pine"|"trees"|"trending-down"|"trending-up"|"triangle-alert"|"truck"|"type"|"umbrella"|"underline"|"undo"|"upload"|"usb"|"user"|"user-plus"|"users"|"video"|"video-off"|"volume-2"|"volume-x"|"wallet"|"watch"|"waves"|"webcam"|"wifi"|"wind"|"workflow"|"wrench"|"x"|"zap";"size"?:"16"|"24"|"32"|"48";"duo"?:boolean;"rotate"?:"0"|"90"|"180"|"270";"mirror"?:boolean;"label"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Icon:ComponentType<IconProps>
+export type LinkProps=Base & {"label"?:string;"to"?:"b"|"i"|"icons"|"t";"underline"?:boolean;"copyable"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';href?:string}
+export declare const Link:ComponentType<LinkProps>
+export type TypographyProps=Base & {"text"?:string;"kind"?:"heading"|"body"|"muted";"ellipsis"?:boolean;"keyword"?:string;"copyable"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Typography:ComponentType<TypographyProps>
+export type ContainerProps=Base & {"width"?:"140"|"200"|"240"|"360";"fluid"?:boolean;"gutter"?:boolean;"gap"?:"4"|"8"|"12"|"20";"align"?:"start"|"center"|"end";"label"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';children?:ReactNode}
+export declare const Container:ComponentType<ContainerProps>
+export type AppShellProps=Base & {"layout"?:"both"|"top"|"side";"collapsed"?:boolean;"side"?:"left"|"right";"title"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const AppShell:ComponentType<AppShellProps>
+export type StackProps=Base & {"items"?:string;"axis"?:"row"|"column";"gap"?:"4"|"8"|"12"|"20";"reverse"?:boolean;"grow"?:boolean;"align"?:"start"|"center"|"end";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';children?:ReactNode}
+export declare const Stack:ComponentType<StackProps>
+export type GridProps=Base & {"items"?:string;"gap"?:"4"|"8"|"12"|"20";"min"?:"50"|"72"|"100"|"140";"span"?:"1"|"all";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';children?:ReactNode}
+export declare const Grid:ComponentType<GridProps>
+export type DividerProps=Base & {"axis"?:"row"|"column";"decorative"?:boolean;"dashed"?:boolean;"label"?:string;"position"?:"start"|"center"|"end";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Divider:ComponentType<DividerProps>
+export type SplitPaneProps=Base & {"ratio"?:string;"min"?:"15"|"20"|"30";"snap"?:"0"|"3"|"5"|"10";"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const SplitPane:ComponentType<SplitPaneProps>
+export type ScrollAreaProps=Base & {"axis"?:"column"|"row";"count"?:"6"|"8"|"12";"shortcuts"?:boolean;"active"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';children?:ReactNode}
+export declare const ScrollArea:ComponentType<ScrollAreaProps>
+export type MenuProps=Base & {"label"?:string;"active"?:string;"expanded"?:boolean;"filterable"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';targets?:Record<string,string>}
+export declare const Menu:ComponentType<MenuProps>
+export type DropdownProps=Base & {"label"?:string;"disabled"?:boolean;"search"?:boolean;"confirmArchive"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Dropdown:ComponentType<DropdownProps>
+export type TabsProps=Base & {"items"?:string;"active"?:string;"blockLast"?:boolean;"closable"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Tabs:ComponentType<TabsProps>
+export type BreadcrumbProps=Base & {"current"?:"b"|"i"|"s"|"t";"collapsed"?:boolean;"separator"?:"slash"|"arrow";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';crumbs?:readonly {label:string;href?:string}[]}
+export declare const Breadcrumb:ComponentType<BreadcrumbProps>
+export type PaginationProps=Base & {"total"?:string;"size"?:"5"|"10"|"20"|"50";"page"?:string;"compact"?:boolean;"showQuickJumper"?:boolean;"showSizeChanger"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Pagination:ComponentType<PaginationProps>
+export type StepsProps=Base & {"items"?:string;"step"?:string;"failed"?:boolean;"linear"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Steps:ComponentType<StepsProps>
+export type SegmentedProps=Base & {"items"?:string;"active"?:string;"blockLast"?:boolean;"layout"?:"auto"|"even"|"column";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Segmented:ComponentType<SegmentedProps>
+export type AnchorProps=Base & {"items"?:string;"active"?:string;"axis"?:"row"|"column";"snap"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Anchor:ComponentType<AnchorProps>
+export type FormProps=Base & {"label"?:string;"min"?:"2"|"4"|"6";"email"?:boolean;"validateOn"?:"submit"|"blur"|"input";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Form:ComponentType<FormProps>
+export type TextareaProps=Base & {"label"?:string;"value"?:string;"limit"?:"20"|"80"|"200";"rows"?:"2"|"3"|"5";"autoSize"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Textarea:ComponentType<TextareaProps>
+export type NumberInputProps=Base & {"value"?:string;"min"?:string;"max"?:string;"step"?:"1"|"5"|"0.1"|"0.5";"digits"?:"1"|"2"|"3"|"auto";"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const NumberInput:ComponentType<NumberInputProps>
+export type AutoCompleteProps=Base & {"items"?:string;"value"?:string;"slow"?:boolean;"match"?:"includes"|"startsWith";"limit"?:"3"|"5"|"10";"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const AutoComplete:ComponentType<AutoCompleteProps>
+export type CascaderProps=Base & {"province"?:"浙江"|"江苏"|"广东";"city"?:string;"thirdLevel"?:boolean;"district"?:string;"search"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Cascader:ComponentType<CascaderProps>
+export type TreeSelectProps=Base & {"strategy"?:"cascade"|"independent";"value"?:string;"search"?:boolean;"bulk"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const TreeSelect:ComponentType<TreeSelectProps>
+export type RadioProps=Base & {"items"?:string;"value"?:string;"axis"?:"row"|"column";"blocked"?:string;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Radio:ComponentType<RadioProps>
+export type CheckboxProps=Base & {"items"?:string;"value"?:string;"all"?:boolean;"limit"?:"0"|"1"|"2"|"3";"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Checkbox:ComponentType<CheckboxProps>
+export type SwitchProps=Base & {"label"?:string;"checked"?:boolean;"confirm"?:boolean;"fail"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Switch:ComponentType<SwitchProps>
+export type SliderProps=Base & {"value"?:string;"max"?:"10"|"100"|"200";"step"?:"1"|"5"|"10";"unit"?:string;"range"?:boolean;"upper"?:string;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Slider:ComponentType<SliderProps>
+export type DatePickerProps=Base & {"value"?:string;"range"?:boolean;"weekdays"?:boolean;"shortcuts"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const DatePicker:ComponentType<DatePickerProps>
+export type TimePickerProps=Base & {"start"?:string;"end"?:string;"step"?:"5"|"15"|"30"|"60";"value"?:string;"hour12"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const TimePicker:ComponentType<TimePickerProps>
+export type ColorPickerProps=Base & {"value"?:string;"opacity"?:"0"|"25"|"50"|"75"|"100";"palette"?:"aurora"|"ink";"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const ColorPicker:ComponentType<ColorPickerProps>
+export type UploadProps=Base & {"label"?:string;"accept"?:"all"|"image"|"pdf";"maxMB"?:"1"|"5"|"20";"fail"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Upload:ComponentType<UploadProps>
+export type TagInputProps=Base & {"value"?:string;"placeholder"?:string;"batch"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const TagInput:ComponentType<TagInputProps>
+export type RatingProps=Base & {"value"?:string;"max"?:"3"|"5"|"7";"allowClear"?:boolean;"disabled"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Rating:ComponentType<RatingProps>
+export type AvatarProps=Base & {"name"?:string;"size"?:"32"|"48"|"72";"image"?:boolean;"square"?:boolean;"presence"?:"online"|"busy"|"away"|"none";"fail"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';src?:string}
+export declare const Avatar:ComponentType<AvatarProps>
+export type BadgeProps=Base & {"count"?:string;"max"?:"9"|"99"|"999";"label"?:string;"showZero"?:boolean;"dot"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Badge:ComponentType<BadgeProps>
+export type TagProps=Base & {"items"?:string;"tone"?:"success"|"info"|"warning"|"danger";"closable"?:boolean;"checkable"?:boolean;"selected"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Tag:ComponentType<TagProps>
+export type CardProps=Base & {"title"?:string;"description"?:string;"action"?:string;"collapsed"?:boolean;"footer"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';children?:ReactNode}
+export declare const Card:ComponentType<CardProps>
+export type ImageProps=Base & {"alt"?:string;"mode"?:"ready"|"error"|"loading";"ratio"?:"1 / 1"|"2 / 1"|"16 / 9";"zoom"?:"1"|"2"|"3"|"1.5";"fit"?:"contain"|"cover";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';src?:string}
+export declare const Image:ComponentType<ImageProps>
+export type ListProps=Base & {"items"?:string;"active"?:string;"closable"?:boolean;"query"?:string;"batch"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const List:ComponentType<ListProps>
+export type TreeProps=Base & {"label"?:string;"items"?:string;"open"?:boolean;"active"?:string;"query"?:string;"checkable"?:boolean;"checked"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Tree:ComponentType<TreeProps>
+export type AccordionProps=Base & {"items"?:string;"multiple"?:boolean;"value"?:string;"disabledItem"?:string;"description"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Accordion:ComponentType<AccordionProps>
+export type DescriptionsProps=Base & {"name"?:string;"text"?:string;"version"?:string;"stacked"?:boolean;"copy"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Descriptions:ComponentType<DescriptionsProps>
+export type StatisticProps=Base & {"label"?:string;"value"?:string;"precision"?:"0"|"1"|"2";"unit"?:string;"previous"?:string;"delta"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Statistic:ComponentType<StatisticProps>
+export type EmptyProps=Base & {"kind"?:"first"|"search"|"access";"text"?:string;"keyword"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Empty:ComponentType<EmptyProps>
+export type DrawerProps=Base & {"title"?:string;"preserve"?:boolean;"side"?:"right"|"left"|"bottom";"width"?:"280"|"360"|"480";"modal"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Drawer:ComponentType<DrawerProps>
+export type PopoverProps=Base & {"label"?:string;"text"?:string;"side"?:"top"|"bottom";"align"?:"start"|"center"|"end";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Popover:ComponentType<PopoverProps>
+export type TooltipProps=Base & {"label"?:string;"delay"?:"0"|"200"|"500"|"1000";"text"?:string;"side"?:"top"|"bottom";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Tooltip:ComponentType<TooltipProps>
+export type AlertProps=Base & {"tone"?:"success"|"info"|"warning"|"danger";"title"?:string;"text"?:string;"retry"?:boolean;"closable"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Alert:ComponentType<AlertProps>
+export type ToastProps=Base & {"title"?:string;"tone"?:"success"|"info"|"warning"|"danger";"seconds"?:"0"|"2"|"3"|"5"|"8";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Toast:ComponentType<ToastProps>
+export type SpinnerProps=Base & {"busy"?:boolean;"delay"?:"0"|"200"|"500"|"1000";"label"?:string;"size"?:"16"|"20"|"32";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Spinner:ComponentType<SpinnerProps>
+export type ProgressProps=Base & {"step"?:"1"|"5"|"10"|"25";"value"?:string;"unknown"?:boolean;"done"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';onValueChange?:(value:string)=>void;}
+export declare const Progress:ComponentType<ProgressProps>
+export type SkeletonProps=Base & {"rows"?:"1"|"2"|"3";"busy"?:boolean;"lines"?:"1"|"2"|"3";"avatar"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Skeleton:ComponentType<SkeletonProps>
+export type ResultProps=Base & {"tone"?:"success"|"info"|"warning"|"danger";"title"?:string;"text"?:string;"detail"?:string;"action"?:string;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Result:ComponentType<ResultProps>
+export type DraggableProps=Base & {"label"?:string;"axis"?:"both"|"x"|"y";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Draggable:ComponentType<DraggableProps>
+export type DroppableProps=Base & {"accept"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Droppable:ComponentType<DroppableProps>
+export type SortableProps=Base & {"order"?:string;"lockFirst"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Sortable:ComponentType<SortableProps>
+export type ResizableProps=Base & {"minWidth"?:"96"|"120"|"150";"ratio"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Resizable:ComponentType<ResizableProps>
+export type PannableProps=Base & {"speed"?:"1"|"0.5"|"1.5";"horizontal"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Pannable:ComponentType<PannableProps>
+export type ZoomableProps=Base & {"max"?:"2"|"3"|"4";"wheel"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Zoomable:ComponentType<ZoomableProps>
+export type RotatableProps=Base & {"step"?:"1"|"15"|"45"|"90";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Rotatable:ComponentType<RotatableProps>
+export type SnapProps=Base & {"label"?:string;"mode"?:"grid"|"center";"grid"?:"24"|"32"|"48";"threshold"?:"4"|"10"|"16";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Snap:ComponentType<SnapProps>
+export type SelectableProps=Base & {"single"?:boolean;"multiple"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Selectable:ComponentType<SelectableProps>
+export type MarqueeProps=Base & {"rule"?:"touch"|"contain";"append"?:boolean;"multiple"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Marquee:ComponentType<MarqueeProps>
+export type PortProps=Base & {"side"?:"left"|"right"|"top"|"bottom";"flow"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Port:ComponentType<PortProps>
+export type ConnectorProps=Base & {"type"?:"straight"|"elbow"|"curve";"flow"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Connector:ComponentType<ConnectorProps>
+export type ConnectableProps=Base & {"type"?:"straight"|"elbow"|"curve";"multi"?:boolean;"flow"?:boolean;"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';nodes?:readonly [string,string,string];onConnectionsChange?:(targets:number[])=>void}
+export declare const Connectable:ComponentType<ConnectableProps>
+export type SwipeableProps=Base & {"distance"?:"32"|"60"|"96";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Swipeable:ComponentType<SwipeableProps>
+export type LongPressProps=Base & {"ms"?:"400"|"700"|"1200"|"1800";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const LongPress:ComponentType<LongPressProps>
+export type HoverableProps=Base & {"tilt"?:boolean;"hue"?:"#58fbd7"|"#bba1ff"|"#ffc774";"effect"?:'theme'|'none'|'particles'|'sweep'|'ripple';}
+export declare const Hoverable:ComponentType<HoverableProps>

@@ -1,7 +1,7 @@
 {
   "name": "@foldlight/ui",
-  "version": "3.3.0",
-  "description": "折光 UI · reusable web themes, React components and visual-choice workflows",
+  "version": "3.4.0",
+  "description": "Foldlight UI · Aurora React components, interactions and Agent tools",
   "private": true,
   "type": "module",
   "repository": {
@@ -13,24 +13,31 @@
     "LICENSE",
     "NOTICE",
     "THIRD_PARTY_NOTICES.md",
-    "dist",
-    "bin/mcp.mjs",
-    "bin/library.mjs",
-    "starters",
+    "dist/LUCIDE-LICENSE",
+    "dist/catalog.d.ts",
+    "dist/catalog.js",
+    "dist/catalog.json",
+    "dist/icons.d.ts",
+    "dist/icons.js",
+    "dist/react.d.ts",
+    "dist/react.js",
+    "dist/runtime.js",
+    "dist/style.css",
+    "bin",
+    "templates",
+    "skill/SKILL.md",
+    "skill/agents",
     "brand/icon.svg",
-    "site/examples",
-    "docs",
     "brand/component-lab.png",
-    "brand/icon.png",
-    "site/recipes"
+    "docs"
   ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/react.js",
+  "types": "./dist/react.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
@@ -49,41 +56,6 @@
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.js",
       "default": "./dist/icons.js"
-    },
-    "./canvas": {
-      "types": "./dist/canvas.d.ts",
-      "import": "./dist/canvas.js",
-      "default": "./dist/canvas.js"
-    },
-    "./studio": {
-      "types": "./dist/studio.d.ts",
-      "import": "./dist/studio.js",
-      "default": "./dist/studio.js"
-    },
-    "./live": {
-      "types": "./dist/live.d.ts",
-      "import": "./dist/live.js",
-      "default": "./dist/live.js"
-    },
-    "./motion": {
-      "types": "./dist/motion.d.ts",
-      "import": "./dist/motion.js",
-      "default": "./dist/motion.js"
-    },
-    "./animation": {
-      "types": "./dist/animation.d.ts",
-      "import": "./dist/animation.js",
-      "default": "./dist/animation.js"
-    },
-    "./effects": {
-      "types": "./dist/effects.d.ts",
-      "import": "./dist/effects.js",
-      "default": "./dist/effects.js"
-    },
-    "./particles": {
-      "types": "./dist/particles.d.ts",
-      "import": "./dist/particles.js",
-      "default": "./dist/particles.js"
     }
   },
   "bin": {
@@ -94,7 +66,7 @@
   ],
   "scripts": {
     "build": "npm run build:library && npm run build:site",
-    "build:library": "python3 -B scripts/build.py && node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/props.mjs && node scripts/motion-index.mjs",
+    "build:library": "node scripts/icons.mjs && node scripts/build.mjs",
     "dev": "vite component-lab",
     "dev:lab": "npm run dev",
     "build:lab": "npm run build:site",
@@ -111,24 +83,15 @@
     "test:live": "node tests/live.mjs",
     "check:license": "node scripts/check-license.mjs",
     "prepack": "npm run --silent check:license",
-    "pack:ui": "npm run --silent check:license && node scripts/pack-ui.mjs",
-    "test:studio": "npm run build:editor && node tests/studio-mcp.mjs",
-    "build:editor": "tsc -p tsconfig.editor.json && vite build cli && python3 -B scripts/preview.py --editor"
+    "pack:ui": "npm run --silent check:license && node scripts/pack-ui.mjs"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "axe-core": "4.14.1",
-    "fflate": "0.8.4",
-    "html-to-image": "1.11.13",
     "lucide-react": "0.550.0",
     "playwright": "1.65.1",
     "prettier": "3.10.2",
@@ -137,7 +100,7 @@
     "react-router": "7.18.7",
     "typescript": "5.9.3",
     "vite": "7.3.8",
-    "ws": "8.23.2"
+    "postcss": "8.5.34"
   },
   "engines": {
     "node": ">=20.19.0"

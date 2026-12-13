@@ -68,8 +68,6 @@ function prepare() {
     ...readdirSync('docs').filter((s) => s.endsWith('.md')).map((s) => 'docs/' + s)]) {
     copyFileSync(file, out + '/' + file.split('/').pop())
   }
-  const page = JSON.parse(read('docs/studio.md').split('```json')[1].split('```')[0])
-  writeFileSync(out + '/page.json', JSON.stringify(page, null, 2) + '\n')
   const sums = readdirSync(out).sort().map((s) =>
     createHash('sha256').update(readFileSync(out + '/' + s)).digest('hex') + '  ' + s)
   writeFileSync(out + '/SHA256SUMS', sums.join('\n') + '\n')

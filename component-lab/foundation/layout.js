@@ -115,7 +115,7 @@ export const layout = {
         'a',
         {
           class: 'fl-link',
-          href: '#/' + p.to,
+          href: p.href ?? '#/' + p.to,
           target: '_blank',
           title: '在新标签页打开',
           rel: 'noopener',

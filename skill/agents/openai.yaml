@@ -1,4 +1,6 @@
 interface:
   display_name: "视觉选型 · Foldlight"
-  short_description: "按任务比较界面方案、细化交互并验证，可选用 Foldlight MCP 共用画布"
-  default_prompt: "用 $visual-choice 评估当前界面，结合已有组件、用户路径和验收标准设计或实施。"
+  short_description: "查询折光组件与交互，选择项目模板，用 React 实现界面并验证用户路径"
+  default_prompt: "用 $visual-choice 结合 Foldlight MCP 查询组件和模板，以极光主题实现目标界面并验证交互。"
+policy:
+  allow_implicit_invocation: true

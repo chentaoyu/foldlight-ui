@@ -19,9 +19,8 @@ for (const path of ['README.md', 'docs/cli.md']) assert.ok(read(path).includes('
 const notices = read('THIRD_PARTY_NOTICES.md').replaceAll('\r\n', '\n')
 for (const path of [
   'node_modules/react-router/LICENSE.md', 'node_modules/cookie/LICENSE', 'node_modules/set-cookie-parser/LICENSE',
-  'dist/LUCIDE-LICENSE', 'dist/continuity-license.txt',
-  'skill/assets/offline/continuity-craft/LICENSE',
-  ...['react', 'react-dom', 'scheduler', 'lucide-react', 'html-to-image'].map((pkg) => 'node_modules/' + pkg + '/LICENSE'),
+  'dist/LUCIDE-LICENSE',
+  ...['react', 'react-dom', 'scheduler', 'lucide-react'].map((pkg) => 'node_modules/' + pkg + '/LICENSE'),
 ]) {
   assert.ok(notices.includes(read(path).replaceAll('\r\n', '\n').trim()), 'Update notices for ' + path)
 }

@@ -1005,3 +1005,14 @@ body:has(dialog:modal) main {
     width: 100%;
   }
 }
+
+#guide .agent-guide {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+}
+#guide .agent-guide .row {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+}

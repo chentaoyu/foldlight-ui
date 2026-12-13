@@ -21,16 +21,12 @@ export async function copyText(text, tell) {
     else window.prompt('请手动复制', text)
   }
 }
-const popup = el('div', 'choices')
-popup.id = 'choices'
-popup.hidden = true
-document.body.append(popup)
 let close = () => {},
-  place = () => {}
-export const dismiss = () => close()
-window.addEventListener('scroll', () => place(), true)
-window.addEventListener('resize', () => place())
-window.visualViewport?.addEventListener('resize', () => place())
+  owner,
+  sitePopup
+export const dismiss = (host) => {
+  if (!host?.contains || (owner && host.contains(owner))) close()
+}
 function labelFor(key, spec, value) {
   if (key === 'effect' && value === 'none') return '无效果'
   const item = (v) => (Object.hasOwn(spec.options, v) ? spec.options[v] : String(v))
@@ -57,7 +53,13 @@ export function selectControl(
   btn.setAttribute('aria-expanded', 'false')
   btn.disabled = disabled
   const itemIcon = (k) =>
-    key === 'icon' ? icon(k) : spec.multi || preview ? '<i class="chip ' + k + '"></i>' : ''
+    key === 'icon'
+      ? icon(k)
+      : spec.custom
+        ? ''
+        : spec.multi || preview
+          ? '<i class="chip ' + esc(k) + '"></i>'
+          : ''
   function sync() {
     const v = read()
     const label = preview && !v.length ? placeholder : labelFor(key, spec, v)
@@ -77,6 +79,18 @@ export function selectControl(
       return
     }
     close()
+    owner = btn
+    const layer = btn.closest('.fl-ui') ? el('div', 'fl-ui') : null
+    const popup = layer ? el('div', 'choices') : (sitePopup ??= el('div', 'choices'))
+    popup.id = 'choices'
+    layer?.append(popup)
+    document.body.append(layer ?? popup)
+    const relocate = () => {
+      if (owner === btn) place()
+    }
+    window.addEventListener('scroll', relocate, true)
+    window.addEventListener('resize', relocate)
+    window.visualViewport?.addEventListener('resize', relocate)
     const values = Object.keys(spec.options)
     let active = String(spec.multi ? read()[0] : read()),
       shown = []
@@ -114,10 +128,15 @@ export function selectControl(
       popup.hidden = true
       btn.setAttribute('aria-expanded', 'false')
       btn.removeAttribute('aria-controls')
-      place = close = () => {}
+      layer?.remove()
+      owner = null
+      window.removeEventListener('scroll', relocate, true)
+      window.removeEventListener('resize', relocate)
+      window.visualViewport?.removeEventListener('resize', relocate)
+      close = () => {}
       if (focus) btn.focus({ preventScroll: true })
     }
-    place = () => {
+    const place = () => {
       if (!btn.isConnected) return close()
       let r = btn.getBoundingClientRect(),
         v = window.visualViewport,
@@ -154,7 +173,8 @@ export function selectControl(
       )
       const limit = typeof maxCount === 'function' ? maxCount() : maxCount
       const locked = (v) =>
-        v === 'gray' || (spec.multi && limit > 0 && read().length >= limit && !read().includes(v))
+        (!spec.custom && v === 'gray') ||
+        (spec.multi && limit > 0 && read().length >= limit && !read().includes(v))
       shown = filtered.filter((v) => !locked(v))
       list.innerHTML =
         filtered

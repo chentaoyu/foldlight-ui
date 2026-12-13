@@ -15,41 +15,55 @@ const overscan = 4
 const visibleRows = 6
 
 // IDs belong to records, not their current positions in the filtered, sorted viewport.
-export function table({ host, p, extra, update, tell, fx }) {
-  const total = Number(p.rowCount)
-  const virtual = total > 3
+export function table({ host, p, extra, update, tell, fx, selection }) {
+  const rows = p.rows,
+    columns = p.columns
+  const notify = () => selection?.([...selected].map((i) => rows[i]))
+  const total = rows?.length ?? Number(p.rowCount)
+  const virtual = !!rows || total > 3
   const height = { compact: 36, regular: 48, relaxed: 62 }[p.density]
   const amounts = (extra.amounts ??= new Map())
   const selected = (extra.selected ??= new Set())
+  const cell = (id, col) => rows[id][col.key] ?? ''
   const name = (id) =>
-    palette[id % palette.length][0] + (virtual ? ' ' + String(id + 1).padStart(5, '0') : '')
-  const amount = (id) => (id < 3 ? palette[id][2] : (id * 7919) % 50021) + (amounts.get(id) || 0)
+    rows
+      ? String(cell(id, columns[0]))
+      : palette[id % palette.length][0] + (virtual ? ' ' + String(id + 1).padStart(5, '0') : '')
+  const amount = (id) =>
+    rows
+      ? cell(id, columns.at(-1))
+      : (id < 3 ? palette[id][2] : (id * 7919) % 50021) + (amounts.get(id) || 0)
   const wrap = box('demo-table ledger')
   wrap.dataset.fixed = p.fixed
   wrap.classList.toggle('windowed', virtual)
   wrap.style.setProperty('--row-h', height + 'px')
   const refresh = btn([g('refresh-cw'), '更新数据'], increment, { class: 'compact-btn' })
   const filter = input(
-    '筛选色名或编号',
+    rows ? '筛选首列' : '筛选色名或编号',
     extra.query || '',
     (e) => {
       if (!e.isComposing) search()
     },
-    { placeholder: '色名或编号', type: 'search', oncompositionend: search },
+    {
+      placeholder: rows ? columns[0].title : '色名或编号',
+      type: 'search',
+      oncompositionend: search,
+    },
   )
-  const toolbar = box('ledger-tools', virtual && filter, refresh)
+  const toolbar = box('ledger-tools', virtual && filter, !rows && refresh)
   const head = n('tr')
   const body = n('tbody')
-  const grid = n('table', { 'aria-label': '色板使用量' }, n('thead', {}, head), body)
+  const grid = n('table', { 'aria-label': p.label || '色板使用量' }, n('thead', {}, head), body)
   const scroll = box('table-scroll', grid)
   scroll.tabIndex = 0
   scroll.setAttribute('role', 'region')
-  scroll.setAttribute('aria-label', '色板数据，可滚动')
+  scroll.setAttribute('aria-label', p.label || '色板数据，可滚动')
   const status = n('small', { class: 'ledger-range' })
   const clear = btn(
     '',
     () => {
       selected.clear()
+      notify()
       renderRows(true)
       scroll.focus({ preventScroll: true })
     },
@@ -98,11 +112,9 @@ export function table({ host, p, extra, update, tell, fx }) {
     { class: 'ledger-sort' },
   )
   const sortHeading = n('th', { scope: 'col' }, sort)
-  for (const title of [
-    '名称',
-    ...(p.showHex ? ['HEX 颜色'] : []),
-    ...(virtual ? ['所属团队', '更新批次'] : []),
-  ])
+  for (const title of columns
+    ? columns.slice(0, -1).map((c) => c.title)
+    : ['名称', ...(p.showHex ? ['HEX 颜色'] : []), ...(virtual ? ['所属团队', '更新批次'] : [])])
     head.append(n('th', { scope: 'col' }, title))
   head.append(sortHeading)
 
@@ -119,13 +131,20 @@ export function table({ host, p, extra, update, tell, fx }) {
     if (query) ids = ids.filter((id) => name(id).includes(query))
     if (p.order !== 'original') {
       const direction = p.order === 'asc' ? 1 : -1
-      ids.sort((a, b) => direction * (amount(a) - amount(b)))
+      ids.sort(
+        (a, b) =>
+          direction *
+          (typeof amount(a) === 'number' && typeof amount(b) === 'number'
+            ? amount(a) - amount(b)
+            : String(amount(a)).localeCompare(String(amount(b)), 'zh', { numeric: true })),
+      )
     }
     sortHeading.setAttribute(
       'aria-sort',
       { asc: 'ascending', desc: 'descending', original: 'none' }[p.order],
     )
-    sort.textContent = '使用次数 ' + { asc: '↑', desc: '↓', original: '↕' }[p.order]
+    sort.textContent =
+      (columns?.at(-1).title ?? '使用次数') + ' ' + { asc: '↑', desc: '↓', original: '↕' }[p.order]
     scroll.scrollTop = 0
     changed = null
     sort.disabled = refresh.disabled = jump.disabled = go.disabled = !ids.length
@@ -173,6 +192,7 @@ export function table({ host, p, extra, update, tell, fx }) {
         () => {
           if (selected.has(id)) selected.delete(id)
           else selected.add(id)
+          notify()
           sync()
           reflectSelection()
           playPart(toggle, fx, 'selection')
@@ -191,8 +211,9 @@ export function table({ host, p, extra, update, tell, fx }) {
       label.replaceChildren(toggle)
     }
     tr.append(label)
-    if (p.showHex) tr.append(n('td', {}, palette[id % palette.length][1]))
-    if (virtual)
+    if (rows) for (const col of columns.slice(1, -1)) tr.append(n('td', {}, String(cell(id, col))))
+    else if (p.showHex) tr.append(n('td', {}, palette[id % palette.length][1]))
+    if (virtual && !rows)
       tr.append(n('td', {}, teams[id % teams.length]), n('td', {}, 'R-' + String(100 + (id % 90))))
     tr.append(
       n(

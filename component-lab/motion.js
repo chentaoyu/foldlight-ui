@@ -1,4 +1,6 @@
-export const motion = matchMedia('(prefers-reduced-motion: reduce)')
+export const motion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)') ?? {
+  matches: false,
+}
 const styles = ['ripple', 'sweep', 'particles']
 const current = (effect) =>
   motion.matches ? 'none' : typeof effect === 'function' ? effect() : effect

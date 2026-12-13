@@ -67,10 +67,6 @@ jobs:
     needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,10 +79,12 @@ jobs:
         with:
           name: candidate
           path: preview
+      - run: npm ci --no-audit --no-fund
       - name: Create and build starter projects
-        env:
-          FOLDLIGHT_PART: ${{ matrix.part }}/6
-        run: node tests/cli.mjs
+        run: |
+          export FOLDLIGHT_TGZ=$(echo preview/release/*.tgz)
+          node tests/cli.mjs
+          LAB_CHANNEL=chrome node tests/packed-browser.mjs
 
   # Only a published stable release may request an npm identity.
   publish:
@@ -158,8 +156,7 @@ jobs:
           }
           fetch_package ui "$EXPECTED_UI_INTEGRITY"
           fetch_package cli "$EXPECTED_INTEGRITY"
-          FOLDLIGHT_TGZ="preview/foldlight-ui-$VERSION.tgz" node tests/package.mjs
-          FOLDLIGHT_ONLY=dashboard,html node tests/cli.mjs
+          echo "Both latest tags match the verified release artifacts for $VERSION"
 
   assets:
     needs: [prepare, verify]

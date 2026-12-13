@@ -11,7 +11,7 @@ const segmenter =
     : null
 export const count = (value) =>
   segmenter ? [...segmenter.segment(value)].length : Array.from(value).length
-function button({ host, p, extra, tell, openDialog }) {
+function button({ host, p, extra, tell, openDialog, action }) {
   const busy = p.state === 'loading',
     only = p.variant === 'icon'
   const btn = el('button', 'btn sample-button ' + p.variant + ' ' + p.shape)
@@ -29,6 +29,10 @@ function button({ host, p, extra, tell, openDialog }) {
     (only ? '' : '<span>' + esc(label) + '</span>')
   btn.onclick = () => {
     if (busy) return
+    if (action) {
+      if (toggle) btn.setAttribute('aria-pressed', (extra.selected = !extra.selected))
+      return action()
+    }
     if (p.state === 'retry') {
       extra.failed = !extra.failed
       return tell(extra.failed ? '模拟失败，再次点击重试' : '重试成功')
@@ -131,7 +135,12 @@ function select({ host, p, update, fx }) {
   clear.disabled = !p.value.length
   const picker = selectControl(
     'value',
-    { title: p.label || '选择颜色', multi: p.multiple, options: colors },
+    {
+      title: p.label || '选择颜色',
+      multi: p.multiple,
+      options: p.options ?? colors,
+      custom: !!p.options,
+    },
     () => (p.multiple ? p.value : p.value[0] || ''),
     (v) => sync(p.multiple ? v : [v]),
     {

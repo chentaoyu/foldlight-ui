@@ -1,3 +1,5 @@
+import { agentPrompt } from '../bin/prompt.mjs'
+import { version } from '../package.json'
 import mark from '../brand/icon.svg?url'
 import { mountLab } from './router.jsx'
 import { directory } from './foundation/directory.js'
@@ -5,7 +7,7 @@ import { createParticles } from './particles.js'
 import { icon as ico } from './icons.js'
 import { catalog, themes, activeEffect, colors, motion } from './catalog.js'
 import { resetExamples } from './details.js'
-import { selectControl, dismiss } from './controls.js'
+import { selectControl, dismiss, copyText } from './controls.js'
 import { animate, stopEffect, cancelExit, exit } from './motion.js'
 import { count } from './examples.js'
 import './details.css'
@@ -14,6 +16,7 @@ import './interactions/style.css'
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)]
 $('link[rel=icon]').href = mark
+$('#agent-prompt').onclick = () => copyText(agentPrompt(version), tell)
 const dlg = $('dialog'),
   inp = $('#name'),
   save = $('#save'),

@@ -123,19 +123,25 @@ export function icon(
             Object.entries(atts)
               .map(([key, v]) => key + '="' + escape(v) + '"')
               .join(' ') +
-            (i > 0 ? ' stroke="' + accent + '"' : '') +
+            (i > 0 ? ' stroke="' + escape(accent) + '"' : '') +
             '/>',
         )
         .join('')
-    : '<path d="' + glyph.line + '"/><path stroke="' + accent + '" d="' + glyph.accent + '"/>'
+    : '<path d="' +
+      glyph.line +
+      '"/><path stroke="' +
+      escape(accent) +
+      '" d="' +
+      glyph.accent +
+      '"/>'
   const copyright = exported && glyph.nodes ? '<metadata>' + escape(notice) + '</metadata>' : ''
   return (
     '<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="' +
-    size +
+    escape(size) +
     '" height="' +
     size +
     '" viewBox="0 0 24 24" fill="none" stroke="' +
-    tone +
+    escape(tone) +
     '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
     copyright +
     paths +

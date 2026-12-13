@@ -23,7 +23,7 @@ const title = T('标题', '设置已保存')
 const text = T('说明', '刷新后可查看最新内容。')
 const side = C('优先位置', 'top', { top: '上方', bottom: '下方' })
 const warn = { tone: 'danger', title: '保存失败', text: '请检查网络连接后重试。' }
-function floating({ p, cleanup, fx, host }, tip) {
+function floating({ p, host, cleanup, fx }, tip) {
   const trigger = btn([g('info'), p.label], () =>
     tip ? open() : panel.hidden ? open() : close(true),
   )
@@ -40,7 +40,7 @@ function floating({ p, cleanup, fx, host }, tip) {
     p.text,
     !tip && btn('知道了', () => close(true)),
   )
-  document.body.append(panel)
+  ;(host.closest('.fl-ui') ?? document.body).append(panel)
   function place() {
     if (panel.hidden) return
     const r = trigger.getBoundingClientRect(),
@@ -128,7 +128,7 @@ export const overlay = {
       modal: B('锁定背景'),
     },
     { 侧边抽屉: {}, 非模态抽屉: { modal: false, side: 'left' }, 底部抽屉: { side: 'bottom' } },
-    ({ p, cleanup, extra, tell, fx }) => {
+    ({ p, host, cleanup, extra, tell, fx }) => {
       const trigger = btn('打开抽屉', () => {
         if (dialog.open) return
         if (!p.preserve) extra.value = field.value = ''
@@ -169,7 +169,7 @@ export const overlay = {
           if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top) dismiss()
         }
       }
-      document.body.append(dialog)
+      ;(host.closest('.fl-ui') ?? document.body).append(dialog)
       cleanup(() => {
         cancelExit(dialog)
         dialog.onclose = null
@@ -246,7 +246,7 @@ export const overlay = {
       seconds: C('停留秒数', '3', ['0', '2', '3', '5', '8'], '设为 0 时保持显示，直到手动关闭。'),
     },
     { 短消息: {}, 错误消息: { tone: 'danger', title: '未能保存' } },
-    ({ p, cleanup, fx }) => {
+    ({ p, host, cleanup, fx }) => {
       const toast = n(
         'div',
         { role: 'status', class: 'fl-toast fl-alert ' + p.tone, hidden: true },
@@ -285,7 +285,7 @@ export const overlay = {
       }
       toast.onmouseenter = toast.onfocusin = pause
       toast.onmouseleave = toast.onfocusout = () => queueMicrotask(resume)
-      document.body.append(toast)
+      ;(host.closest('.fl-ui') ?? document.body).append(toast)
       cleanup(() => {
         clearTimeout(timer)
         cancelExit(toast)

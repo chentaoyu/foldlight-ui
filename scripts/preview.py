@@ -1,14 +1,10 @@
-"""Inline the official site or the isolated CLI companion for offline use."""
+"""Inline the official site for offline use."""
 from pathlib import Path
-import argparse
 import base64
 import re
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--editor", action="store_true", help="Build the local CLI companion only")
-editor = parser.parse_args().editor
 root = Path(__file__).resolve().parents[1]
-build = root / ("cli" if editor else "component-lab") / "dist"
+build = root / "component-lab" / "dist"
 assets = build / "assets"
 entry, = assets.glob("*.js")
 css, = assets.glob("*.css")
@@ -29,7 +25,7 @@ if "</script" in notices.lower():
     raise ValueError("Unsafe closing tag in license text")
 html = html.replace("</body>", '<script type="text/plain" id="foldlight-licenses">' + notices +
                     '</script>\n<script type="module">' + bundle.replace("</script", r"<\/script") + '</script></body>')
-target = root / "preview" / ("cli-editor.html" if editor else "foldlight-ui.html")
+target = root / "preview" / "foldlight-ui.html"
 target.parent.mkdir(exist_ok=True)
 target.write_text(html, encoding="utf-8")
 print(target)

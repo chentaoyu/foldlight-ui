@@ -111,7 +111,8 @@ export const navigation = {
     },
     { 展开菜单: {}, 折叠菜单: { expanded: false, active: 'i' } },
     ({ p, set, extra }) => {
-      const links = Object.entries(navigationTargets).map(([k, v]) =>
+      const targets = p.targets ?? navigationTargets
+      const links = Object.entries(targets).map(([k, v]) =>
         btn(v, () => set('active', k), { 'aria-current': p.active === k ? 'page' : null }),
       )
       const menu = keys(box('fl-menu', links), 'button', false)
@@ -136,11 +137,7 @@ export const navigation = {
       apply()
       return col(
         btn(
-          [
-            g(p.expanded ? 'chevron-down' : 'chevron-right'),
-            p.label,
-            note(navigationTargets[p.active]),
-          ],
+          [g(p.expanded ? 'chevron-down' : 'chevron-right'), p.label, note(targets[p.active])],
           () => set('expanded', !p.expanded),
           { 'aria-expanded': p.expanded },
         ),
@@ -149,8 +146,8 @@ export const navigation = {
         p.expanded && empty,
         n(
           'a',
-          { class: 'fl-link', href: '#/' + p.active },
-          '打开' + navigationTargets[p.active],
+          { class: 'fl-link', href: '#/' + encodeURIComponent(p.active) },
+          '打开' + targets[p.active],
           g('arrow-right'),
         ),
       )
@@ -229,17 +226,28 @@ export const navigation = {
     },
     { 斜线分隔: {}, 箭头分隔: { separator: 'arrow', current: 't', collapsed: true } },
     ({ p, set }) =>
-      n(
-        'nav',
-        { class: 'fl-row', 'aria-label': '面包屑' },
-        n('a', { class: 'fl-link', href: '#/all' }, '总览'),
-        p.separator === 'slash' ? '/' : g('chevron-right'),
-        p.collapsed
-          ? btn('…', () => set('collapsed', false), { 'aria-label': '展开完整路径' })
-          : n('a', { class: 'fl-link', href: '#/directory' }, '组件目录'),
-        p.separator === 'slash' ? '/' : g('chevron-right'),
-        n('span', { 'aria-current': 'page' }, navigationTargets[p.current]),
-      ),
+      p.crumbs?.length
+        ? n(
+            'nav',
+            { class: 'fl-row', 'aria-label': '面包屑' },
+            ...p.crumbs.flatMap(({ label, href }, i) => [
+              i > 0 && (p.separator === 'slash' ? '/' : g('chevron-right')),
+              i === p.crumbs.length - 1
+                ? n('span', { 'aria-current': 'page' }, label)
+                : n('a', { href, class: 'fl-link' }, label),
+            ]),
+          )
+        : n(
+            'nav',
+            { class: 'fl-row', 'aria-label': '面包屑' },
+            n('a', { class: 'fl-link', href: '#/all' }, '总览'),
+            p.separator === 'slash' ? '/' : g('chevron-right'),
+            p.collapsed
+              ? btn('…', () => set('collapsed', false), { 'aria-label': '展开完整路径' })
+              : n('a', { class: 'fl-link', href: '#/directory' }, '组件目录'),
+            p.separator === 'slash' ? '/' : g('chevron-right'),
+            n('span', { 'aria-current': 'page' }, navigationTargets[p.current]),
+          ),
   ),
   Pagination: def(
     {

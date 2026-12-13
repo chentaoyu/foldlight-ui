@@ -32,14 +32,14 @@ function wire(svg) {
   svg.append(el)
   return el
 }
-function network({ board, p, cleanup, extra, report, pulse, tools, update }, kind) {
+function network({ board, p, cleanup, extra, report, pulse, tools, update, connections }, kind) {
   const ports = kind === 'port',
     connect = kind === 'connect'
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
   svg.setAttribute('class', 'ix-wires')
   svg.setAttribute('aria-hidden', 'true')
   board.append(svg)
-  const names = connect ? ['采集', '清洗', '存储'] : ['输入', '输出']
+  const names = connect ? (p.nodes ?? ['采集', '清洗', '存储']) : ['输入', '输出']
   const coords = (extra.coords ??= connect
     ? [
         [0.06, 0.5],
@@ -183,6 +183,7 @@ function network({ board, p, cleanup, extra, report, pulse, tools, update }, kin
     hover = -1
     paint()
     summary()
+    connections?.([...edges])
     pulse(nodes[i])
   }
   function cancel() {
@@ -258,6 +259,7 @@ function network({ board, p, cleanup, extra, report, pulse, tools, update }, kin
     tools.append(
       action('断开全部', () => {
         edges.clear()
+        connections?.([])
         cancel()
       }),
     )
