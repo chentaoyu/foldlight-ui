@@ -298,6 +298,14 @@ header nav a {
   border-radius: 9px;
   position: relative;
 }
+.ix-sort .ix-item {
+  transition:
+    background-color 160ms,
+    box-shadow 160ms;
+}
+.ix-sort .ix-item:active:not(:disabled) {
+  transform: none;
+}
 .ix-item .ix-part {
   overflow: hidden;
   white-space: nowrap;

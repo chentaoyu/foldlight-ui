@@ -153,7 +153,7 @@ const droppable = interaction(
   ['拒绝接收', { accept: false }],
 )
 
-function sort({ board, p, cleanup, report, update, pulse }) {
+function sort({ board, p, cleanup, report, update, pulse, fx }) {
   const list = box('ix-sort')
   const labels = ['设计', '开发', '测试', '发布']
   let order = [
@@ -176,67 +176,106 @@ function sort({ board, p, cleanup, report, update, pulse }) {
   board.append(list)
   const show = () => report(order.join(' → '))
   show()
+  // Measure the visible positions before changing slots, including in-flight motion.
+  // Only run this on slot changes. The grabbed row follows the pointer directly.
+  const slides = new Map()
+  let held
+  const top = (row) => row.getBoundingClientRect().top
+  function stop(row) {
+    slides.get(row)?.cancel()
+    slides.delete(row)
+  }
+  function shiftRows(change, raised) {
+    const rows = items.filter((row) => row !== held)
+    const animate = fx() !== 'none' && list.isConnected
+    const before = animate && rows.map(top)
+    rows.forEach(stop)
+    change()
+    if (!animate) return
+    const after = rows.map(top)
+    rows.forEach((row, i) => {
+      const dy = before[i] - after[i]
+      if (Math.abs(dy) < 0.5) return
+      const slide = row.animate(
+        {
+          transform: ['translateY(' + dy + 'px)', 'translateY(0)'],
+          zIndex: row === raised ? ['1', '1'] : ['0', '0'],
+        },
+        { duration: 220, easing: 'cubic-bezier(.22,.75,.25,1)' },
+      )
+      slides.set(row, slide)
+      slide.onfinish = () => {
+        if (slides.get(row) === slide) slides.delete(row)
+      }
+    })
+  }
   function place(from, to) {
-    if (from === to) return show()
-    const next = order.slice()
-    next.splice(to, 0, ...next.splice(from, 1))
     const node = items[from]
-    items.splice(to, 0, ...items.splice(from, 1))
-    order = next
-    update('order', order.join(','))
-    items.forEach((el, i) => (el.lastChild.textContent = '0' + (i + 1)))
-    list.append(...items)
-    node.focus({ preventScroll: true })
-    pulse(node)
+    held = null
+    shiftRows(() => {
+      items.forEach((item) => item.style.removeProperty('translate'))
+      if (from === to) return
+      order.splice(to, 0, ...order.splice(from, 1))
+      items.splice(to, 0, ...items.splice(from, 1))
+      list.insertBefore(node, items[to + 1] ?? null)
+      items.forEach((el, i) => (el.lastChild.textContent = '0' + (i + 1)))
+      update('order', order.join(','))
+    }, node)
+    if (from !== to) {
+      node.focus({ preventScroll: true })
+      pulse(node)
+    }
     show()
   }
   for (const node of items) {
-    let from, to, step
-    const restore = () => items.forEach((item) => item.style.removeProperty('translate'))
+    let from, to, step, offset
+    const distance = (y) =>
+      clamp(y + offset, (+p.lockFirst - from) * step, (items.length - 1 - from) * step)
     function move(x, y) {
-      to = clamp(from + Math.round(y / step), +p.lockFirst, items.length - 1)
-      items.forEach((item, index) => {
-        const shift = index > from && index <= to ? -step : index < from && index >= to ? step : 0
-        item.style.translate =
-          '0 ' +
-          px(
-            item === node
-              ? clamp(y, (+p.lockFirst - from) * step, (items.length - 1 - from) * step)
-              : shift,
-          )
+      const dy = distance(y)
+      node.style.translate = '0 ' + px(dy)
+      const next = from + Math.round(dy / step)
+      if (to === next) return
+      to = next
+      shiftRows(() => {
+        items.forEach((item, i) => {
+          if (item === node) return
+          const shift = i > from && i <= to ? -step : i < from && i >= to ? step : 0
+          item.style.translate = '0 ' + px(shift)
+        })
       })
       report('第 ' + (from + 1) + ' 位 → 第 ' + (to + 1) + ' 位')
     }
     node.disabled = p.lockFirst && node === items[0]
     track(node, cleanup, {
       start: () => {
+        if (node.disabled || held) return false
+        held = node
         from = to = items.indexOf(node)
-        if (node.disabled) return false
         step = items[1].offsetTop - items[0].offsetTop
+        const y = top(node)
+        stop(node)
+        offset = y - top(node)
+        node.style.translate = '0 ' + px(offset)
       },
       move,
-      end: (x, y) => {
-        move(x, y)
-        restore()
-        place(from, Math.max(+p.lockFirst, to))
-      },
-      cancel: () => {
-        restore()
-        show()
-      },
+      end: (_, y) => place(from, y ? from + Math.round(distance(y) / step) : from),
+      cancel: () => place(from, from),
     })
     arrows(node, (_, y) => {
+      if (held) return
       const i = items.indexOf(node)
       place(i, clamp(i + y, +p.lockFirst, items.length - 1))
     })
   }
+  cleanup(() => items.forEach(stop))
 }
 const sortable = interaction(
   'Sortable',
   '拖拽排序',
   'list-ordered',
   '拖动任意一行，或按 ↑ ↓ 换位',
-  '排序结果同步到 order。使用逗号分隔 2 至 6 个不同名称，少于两项时回退到默认列表。',
+  '拖动时相邻行自动让位，松手落位，按 Esc 恢复。排序结果同步到 order。使用逗号分隔 2 至 6 个不同名称，少于两项时回退到默认列表。',
   {
     order: T('排列顺序', '设计,开发,测试,发布'),
     lockFirst: B('固定首项', false),

@@ -63,12 +63,56 @@ export async function gestureChecks(browser, url, engine) {
   )
   assert.equal(await out('droppable'), '归档完成')
   await stage('sortable')
-  await drag(item('sortable', '.ix-item').first(), 0, 105)
+  const rows = item('sortable', '.ix-item')
+  // Sample an actual frame of the row, not the label's theme effect.
+  const midway = (row) =>
+    row.evaluate((el) => {
+      const slide = el.getAnimations().find((a) => a.effect.getKeyframes()[0].transform)
+      if (!slide) throw Error('Missing row movement')
+      slide.pause()
+      slide.currentTime = slide.effect.getTiming().duration * 0.35
+      return el.getBoundingClientRect().top
+    })
+  const settle = () =>
+    rows.evaluateAll((nodes) => {
+      for (const el of nodes) for (const animation of el.getAnimations()) animation.finish()
+    })
+  const [sx, sy] = await center(rows.first())
+  const home = (await rows.first().boundingBox()).y
+  const pitch = (await rows.nth(1).boundingBox()).y - home
+  await page.mouse.move(sx, sy)
+  await page.mouse.down()
+  await page.mouse.move(sx, sy + 35)
+  const between = (y, lo, hi) => assert(y > lo && y < hi, lo + ' < ' + y + ' < ' + hi)
+  between(await midway(rows.nth(1)), home, home + pitch)
+  assert(Math.abs((await rows.first().boundingBox()).y - home - 35) < 1)
+  await page.mouse.move(sx, sy + 8)
+  await settle()
+  assert(Math.abs((await rows.nth(1).boundingBox()).y - home - pitch) < 1)
+  await page.mouse.move(sx, sy + 76)
+  await page.keyboard.press('Escape')
+  await page.mouse.up()
+  between(await midway(rows.first()), home, home + 76)
+  await settle()
+  assert.equal(await out('sortable'), '设计 → 开发 → 测试 → 发布')
+  await drag(rows.first(), 0, 85)
+  between(await midway(rows.nth(2)), home + 85, home + pitch * 2)
+  await settle()
   assert.equal(await out('sortable'), '开发 → 测试 → 设计 → 发布')
   await enter('sortable')
   assert.equal(await find('#sortable-0-order').inputValue(), '开发,测试,设计,发布')
   assert(await find('#example-sortable-1 .ix-item').first().isDisabled())
-  await find('#example-sortable-0 .ix-item').first().press('ArrowDown')
+  const detailRows = find('#example-sortable-0 .ix-item')
+  await detailRows.first().press('ArrowDown')
+  await midway(detailRows.nth(1))
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await detailRows.nth(1).press('ArrowUp')
+  await detailRows.first().press('ArrowDown')
+  assert.equal(
+    await detailRows.evaluateAll((nodes) => nodes.flatMap((row) => row.getAnimations()).length),
+    0,
+  )
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goBack()
   await card('sortable').waitFor()
   assert.equal(await out('sortable'), '测试 → 开发 → 设计 → 发布')
