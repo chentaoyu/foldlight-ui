@@ -1,10 +1,14 @@
-# Foldlight 基础组件本地预览
+# Foldlight 实验室 · 基础组件与交互
+
+[在线预览](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/all) · [组件目录](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/directory) · [基础交互](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/interactions) · [设计规范](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/spec) · [返回项目首页](../README.md)
 
 当前覆盖 7 类 60 个基础组件，共 149 个可调示例。见[逐项增强清单](features.md)。使用仓库已有的 Vite 和 Playwright，独立于官网 site 和已发布的组件库。数据仅存于页面内存，刷新后复原。保存、删除和更新均为本地模拟。
 
 另有 [16 项基础交互](#基础交互)，可在同一页面直接操作。
 
-在仓库根目录安装依赖后，分别启动两个服务。端口被占用时会报错，便于固定访问地址。
+## 本地运行
+
+在仓库根目录运行 `npm ci`，然后任选一个命令启动服务。端口被占用时会报错，便于固定访问地址。
 
 | 命令                  | 本机地址                           | 用途                                                                |
 | --------------------- | ---------------------------------- | ------------------------------------------------------------------- |
@@ -12,6 +16,8 @@
 | `npm run preview:lab` | [构建预览](http://127.0.0.1:4176/) | 启动前自动构建，开发中可运行 `npm run build:lab` 更新预览后刷新页面 |
 
 两个服务都监听所有 IPv4 网卡。请在可信局域网使用。手机或其他电脑接入同一网络后，打开终端输出的 Network 地址，端口保持不变。按 Ctrl+C 可停止对应服务。
+
+## 源码导航
 
 | 内容                     | 入口                                              |
 | ------------------------ | ------------------------------------------------- |
@@ -23,6 +29,8 @@
 | 类型、属性与极光主题效果 | catalog.js                                        |
 | 属性面板、预览与文档     | details.js、examples.js、controls.js、details.css |
 | 图标定义、SVG 输出       | icons.js                                          |
+
+## 基础组件
 
 React Router 的 HashRouter 管理本地导航。新链接使用 `#/b`、`#/i` 等路径，旧的 `#b` 和 `#i` 书签仍可直接打开。页面切换只更新内容区，按页面记录滚动位置。返回已访问的页面会恢复位置，重新加载会清空本次会话的状态。
 
@@ -54,16 +62,22 @@ React Router 的 HashRouter 管理本地导航。新链接使用 `#/b`、`#/i` �
 
 ## 基础交互
 
-打开[本机预览](http://127.0.0.1:4176/#/interactions)，或在顶部选择「基础交互」。总览里的 16 张卡片可以直接操作。点击标题或左侧菜单进入详情，共 32 个独立示例。每一项的第一个示例与总览共享状态，第二个用于比较不同设置。
+打开[在线交互总览](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/interactions)，或在顶部选择「基础交互」。总览里的 16 张卡片可以直接操作。点击标题或左侧菜单进入详情，共 32 个独立示例。每一项的第一个示例与总览共享状态，第二个用于比较不同设置。
 
 | 分组 | 交互 | 试一试 |
 | --- | --- | --- |
-| 拖拽 | Draggable、Droppable、Sortable、Resizable | 拖动周报归档，试着将「设计」拖到「测试」后，或调节画板右下角 |
-| 画布 | Pannable、Zoomable、Rotatable、Snap | 按住背景平移，用滚轮或双指缩放，拖动卡片边缘旋转，拖近网格吸附 |
-| 选择 | Selectable、Marquee | 按 Shift 连选，从空白处画框。切换到「完整包围」比较选区结果 |
-| 连接 | Port、Connector、Connectable | 调整出口位置，从采集右侧拖到清洗和存储。拖动节点观察连线，再连一次可断开 |
-| 手势 | Swipeable、LongPress、Hoverable | 左滑归档，按住圆钮直至确认，在卡片上移动光源 |
+| 拖拽 | [拖动](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/draggable) · [放置](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/droppable) · [拖拽排序](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/sortable) · [调整尺寸](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/resizable) | 将「设计」拖过「开发」，看相邻行让位。继续拖到「测试」后松手，或按 Esc 还原 |
+| 画布 | [平移](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/pannable) · [缩放](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/zoomable) · [旋转](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/rotatable) · [吸附](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/snap) | 按住空白处平移，用滚轮或双指缩放。拖近网格或中心线观察吸附 |
+| 选择 | [点选](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/selectable) · [框选](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/marquee) | 按 Shift 连选，或从空白处画框。切换到「完整包围」比较结果 |
+| 连接 | [连接端口](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/port) · [连接线](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/connector) · [节点连接](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/connectable) | 从「采集」右侧连到「清洗」或「存储」。拖动节点观察连线，再连一次断开 |
+| 手势 | [滑动](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/swipeable) · [长按](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/long-press) · [悬浮感应](https://chentaoyu.github.io/foldlight-ui/projects/lab/#/hoverable) | 左滑归档、右滑标为已读，或按住圆钮直到进度走满 |
 
-节点连线也可以依次点按端口。排序支持上下键，调整大小支持方向键。拖动过程中按 Esc 可撤销。点击卡片上的重置只影响当前示例。配置 JSON 记录可编辑属性，例如排序后的顺序和线型。坐标、框选结果和节点连接保存在当前会话，刷新会重置。
+### 用排序体验检查换位效果
+
+1. 在「拖拽排序体验」中拖动「设计」。拖动项跟随指针，相邻行在越过半行后开始让位。松手后，卡片从当前位置滑入目标行。让位和落位采用 220 毫秒缓动，快速反向拖动时从当前画面继续。
+2. 点「配置」核对 `order`。切到「锁定首项」，试着把「待办」移到「收件箱」之前。第一行会保持固定。
+3. 聚焦可移动行后按 ↑ ↓ 也能换位。拖动中按 Esc 可取消。点击「关闭」或启用系统「减少动态效果」后，排序仍然可用，位置直接更新。
+
+**状态与配置**　重置只影响当前示例。配置 JSON 包含可编辑属性，例如排序顺序和线型。节点坐标、框选结果和连接关系只保存在当前会话，刷新会重置。
 
 源码位于 interactions/，其中 core.js 处理指针捕获、取消、键盘操作及尺寸变化，index.js 维护分组与菜单。测试入口为 tests/lab-interactions.mjs，随 npm run test:lab 执行。这些交互由实验室提供，尚未作为 npm 组件导出。
